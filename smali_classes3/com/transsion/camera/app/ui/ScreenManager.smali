@@ -736,13 +736,9 @@
 
     .line 221
     :cond_d
-    new-instance p0, Ljava/lang/NullPointerException;
+    const-wide v0, 0x3ff5555555555555L    # 1.3333333333333333
 
-    const-string v0, "mPreviewRatio is not init"
-
-    invoke-direct {p0, v0}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
-
-    throw p0
+    return-wide v0
 .end method
 
 .method public getScreenFormType()I

@@ -170,6 +170,23 @@ The clamp only triggers when no dedicated high-definition camera exists *and* th
 resolved camera reports <15MP, so devices with the vendor high-definition camera
 (ids `37`/`39`) or with a real >15MP JPEG size keep the stock resolution path.
 
+## 4. CM6 fallback fixes borrowed into the CM8 port
+
+The CM6 repacking reference (`transsion-graveyard/transsion_camera_repacking`)
+documents two app-side fallbacks that are also applicable to the CM8 16.3 APK:
+
+| File | Change |
+|------|--------|
+| `smali_classes3/com/transsion/camera/app/ui/ScreenManager.smali` | `getPreviewRatio()` returns 4:3 (`1.3333333333333333`) while `mPreviewRatio` is still zero instead of throwing `NullPointerException("mPreviewRatio is not init")`. This covers cold starts such as `START_SPECIFY_MODE DocumentMode`, where UI construction asks for the top-region height before `setPreviewSize()` has run. `updatePreviewSize()` still overwrites the bootstrap value with the real preview ratio. |
+| `smali_classes3/com/transsion/camera/feature/mode/doc/DocumentMode.smali` | `readModel()` returns `null` when the `CamAssetManager` fallback path is also null, instead of passing a null `File` into `FileUtil.getFileData()`. The embedded `assets/camasset/.../DocDetectV15.xbin` path remains the first choice. |
+
+The CM6 High Pixel report also confirms the limit of the existing CM8
+`SuperDefinitionSettingUISpec` clamp: P6/P6b can make the 50M UI entry appear,
+which the CM8 port already does, but the actual 50 MP JPEG requires the stock
+`camerapostalgo` / `taps_isphidl` post-algo service. The stock dump ships that
+service and its libraries; the custom ROM does not. App-side surface/save-path
+patches alone do not produce 50 MP data.
+
 ## Verification on device
 
 The patched APK is the vendor blob the ROM build picks up
@@ -190,7 +207,9 @@ The expected md5 values are the ones pinned in `CHECKSUMS.md5`. Then, with a
 |-----|-------------------|
 | Gallery hand-off | `CamAp_CameraUtil: isPackageNameEnable NameNotFoundException: com.gallery20` still appears (the CM8 firmware ships no Transsion gallery), but the start is now `act=android.intent.action.VIEW dat=content://media/... typ=image/jpeg` and reaches the installed gallery. No `[gotoGallery] Couldn't view ...` and no `market://details?id=com.google.android.apps.photos` intent. If Google Photos is installed and handles REVIEW, the stock `cmp=com.google.android.apps.photos/.pager.HostPhotoPagerActivity` start is kept — that is expected, not a failure. |
 | Aux preview | In a mode with the aux preview, the capture session logs `Stream{id:1, width:320, height:240 ...}` with no `checkStream unsupported size ...`, no `configureStreams, status=-22` and no `mSession is null in setRepeatingRequest`, and the aux view shows frames. |
-| High Pixel | `SuperDefinitionSettingUISpec` now logs `findSuitableInfo: 50.0 --> 50, ...` (previously the method returned `mDefaultInfo` before reaching that log), the SuperDefinition pop-up lists off/on with the 50MP drawables and hint, and selecting `on` writes the super-definition/remosaic vendor tags on the capture path. `SuperDefinition: initValueAndSupport` keeps `supportList = [off, on]`. |
+| High Pixel | `SuperDefinitionSettingUISpec` now logs `findSuitableInfo: 50.0 --> 50, ...` (previously the method returned `mDefaultInfo` before reaching that log), the SuperDefinition pop-up lists off/on with the 50MP drawables and hint, and selecting `on` writes the super-definition/remosaic vendor tags on the capture path. `SuperDefinition: initValueAndSupport` keeps `supportList = [off, on]`. Full 50 MP JPEG output still depends on the absent stock post-algo service. |
+| ScreenManager bootstrap | A cold `START_SPECIFY_MODE DocumentMode` launch no longer dies with `NullPointerException: mPreviewRatio is not init`; the document preview opens and later logs the real preview ratio. |
+| Document asset fallback | A null `CamAssetManager.getAssetPath()` result no longer produces a `NullPointerException` in `FileUtil.getFileData()`; `readModel()` returns `null` and the caller uses its normal failure path. |
 
 ### Known limitation
 

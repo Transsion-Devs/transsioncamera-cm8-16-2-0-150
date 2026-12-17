@@ -782,9 +782,16 @@
 
     move-result-object v1
 
+    if-eqz v1, :cond_2e
+
     invoke-static {v1}, Lcom/transsion/camera/utils/FileUtil;->getFileData(Ljava/io/File;)[B
 
     move-result-object v0
+
+    return-object v0
+
+    :cond_2e
+    const/4 v0, 0x0
 
     return-object v0
 .end method
