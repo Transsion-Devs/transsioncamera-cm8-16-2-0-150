@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/BaseAppUI;)V
     .registers 2
 
-    .line 4851
+    .line 4938
     iput-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$6;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
@@ -35,7 +35,7 @@
 .method public onAnimationStart(Landroid/animation/Animator;)V
     .registers 4
 
-    .line 4854
+    .line 4941
     invoke-static {}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -44,7 +44,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4855
+    .line 4942
     iget-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$6;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$fgetmModePickerLayout(Lcom/transsion/camera/app/ui/BaseAppUI;)Landroid/view/View;
@@ -55,14 +55,14 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 4856
+    .line 4943
     iget-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$6;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object p1, p1, Lcom/transsion/camera/app/ui/BaseAppUI;->mModePickerUIManager:Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;
 
     if-eqz p1, :cond_30
 
-    .line 4857
+    .line 4944
     invoke-static {}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -71,14 +71,14 @@
 
     invoke-static {p1, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4858
+    .line 4945
     iget-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$6;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object p1, p1, Lcom/transsion/camera/app/ui/BaseAppUI;->mModePickerUIManager:Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;->updateGuideRightRootVisibleState(I)V
 
-    .line 4859
+    .line 4946
     iget-object p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$6;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI;->mModePickerUIManager:Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;

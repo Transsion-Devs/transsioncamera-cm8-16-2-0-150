@@ -1348,7 +1348,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_57
+    if-nez v0, :cond_58
 
     .line 791
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/TabLayout;->mContext:Landroid/content/Context;
@@ -1374,7 +1374,7 @@
     :cond_3d
     sget-object v0, Lcom/transsion/camera/app/ui/widget/TabLayout;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v3, "startVibrator, use os vibrator"
+    const-string/jumbo v3, "startVibrator, use os vibrator"
 
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1387,7 +1387,7 @@
 
     check-cast p0, Landroid/os/Vibrator;
 
-    if-eqz p0, :cond_57
+    if-eqz p0, :cond_58
 
     const-wide/16 v2, 0x32
 
@@ -1399,7 +1399,7 @@
     .line 802
     invoke-virtual {p0, v0}, Landroid/os/Vibrator;->vibrate(Landroid/os/VibrationEffect;)V
 
-    :cond_57
+    :cond_58
     return-void
 .end method
 

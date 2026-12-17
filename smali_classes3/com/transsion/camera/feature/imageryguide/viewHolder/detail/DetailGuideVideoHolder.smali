@@ -289,11 +289,11 @@
 
     move-result-object p2
 
-    const-string v3, "string"
+    const-string/jumbo v3, "string"
 
     const/4 v4, 0x1
 
-    if-eqz p2, :cond_b7
+    if-eqz p2, :cond_b8
 
     .line 70
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVideoHolder;->mContext:Landroid/content/Context;
@@ -321,7 +321,7 @@
 
     move-result-object v5
 
-    if-eqz p2, :cond_a3
+    if-eqz p2, :cond_a4
 
     .line 73
     iget-object v5, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVideoHolder;->mContext:Landroid/content/Context;
@@ -335,7 +335,7 @@
     move-result-object v5
 
     .line 75
-    :cond_a3
+    :cond_a4
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 76
@@ -347,7 +347,7 @@
 
     move-result p2
 
-    if-ne p2, v4, :cond_b7
+    if-ne p2, v4, :cond_b8
 
     .line 77
     invoke-virtual {v1, v4}, Landroid/view/View;->setLayoutDirection(I)V
@@ -358,16 +358,16 @@
     invoke-virtual {v1, p2}, Landroid/view/View;->setTextDirection(I)V
 
     .line 82
-    :cond_b7
+    :cond_b8
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result p2
 
-    if-gt p2, v4, :cond_be
+    if-gt p2, v4, :cond_bf
 
     move v7, v9
 
-    :cond_be
+    :cond_bf
     invoke-virtual {v1, v7}, Landroid/view/View;->setVisibility(I)V
 
     .line 83
@@ -393,7 +393,7 @@
 
     move-result-object p2
 
-    if-eqz p2, :cond_107
+    if-eqz p2, :cond_108
 
     .line 87
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVideoHolder;->mContext:Landroid/content/Context;
@@ -421,7 +421,7 @@
 
     move-result-object v0
 
-    if-eqz p2, :cond_fc
+    if-eqz p2, :cond_fd
 
     .line 90
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVideoHolder;->mContext:Landroid/content/Context;
@@ -435,18 +435,18 @@
     move-result-object v0
 
     .line 92
-    :cond_fc
+    :cond_fd
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     const/4 p2, -0x1
 
-    if-eq p1, p2, :cond_107
+    if-eq p1, p2, :cond_108
 
     .line 94
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVideoHolder;->mContext:Landroid/content/Context;
 
     invoke-static {p0, v2, p1}, Lcom/transsion/camera/utils/UIUtils;->replaceTextViewWithIcon(Landroid/content/Context;Landroid/widget/TextView;I)V
 
-    :cond_107
+    :cond_108
     return-void
 .end method

@@ -14,7 +14,7 @@
 
 
 # static fields
-.field public static ic_streetphoto:I = 0x7f0806d2
+.field public static ic_streetphoto:I = 0x7f0806ea
 
 
 # direct methods

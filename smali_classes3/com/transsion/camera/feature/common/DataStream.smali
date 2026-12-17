@@ -4,7 +4,7 @@
 
 # interfaces
 .implements Lcom/transsion/camera/feature/common/IDataStream;
-.implements Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;
+.implements Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
 
 
 # static fields
@@ -14,7 +14,7 @@
 
 .field private static final DUMP_WIDE_SELFIE_INPUT_PROPERTY:Ljava/lang/String; = "debug.camera.dump_wide_selfie_input"
 
-.field private static final PIXEL_STRIDE_2:I = 0x2
+.field private static final IMAGE_FORMAT:I = 0x11
 
 .field private static final TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -34,8 +34,6 @@
 
 .field private mHeight:I
 
-.field private mImageFormat:I
-
 .field private mStreamListener:Lcom/transsion/camera/feature/common/IDataStream$IStreamListener;
 
 .field private mStreamState:Z
@@ -47,7 +45,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 28
+    .line 25
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "DataStream"
@@ -56,7 +54,7 @@
 
     sput-object v0, Lcom/transsion/camera/feature/common/DataStream;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    .line 35
+    .line 30
     const-string v0, "debug.camera.dump_panorama_input"
 
     const-string v1, "0"
@@ -73,7 +71,7 @@
 
     const-string v0, "debug.camera.dump_wide_selfie_input"
 
-    .line 36
+    .line 31
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -104,34 +102,34 @@
 .method constructor <init>(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;)V
     .registers 3
 
-    .line 56
+    .line 51
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    const/16 v0, 0x11
-
-    .line 42
-    iput v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mImageFormat:I
 
     const/4 v0, 0x0
 
-    .line 44
+    .line 39
     iput-boolean v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mStreamState:Z
 
-    .line 51
+    const/4 v0, 0x0
+
+    .line 41
+    iput-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
+
+    .line 46
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     iput-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mGuardLock:Ljava/lang/Object;
 
-    .line 52
+    .line 47
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     iput-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameDataLock:Ljava/lang/Object;
 
-    .line 57
+    .line 52
     iput-object p1, p0, Lcom/transsion/camera/feature/common/DataStream;->mDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     return-void
@@ -142,46 +140,46 @@
 .method public createStream()V
     .registers 3
 
-    .line 155
+    .line 120
     sget-object v0, Lcom/transsion/camera/feature/common/DataStream;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "createStream"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 156
+    .line 121
     iget-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mGuardLock:Ljava/lang/Object;
 
     monitor-enter v0
 
     const/4 v1, 0x0
 
-    .line 157
+    .line 122
     :try_start_b
     iput v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mWidth:I
 
-    .line 158
+    .line 123
     iput v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mHeight:I
 
-    .line 159
+    .line 124
     iput-boolean v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mFormatInit:Z
 
-    .line 160
+    .line 125
     monitor-exit v0
     :try_end_12
     .catchall {:try_start_b .. :try_end_12} :catchall_18
 
-    .line 161
+    .line 126
     iget-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
-    invoke-virtual {v0, p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->addPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;)V
+    invoke-virtual {v0, p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->addPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 
     :catchall_18
     move-exception p0
 
-    .line 160
+    .line 125
     :try_start_19
     monitor-exit v0
     :try_end_1a
@@ -193,48 +191,48 @@
 .method public destroyStream()V
     .registers 3
 
-    .line 174
+    .line 139
     sget-object v0, Lcom/transsion/camera/feature/common/DataStream;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "destroyStream"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 175
+    .line 140
     iget-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mGuardLock:Ljava/lang/Object;
 
     monitor-enter v0
 
     const/4 v1, 0x0
 
-    .line 176
+    .line 141
     :try_start_b
     iput v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mWidth:I
 
-    .line 177
+    .line 142
     iput v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mHeight:I
 
-    .line 178
+    .line 143
     iput-boolean v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mFormatInit:Z
 
-    .line 179
+    .line 144
     monitor-exit v0
     :try_end_12
     .catchall {:try_start_b .. :try_end_12} :catchall_19
 
-    .line 180
+    .line 145
     iget-object p0, p0, Lcom/transsion/camera/feature/common/DataStream;->mDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     const/4 v0, 0x0
 
-    invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->addPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;)V
+    invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->addPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 
     :catchall_19
     move-exception p0
 
-    .line 179
+    .line 144
     :try_start_1a
     monitor-exit v0
     :try_end_1b
@@ -243,93 +241,68 @@
     throw p0
 .end method
 
-.method public onPreviewFrame(Landroid/media/Image;II)V
-    .registers 13
+.method public onPreviewFrame(Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
+    .registers 9
 
-    .line 62
-    iget-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mGuardLock:Ljava/lang/Object;
+    .line 57
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getWidth()I
 
-    monitor-enter v0
+    move-result v0
 
-    .line 63
-    :try_start_3
-    iget-boolean v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mFormatInit:Z
-
-    const/16 v2, 0x11
-
-    const/4 v3, 0x1
-
-    const/4 v4, 0x2
-
-    if-eqz v1, :cond_17
-
-    iget v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mWidth:I
-
-    if-ne p2, v1, :cond_17
-
-    iget v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mHeight:I
-
-    if-eq p3, v1, :cond_66
-
-    goto :goto_17
-
-    :catchall_14
-    move-exception p0
-
-    goto/16 :goto_135
-
-    .line 64
-    :cond_17
-    :goto_17
-    invoke-virtual {p1}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
-
-    move-result-object v1
-
-    aget-object v1, v1, v4
-
-    invoke-virtual {v1}, Landroid/media/Image$Plane;->getPixelStride()I
+    .line 58
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getHeight()I
 
     move-result v1
 
-    if-ne v1, v4, :cond_26
+    .line 60
+    iget-object v2, p0, Lcom/transsion/camera/feature/common/DataStream;->mGuardLock:Ljava/lang/Object;
 
-    .line 65
-    iput v2, p0, Lcom/transsion/camera/feature/common/DataStream;->mImageFormat:I
+    monitor-enter v2
 
-    goto :goto_2b
+    .line 61
+    :try_start_b
+    iget-boolean v3, p0, Lcom/transsion/camera/feature/common/DataStream;->mFormatInit:Z
 
-    :cond_26
-    const v1, 0x32315659
+    const/16 v4, 0x11
 
-    .line 67
-    iput v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mImageFormat:I
+    if-eqz v3, :cond_1d
 
-    .line 70
-    :goto_2b
+    iget v3, p0, Lcom/transsion/camera/feature/common/DataStream;->mWidth:I
+
+    if-ne v0, v3, :cond_1d
+
+    iget v3, p0, Lcom/transsion/camera/feature/common/DataStream;->mHeight:I
+
+    if-eq v1, v3, :cond_4d
+
+    goto :goto_1d
+
+    :catchall_1a
+    move-exception p0
+
+    goto/16 :goto_c0
+
+    :cond_1d
+    :goto_1d
+    const/4 v3, 0x1
+
+    .line 62
     iput-boolean v3, p0, Lcom/transsion/camera/feature/common/DataStream;->mFormatInit:Z
 
-    .line 71
-    iput p2, p0, Lcom/transsion/camera/feature/common/DataStream;->mWidth:I
+    .line 63
+    iput v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mWidth:I
 
-    .line 72
-    iput p3, p0, Lcom/transsion/camera/feature/common/DataStream;->mHeight:I
+    .line 64
+    iput v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mHeight:I
 
-    .line 73
-    sget-object v1, Lcom/transsion/camera/feature/common/DataStream;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+    .line 65
+    sget-object v3, Lcom/transsion/camera/feature/common/DataStream;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "onStreamAvailable mImageFormat: "
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget v6, p0, Lcom/transsion/camera/feature/common/DataStream;->mImageFormat:I
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v6, ", mWidth: "
+    const-string v6, "onStreamAvailable IMAGE_FORMAT: 17, mWidth: "
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -349,315 +322,190 @@
 
     move-result-object v5
 
-    invoke-static {v1, v5}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {v3, v5}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 76
-    iget-object v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mStreamListener:Lcom/transsion/camera/feature/common/IDataStream$IStreamListener;
+    .line 68
+    iget-object v3, p0, Lcom/transsion/camera/feature/common/DataStream;->mStreamListener:Lcom/transsion/camera/feature/common/IDataStream$IStreamListener;
 
-    if-eqz v1, :cond_66
+    if-eqz v3, :cond_4d
 
-    .line 77
-    iget v5, p0, Lcom/transsion/camera/feature/common/DataStream;->mImageFormat:I
+    .line 69
+    invoke-interface {v3, v0, v1, v4}, Lcom/transsion/camera/feature/common/IDataStream$IStreamListener;->onStreamAvailable(III)V
 
-    invoke-interface {v1, p2, p3, v5}, Lcom/transsion/camera/feature/common/IDataStream$IStreamListener;->onStreamAvailable(III)V
+    .line 73
+    :cond_4d
+    iget-boolean v3, p0, Lcom/transsion/camera/feature/common/DataStream;->mStreamState:Z
 
-    .line 81
-    :cond_66
-    iget-boolean v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mStreamState:Z
+    if-nez v3, :cond_53
 
-    if-nez v1, :cond_6c
-
-    .line 82
-    monitor-exit v0
+    .line 74
+    monitor-exit v2
 
     return-void
 
+    .line 76
+    :cond_53
+    monitor-exit v2
+    :try_end_54
+    .catchall {:try_start_b .. :try_end_54} :catchall_1a
+
+    .line 78
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getData()[B
+
+    move-result-object p1
+
+    if-nez p1, :cond_5b
+
+    return-void
+
+    .line 83
+    :cond_5b
+    array-length v2, p1
+
     .line 84
-    :cond_6c
-    monitor-exit v0
-    :try_end_6d
-    .catchall {:try_start_3 .. :try_end_6d} :catchall_14
+    iget-object v3, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameDataLock:Ljava/lang/Object;
 
-    .line 87
-    invoke-virtual {p1}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
+    monitor-enter v3
 
-    move-result-object v0
+    .line 85
+    :try_start_5f
+    iget-object v5, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
 
-    const/4 v1, 0x0
+    if-eqz v5, :cond_69
 
-    aget-object v0, v0, v1
+    array-length v5, v5
+
+    if-eq v5, v2, :cond_6d
+
+    goto :goto_69
+
+    :catchall_67
+    move-exception p0
+
+    goto :goto_be
+
+    .line 86
+    :cond_69
+    :goto_69
+    new-array v5, v2, [B
+
+    iput-object v5, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
 
     .line 88
-    invoke-virtual {v0}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
+    :cond_6d
+    iget-object v5, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
 
-    move-result-object v0
+    const/4 v6, 0x0
+
+    invoke-static {p1, v6, v5, v6, v2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
     .line 89
-    invoke-virtual {v0}, Ljava/nio/Buffer;->remaining()I
+    monitor-exit v3
+    :try_end_74
+    .catchall {:try_start_5f .. :try_end_74} :catchall_67
 
-    move-result v5
-
-    .line 92
-    invoke-virtual {p1}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
-
-    move-result-object v6
-
-    aget-object v4, v6, v4
-
-    .line 93
-    invoke-virtual {v4}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
-
-    move-result-object v4
-
-    .line 94
-    invoke-virtual {v4}, Ljava/nio/Buffer;->remaining()I
-
-    move-result v6
-
-    .line 96
-    iget v7, p0, Lcom/transsion/camera/feature/common/DataStream;->mImageFormat:I
-
-    if-ne v2, v7, :cond_b0
-
-    add-int p1, v5, v6
-
-    add-int/2addr p1, v3
-
-    .line 99
-    iget-object v2, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameDataLock:Ljava/lang/Object;
-
-    monitor-enter v2
-
-    .line 100
-    :try_start_94
-    iget-object v3, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
-
-    if-eqz v3, :cond_9e
-
-    array-length v3, v3
-
-    if-eq v3, p1, :cond_a2
-
-    goto :goto_9e
-
-    :catchall_9c
-    move-exception p0
-
-    goto :goto_ae
-
-    .line 101
-    :cond_9e
-    :goto_9e
-    new-array p1, p1, [B
-
-    iput-object p1, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
-
-    .line 104
-    :cond_a2
-    iget-object p1, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
-
-    invoke-virtual {v0, p1, v1, v5}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
-
-    .line 105
-    iget-object p1, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
-
-    invoke-virtual {v4, p1, v5, v6}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
-
-    .line 106
-    monitor-exit v2
-
-    goto :goto_e3
-
-    :goto_ae
-    monitor-exit v2
-    :try_end_af
-    .catchall {:try_start_94 .. :try_end_af} :catchall_9c
-
-    throw p0
-
-    .line 109
-    :cond_b0
-    invoke-virtual {p1}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
-
-    move-result-object p1
-
-    aget-object p1, p1, v3
-
-    .line 110
-    invoke-virtual {p1}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
-
-    move-result-object p1
-
-    .line 111
-    invoke-virtual {p1}, Ljava/nio/Buffer;->remaining()I
-
-    move-result v2
-
-    add-int v3, v5, v2
-
-    add-int/2addr v3, v6
-
-    .line 115
-    iget-object v7, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameDataLock:Ljava/lang/Object;
-
-    monitor-enter v7
-
-    .line 116
-    :try_start_c4
-    iget-object v8, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
-
-    if-eqz v8, :cond_ce
-
-    array-length v8, v8
-
-    if-eq v8, v3, :cond_d2
-
-    goto :goto_ce
-
-    :catchall_cc
-    move-exception p0
-
-    goto :goto_133
-
-    .line 117
-    :cond_ce
-    :goto_ce
-    new-array v3, v3, [B
-
-    iput-object v3, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
-
-    .line 120
-    :cond_d2
-    iget-object v3, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
-
-    invoke-virtual {v0, v3, v1, v5}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
-
-    .line 121
-    iget-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
-
-    invoke-virtual {v4, v0, v5, v6}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
-
-    .line 122
-    iget-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
-
-    add-int/2addr v5, v6
-
-    invoke-virtual {p1, v0, v5, v2}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
-
-    .line 123
-    monitor-exit v7
-    :try_end_e3
-    .catchall {:try_start_c4 .. :try_end_e3} :catchall_cc
-
-    .line 126
-    :goto_e3
+    .line 91
     sget-boolean p1, Lcom/transsion/camera/feature/common/DataStream;->DUMP_INPUT:Z
 
-    if-eqz p1, :cond_ee
+    if-eqz p1, :cond_7d
 
-    .line 127
+    .line 92
     iget-object p1, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
 
-    iget v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mImageFormat:I
+    invoke-static {p1, v0, v1, v4}, Lcom/transsion/camera/utils/YuvUtils;->dumpYuv([BIII)V
 
-    invoke-static {p1, p2, p3, v0}, Lcom/transsion/camera/utils/YuvUtils;->dumpYuv([BIII)V
-
-    .line 130
-    :cond_ee
+    .line 95
+    :cond_7d
     iget-object p1, p0, Lcom/transsion/camera/feature/common/DataStream;->mGuardLock:Ljava/lang/Object;
 
     monitor-enter p1
 
-    .line 131
-    :try_start_f1
-    iget-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mDataListener:Lcom/transsion/camera/feature/common/IDataStream$IDataListener;
+    .line 96
+    :try_start_80
+    iget-object v2, p0, Lcom/transsion/camera/feature/common/DataStream;->mDataListener:Lcom/transsion/camera/feature/common/IDataStream$IDataListener;
 
-    if-eqz v0, :cond_12f
+    if-eqz v2, :cond_ba
 
-    .line 132
-    sget-object v0, Lcom/transsion/camera/feature/common/DataStream;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+    .line 97
+    sget-object v2, Lcom/transsion/camera/feature/common/DataStream;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v3, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "onDataAvailable width: "
+    const-string v5, "onDataAvailable width: "
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v2, ", height: "
+    const-string v5, ", height: "
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v2, ", format: "
+    const-string v5, ", format: "
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget v2, p0, Lcom/transsion/camera/feature/common/DataStream;->mImageFormat:I
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v3
 
-    move-result-object v1
+    invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    .line 99
+    iget-object v2, p0, Lcom/transsion/camera/feature/common/DataStream;->mDataListener:Lcom/transsion/camera/feature/common/IDataStream$IDataListener;
 
-    .line 134
-    iget-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mDataListener:Lcom/transsion/camera/feature/common/IDataStream$IDataListener;
+    iget-object v3, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameDataLock:Ljava/lang/Object;
 
-    iget-object v1, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameDataLock:Ljava/lang/Object;
+    iget-object p0, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
 
-    iget-object v2, p0, Lcom/transsion/camera/feature/common/DataStream;->mFrameData:[B
+    invoke-static {v3, p0}, Landroid/util/Pair;->create(Ljava/lang/Object;Ljava/lang/Object;)Landroid/util/Pair;
 
-    invoke-static {v1, v2}, Landroid/util/Pair;->create(Ljava/lang/Object;Ljava/lang/Object;)Landroid/util/Pair;
+    move-result-object p0
 
-    move-result-object v1
+    invoke-interface {v2, p0, v0, v1, v4}, Lcom/transsion/camera/feature/common/IDataStream$IDataListener;->onDataAvailable(Landroid/util/Pair;III)V
 
-    iget p0, p0, Lcom/transsion/camera/feature/common/DataStream;->mImageFormat:I
+    goto :goto_ba
 
-    invoke-interface {v0, v1, p2, p3, p0}, Lcom/transsion/camera/feature/common/IDataStream$IDataListener;->onDataAvailable(Landroid/util/Pair;III)V
-
-    goto :goto_12f
-
-    :catchall_12d
+    :catchall_b8
     move-exception p0
 
-    goto :goto_131
+    goto :goto_bc
 
-    .line 136
-    :cond_12f
-    :goto_12f
+    .line 101
+    :cond_ba
+    :goto_ba
     monitor-exit p1
 
     return-void
 
-    :goto_131
+    :goto_bc
     monitor-exit p1
-    :try_end_132
-    .catchall {:try_start_f1 .. :try_end_132} :catchall_12d
+    :try_end_bd
+    .catchall {:try_start_80 .. :try_end_bd} :catchall_b8
 
     throw p0
 
-    .line 123
-    :goto_133
-    :try_start_133
-    monitor-exit v7
-    :try_end_134
-    .catchall {:try_start_133 .. :try_end_134} :catchall_cc
+    .line 89
+    :goto_be
+    :try_start_be
+    monitor-exit v3
+    :try_end_bf
+    .catchall {:try_start_be .. :try_end_bf} :catchall_67
 
     throw p0
 
-    .line 84
-    :goto_135
-    :try_start_135
-    monitor-exit v0
-    :try_end_136
-    .catchall {:try_start_135 .. :try_end_136} :catchall_14
+    .line 76
+    :goto_c0
+    :try_start_c0
+    monitor-exit v2
+    :try_end_c1
+    .catchall {:try_start_c0 .. :try_end_c1} :catchall_1a
 
     throw p0
 .end method
@@ -665,16 +513,16 @@
 .method public setDataListener(Lcom/transsion/camera/feature/common/IDataStream$IDataListener;)V
     .registers 3
 
-    .line 141
+    .line 106
     iget-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mGuardLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 142
+    .line 107
     :try_start_3
     iput-object p1, p0, Lcom/transsion/camera/feature/common/DataStream;->mDataListener:Lcom/transsion/camera/feature/common/IDataStream$IDataListener;
 
-    .line 143
+    .line 108
     monitor-exit v0
 
     return-void
@@ -692,16 +540,16 @@
 .method public setStreamListener(Lcom/transsion/camera/feature/common/IDataStream$IStreamListener;)V
     .registers 3
 
-    .line 148
+    .line 113
     iget-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mGuardLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 149
+    .line 114
     :try_start_3
     iput-object p1, p0, Lcom/transsion/camera/feature/common/DataStream;->mStreamListener:Lcom/transsion/camera/feature/common/IDataStream$IStreamListener;
 
-    .line 150
+    .line 115
     monitor-exit v0
 
     return-void
@@ -719,7 +567,7 @@
 .method public updateState(Z)V
     .registers 5
 
-    .line 166
+    .line 131
     sget-object v0, Lcom/transsion/camera/feature/common/DataStream;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -738,16 +586,16 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 167
+    .line 132
     iget-object v0, p0, Lcom/transsion/camera/feature/common/DataStream;->mGuardLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 168
+    .line 133
     :try_start_1a
     iput-boolean p1, p0, Lcom/transsion/camera/feature/common/DataStream;->mStreamState:Z
 
-    .line 169
+    .line 134
     monitor-exit v0
 
     return-void

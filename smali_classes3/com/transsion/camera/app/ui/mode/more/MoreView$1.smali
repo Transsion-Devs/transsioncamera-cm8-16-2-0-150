@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/mode/more/MoreView;Landroid/view/View;)V
     .registers 3
 
-    .line 1618
+    .line 1621
     iput-object p2, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$1;->val$view:Landroid/view/View;
 
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
@@ -35,10 +35,10 @@
 .method public onAnimationCancel(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 1621
+    .line 1624
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationCancel(Landroid/animation/Animator;)V
 
-    .line 1622
+    .line 1625
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$1;->val$view:Landroid/view/View;
 
     const/high16 p1, 0x3f800000    # 1.0f

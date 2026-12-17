@@ -22,10 +22,10 @@
 .method constructor <init>(Lcom/transsion/camera/feature/mode/doc/DocumentMode;Landroid/os/Looper;)V
     .registers 3
 
-    .line 616
+    .line 626
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocDetectorHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
-    .line 617
+    .line 627
     invoke-direct {p0, p2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
     return-void
@@ -36,10 +36,10 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 8
 
-    .line 622
+    .line 632
     invoke-super {p0, p1}, Landroid/os/Handler;->handleMessage(Landroid/os/Message;)V
 
-    .line 623
+    .line 633
     iget v0, p1, Landroid/os/Message;->what:I
 
     const/4 v1, 0x0
@@ -48,7 +48,7 @@
 
     return-void
 
-    .line 670
+    .line 680
     :pswitch_a
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocDetectorHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
@@ -58,10 +58,10 @@
 
     invoke-virtual {p0}, Lcom/youtu/ocr/ximage/DocDetector;->xnnDestory()V
 
-    .line 671
+    .line 681
     sput-boolean v1, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->sCheckDetectorLicense:Z
 
-    .line 672
+    .line 682
     sget-object p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string/jumbo p1, "unInitResource xnnDestory"
@@ -70,13 +70,13 @@
 
     return-void
 
-    .line 652
+    .line 662
     :pswitch_1e
     sget-boolean p1, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->sCheckDetectorLicense:Z
 
     if-eqz p1, :cond_2a
 
-    .line 653
+    .line 663
     sget-object p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "sCheckDetectorLicense = true return"
@@ -85,7 +85,7 @@
 
     return-void
 
-    .line 656
+    .line 666
     :cond_2a
     sget-object p1, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -93,7 +93,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 657
+    .line 667
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocDetectorHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mContext:Landroid/content/Context;
@@ -107,7 +107,7 @@
 
     invoke-static {v0}, Lcom/youtu/ocr/ximage/DocDetector;->init(Landroid/content/Context;)V
 
-    .line 658
+    .line 668
     const-string v0, "oWxLt1xJmA3f1sRtPJwbY9frvu8+7f7ZeOnf6Ug//BSuDF40cJoVL+9UUfHwStdYs6QEDV1cYTSlM9QXA4QDWjpDdjS+cxEHmjwL7aH6PV5W2eQ6EMKft7c9kEfODN327rIyVrzIfIGsssT/Y5RJ4K0cIcsI6a3xvsUeJLthdq+/LKGWev8rl9ao0cALG4+HpwWzksjF3w96Gaz8PZ5VCtr0bec4SGXzWhLGDN/nzsQE8l3uYLZ8IKQkrbUL8A/NpZ32SXyB4MqSA6oIJS7yghon4f9E69pOk+Mp/RQ4TxnDtWK6tG7FIsO1Yrq0bsUiw7ViurRuxSLDtWK6tG7FIsO1Yrq0bsUiw7ViurRuxSLDtWK6tG7FIsO1Yrq0bsUiw7ViurRuxSLDtWK6tG7FIsO1Yrq0bsUiEPnlM7fbvD4fcRLEWmhUozSiQw5euy2yWx5UVPr2LoHH7n/2kSmAc3sImRfKMek4BrhYOYfNKMQcvUN0+epDRxF0ZeDAu1dY"
 
     const-string v1, "KJ1RZPyECsHOEl0yiDBrGOEl0ye16uRg"
@@ -118,7 +118,7 @@
 
     if-nez v0, :cond_60
 
-    .line 660
+    .line 670
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocDetectorHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mContext:Landroid/content/Context;
@@ -132,7 +132,7 @@
 
     if-eqz v1, :cond_60
 
-    .line 662
+    .line 672
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocDetectorHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmXnetDocDetector(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/youtu/ocr/ximage/DocDetector;
@@ -145,7 +145,7 @@
 
     sput-boolean p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->sCheckDetectorLicense:Z
 
-    .line 665
+    .line 675
     :cond_60
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -169,7 +169,7 @@
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 667
+    .line 677
     invoke-static {}, Lcom/tencent/youtu/ximage/YTCommonInterface;->getVersion()Ljava/lang/String;
 
     move-result-object v0
@@ -180,18 +180,18 @@
 
     move-result-object p0
 
-    .line 665
+    .line 675
     invoke-static {p1, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
-    .line 625
+    .line 635
     :pswitch_8b
     sget-boolean v0, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->sCheckDetectorLicense:Z
 
     if-nez v0, :cond_97
 
-    .line 626
+    .line 636
     sget-object p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "Document uninit"
@@ -200,24 +200,24 @@
 
     return-void
 
-    .line 629
+    .line 639
     :cond_97
     invoke-static {}, Lcom/transsion/camera/feature/mode/doc/object/AddData;->getInstance()Lcom/transsion/camera/feature/mode/doc/object/AddData;
 
     move-result-object v0
 
-    .line 630
+    .line 640
     iget-object v2, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
     check-cast v2, [B
 
-    .line 631
+    .line 641
     iget v3, p1, Landroid/os/Message;->arg1:I
 
-    .line 632
+    .line 642
     iget p1, p1, Landroid/os/Message;->arg2:I
 
-    .line 633
+    .line 643
     iget-object v4, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocDetectorHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {v4}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmXnetDocDetector(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/youtu/ocr/ximage/DocDetector;
@@ -228,21 +228,21 @@
 
     move-result-object p1
 
-    .line 634
+    .line 644
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
     if-nez p1, :cond_ba
 
-    .line 636
+    .line 646
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocDetectorHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p0, v1}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fputmFlagDraw(Lcom/transsion/camera/feature/mode/doc/DocumentMode;Z)V
 
     return-void
 
-    .line 638
+    .line 648
     :cond_ba
     iget-object v3, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocDetectorHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
@@ -252,7 +252,7 @@
 
     invoke-virtual {v3, p1, v1}, Lcom/youtu/ocr/ximage/DocDetector;->coordinateTransform([Lcom/youtu/ocr/ximage/DocDetector$DetectorPoint;I)V
 
-    .line 639
+    .line 649
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocDetectorHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     const/4 v3, 0x1
@@ -261,13 +261,13 @@
 
     move p0, v1
 
-    .line 640
+    .line 650
     :goto_ca
     array-length v3, p1
 
     if-ge p0, v3, :cond_ee
 
-    .line 641
+    .line 651
     aget-object v3, p1, p0
 
     iget v3, v3, Lcom/youtu/ocr/ximage/DocDetector$DetectorPoint;->x:F
@@ -286,7 +286,7 @@
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 642
+    .line 652
     aget-object v3, p1, p0
 
     iget v3, v3, Lcom/youtu/ocr/ximage/DocDetector$DetectorPoint;->y:F
@@ -305,7 +305,7 @@
 
     goto :goto_ca
 
-    .line 644
+    .line 654
     :cond_ee
     invoke-interface {v2}, Ljava/util/List;->size()I
 
@@ -313,7 +313,7 @@
 
     new-array p0, p0, [F
 
-    .line 645
+    .line 655
     :goto_f4
     invoke-interface {v2}, Ljava/util/List;->size()I
 
@@ -321,7 +321,7 @@
 
     if-ge v1, p1, :cond_109
 
-    .line 646
+    .line 656
     invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p1
@@ -338,7 +338,7 @@
 
     goto :goto_f4
 
-    .line 648
+    .line 658
     :cond_109
     sget-object p1, Lcom/transsion/camera/feature/mode/doc/object/Type;->LINE:Lcom/transsion/camera/feature/mode/doc/object/Type;
 

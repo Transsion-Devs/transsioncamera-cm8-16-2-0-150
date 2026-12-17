@@ -15,7 +15,7 @@
 .method static constructor <clinit>()V
     .registers 4
 
-    .line 138
+    .line 140
     const-string v0, "1920x1080"
 
     const-string v1, "1280x720"
@@ -30,7 +30,7 @@
 
     sput-object v0, Lcom/transsion/camera/utils/CameraConstant;->TP_PICTURE_SIZE_SUPPORT_LIST:[Ljava/lang/String;
 
-    .line 139
+    .line 141
     const-string v0, "1080P/30fps"
 
     const-string v1, "720P/30fps"
@@ -45,7 +45,7 @@
 
     sput-object v0, Lcom/transsion/camera/utils/CameraConstant;->TP_PICTURE_FPS_SUPPORT_LIST:[Ljava/lang/String;
 
-    .line 202
+    .line 204
     new-instance v0, Lcom/transsion/camera/utils/CameraConstant$1;
 
     invoke-direct {v0}, Lcom/transsion/camera/utils/CameraConstant$1;-><init>()V

@@ -4085,7 +4085,7 @@
 
     const/4 v4, -0x1
 
-    sparse-switch v0, :sswitch_data_9e
+    sparse-switch v0, :sswitch_data_a2
 
     :goto_11
     move v0, v4
@@ -4139,14 +4139,14 @@
     move v0, v3
 
     :goto_33
-    packed-switch v0, :pswitch_data_ac
+    packed-switch v0, :pswitch_data_b0
 
-    goto/16 :goto_9a
+    goto/16 :goto_9d
 
     :pswitch_38
     if-nez p2, :cond_3b
 
-    goto :goto_9a
+    goto :goto_9d
 
     .line 241
     :cond_3b
@@ -4158,7 +4158,7 @@
 
     if-eqz p1, :cond_44
 
-    goto :goto_9a
+    goto :goto_9d
 
     .line 244
     :cond_44
@@ -4166,65 +4166,65 @@
 
     move-result p1
 
-    sparse-switch p1, :sswitch_data_b6
+    sparse-switch p1, :sswitch_data_ba
 
     :goto_4b
     move v1, v4
 
-    goto :goto_6b
+    goto :goto_6e
 
     :sswitch_4d
-    const-string p1, "status_self_timer_begin"
+    const-string/jumbo p1, "status_self_timer_begin"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_6b
+    if-nez p1, :cond_6e
 
     goto :goto_4b
 
-    :sswitch_56
-    const-string p1, "status_self_timer_cancel"
+    :sswitch_57
+    const-string/jumbo p1, "status_self_timer_cancel"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_5f
+    if-nez p1, :cond_61
 
     goto :goto_4b
 
-    :cond_5f
+    :cond_61
     move v1, v2
 
-    goto :goto_6b
+    goto :goto_6e
 
-    :sswitch_61
-    const-string p1, "status_self_timer_end"
+    :sswitch_63
+    const-string/jumbo p1, "status_self_timer_end"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_6a
+    if-nez p1, :cond_6d
 
     goto :goto_4b
 
-    :cond_6a
+    :cond_6d
     move v1, v3
 
-    :cond_6b
-    :goto_6b
-    packed-switch v1, :pswitch_data_c4
+    :cond_6e
+    :goto_6e
+    packed-switch v1, :pswitch_data_c8
 
-    goto :goto_9a
+    goto :goto_9d
 
     .line 246
-    :pswitch_6f
+    :pswitch_72
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/supernight/SuperNightMode;->mStableMode:Lcom/transsion/camera/feature/mode/supernight/SuperNightMode$StableMode;
 
-    if-eqz p0, :cond_9a
+    if-eqz p0, :cond_9d
 
     .line 247
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/supernight/SuperNightMode$StableMode;->pause()V
@@ -4232,16 +4232,16 @@
     return-void
 
     .line 256
-    :pswitch_77
+    :pswitch_7a
     invoke-direct {p0, v3}, Lcom/transsion/camera/feature/mode/supernight/SuperNightMode;->resetCaptureFlow(Z)V
 
     return-void
 
     .line 251
-    :pswitch_7b
+    :pswitch_7e
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/supernight/SuperNightMode;->mStableMode:Lcom/transsion/camera/feature/mode/supernight/SuperNightMode$StableMode;
 
-    if-eqz p0, :cond_9a
+    if-eqz p0, :cond_9d
 
     .line 252
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/supernight/SuperNightMode$StableMode;->resume()V
@@ -4249,19 +4249,19 @@
     return-void
 
     .line 227
-    :pswitch_83
+    :pswitch_86
     const-string p1, "on"
 
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_93
+    if-eqz p1, :cond_96
 
     .line 228
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/supernight/SuperNightMode;->mStableMode:Lcom/transsion/camera/feature/mode/supernight/SuperNightMode$StableMode;
 
-    if-eqz p0, :cond_9a
+    if-eqz p0, :cond_9d
 
     .line 229
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/supernight/SuperNightMode$StableMode;->onOpened()V
@@ -4269,50 +4269,52 @@
     return-void
 
     .line 232
-    :cond_93
+    :cond_96
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/supernight/SuperNightMode;->mStableMode:Lcom/transsion/camera/feature/mode/supernight/SuperNightMode$StableMode;
 
-    if-eqz p0, :cond_9a
+    if-eqz p0, :cond_9d
 
     .line 233
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/supernight/SuperNightMode$StableMode;->onClosed()V
 
-    :cond_9a
-    :goto_9a
+    :cond_9d
+    :goto_9d
     return-void
 
     .line 224
-    :pswitch_9b
+    :pswitch_9e
     iput-object p2, p0, Lcom/transsion/camera/feature/mode/supernight/SuperNightMode;->mCurrentFocusState:Ljava/lang/String;
 
     return-void
 
-    :sswitch_data_9e
+    nop
+
+    :sswitch_data_a2
     .sparse-switch
         -0x42841f76 -> :sswitch_29
         -0x3657769a -> :sswitch_1e
         0x31f2225f -> :sswitch_13
     .end sparse-switch
 
-    :pswitch_data_ac
+    :pswitch_data_b0
     .packed-switch 0x0
-        :pswitch_9b
-        :pswitch_83
+        :pswitch_9e
+        :pswitch_86
         :pswitch_38
     .end packed-switch
 
-    :sswitch_data_b6
+    :sswitch_data_ba
     .sparse-switch
-        -0xaded465 -> :sswitch_61
-        -0x5096c46 -> :sswitch_56
+        -0xaded465 -> :sswitch_63
+        -0x5096c46 -> :sswitch_57
         0x31566b69 -> :sswitch_4d
     .end sparse-switch
 
-    :pswitch_data_c4
+    :pswitch_data_c8
     .packed-switch 0x0
-        :pswitch_7b
-        :pswitch_77
-        :pswitch_6f
+        :pswitch_7e
+        :pswitch_7a
+        :pswitch_72
     .end packed-switch
 .end method
 
@@ -4649,6 +4651,15 @@
 
     .line 491
     invoke-direct {p0, v0}, Lcom/transsion/camera/feature/mode/supernight/SuperNightMode;->onCaptureDone(Z)V
+
+    return-void
+.end method
+
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
 
     return-void
 .end method

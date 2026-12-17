@@ -531,7 +531,7 @@
     .line 42
     new-instance v0, Landroid/os/HandlerThread;
 
-    const-string v1, "stblur_work_thread"
+    const-string/jumbo v1, "stblur_work_thread"
 
     invoke-direct {v0, v1}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
 

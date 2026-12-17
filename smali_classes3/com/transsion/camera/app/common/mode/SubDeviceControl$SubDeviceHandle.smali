@@ -22,10 +22,10 @@
 .method constructor <init>(Lcom/transsion/camera/app/common/mode/SubDeviceControl;Landroid/os/Looper;)V
     .registers 3
 
-    .line 862
+    .line 883
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$SubDeviceHandle;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    .line 863
+    .line 884
     invoke-direct {p0, p2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
     return-void
@@ -36,7 +36,7 @@
 
     packed-switch p1, :pswitch_data_24
 
-    .line 886
+    .line 907
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -57,19 +57,19 @@
 
     return-object p0
 
-    .line 884
+    .line 905
     :pswitch_1a
     const-string p0, "previewError"
 
     return-object p0
 
-    .line 882
+    .line 903
     :pswitch_1d
     const-string p0, "handleOnCameraError"
 
     return-object p0
 
-    .line 880
+    .line 901
     :pswitch_20
     const-string p0, "onCameraOpened"
 
@@ -88,12 +88,12 @@
 .method private processMessage(Landroid/os/Message;)V
     .registers 3
 
-    .line 891
+    .line 912
     iget v0, p1, Landroid/os/Message;->what:I
 
     packed-switch v0, :pswitch_data_30
 
-    .line 905
+    .line 926
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$SubDeviceHandle;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetTAG(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -106,7 +106,7 @@
 
     return-void
 
-    .line 901
+    .line 922
     :pswitch_11
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$SubDeviceHandle;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
@@ -114,7 +114,7 @@
 
     return-void
 
-    .line 897
+    .line 918
     :pswitch_17
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$SubDeviceHandle;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
@@ -130,7 +130,7 @@
 
     return-void
 
-    .line 893
+    .line 914
     :pswitch_25
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$SubDeviceHandle;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
@@ -157,12 +157,12 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 8
 
-    .line 868
+    .line 889
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 869
+    .line 890
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$SubDeviceHandle;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetTAG(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -199,17 +199,17 @@
 
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 871
+    .line 892
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl$SubDeviceHandle;->processMessage(Landroid/os/Message;)V
 
-    .line 872
+    .line 893
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v2
 
     sub-long/2addr v2, v0
 
-    .line 873
+    .line 894
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$SubDeviceHandle;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetTAG(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/utils/debug/Log$Tag;

@@ -42,7 +42,7 @@
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode$4;->this$0:Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;
 
     # invokes: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->videoSnapShot()V
-    invoke-static {p0}, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->access$200(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)V
+    invoke-static {p0}, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->access$100(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)V
 
     .line 484
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;

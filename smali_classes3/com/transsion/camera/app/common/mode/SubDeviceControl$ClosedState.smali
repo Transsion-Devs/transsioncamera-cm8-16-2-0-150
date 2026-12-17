@@ -22,10 +22,10 @@
 .method constructor <init>(Lcom/transsion/camera/app/common/mode/SubDeviceControl;Ljava/lang/String;)V
     .registers 3
 
-    .line 1152
+    .line 1181
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$ClosedState;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    .line 1153
+    .line 1182
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl$State;-><init>(Lcom/transsion/camera/app/common/mode/SubDeviceControl;Ljava/lang/String;)V
 
     return-void
@@ -36,7 +36,7 @@
 .method closeCamera()V
     .registers 2
 
-    .line 1175
+    .line 1204
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$ClosedState;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetTAG(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -53,12 +53,12 @@
 .method openCamera(Ljava/lang/String;)V
     .registers 4
 
-    .line 1158
+    .line 1187
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$ClosedState;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fputmCurrentCameraId(Lcom/transsion/camera/app/common/mode/SubDeviceControl;Ljava/lang/String;)V
 
-    .line 1161
+    .line 1190
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$ClosedState;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmCameraAgent(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/adapter/CameraAgent;
@@ -67,7 +67,7 @@
 
     if-eqz p1, :cond_2c
 
-    .line 1162
+    .line 1191
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$ClosedState;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmCameraAgent(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/adapter/CameraAgent;
@@ -88,7 +88,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/adapter/CameraAgent;->openCamera(Ljava/lang/String;Lcom/transsion/camera/adapter/CameraAgent$Customer;)V
 
-    .line 1163
+    .line 1192
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$ClosedState;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmOpeningState(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/app/common/mode/SubDeviceControl$State;
@@ -99,7 +99,7 @@
 
     return-void
 
-    .line 1165
+    .line 1194
     :cond_2c
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$ClosedState;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 

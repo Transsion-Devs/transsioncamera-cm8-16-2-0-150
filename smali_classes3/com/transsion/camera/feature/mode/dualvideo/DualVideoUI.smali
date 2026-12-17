@@ -1447,11 +1447,11 @@
 
     move-result v1
 
-    const-string v2, "startRecordingAnimation: isRecordBegin = "
+    const-string/jumbo v2, "startRecordingAnimation: isRecordBegin = "
 
     const-string v3, ", "
 
-    if-eqz v1, :cond_78
+    if-eqz v1, :cond_79
 
     .line 484
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI;->mPauseResumeButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
@@ -1460,7 +1460,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_78
+    if-eqz v1, :cond_79
 
     .line 485
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/CommonDualVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1519,17 +1519,17 @@
 
     iput-object v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI;->mPauseResumeBtnRecordingAnimator:Landroid/animation/Animator;
 
-    if-eqz p1, :cond_6b
+    if-eqz p1, :cond_6c
 
     .line 491
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI;->mPauseResumeButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
     invoke-virtual {v1, p2}, Landroid/view/View;->setAlpha(F)V
 
-    goto :goto_73
+    goto :goto_74
 
     .line 493
-    :cond_6b
+    :cond_6c
     new-instance v4, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI$2;
 
     invoke-direct {v4, p0}, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI$2;-><init>(Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI;)V
@@ -1537,13 +1537,13 @@
     invoke-virtual {v1, v4}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
     .line 501
-    :goto_73
+    :goto_74
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI;->mPauseResumeBtnRecordingAnimator:Landroid/animation/Animator;
 
     invoke-virtual {v1}, Landroid/animation/Animator;->start()V
 
     .line 504
-    :cond_78
+    :cond_79
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/dualvideo/CommonDualVideoUI;->getVideoUISpec()Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
     move-result-object v1
@@ -1552,7 +1552,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_da
+    if-eqz v1, :cond_db
 
     .line 505
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI;->mVideoSnapShotButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
@@ -1561,7 +1561,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_da
+    if-eqz v1, :cond_db
 
     .line 506
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/CommonDualVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1618,17 +1618,17 @@
 
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI;->mVideoSnapShotBtnRecordingAnimator:Landroid/animation/Animator;
 
-    if-eqz p1, :cond_cd
+    if-eqz p1, :cond_ce
 
     .line 512
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI;->mVideoSnapShotButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
     invoke-virtual {p1, p2}, Landroid/view/View;->setAlpha(F)V
 
-    goto :goto_d5
+    goto :goto_d6
 
     .line 514
-    :cond_cd
+    :cond_ce
     new-instance p1, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI$3;
 
     invoke-direct {p1, p0}, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI$3;-><init>(Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI;)V
@@ -1636,12 +1636,12 @@
     invoke-virtual {v0, p1}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
     .line 522
-    :goto_d5
+    :goto_d6
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoUI;->mVideoSnapShotBtnRecordingAnimator:Landroid/animation/Animator;
 
     invoke-virtual {p0}, Landroid/animation/Animator;->start()V
 
-    :cond_da
+    :cond_db
     return-void
 .end method
 

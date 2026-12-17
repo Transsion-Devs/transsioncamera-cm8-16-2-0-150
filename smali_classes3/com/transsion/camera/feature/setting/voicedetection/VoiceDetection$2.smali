@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;)V
     .registers 2
 
-    .line 310
+    .line 313
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$2;->this$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onPreviewStarted()V
     .registers 5
 
-    .line 320
+    .line 323
     sget-object v0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -63,14 +63,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 321
+    .line 324
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$2;->this$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
     const/4 v1, 0x1
 
     invoke-static {v0, v1}, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;->-$$Nest$fputmIsPreview(Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;Z)V
 
-    .line 322
+    .line 325
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$2;->this$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
@@ -85,7 +85,7 @@
 
     if-eqz v0, :cond_97
 
-    .line 323
+    .line 326
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$2;->this$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;->-$$Nest$fgetmIsModeSupport(Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;)Z
@@ -94,7 +94,7 @@
 
     if-eqz v0, :cond_97
 
-    .line 324
+    .line 327
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$2;->this$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
@@ -110,7 +110,7 @@
 
     invoke-interface {v0, v2}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;->requestChangeCommand(Ljava/lang/String;)V
 
-    .line 325
+    .line 328
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$2;->this$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;)Landroid/os/Handler;
@@ -125,7 +125,7 @@
 
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 326
+    .line 329
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$2;->this$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;)Landroid/os/Handler;
@@ -136,7 +136,7 @@
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 327
+    .line 330
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$2;->this$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;)Landroid/os/Handler;
@@ -165,7 +165,7 @@
 
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 328
+    .line 331
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$2;->this$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;)Landroid/os/Handler;
@@ -176,7 +176,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 329
+    .line 332
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$2;->this$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;)Landroid/os/Handler;
@@ -198,14 +198,14 @@
 .method public onPreviewStopped()V
     .registers 3
 
-    .line 314
+    .line 317
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$2;->this$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
     const/4 v1, 0x0
 
     invoke-static {v0, v1}, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;->-$$Nest$fputmIsPreview(Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;Z)V
 
-    .line 315
+    .line 318
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$2;->this$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;

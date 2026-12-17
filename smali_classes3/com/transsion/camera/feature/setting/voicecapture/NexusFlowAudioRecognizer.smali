@@ -9,7 +9,9 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;
+        Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$SafeFlowCallback;,
+        Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;,
+        Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$InitCallback;
     }
 .end annotation
 
@@ -21,13 +23,9 @@
 # instance fields
 .field private mBuilderCallback:Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;
 
-.field private mBuilderContext:Landroid/content/Context;
-
 .field private mCallback:Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;
 
-.field private mContext:Landroid/content/Context;
-
-.field private mFlowCallback:Lcom/transsion/aicore/nexusflow/FlowCallback;
+.field private final mFlowCallback:Lcom/transsion/aicore/nexusflow/FlowCallback;
 
 .field private mInitLanguage:Ljava/lang/String;
 
@@ -75,7 +73,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 33
+    .line 34
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "NexusFlowAR"
@@ -95,10 +93,10 @@
 
     const/4 v0, 0x0
 
-    .line 37
+    .line 38
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mInitialized:Z
 
-    .line 38
+    .line 39
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mIsStreaming:Z
 
     .line 41
@@ -109,10 +107,10 @@
     .line 42
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mSessionLanguage:Ljava/lang/String;
 
-    .line 201
-    new-instance v0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$2;
+    .line 44
+    new-instance v0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$SafeFlowCallback;
 
-    invoke-direct {v0, p0}, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$2;-><init>(Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;)V
+    invoke-direct {v0, p0}, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$SafeFlowCallback;-><init>(Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;)V
 
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mFlowCallback:Lcom/transsion/aicore/nexusflow/FlowCallback;
 
@@ -122,15 +120,15 @@
 .method private constructor <init>(Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;)V
     .registers 3
 
-    .line 45
+    .line 46
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     const/4 v0, 0x0
 
-    .line 37
+    .line 38
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mInitialized:Z
 
-    .line 38
+    .line 39
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mIsStreaming:Z
 
     .line 41
@@ -141,33 +139,26 @@
     .line 42
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mSessionLanguage:Ljava/lang/String;
 
-    .line 201
-    new-instance v0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$2;
+    .line 44
+    new-instance v0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$SafeFlowCallback;
 
-    invoke-direct {v0, p0}, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$2;-><init>(Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;)V
+    invoke-direct {v0, p0}, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$SafeFlowCallback;-><init>(Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;)V
 
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mFlowCallback:Lcom/transsion/aicore/nexusflow/FlowCallback;
 
-    .line 46
+    .line 47
     invoke-static {p1}, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;->-$$Nest$fgetinitLanguage(Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;)Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mInitLanguage:Ljava/lang/String;
 
-    .line 47
+    .line 48
     invoke-static {p1}, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;->-$$Nest$fgetsessionLanguage(Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;)Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mSessionLanguage:Ljava/lang/String;
-
-    .line 48
-    invoke-static {p1}, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;->-$$Nest$fgetcontext(Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;)Landroid/content/Context;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mBuilderContext:Landroid/content/Context;
 
     .line 49
     invoke-static {p1}, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;->-$$Nest$fgetcallback(Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;)Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;
@@ -204,22 +195,22 @@
 .method public deInit()V
     .registers 5
 
-    .line 111
+    .line 97
     sget-object v0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "deInit"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 112
+    .line 98
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mSessionId:Ljava/lang/String;
 
     if-eqz v0, :cond_e
 
-    .line 113
+    .line 99
     invoke-virtual {p0, v0}, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->stopSession(Ljava/lang/String;)V
 
-    .line 115
+    .line 101
     :cond_e
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mStreamer:Lcom/transsion/aicore/nexusflow/utils/Streamer;
 
@@ -227,7 +218,7 @@
 
     if-eqz v0, :cond_21
 
-    .line 117
+    .line 103
     :try_start_13
     invoke-virtual {v0}, Lcom/transsion/aicore/nexusflow/utils/Streamer;->close()V
     :try_end_16
@@ -238,18 +229,18 @@
     :catch_17
     move-exception v0
 
-    .line 119
+    .line 105
     sget-object v2, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v3, "Error closing streamer"
 
     invoke-static {v2, v3, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 121
+    .line 107
     :goto_1f
     iput-object v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mStreamer:Lcom/transsion/aicore/nexusflow/utils/Streamer;
 
-    .line 123
+    .line 109
     :cond_21
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mNexusFlow:Lcom/transsion/aicore/nexusflow/NexusFlow;
 
@@ -259,22 +250,22 @@
 
     if-eqz v2, :cond_2f
 
-    .line 124
+    .line 110
     invoke-virtual {v0}, Lcom/transsion/aicore/nexusflow/NexusFlow;->deInit()V
 
     const/4 v0, 0x0
 
-    .line 125
+    .line 111
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mInitialized:Z
 
-    .line 127
+    .line 113
     :cond_2f
     iput-object v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mNexusFlow:Lcom/transsion/aicore/nexusflow/NexusFlow;
 
-    .line 128
+    .line 114
     iput-object v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mCallback:Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;
 
-    .line 129
+    .line 115
     iput-object v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mSessionId:Ljava/lang/String;
 
     return-void
@@ -304,93 +295,73 @@
 
     return v2
 
-    .line 67
     :cond_12
-    iget-object v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mBuilderContext:Landroid/content/Context;
+    const/4 v1, 0x0
 
-    const/4 v3, 0x0
+    if-eqz p1, :cond_64
 
-    if-eqz v1, :cond_1e
-
-    .line 68
-    invoke-virtual {v1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mContext:Landroid/content/Context;
-
-    goto :goto_26
-
-    :cond_1e
-    if-eqz p1, :cond_73
-
-    .line 70
+    .line 69
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object p1
 
-    iput-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mContext:Landroid/content/Context;
+    .line 74
+    iget-object v3, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mBuilderCallback:Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;
+
+    if-eqz v3, :cond_20
 
     .line 75
-    :goto_26
-    iget-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mBuilderCallback:Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;
+    iput-object v3, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mCallback:Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;
 
-    if-eqz p1, :cond_2d
+    goto :goto_24
 
-    .line 76
-    iput-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mCallback:Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;
+    :cond_20
+    if-eqz p3, :cond_5e
 
-    goto :goto_31
-
-    :cond_2d
-    if-eqz p3, :cond_6d
-
-    .line 78
+    .line 77
     iput-object p3, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mCallback:Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;
 
+    .line 82
+    :goto_24
+    iget-object p3, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mNexusFlow:Lcom/transsion/aicore/nexusflow/NexusFlow;
+
+    if-nez p3, :cond_2f
+
     .line 83
-    :goto_31
-    iget-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mNexusFlow:Lcom/transsion/aicore/nexusflow/NexusFlow;
+    new-instance p3, Lcom/transsion/aicore/nexusflow/NexusFlow;
 
-    if-nez p1, :cond_3e
+    invoke-direct {p3, p1}, Lcom/transsion/aicore/nexusflow/NexusFlow;-><init>(Landroid/content/Context;)V
 
-    .line 84
-    new-instance p1, Lcom/transsion/aicore/nexusflow/NexusFlow;
+    iput-object p3, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mNexusFlow:Lcom/transsion/aicore/nexusflow/NexusFlow;
 
-    iget-object p3, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mContext:Landroid/content/Context;
+    :cond_2f
+    if-eqz p2, :cond_32
 
-    invoke-direct {p1, p3}, Lcom/transsion/aicore/nexusflow/NexusFlow;-><init>(Landroid/content/Context;)V
+    goto :goto_37
 
-    iput-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mNexusFlow:Lcom/transsion/aicore/nexusflow/NexusFlow;
-
-    :cond_3e
-    if-eqz p2, :cond_41
-
-    goto :goto_46
-
-    .line 86
-    :cond_41
+    .line 85
+    :cond_32
     new-instance p2, Landroid/os/Bundle;
 
     invoke-direct {p2}, Landroid/os/Bundle;-><init>()V
 
-    .line 87
-    :goto_46
+    .line 86
+    :goto_37
     const-string p1, "clientLanguage"
 
     invoke-virtual {p2, p1}, Landroid/os/BaseBundle;->containsKey(Ljava/lang/String;)Z
 
     move-result p3
 
-    if-nez p3, :cond_53
+    if-nez p3, :cond_44
 
-    .line 88
+    .line 87
     iget-object p3, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mInitLanguage:Ljava/lang/String;
 
     invoke-virtual {p2, p1, p3}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 91
-    :cond_53
+    .line 90
+    :cond_44
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mNexusFlow:Lcom/transsion/aicore/nexusflow/NexusFlow;
 
     const-string p3, "VOICE_CAMERA"
@@ -403,94 +374,94 @@
 
     move-result-object p3
 
-    new-instance v1, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$1;
+    new-instance v1, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$InitCallback;
 
-    invoke-direct {v1, p0}, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$1;-><init>(Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;)V
+    invoke-direct {v1, p0}, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$InitCallback;-><init>(Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;)V
 
     invoke-virtual {p1, p3, p2, v1}, Lcom/transsion/aicore/nexusflow/NexusFlow;->init(Ljava/util/List;Landroid/os/Bundle;Lkotlin/jvm/functions/Function1;)V
 
-    .line 105
+    .line 91
     const-string p0, "[init] init end"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return v2
 
-    .line 80
-    :cond_6d
+    .line 79
+    :cond_5e
     const-string p0, "[init] IRecognitionCallback is required for initialization"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    return v3
+    return v1
 
-    .line 72
-    :cond_73
+    .line 71
+    :cond_64
     const-string p0, "[init] Context is required for initialization"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    return v3
+    return v1
 .end method
 
 .method public startSession(Landroid/os/Bundle;)Ljava/lang/String;
     .registers 5
 
-    .line 134
+    .line 120
     sget-object v0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startSession"
+    const-string/jumbo v1, "startSession"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 135
+    .line 121
     iget-boolean v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mInitialized:Z
 
-    if-eqz v1, :cond_7d
+    if-eqz v1, :cond_7f
 
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mNexusFlow:Lcom/transsion/aicore/nexusflow/NexusFlow;
 
-    if-nez v1, :cond_10
+    if-nez v1, :cond_11
 
-    goto :goto_7d
+    goto :goto_7f
 
-    .line 139
-    :cond_10
+    .line 125
+    :cond_11
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mSessionId:Ljava/lang/String;
 
-    if-eqz v1, :cond_17
+    if-eqz v1, :cond_18
 
-    .line 140
+    .line 126
     invoke-virtual {p0, v1}, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->stopSession(Ljava/lang/String;)V
 
-    :cond_17
-    if-eqz p1, :cond_1a
+    :cond_18
+    if-eqz p1, :cond_1b
 
-    goto :goto_1f
+    goto :goto_20
 
-    .line 142
-    :cond_1a
+    .line 128
+    :cond_1b
     new-instance p1, Landroid/os/Bundle;
 
     invoke-direct {p1}, Landroid/os/Bundle;-><init>()V
 
-    .line 143
-    :goto_1f
+    .line 129
+    :goto_20
     const-string v1, "language"
 
     invoke-virtual {p1, v1}, Landroid/os/BaseBundle;->containsKey(Ljava/lang/String;)Z
 
     move-result v2
 
-    if-nez v2, :cond_2c
+    if-nez v2, :cond_2d
 
-    .line 144
+    .line 130
     iget-object v2, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mSessionLanguage:Ljava/lang/String;
 
     invoke-virtual {p1, v1, v2}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 147
-    :cond_2c
+    .line 133
+    :cond_2d
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mNexusFlow:Lcom/transsion/aicore/nexusflow/NexusFlow;
 
     invoke-virtual {v1}, Lcom/transsion/aicore/nexusflow/NexusFlow;->builder()Lcom/transsion/aicore/nexusflow/FlowBuilder;
@@ -499,55 +470,55 @@
 
     const/4 v2, 0x0
 
-    .line 148
+    .line 134
     invoke-virtual {v1, v2}, Lcom/transsion/aicore/nexusflow/FlowBuilder;->execType(Z)Lcom/transsion/aicore/nexusflow/FlowBuilder;
 
     move-result-object v1
 
     const-string v2, "VOICE_CAMERA"
 
-    .line 149
+    .line 135
     invoke-virtual {v1, v2}, Lcom/transsion/aicore/nexusflow/FlowBuilder;->setMethod(Ljava/lang/String;)Lcom/transsion/aicore/nexusflow/FlowBuilder;
 
     move-result-object v1
 
-    .line 150
+    .line 136
     invoke-virtual {v1, p1}, Lcom/transsion/aicore/nexusflow/FlowBuilder;->param(Landroid/os/Bundle;)Lcom/transsion/aicore/nexusflow/FlowBuilder;
 
     move-result-object p1
 
-    .line 151
+    .line 137
     invoke-virtual {p1}, Lcom/transsion/aicore/nexusflow/FlowBuilder;->streaming()Lcom/transsion/aicore/nexusflow/FlowBuilder;
 
     move-result-object p1
 
     const/4 v1, 0x1
 
-    .line 152
+    .line 138
     invoke-virtual {p1, v1}, Lcom/transsion/aicore/nexusflow/FlowBuilder;->disableTimeout(Z)Lcom/transsion/aicore/nexusflow/FlowBuilder;
 
     move-result-object p1
 
     iget-object v2, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mFlowCallback:Lcom/transsion/aicore/nexusflow/FlowCallback;
 
-    .line 153
+    .line 139
     invoke-virtual {p1, v2}, Lcom/transsion/aicore/nexusflow/FlowBuilder;->callback(Lcom/transsion/aicore/nexusflow/FlowCallback;)Lcom/transsion/aicore/nexusflow/FlowBuilder;
 
     move-result-object p1
 
-    .line 154
+    .line 140
     invoke-virtual {p1}, Lcom/transsion/aicore/nexusflow/FlowBuilder;->build()Lcom/transsion/aicore/nexusflow/FlowConfig;
 
     move-result-object p1
 
-    .line 156
+    .line 142
     invoke-virtual {p1}, Lcom/transsion/aicore/nexusflow/FlowConfig;->getFlowId()Ljava/lang/String;
 
     move-result-object v2
 
     iput-object v2, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mSessionId:Ljava/lang/String;
 
-    .line 157
+    .line 143
     iget-object v2, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mNexusFlow:Lcom/transsion/aicore/nexusflow/NexusFlow;
 
     invoke-virtual {v2, p1}, Lcom/transsion/aicore/nexusflow/NexusFlow;->startStreaming(Lcom/transsion/aicore/nexusflow/FlowConfig;)Lcom/transsion/aicore/nexusflow/utils/Streamer;
@@ -556,15 +527,15 @@
 
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mStreamer:Lcom/transsion/aicore/nexusflow/utils/Streamer;
 
-    .line 158
+    .line 144
     iput-boolean v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mIsStreaming:Z
 
-    .line 159
+    .line 145
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "startSession, sessionId: "
+    const-string/jumbo v1, "startSession, sessionId: "
 
     invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -578,14 +549,14 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 160
+    .line 146
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mSessionId:Ljava/lang/String;
 
     return-object p0
 
-    .line 136
-    :cond_7d
-    :goto_7d
+    .line 122
+    :cond_7f
+    :goto_7f
     const-string p0, "not initialized"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
@@ -598,14 +569,14 @@
 .method public stopSession(Ljava/lang/String;)V
     .registers 6
 
-    .line 165
+    .line 151
     sget-object v0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stopSession: "
+    const-string/jumbo v2, "stopSession: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -619,85 +590,85 @@
 
     const/4 v0, 0x0
 
-    .line 166
+    .line 152
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mIsStreaming:Z
 
-    .line 167
+    .line 153
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mStreamer:Lcom/transsion/aicore/nexusflow/utils/Streamer;
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_2c
+    if-eqz v0, :cond_2d
 
-    .line 169
-    :try_start_1e
+    .line 155
+    :try_start_1f
     invoke-virtual {v0}, Lcom/transsion/aicore/nexusflow/utils/Streamer;->close()V
-    :try_end_21
-    .catch Ljava/lang/Exception; {:try_start_1e .. :try_end_21} :catch_22
+    :try_end_22
+    .catch Ljava/lang/Exception; {:try_start_1f .. :try_end_22} :catch_23
 
-    goto :goto_2a
+    goto :goto_2b
 
-    :catch_22
+    :catch_23
     move-exception v0
 
-    .line 171
+    .line 157
     sget-object v2, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v3, "Error closing streamer"
 
     invoke-static {v2, v3, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 173
-    :goto_2a
+    .line 159
+    :goto_2b
     iput-object v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mStreamer:Lcom/transsion/aicore/nexusflow/utils/Streamer;
 
-    .line 175
-    :cond_2c
+    .line 161
+    :cond_2d
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mNexusFlow:Lcom/transsion/aicore/nexusflow/NexusFlow;
 
-    if-eqz v0, :cond_35
+    if-eqz v0, :cond_36
 
-    if-eqz p1, :cond_35
+    if-eqz p1, :cond_36
 
-    .line 176
+    .line 162
     invoke-virtual {v0, p1}, Lcom/transsion/aicore/nexusflow/NexusFlow;->stop(Ljava/lang/String;)Z
 
-    .line 178
-    :cond_35
+    .line 164
+    :cond_36
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mSessionId:Ljava/lang/String;
 
-    if-eqz v0, :cond_41
+    if-eqz v0, :cond_42
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_41
+    if-eqz p1, :cond_42
 
-    .line 179
+    .line 165
     iput-object v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mSessionId:Ljava/lang/String;
 
-    :cond_41
+    :cond_42
     return-void
 .end method
 
 .method public streamAudioData(Ljava/lang/String;[BI)V
     .registers 5
 
-    .line 185
+    .line 171
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mIsStreaming:Z
 
-    if-eqz v0, :cond_46
+    if-eqz v0, :cond_48
 
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mStreamer:Lcom/transsion/aicore/nexusflow/utils/Streamer;
 
-    if-eqz v0, :cond_46
+    if-eqz v0, :cond_48
 
     if-nez p1, :cond_b
 
-    goto :goto_46
+    goto :goto_48
 
-    .line 188
+    .line 174
     :cond_b
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mSessionId:Ljava/lang/String;
 
@@ -705,16 +676,16 @@
 
     move-result v0
 
-    if-nez v0, :cond_34
+    if-nez v0, :cond_35
 
-    .line 189
+    .line 175
     sget-object p2, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p3, Ljava/lang/StringBuilder;
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "streamAudioData: sessionId mismatch, expected: "
+    const-string/jumbo v0, "streamAudioData: sessionId mismatch, expected: "
 
     invoke-virtual {p3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -736,32 +707,32 @@
 
     return-void
 
-    :cond_34
-    if-eqz p2, :cond_46
+    :cond_35
+    if-eqz p2, :cond_48
 
-    if-lez p3, :cond_46
+    if-lez p3, :cond_48
 
-    .line 194
-    :try_start_38
+    .line 180
+    :try_start_39
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->mStreamer:Lcom/transsion/aicore/nexusflow/utils/Streamer;
 
     invoke-virtual {p0, p2}, Lcom/transsion/aicore/nexusflow/utils/Streamer;->write([B)V
-    :try_end_3d
-    .catch Ljava/lang/Exception; {:try_start_38 .. :try_end_3d} :catch_3e
+    :try_end_3e
+    .catch Ljava/lang/Exception; {:try_start_39 .. :try_end_3e} :catch_3f
 
     return-void
 
-    :catch_3e
+    :catch_3f
     move-exception p0
 
-    .line 197
+    .line 183
     sget-object p1, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p2, "streamAudioData error"
+    const-string/jumbo p2, "streamAudioData error"
 
     invoke-static {p1, p2, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    :cond_46
-    :goto_46
+    :cond_48
+    :goto_48
     return-void
 .end method

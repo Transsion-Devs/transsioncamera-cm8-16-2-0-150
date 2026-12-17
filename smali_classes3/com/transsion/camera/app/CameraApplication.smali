@@ -896,7 +896,7 @@
     invoke-direct {p0, v2, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawableTypedArray(Ljava/lang/String;Landroid/content/res/Resources;)V
 
     .line 587
-    const-string v2, "super_definition_setting_entry_drawables"
+    const-string/jumbo v2, "super_definition_setting_entry_drawables"
 
     invoke-direct {p0, v2, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawableTypedArray(Ljava/lang/String;Landroid/content/res/Resources;)V
 
@@ -906,7 +906,7 @@
     invoke-direct {p0, v2, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawable(Ljava/lang/String;Landroid/content/res/Resources;)V
 
     .line 589
-    const-string v2, "taint_detection_setting_entry_drawables"
+    const-string/jumbo v2, "taint_detection_setting_entry_drawables"
 
     invoke-direct {p0, v2, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawableTypedArray(Ljava/lang/String;Landroid/content/res/Resources;)V
 
@@ -932,7 +932,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_77
+    if-eqz v2, :cond_79
 
     .line 595
     sget v2, Lcom/transsion/camera/R$drawable;->ic_pop_setting_self_timer:I
@@ -949,10 +949,10 @@
 
     invoke-direct {p0, v2, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawableTypedArray(Ljava/lang/String;Landroid/content/res/Resources;)V
 
-    goto :goto_8b
+    goto :goto_8d
 
     .line 602
-    :cond_77
+    :cond_79
     sget v2, Lcom/transsion/camera/R$drawable;->ic_self_timer:I
 
     invoke-direct {p0, v2, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawable(ILandroid/content/res/Resources;)V
@@ -973,14 +973,14 @@
     invoke-direct {p0, v2, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawableTypedArray(ILandroid/content/res/Resources;)V
 
     .line 608
-    :goto_8b
+    :goto_8d
     sget v2, Lcom/transsion/camera/R$bool;->auto_focus_switch_support:I
 
     invoke-virtual {p1, v2}, Landroid/content/res/Resources;->getBoolean(I)Z
 
     move-result v2
 
-    if-eqz v2, :cond_9e
+    if-eqz v2, :cond_a0
 
     .line 610
     sget v2, Lcom/transsion/camera/R$drawable;->ic_settings_smartfocus:I
@@ -992,10 +992,10 @@
 
     invoke-direct {p0, v2, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawableTypedArray(ILandroid/content/res/Resources;)V
 
-    goto :goto_a8
+    goto :goto_aa
 
     .line 613
-    :cond_9e
+    :cond_a0
     sget v2, Lcom/transsion/camera/R$drawable;->ic_eye_detection:I
 
     invoke-direct {p0, v2, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawable(ILandroid/content/res/Resources;)V
@@ -1006,7 +1006,7 @@
     invoke-direct {p0, v2, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawableTypedArray(ILandroid/content/res/Resources;)V
 
     .line 617
-    :goto_a8
+    :goto_aa
     sget v2, Lcom/transsion/camera/R$drawable;->ic_guide_unselected:I
 
     invoke-direct {p0, v2, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawable(ILandroid/content/res/Resources;)V
@@ -1016,7 +1016,7 @@
 
     invoke-direct {p0, v2, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawable(ILandroid/content/res/Resources;)V
 
-    if-eqz v1, :cond_be
+    if-eqz v1, :cond_c0
 
     .line 621
     sget v1, Lcom/transsion/camera/R$drawable;->ic_treasure_box_item_back:I
@@ -1029,7 +1029,7 @@
     invoke-direct {p0, v1, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawable(ILandroid/content/res/Resources;)V
 
     .line 630
-    :cond_be
+    :cond_c0
     sget v1, Lcom/transsion/camera/R$array;->video_quality_setting_entry_drawables_fps_all:I
 
     invoke-direct {p0, v1, p1}, Lcom/transsion/camera/app/CameraApplication;->cacheDrawableTypedArray(ILandroid/content/res/Resources;)V
@@ -3131,7 +3131,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startAutoKill mAutoKillType: "
+    const-string/jumbo v2, "startAutoKill mAutoKillType: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3195,7 +3195,7 @@
     .line 744
     sget-object v0, Lcom/transsion/camera/app/CameraApplication;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopAutoKill"
+    const-string/jumbo v1, "stopAutoKill"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

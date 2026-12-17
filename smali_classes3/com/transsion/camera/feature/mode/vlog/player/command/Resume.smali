@@ -78,7 +78,7 @@
 
     aget v2, v2, v3
 
-    packed-switch v2, :pswitch_data_4a
+    packed-switch v2, :pswitch_data_4c
 
     return-void
 
@@ -91,7 +91,7 @@
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p1, "stateBefore, unhandled current state "
+    const-string/jumbo p1, "stateBefore, unhandled current state "
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -106,7 +106,7 @@
     return-void
 
     .line 42
-    :pswitch_3d
+    :pswitch_3e
     sget-object p1, Lcom/transsion/camera/feature/mode/vlog/player/PlayerState;->ERROR:Lcom/transsion/camera/feature/mode/vlog/player/PlayerState;
 
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/player/command/Resume;->mStartResult:Lcom/transsion/camera/feature/mode/vlog/player/PlayerState;
@@ -114,7 +114,7 @@
     return-void
 
     .line 37
-    :pswitch_42
+    :pswitch_43
     invoke-interface {p1}, Lcom/transsion/camera/feature/mode/vlog/player/IVideoPlayerCommand;->start()V
 
     .line 38
@@ -124,10 +124,12 @@
 
     return-void
 
-    :pswitch_data_4a
+    nop
+
+    :pswitch_data_4c
     .packed-switch 0x1
-        :pswitch_42
-        :pswitch_3d
+        :pswitch_43
+        :pswitch_3e
         :pswitch_26
         :pswitch_26
         :pswitch_26
@@ -176,7 +178,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stateBefore, playerState "
+    const-string/jumbo v2, "stateBefore, playerState "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -197,32 +199,32 @@
 
     aget v1, v1, v2
 
-    packed-switch v1, :pswitch_data_42
+    packed-switch v1, :pswitch_data_44
 
-    :pswitch_25
+    :pswitch_26
     const/4 p0, 0x0
 
     return-object p0
 
     .line 87
-    :pswitch_27
+    :pswitch_28
     sget-object p0, Lcom/transsion/camera/feature/mode/vlog/player/PlayerState;->STARTING:Lcom/transsion/camera/feature/mode/vlog/player/PlayerState;
 
     return-object p0
 
     .line 91
-    :pswitch_2a
+    :pswitch_2b
     sget-object p0, Lcom/transsion/camera/feature/mode/vlog/player/PlayerState;->ERROR:Lcom/transsion/camera/feature/mode/vlog/player/PlayerState;
 
     return-object p0
 
     .line 117
-    :pswitch_2d
+    :pswitch_2e
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stateBefore, unhandled current state "
+    const-string/jumbo v2, "stateBefore, unhandled current state "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -236,31 +238,31 @@
 
     return-object p0
 
-    :pswitch_data_42
+    :pswitch_data_44
     .packed-switch 0x1
-        :pswitch_2d
-        :pswitch_2a
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_25
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_27
-        :pswitch_2d
-        :pswitch_27
-        :pswitch_27
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
+        :pswitch_2e
+        :pswitch_2b
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_26
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_28
+        :pswitch_2e
+        :pswitch_28
+        :pswitch_28
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
     .end packed-switch
 .end method

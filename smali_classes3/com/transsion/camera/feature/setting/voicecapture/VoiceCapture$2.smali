@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)V
     .registers 2
 
-    .line 292
+    .line 295
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$2;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -53,7 +53,7 @@
 .method public takePictureEnd(Z)V
     .registers 3
 
-    .line 304
+    .line 307
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$2;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)Landroid/os/Handler;
@@ -64,7 +64,7 @@
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 305
+    .line 308
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$2;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)Landroid/os/Handler;
@@ -85,7 +85,7 @@
 .method public takePictureStart()V
     .registers 3
 
-    .line 295
+    .line 298
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$2;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)Landroid/os/Handler;

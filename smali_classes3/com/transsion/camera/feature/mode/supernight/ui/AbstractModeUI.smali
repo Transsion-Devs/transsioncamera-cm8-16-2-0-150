@@ -504,7 +504,7 @@
 
     move-result-object p1
 
-    const-string p2, "super_night_capture_progress_duration"
+    const-string/jumbo p2, "super_night_capture_progress_duration"
 
     invoke-static {p1, p2}, Lcom/transsion/camera/utils/CameraUtil;->getInteger(Landroid/content/Context;Ljava/lang/String;)I
 
@@ -1681,7 +1681,7 @@
     .line 307
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/supernight/ui/AbstractModeUI;->mPreviewCover:Landroid/view/View;
 
-    if-eqz v2, :cond_153
+    if-eqz v2, :cond_154
 
     .line 308
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/supernight/ui/AbstractModeUI;->mScreenManager:Lcom/transsion/camera/app/common/manager/IScreenManager;
@@ -1761,7 +1761,7 @@
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v8, "startProcessStepAnim: screenWidth="
+    const-string/jumbo v8, "startProcessStepAnim: screenWidth="
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1898,17 +1898,17 @@
 
     const/4 v1, 0x0
 
-    if-eqz p3, :cond_107
+    if-eqz p3, :cond_108
 
     move p3, v1
 
-    goto :goto_109
+    goto :goto_10a
 
-    :cond_107
+    :cond_108
     const/high16 p3, 0x3f800000    # 1.0f
 
     .line 348
-    :goto_109
+    :goto_10a
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/supernight/ui/AbstractModeUI;->mPreviewCover:Landroid/view/View;
 
     new-array v3, p1, [F
@@ -1987,7 +1987,7 @@
 
     invoke-virtual {p1, p2}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
-    :cond_153
+    :cond_154
     return-void
 .end method
 

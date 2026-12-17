@@ -34,7 +34,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/ModePickerUI;)V
     .registers 2
 
-    .line 2741
+    .line 2760
     iput-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$16;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
 .method private synthetic lambda$onTransfer$0()V
     .registers 1
 
-    .line 2749
+    .line 2768
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$16;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/ModePickerUI;->ringScreenLightUpdateUI()V
@@ -58,17 +58,17 @@
 .method public onTransfer(Z)V
     .registers 4
 
-    .line 2744
+    .line 2763
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$16;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     iget-boolean v1, v0, Lcom/transsion/camera/app/ui/ModePickerUI;->mOldValue:Z
 
     if-eq p1, v1, :cond_20
 
-    .line 2745
+    .line 2764
     iput-boolean p1, v0, Lcom/transsion/camera/app/ui/ModePickerUI;->mOldValue:Z
 
-    .line 2746
+    .line 2765
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmContext(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/content/Context;
 
     move-result-object p1
@@ -77,7 +77,7 @@
 
     if-eqz p1, :cond_20
 
-    .line 2747
+    .line 2766
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$16;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmContext(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/content/Context;
@@ -86,7 +86,7 @@
 
     check-cast p1, Landroid/app/Activity;
 
-    .line 2748
+    .line 2767
     new-instance v0, Lcom/transsion/camera/app/ui/ModePickerUI$16$$ExternalSyntheticLambda0;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/app/ui/ModePickerUI$16$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/app/ui/ModePickerUI$16;)V

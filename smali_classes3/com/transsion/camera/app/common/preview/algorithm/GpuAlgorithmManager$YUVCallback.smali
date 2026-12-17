@@ -3,7 +3,7 @@
 .source "SourceFile"
 
 # interfaces
-.implements Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;
+.implements Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
 
 
 # annotations
@@ -18,8 +18,6 @@
 
 
 # instance fields
-.field private mFrameData:[B
-
 .field final synthetic this$0:Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;
 
 
@@ -27,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)V
     .registers 2
 
-    .line 510
+    .line 512
     iput-object p1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->this$0:Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,231 +44,135 @@
 
 
 # virtual methods
-.method public onPreviewFrame(Landroid/media/Image;II)V
-    .registers 12
+.method public onPreviewFrame(Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
+    .registers 9
 
-    .line 514
+    .line 516
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getWidth()I
+
+    move-result v2
+
+    .line 517
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getHeight()I
+
+    move-result v3
+
+    .line 518
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getTimestamp()J
+
+    move-result-wide v4
+
+    .line 520
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->this$0:Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->-$$Nest$fgetmSupportPostAlgoDeferRequest(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1b
+    if-eqz v0, :cond_22
 
-    .line 515
-    invoke-static {p1}, Lcom/transsion/camera/utils/CameraUtil;->getNV21Buffer(Landroid/media/Image;)[B
-
-    move-result-object v2
-
-    .line 516
-    invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->getInstance()Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;
+    .line 521
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getData()[B
 
     move-result-object v1
 
-    invoke-virtual {p1}, Landroid/media/Image;->getTimestamp()J
+    if-eqz v1, :cond_22
 
-    move-result-wide v5
+    .line 523
+    invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->getInstance()Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;
 
-    const/4 v7, 0x0
+    move-result-object v0
 
-    move v3, p2
+    const/4 v6, 0x0
 
-    move v4, p3
-
-    invoke-virtual/range {v1 .. v7}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->cacheBuffer([BIIJZ)V
-
-    goto :goto_1d
-
-    :cond_1b
-    move v3, p2
-
-    move v4, p3
-
-    .line 518
-    :goto_1d
-    iget-object p2, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->this$0:Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;
-
-    invoke-static {p2}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->-$$Nest$mneedPreviewFrame(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)Z
-
-    move-result p2
-
-    if-nez p2, :cond_27
-
-    goto/16 :goto_b2
-
-    .line 524
-    :cond_27
-    invoke-virtual {p1}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
-
-    move-result-object p2
-
-    const/4 p3, 0x0
-
-    aget-object p2, p2, p3
-
-    .line 525
-    invoke-virtual {p2}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
-
-    move-result-object p2
+    invoke-virtual/range {v0 .. v6}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->cacheBuffer([BIIJZ)V
 
     .line 526
-    invoke-virtual {p2}, Ljava/nio/Buffer;->remaining()I
+    :cond_22
+    iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->this$0:Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;
+
+    invoke-static {v0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->-$$Nest$mneedPreviewFrame(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)Z
 
     move-result v0
 
-    .line 529
-    invoke-virtual {p1}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
+    if-nez v0, :cond_2b
 
-    move-result-object v1
-
-    const/4 v2, 0x2
-
-    aget-object v1, v1, v2
+    goto :goto_69
 
     .line 530
-    invoke-virtual {v1}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
+    :cond_2b
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getData()[B
 
-    move-result-object v5
+    move-result-object p1
 
-    .line 531
-    invoke-virtual {v5}, Ljava/nio/Buffer;->remaining()I
+    if-nez p1, :cond_32
 
-    move-result v6
+    goto :goto_69
 
     .line 534
-    invoke-virtual {v1}, Landroid/media/Image$Plane;->getPixelStride()I
+    :cond_32
+    iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->this$0:Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;
 
-    move-result v1
+    invoke-static {v0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->-$$Nest$fgetmFrameBuffer(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)Lcom/transsion/camera/utils/DoubleBuffer;
 
-    const/4 v7, 0x1
+    move-result-object v0
 
-    if-ne v2, v1, :cond_67
+    array-length v1, p1
 
-    add-int p1, v0, v6
+    invoke-virtual {v0, v1}, Lcom/transsion/camera/utils/DoubleBuffer;->acquireWriteBuffer(I)Ljava/lang/Object;
 
-    add-int/2addr p1, v7
+    move-result-object v0
+
+    check-cast v0, [B
+
+    .line 535
+    array-length v1, p1
+
+    const/4 v4, 0x0
+
+    invoke-static {p1, v4, v0, v4, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    .line 536
+    iget-object p1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->this$0:Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;
+
+    invoke-static {p1}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->-$$Nest$fgetmFrameBuffer(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)Lcom/transsion/camera/utils/DoubleBuffer;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lcom/transsion/camera/utils/DoubleBuffer;->swap()V
 
     .line 538
-    iget-object v1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->mFrameData:[B
+    iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->this$0:Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;
 
-    if-eqz v1, :cond_56
+    invoke-static {p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->-$$Nest$fgetmGpuProcessers(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)Ljava/util/concurrent/CopyOnWriteArrayList;
 
-    array-length v1, v1
+    move-result-object p0
 
-    if-eq v1, p1, :cond_5a
+    invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_57
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_69
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;
+
+    const/16 v1, 0x11
 
     .line 539
-    :cond_56
-    new-array p1, p1, [B
+    invoke-interface {p1, v0, v2, v3, v1}, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;->onPreviewFrame([BIII)V
 
-    iput-object p1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->mFrameData:[B
+    goto :goto_57
 
-    .line 542
-    :cond_5a
-    iget-object p1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->mFrameData:[B
-
-    invoke-virtual {p2, p1, p3, v0}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
-
-    .line 543
-    iget-object p1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->mFrameData:[B
-
-    invoke-virtual {v5, p1, v0, v6}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
-
-    const/16 p1, 0x11
-
-    goto :goto_96
-
-    .line 547
-    :cond_67
-    invoke-virtual {p1}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
-
-    move-result-object p1
-
-    aget-object p1, p1, v7
-
-    .line 548
-    invoke-virtual {p1}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
-
-    move-result-object p1
-
-    .line 549
-    invoke-virtual {p1}, Ljava/nio/Buffer;->remaining()I
-
-    move-result v1
-
-    add-int v2, v0, v1
-
-    add-int/2addr v2, v6
-
-    .line 552
-    iget-object v7, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->mFrameData:[B
-
-    if-eqz v7, :cond_7f
-
-    array-length v7, v7
-
-    if-eq v7, v2, :cond_83
-
-    .line 553
-    :cond_7f
-    new-array v2, v2, [B
-
-    iput-object v2, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->mFrameData:[B
-
-    .line 556
-    :cond_83
-    iget-object v2, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->mFrameData:[B
-
-    invoke-virtual {p2, v2, p3, v0}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
-
-    .line 557
-    iget-object p2, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->mFrameData:[B
-
-    invoke-virtual {v5, p2, v0, v6}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
-
-    .line 558
-    iget-object p2, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->mFrameData:[B
-
-    add-int/2addr v0, v6
-
-    invoke-virtual {p1, p2, v0, v1}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
-
-    const p1, 0x32315659
-
-    .line 561
-    :goto_96
-    iget-object p2, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->this$0:Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;
-
-    invoke-static {p2}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->-$$Nest$fgetmGpuProcessers(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)Ljava/util/concurrent/CopyOnWriteArrayList;
-
-    move-result-object p2
-
-    invoke-virtual {p2}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object p2
-
-    :goto_a0
-    invoke-interface {p2}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result p3
-
-    if-eqz p3, :cond_b2
-
-    invoke-interface {p2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object p3
-
-    check-cast p3, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;
-
-    .line 562
-    iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;->mFrameData:[B
-
-    invoke-interface {p3, v0, v3, v4, p1}, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;->onPreviewFrame([BIII)V
-
-    goto :goto_a0
-
-    :cond_b2
-    :goto_b2
+    :cond_69
+    :goto_69
     return-void
 .end method

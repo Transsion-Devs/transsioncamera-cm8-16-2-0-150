@@ -29,6 +29,10 @@
 
 .field public static AREA_C_LIGHT_SELLING_POINT_GUIDE:[Ljava/lang/String;
 
+.field public static final AREA_EDIT_WATERMARK_CITY_UNSUPPORTED:[Ljava/lang/String;
+
+.field public static final AREA_GOLD_WATERMARK_CITY_UNSUPPORTED:[Ljava/lang/String;
+
 .field public static AREA_GOLD_WATERMARK_SUPPORT:[Ljava/lang/String;
 
 .field public static final BACK_VP_DEFAULT_VALUE:Ljava/util/HashMap;
@@ -67,11 +71,15 @@
 
 .field public static final ZOOM_06X:I
 
+.field public static final ZOOM_08X:I
+
 .field public static final ZOOM_10X:I
 
 .field public static final ZOOM_15X:I
 
 .field public static final ZOOM_1X:I
+
+.field public static final ZOOM_1_2X:I
 
 .field public static final ZOOM_20X:I
 
@@ -233,97 +241,135 @@
     .line 45
     sput v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_06X:I
 
+    const-wide v1, 0x3fe999999999999aL    # 0.8
+
+    int-to-double v3, v0
+
+    mul-double/2addr v3, v1
+
+    double-to-int v1, v3
+
     .line 46
+    sput v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_08X:I
+
+    .line 47
     sput v0, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_1X:I
+
+    const-wide v1, 0x3ff3333333333333L    # 1.2
+
+    int-to-double v3, v0
+
+    mul-double/2addr v3, v1
+
+    double-to-int v1, v3
+
+    .line 48
+    sput v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_1_2X:I
 
     mul-int/lit8 v1, v0, 0x2
 
-    .line 47
+    .line 49
     sput v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_2X:I
 
     mul-int/lit8 v1, v0, 0x3
 
-    .line 48
+    .line 50
     sput v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_3X:I
 
     mul-int/lit8 v1, v0, 0x4
 
-    .line 49
+    .line 51
     sput v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_4X:I
 
     mul-int/lit8 v1, v0, 0x5
 
-    .line 50
+    .line 52
     sput v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_5X:I
 
     mul-int/lit8 v1, v0, 0x8
 
-    .line 51
+    .line 53
     sput v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_8X:I
 
     mul-int/lit8 v1, v0, 0xa
 
-    .line 52
+    .line 54
     sput v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_10X:I
 
     mul-int/lit8 v1, v0, 0xf
 
-    .line 53
+    .line 55
     sput v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_15X:I
 
     mul-int/lit8 v0, v0, 0x14
 
-    .line 54
+    .line 56
     sput v0, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_20X:I
 
-    .line 71
+    .line 74
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v1
 
     iget-boolean v1, v1, Lcom/transsion/camera/utils/CustomConfigUtil;->mZoomAccuracyEnlarged:Z
 
-    if-eqz v1, :cond_91
+    if-eqz v1, :cond_a5
 
     const/16 v1, 0x4e20
 
-    goto :goto_93
+    goto :goto_a7
 
-    :cond_91
+    :cond_a5
     const/16 v1, 0xc8
 
-    :goto_93
+    :goto_a7
     sput v1, Lcom/transsion/camera/utils/SettingInfo;->MAIN_LOWER_CROP_ZOOM_VALUE:I
 
-    .line 72
+    .line 75
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v1
 
     iget-boolean v1, v1, Lcom/transsion/camera/utils/CustomConfigUtil;->mZoomAccuracyEnlarged:Z
 
-    if-eqz v1, :cond_a0
+    if-eqz v1, :cond_b4
 
     const/16 v1, 0x7530
 
-    goto :goto_a2
+    goto :goto_b6
 
-    :cond_a0
+    :cond_b4
     const/16 v1, 0x12c
 
-    :goto_a2
+    :goto_b6
     sput v1, Lcom/transsion/camera/utils/SettingInfo;->MAIN_THR_CROP_ZOOM_VALUE:I
 
-    .line 186
+    .line 190
     const-string v1, "IN"
 
     filled-new-array {v1}, [Ljava/lang/String;
 
+    move-result-object v2
+
+    sput-object v2, Lcom/transsion/camera/utils/SettingInfo;->AREA_GOLD_WATERMARK_SUPPORT:[Ljava/lang/String;
+
+    .line 192
+    const-string v2, "RU"
+
+    filled-new-array {v1, v2}, [Ljava/lang/String;
+
     move-result-object v1
 
-    sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->AREA_GOLD_WATERMARK_SUPPORT:[Ljava/lang/String;
+    sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->AREA_GOLD_WATERMARK_CITY_UNSUPPORTED:[Ljava/lang/String;
 
-    .line 614
+    .line 194
+    filled-new-array {v2}, [Ljava/lang/String;
+
+    move-result-object v1
+
+    sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->AREA_EDIT_WATERMARK_CITY_UNSUPPORTED:[Ljava/lang/String;
+
+    .line 623
     sget-object v1, Landroid/util/Rational;->ZERO:Landroid/util/Rational;
 
     invoke-virtual {v1}, Landroid/util/Rational;->toString()Ljava/lang/String;
@@ -332,7 +378,7 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->EXPOSURE_ZERO:Ljava/lang/String;
 
-    .line 698
+    .line 707
     const-string v15, "28s"
 
     const-string v16, "30s"
@@ -369,7 +415,7 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->LONG_EXPOSURE_PICTRACE_DATA:[Ljava/lang/String;
 
-    .line 699
+    .line 708
     const-string v1, "15min"
 
     const-string v2, "20min"
@@ -386,7 +432,7 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->LONG_EXPOSURE_STELLAR_DATA:[Ljava/lang/String;
 
-    .line 797
+    .line 806
     const-string v1, "five_senses"
 
     const-string v2, "muscle_care"
@@ -397,7 +443,7 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->ITDV2LIST:[Ljava/lang/String;
 
-    .line 842
+    .line 851
     const-string v1, "video_face"
 
     const-string v2, "video_whiten"
@@ -412,14 +458,14 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->sVideoFaceBeautyFeatureKeys:[Ljava/lang/String;
 
-    .line 849
+    .line 858
     new-instance v1, Lcom/transsion/camera/utils/SettingInfo$1;
 
     invoke-direct {v1}, Lcom/transsion/camera/utils/SettingInfo$1;-><init>()V
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->sVideoFaceBeautyKeyMap:Ljava/util/Map;
 
-    .line 1029
+    .line 1039
     const-string v6, "ringscreenlight"
 
     const-string v7, "screenflash"
@@ -442,26 +488,26 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->mFlashFacadeValues:Ljava/util/List;
 
-    .line 1360
+    .line 1370
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v1
 
     iget-boolean v1, v1, Lcom/transsion/camera/utils/CustomConfigUtil;->mZoomAccuracyEnlarged:Z
 
-    if-eqz v1, :cond_128
+    if-eqz v1, :cond_14a
 
     const/16 v1, 0x3a98
 
-    goto :goto_12a
+    goto :goto_14c
 
-    :cond_128
+    :cond_14a
     const/16 v1, 0x96
 
-    :goto_12a
+    :goto_14c
     sput v1, Lcom/transsion/camera/utils/SettingInfo;->VALUE_SUPER_RESOLUTION_LIMIT_ZOOM:I
 
-    .line 1932
+    .line 1942
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v1
@@ -470,7 +516,7 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->AIRAW_SUPPORT_CAMERA_IDS:[I
 
-    .line 1935
+    .line 1945
     const-string v39, "SL"
 
     const-string v40, "GW"
@@ -555,7 +601,7 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->AREA_A_DARK:[Ljava/lang/String;
 
-    .line 1938
+    .line 1948
     const-string v12, "MY"
 
     const-string v13, "BN"
@@ -586,7 +632,7 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->AREA_C_LIGHT:[Ljava/lang/String;
 
-    .line 1941
+    .line 1951
     const-string v65, "ZM"
 
     const-string v66, "ZW"
@@ -723,7 +769,7 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->AREA_A_DARK_SELLING_POINT_GUIDE:[Ljava/lang/String;
 
-    .line 1946
+    .line 1956
     const-string v85, "XK"
 
     const-string v86, "YE"
@@ -900,80 +946,80 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->AREA_C_LIGHT_SELLING_POINT_GUIDE:[Ljava/lang/String;
 
-    .line 2271
+    .line 2281
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v1
 
     iget-boolean v1, v1, Lcom/transsion/camera/utils/CustomConfigUtil;->mZoomAccuracyEnlarged:Z
 
-    if-eqz v1, :cond_2e9
+    if-eqz v1, :cond_30b
 
     const-string v1, "15000,25000"
 
-    goto :goto_2eb
+    goto :goto_30d
 
-    :cond_2e9
+    :cond_30b
     const-string v1, "150,250"
 
-    :goto_2eb
+    :goto_30d
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->MACRO_ZOOM_SUPPORT_VALUE_RANGE_1:Ljava/lang/String;
 
-    .line 2272
+    .line 2282
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v1
 
     iget-boolean v1, v1, Lcom/transsion/camera/utils/CustomConfigUtil;->mZoomAccuracyEnlarged:Z
 
-    if-eqz v1, :cond_2f8
+    if-eqz v1, :cond_31a
 
     const-string v1, "10000,20000"
 
-    goto :goto_2fa
+    goto :goto_31c
 
-    :cond_2f8
+    :cond_31a
     const-string v1, "100,200"
 
-    :goto_2fa
+    :goto_31c
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->MACRO_ZOOM_SUPPORT_VALUE_RANGE_2:Ljava/lang/String;
 
-    .line 2510
+    .line 2520
     new-instance v1, Lcom/transsion/camera/utils/SettingInfo$2;
 
     invoke-direct {v1}, Lcom/transsion/camera/utils/SettingInfo$2;-><init>()V
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->BACK_VP_DEFAULT_VALUE:Ljava/util/HashMap;
 
-    .line 2518
+    .line 2528
     new-instance v1, Lcom/transsion/camera/utils/SettingInfo$3;
 
     invoke-direct {v1}, Lcom/transsion/camera/utils/SettingInfo$3;-><init>()V
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->FRONT_VP_DEFAULT_VALUE:Ljava/util/HashMap;
 
-    .line 2525
+    .line 2535
     new-instance v1, Lcom/transsion/camera/utils/SettingInfo$4;
 
     invoke-direct {v1}, Lcom/transsion/camera/utils/SettingInfo$4;-><init>()V
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->BACK_VP_LEVEL_GROUP:Ljava/util/HashMap;
 
-    .line 2533
+    .line 2543
     new-instance v1, Lcom/transsion/camera/utils/SettingInfo$5;
 
     invoke-direct {v1}, Lcom/transsion/camera/utils/SettingInfo$5;-><init>()V
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->FRONT_VP_LEVEL_GROUP:Ljava/util/HashMap;
 
-    .line 2793
+    .line 2812
     new-instance v1, Lcom/transsion/camera/utils/SettingInfo$6;
 
     invoke-direct {v1}, Lcom/transsion/camera/utils/SettingInfo$6;-><init>()V
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->CAM_MODE_SUPPORT_VALUES:Ljava/util/List;
 
-    .line 2953
+    .line 2973
     const-string v9, "f11"
 
     const-string v10, "f16"
@@ -998,7 +1044,7 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->BLUR_LEVEL_DATA:[Ljava/lang/String;
 
-    .line 2954
+    .line 2974
     const-string v9, "20"
 
     const-string v10, "10"
@@ -1023,7 +1069,7 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->VIDEO_PORTRAIT_DATA:[Ljava/lang/String;
 
-    .line 2955
+    .line 2975
     const-string v9, "20"
 
     const-string v10, "10"
@@ -1048,7 +1094,7 @@
 
     sput-object v1, Lcom/transsion/camera/utils/SettingInfo;->VIDEO_SPOT_DATA:[Ljava/lang/String;
 
-    .line 3098
+    .line 3118
     sput v0, Lcom/transsion/camera/utils/SettingInfo;->AI_FRAME_MAX_ZOOM:I
 
     return-void

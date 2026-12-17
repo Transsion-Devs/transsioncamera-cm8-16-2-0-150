@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
     .registers 2
 
-    .line 1725
+    .line 1758
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,17 +47,17 @@
 .method public surfaceAvailable(Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;Ljava/lang/Object;II)V
     .registers 6
 
-    .line 1728
+    .line 1761
     sget-object v0, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->AUX:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
 
     if-ne v0, p1, :cond_9
 
-    .line 1729
+    .line 1762
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mupdateAuxPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
-    .line 1731
+    .line 1764
     :cond_9
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
@@ -69,7 +69,7 @@
 
     if-eqz p2, :cond_1c
 
-    .line 1732
+    .line 1765
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmSurfaceStatusListener(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;
@@ -85,17 +85,17 @@
 .method public surfaceChanged(Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;Ljava/lang/Object;II)V
     .registers 6
 
-    .line 1738
+    .line 1771
     sget-object v0, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->AUX:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
 
     if-ne v0, p1, :cond_9
 
-    .line 1739
+    .line 1772
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mupdateAuxPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
-    .line 1741
+    .line 1774
     :cond_9
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
@@ -105,7 +105,7 @@
 
     if-eqz v0, :cond_1a
 
-    .line 1742
+    .line 1775
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmSurfaceStatusListener(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;
@@ -121,7 +121,7 @@
 .method public surfaceDestroyed(Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;Ljava/lang/Object;)V
     .registers 4
 
-    .line 1756
+    .line 1789
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmSurfaceStatusListener(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;
@@ -130,7 +130,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 1757
+    .line 1790
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmSurfaceStatusListener(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;
@@ -146,7 +146,7 @@
 .method public surfaceDrawn()V
     .registers 2
 
-    .line 1768
+    .line 1801
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmSurfaceStatusListener(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;
@@ -155,7 +155,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 1769
+    .line 1802
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmSurfaceStatusListener(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;
@@ -164,7 +164,7 @@
 
     invoke-interface {v0}, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;->surfaceDrawn()V
 
-    .line 1771
+    .line 1804
     :cond_11
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
@@ -172,7 +172,7 @@
 
     if-eqz p0, :cond_1a
 
-    .line 1772
+    .line 1805
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->inflate()V
 
     :cond_1a
@@ -188,7 +188,7 @@
 .method public surfaceUpdated(Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;Ljava/lang/Object;)V
     .registers 3
 
-    .line 1748
+    .line 1781
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmPreviewView(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Landroid/view/View;
@@ -213,7 +213,7 @@
 
     if-eqz p1, :cond_36
 
-    .line 1749
+    .line 1782
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmPreviewView(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Landroid/view/View;
@@ -228,7 +228,7 @@
 
     invoke-virtual {p1, p2}, Landroid/view/View;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 1750
+    .line 1783
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmPreviewView(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Landroid/view/View;

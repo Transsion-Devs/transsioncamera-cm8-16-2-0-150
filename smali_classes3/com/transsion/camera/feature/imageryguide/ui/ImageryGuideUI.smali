@@ -311,28 +311,28 @@
 .method private allResourceDownLoad()Z
     .registers 6
 
-    .line 423
+    .line 425
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mCacheManager:Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;->getSaleModeBeans()Ljava/util/List;
 
     move-result-object v0
 
-    .line 424
+    .line 426
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mCacheManager:Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;
 
     invoke-virtual {v1}, Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;->getModeBeans()Ljava/util/List;
 
     move-result-object v1
 
-    .line 425
+    .line 427
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mCacheManager:Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;->getFunctionBeans()Ljava/util/List;
 
     move-result-object p0
 
-    .line 426
+    .line 428
     sget-object v2, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -373,7 +373,7 @@
 
     goto :goto_70
 
-    .line 433
+    .line 435
     :cond_40
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -392,7 +392,7 @@
 
     check-cast v0, Lcom/transsion/camera/feature/imageryguide/bean/ModeBean;
 
-    .line 434
+    .line 436
     invoke-virtual {v0}, Lcom/transsion/camera/feature/imageryguide/bean/ModeBean;->getModeImgFilePath()Ljava/lang/String;
 
     move-result-object v0
@@ -401,7 +401,7 @@
 
     return v2
 
-    .line 439
+    .line 441
     :cond_57
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -420,7 +420,7 @@
 
     check-cast v0, Lcom/transsion/camera/feature/imageryguide/bean/ModeBean;
 
-    .line 440
+    .line 442
     invoke-virtual {v0}, Lcom/transsion/camera/feature/imageryguide/bean/ModeBean;->getModeImgFilePath()Ljava/lang/String;
 
     move-result-object v0
@@ -444,14 +444,14 @@
 
     int-to-float p0, p2
 
-    .line 394
+    .line 396
     invoke-virtual {p1, p0}, Landroid/view/View;->setAlpha(F)V
 
     int-to-float p2, p3
 
     const/4 p3, 0x2
 
-    .line 395
+    .line 397
     new-array p3, p3, [F
 
     const/4 v0, 0x0
@@ -480,12 +480,12 @@
 .method private createChildEnterAnim(Landroid/view/View;I)Landroid/animation/AnimatorSet;
     .registers 10
 
-    .line 366
+    .line 368
     new-instance v0, Landroid/animation/AnimatorSet;
 
     invoke-direct {v0}, Landroid/animation/AnimatorSet;-><init>()V
 
-    .line 368
+    .line 370
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mContext:Landroid/content/Context;
 
     invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -508,19 +508,19 @@
 
     const/4 v4, 0x1
 
-    .line 369
+    .line 371
     invoke-direct {p0, p1, v2, v4, v3}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->createAlphaAnim(Landroid/view/View;III)Landroid/animation/ValueAnimator;
 
     move-result-object p1
 
     int-to-long v5, p2
 
-    .line 371
+    .line 373
     invoke-virtual {v0, v5, v6}, Landroid/animation/AnimatorSet;->setStartDelay(J)V
 
     const/4 p2, 0x2
 
-    .line 372
+    .line 374
     new-array p2, p2, [Landroid/animation/Animator;
 
     aput-object v1, p2, v2
@@ -529,7 +529,7 @@
 
     invoke-virtual {v0, p2}, Landroid/animation/AnimatorSet;->playTogether([Landroid/animation/Animator;)V
 
-    .line 373
+    .line 375
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mContentPathInterpolator:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {v0, p0}, Landroid/animation/AnimatorSet;->setInterpolator(Landroid/animation/TimeInterpolator;)V
@@ -540,12 +540,12 @@
 .method private createChildExitAnim(Landroid/view/View;I)Landroid/animation/AnimatorSet;
     .registers 10
 
-    .line 378
+    .line 380
     new-instance v0, Landroid/animation/AnimatorSet;
 
     invoke-direct {v0}, Landroid/animation/AnimatorSet;-><init>()V
 
-    .line 380
+    .line 382
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mContext:Landroid/content/Context;
 
     invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -568,19 +568,19 @@
 
     const/4 v4, 0x1
 
-    .line 381
+    .line 383
     invoke-direct {p0, p1, v4, v2, v3}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->createAlphaAnim(Landroid/view/View;III)Landroid/animation/ValueAnimator;
 
     move-result-object p1
 
     int-to-long v5, p2
 
-    .line 383
+    .line 385
     invoke-virtual {v0, v5, v6}, Landroid/animation/AnimatorSet;->setStartDelay(J)V
 
     const/4 p2, 0x2
 
-    .line 384
+    .line 386
     new-array p2, p2, [Landroid/animation/Animator;
 
     aput-object v1, p2, v2
@@ -589,7 +589,7 @@
 
     invoke-virtual {v0, p2}, Landroid/animation/AnimatorSet;->playTogether([Landroid/animation/Animator;)V
 
-    .line 385
+    .line 387
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mContentPathInterpolator:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {v0, p0}, Landroid/animation/AnimatorSet;->setInterpolator(Landroid/animation/TimeInterpolator;)V
@@ -606,7 +606,7 @@
 
     const/4 p3, 0x2
 
-    .line 390
+    .line 392
     new-array p3, p3, [F
 
     const/4 v0, 0x0
@@ -635,12 +635,12 @@
 .method private downLoadResourceIfNeed(Ljava/lang/String;Ljava/lang/String;)Z
     .registers 3
 
-    .line 485
+    .line 487
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mGuideManagerListener:Lcom/transsion/camera/feature/imageryguide/callBack/IGuideManagerListener;
 
     if-eqz p0, :cond_9
 
-    .line 486
+    .line 488
     invoke-interface {p0, p1, p2}, Lcom/transsion/camera/feature/imageryguide/callBack/IGuideManagerListener;->requestImageryGuideReSourceIfNeed(Ljava/lang/String;Ljava/lang/String;)Z
 
     move-result p0
@@ -656,12 +656,12 @@
 .method private exit()V
     .registers 4
 
-    .line 210
+    .line 212
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mFragmentManager:Landroid/app/FragmentManager;
 
     if-eqz v0, :cond_32
 
-    .line 211
+    .line 213
     invoke-virtual {v0}, Landroid/app/FragmentManager;->isDestroyed()Z
 
     move-result v0
@@ -670,7 +670,7 @@
 
     goto :goto_32
 
-    .line 216
+    .line 218
     :cond_b
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mFragmentManager:Landroid/app/FragmentManager;
 
@@ -684,7 +684,7 @@
 
     return-void
 
-    .line 220
+    .line 222
     :cond_16
     iget-object v2, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mFragmentManager:Landroid/app/FragmentManager;
 
@@ -692,13 +692,13 @@
 
     move-result-object v2
 
-    .line 221
+    .line 223
     invoke-virtual {v2, v0}, Landroid/app/FragmentTransaction;->remove(Landroid/app/Fragment;)Landroid/app/FragmentTransaction;
 
-    .line 222
+    .line 224
     invoke-virtual {v2}, Landroid/app/FragmentTransaction;->commitAllowingStateLoss()I
 
-    .line 225
+    .line 227
     :try_start_22
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mFragmentManager:Landroid/app/FragmentManager;
 
@@ -713,7 +713,7 @@
     :catch_29
     move-exception p0
 
-    .line 228
+    .line 230
     sget-object v0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[exit] popBackStack failed, state already saved"
@@ -722,7 +722,7 @@
 
     return-void
 
-    .line 212
+    .line 214
     :cond_32
     :goto_32
     sget-object p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -737,7 +737,7 @@
 .method private hideFreshUI(I)V
     .registers 4
 
-    .line 507
+    .line 509
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageryGuideRecyclerView:Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;
 
     invoke-virtual {v0}, Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;->isRefreshing()Z
@@ -746,17 +746,17 @@
 
     if-eqz v0, :cond_27
 
-    .line 508
+    .line 510
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageryGuideRecyclerView:Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;
 
     invoke-virtual {v0}, Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;->abortRefreshing()V
 
-    .line 509
+    .line 511
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mToastUICallBack:Lcom/transsion/camera/feature/imageryguide/ui/Fragment/ImageryGuideFragment$IToastUICallBack;
 
     if-eqz v0, :cond_27
 
-    .line 510
+    .line 512
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mContext:Landroid/content/Context;
@@ -771,7 +771,7 @@
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V
 
-    .line 511
+    .line 513
     iget-object p1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mToastUICallBack:Lcom/transsion/camera/feature/imageryguide/ui/Fragment/ImageryGuideFragment$IToastUICallBack;
 
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
@@ -793,12 +793,12 @@
         }
     .end annotation
 
-    .line 282
+    .line 284
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 284
+    .line 286
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mBlurImageView:Landroid/widget/ImageView;
 
     const/16 v2, 0x1f4
@@ -811,23 +811,23 @@
 
     move-result-object v1
 
-    .line 285
+    .line 287
     new-instance v2, Landroid/animation/AnimatorSet;
 
     invoke-direct {v2}, Landroid/animation/AnimatorSet;-><init>()V
 
-    .line 286
+    .line 288
     invoke-virtual {v2, v1}, Landroid/animation/AnimatorSet;->play(Landroid/animation/Animator;)Landroid/animation/AnimatorSet$Builder;
 
-    .line 287
+    .line 289
     iget-object v5, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mBackGroundPathInterpolator:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {v2, v5}, Landroid/animation/AnimatorSet;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 288
+    .line 290
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 290
+    .line 292
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageryGuideTopRoot:Landroid/widget/LinearLayout;
 
     invoke-direct {p0, v1, v3}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->createChildEnterAnim(Landroid/view/View;I)Landroid/animation/AnimatorSet;
@@ -836,27 +836,27 @@
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 292
+    .line 294
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageryGuideRecyclerView:Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;
 
     invoke-virtual {v1}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$LayoutManager;
 
     move-result-object v1
 
-    .line 293
+    .line 295
     instance-of v2, v1, Landroidx/recyclerview/widget/LinearLayoutManager;
 
     if-eqz v2, :cond_5a
 
-    .line 294
+    .line 296
     check-cast v1, Landroidx/recyclerview/widget/LinearLayoutManager;
 
-    .line 296
+    .line 298
     invoke-virtual {v1}, Landroidx/recyclerview/widget/LinearLayoutManager;->findFirstVisibleItemPosition()I
 
     move-result v2
 
-    .line 297
+    .line 299
     invoke-virtual {v1}, Landroidx/recyclerview/widget/LinearLayoutManager;->findLastVisibleItemPosition()I
 
     move-result v3
@@ -866,7 +866,7 @@
     :goto_3d
     if-gt v5, v3, :cond_5a
 
-    .line 300
+    .line 302
     invoke-virtual {v1, v5}, Landroidx/recyclerview/widget/LinearLayoutManager;->findViewByPosition(I)Landroid/view/View;
 
     move-result-object v6
@@ -881,17 +881,17 @@
 
     const/16 v8, 0x190
 
-    .line 304
+    .line 306
     invoke-static {v7, v8}, Ljava/lang/Math;->min(II)I
 
     move-result v7
 
-    .line 303
+    .line 305
     invoke-direct {p0, v6, v7}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->createChildEnterAnim(Landroid/view/View;I)Landroid/animation/AnimatorSet;
 
     move-result-object v6
 
-    .line 305
+    .line 307
     invoke-interface {v0, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     :cond_57
@@ -914,19 +914,19 @@
         }
     .end annotation
 
-    .line 314
+    .line 316
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 317
+    .line 319
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageryGuideRecyclerView:Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;
 
     invoke-virtual {v1}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$LayoutManager;
 
     move-result-object v1
 
-    .line 319
+    .line 321
     instance-of v2, v1, Landroidx/recyclerview/widget/LinearLayoutManager;
 
     const/16 v3, 0x190
@@ -935,15 +935,15 @@
 
     if-eqz v2, :cond_37
 
-    .line 320
+    .line 322
     check-cast v1, Landroidx/recyclerview/widget/LinearLayoutManager;
 
-    .line 322
+    .line 324
     invoke-virtual {v1}, Landroidx/recyclerview/widget/LinearLayoutManager;->findFirstVisibleItemPosition()I
 
     move-result v2
 
-    .line 323
+    .line 325
     invoke-virtual {v1}, Landroidx/recyclerview/widget/LinearLayoutManager;->findLastVisibleItemPosition()I
 
     move-result v5
@@ -953,7 +953,7 @@
     :goto_1d
     if-lt v5, v2, :cond_38
 
-    .line 326
+    .line 328
     invoke-virtual {v1, v5}, Landroidx/recyclerview/widget/LinearLayoutManager;->findViewByPosition(I)Landroid/view/View;
 
     move-result-object v7
@@ -962,19 +962,19 @@
 
     mul-int/lit8 v8, v6, 0x32
 
-    .line 329
+    .line 331
     invoke-static {v8, v3}, Ljava/lang/Math;->min(II)I
 
     move-result v8
 
-    .line 328
+    .line 330
     invoke-direct {p0, v7, v8}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->createChildExitAnim(Landroid/view/View;I)Landroid/animation/AnimatorSet;
 
     move-result-object v7
 
     add-int/lit8 v6, v6, 0x1
 
-    .line 331
+    .line 333
     invoke-interface {v0, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     :cond_34
@@ -985,25 +985,25 @@
     :cond_37
     move v6, v4
 
-    .line 336
+    .line 338
     :cond_38
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageryGuideTopRoot:Landroid/widget/LinearLayout;
 
     mul-int/lit8 v6, v6, 0x32
 
-    .line 337
+    .line 339
     invoke-static {v6, v3}, Ljava/lang/Math;->min(II)I
 
     move-result v2
 
-    .line 336
+    .line 338
     invoke-direct {p0, v1, v2}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->createChildExitAnim(Landroid/view/View;I)Landroid/animation/AnimatorSet;
 
     move-result-object v1
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 339
+    .line 341
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mBlurImageView:Landroid/widget/ImageView;
 
     const/16 v2, 0x15e
@@ -1016,18 +1016,18 @@
 
     const-wide/16 v2, 0xc8
 
-    .line 340
+    .line 342
     invoke-virtual {v1, v2, v3}, Landroid/animation/ValueAnimator;->setStartDelay(J)V
 
-    .line 341
+    .line 343
     iget-object v2, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mBackGroundPathInterpolator:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {v1, v2}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 342
+    .line 344
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 343
+    .line 345
     new-instance v2, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$4;
 
     invoke-direct {v2, p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$4;-><init>(Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;)V
@@ -1040,7 +1040,7 @@
 .method private synthetic lambda$initRecyclerView$2(F)V
     .registers 2
 
-    .line 178
+    .line 180
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageryGuideRecyclerView:Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;
 
     invoke-virtual {p0, p1}, Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;->onOverScrollUpdated(F)V
@@ -1051,14 +1051,14 @@
 .method private synthetic lambda$initRecyclerView$3()V
     .registers 3
 
-    .line 182
+    .line 184
     sget-object v0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[onRefresh]: "
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 183
+    .line 185
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mNetworkHelper:Lcom/transsion/camera/featurelibs/download/NetworkHelper;
 
     invoke-virtual {v0}, Lcom/transsion/camera/featurelibs/download/NetworkHelper;->isNetworkAvailable()Z
@@ -1069,14 +1069,14 @@
 
     if-nez v0, :cond_17
 
-    .line 184
+    .line 186
     sget v0, Lcom/transsion/camera/feature/imageryguide/R$string;->imagery_guide_net_weak_tips:I
 
     invoke-direct {p0, v0, v1}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->sendShowSnackBarMessage(II)V
 
     return-void
 
-    .line 185
+    .line 187
     :cond_17
     invoke-virtual {p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->requestImageryGuideResourceIfNeed()Z
 
@@ -1084,7 +1084,7 @@
 
     if-nez v0, :cond_22
 
-    .line 186
+    .line 188
     sget v0, Lcom/transsion/camera/feature/imageryguide/R$string;->imagery_guide_content_is_newest:I
 
     invoke-direct {p0, v0, v1}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->sendShowSnackBarMessage(II)V
@@ -1127,14 +1127,14 @@
 .method private sendShowSnackBarMessage(II)V
     .registers 5
 
-    .line 496
+    .line 498
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mHandler:Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$WeakHandler;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 499
+    .line 501
     :cond_5
     new-instance v0, Landroid/os/Message;
 
@@ -1142,18 +1142,18 @@
 
     const/16 v1, 0x1001
 
-    .line 500
+    .line 502
     iput v1, v0, Landroid/os/Message;->what:I
 
-    .line 501
+    .line 503
     iput p1, v0, Landroid/os/Message;->arg1:I
 
-    .line 502
+    .line 504
     iget-object p1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mHandler:Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$WeakHandler;
 
     invoke-virtual {p1, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 503
+    .line 505
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mHandler:Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$WeakHandler;
 
     int-to-long p1, p2
@@ -1166,7 +1166,7 @@
 .method private setBlurImageBackground()V
     .registers 5
 
-    .line 153
+    .line 155
     invoke-direct {p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->allResourceDownLoad()Z
 
     move-result v0
@@ -1175,14 +1175,14 @@
 
     if-eqz v0, :cond_3c
 
-    .line 154
+    .line 156
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mContext:Landroid/content/Context;
 
     invoke-static {v0}, Lcom/transsion/camera/utils/ScreenUtils;->getRealMetrics(Landroid/content/Context;)Landroid/util/DisplayMetrics;
 
     move-result-object v0
 
-    .line 155
+    .line 157
     iget v2, v0, Landroid/util/DisplayMetrics;->widthPixels:I
 
     iget v3, v0, Landroid/util/DisplayMetrics;->heightPixels:I
@@ -1191,7 +1191,7 @@
 
     move-result v2
 
-    .line 156
+    .line 158
     iget v3, v0, Landroid/util/DisplayMetrics;->widthPixels:I
 
     iget v0, v0, Landroid/util/DisplayMetrics;->heightPixels:I
@@ -1200,7 +1200,7 @@
 
     move-result v0
 
-    .line 157
+    .line 159
     iget-object v3, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mSaleModeList:Ljava/util/List;
 
     invoke-interface {v3, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -1223,21 +1223,21 @@
 
     div-float/2addr v2, v0
 
-    .line 158
+    .line 160
     invoke-static {v1, v2}, Lcom/transsion/camera/feature/imageryguide/utils/BitmapUtils;->cropToRatio(Landroid/graphics/Bitmap;F)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
     if-eqz v0, :cond_4d
 
-    .line 161
+    .line 163
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mBlurImageView:Landroid/widget/ImageView;
 
     invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
     goto :goto_4d
 
-    .line 164
+    .line 166
     :cond_3c
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mBlurImageView:Landroid/widget/ImageView;
 
@@ -1255,7 +1255,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 167
+    .line 169
     :cond_4d
     :goto_4d
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mBlurImageView:Landroid/widget/ImageView;
@@ -1276,35 +1276,35 @@
 .method private startEnterAnimation()V
     .registers 3
 
-    .line 233
+    .line 235
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mRootView:Landroid/view/View;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 237
+    .line 239
     :cond_5
     invoke-direct {p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->initEnterAnim()Ljava/util/List;
 
     move-result-object v0
 
-    .line 238
+    .line 240
     new-instance v1, Landroid/animation/AnimatorSet;
 
     invoke-direct {v1}, Landroid/animation/AnimatorSet;-><init>()V
 
-    .line 239
+    .line 241
     invoke-virtual {v1, v0}, Landroid/animation/AnimatorSet;->playTogether(Ljava/util/Collection;)V
 
-    .line 240
+    .line 242
     new-instance v0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$2;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$2;-><init>(Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;)V
 
     invoke-virtual {v1, v0}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    .line 253
+    .line 255
     invoke-virtual {v1}, Landroid/animation/AnimatorSet;->start()V
 
     return-void
@@ -1313,7 +1313,7 @@
 .method private updateList()V
     .registers 2
 
-    .line 196
+    .line 198
     invoke-direct {p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->allResourceDownLoad()Z
 
     move-result v0
@@ -1324,14 +1324,14 @@
 
     if-eqz v0, :cond_20
 
-    .line 197
+    .line 199
     invoke-virtual {v0}, Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;->getSaleModeBeans()Ljava/util/List;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mSaleModeList:Ljava/util/List;
 
-    .line 198
+    .line 200
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mCacheManager:Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;->getModeBeans()Ljava/util/List;
@@ -1340,7 +1340,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mModeList:Ljava/util/List;
 
-    .line 199
+    .line 201
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mCacheManager:Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;->getFunctionBeans()Ljava/util/List;
@@ -1358,7 +1358,7 @@
 .method public initRecyclerView()V
     .registers 12
 
-    .line 171
+    .line 173
     new-instance v0, Landroidx/recyclerview/widget/LinearLayoutManager;
 
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mContext:Landroid/content/Context;
@@ -1369,12 +1369,12 @@
 
     invoke-direct {v0, v1, v2, v3}, Landroidx/recyclerview/widget/LinearLayoutManager;-><init>(Landroid/content/Context;IZ)V
 
-    .line 172
+    .line 174
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageryGuideRecyclerView:Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;
 
     invoke-virtual {v1, v0}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V
 
-    .line 173
+    .line 175
     new-instance v4, Lcom/transsion/camera/feature/imageryguide/adapter/imageryguide/ImageGuideAdapter;
 
     iget-object v5, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mContext:Landroid/content/Context;
@@ -1393,12 +1393,12 @@
 
     iput-object v4, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageGuideAdapter:Lcom/transsion/camera/feature/imageryguide/adapter/imageryguide/ImageGuideAdapter;
 
-    .line 174
+    .line 176
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageryGuideRecyclerView:Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;
 
     invoke-virtual {v0, v4}, Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V
 
-    .line 176
+    .line 178
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageryGuideRecyclerView:Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;
 
     invoke-static {v0, v3, v3, v2}, Lcom/transsion/effectengine/bounceeffect/OverScrollDecorHelper;->setUpOverScroll(Landroidx/recyclerview/widget/RecyclerView;IZZ)Lcom/transsion/effectengine/bounceeffect/IOverScrollDecor;
@@ -1407,14 +1407,14 @@
 
     if-eqz v0, :cond_36
 
-    .line 178
+    .line 180
     new-instance v1, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$$ExternalSyntheticLambda2;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$$ExternalSyntheticLambda2;-><init>(Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;)V
 
     invoke-interface {v0, v1}, Lcom/transsion/effectengine/bounceeffect/IOverScrollDecor;->setOverScrollListener(Lcom/transsion/effectengine/bounceeffect/IOverScrollListener;)V
 
-    .line 181
+    .line 183
     :cond_36
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageryGuideRecyclerView:Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;
 
@@ -1547,7 +1547,7 @@
 .method public onDestroy()V
     .registers 3
 
-    .line 517
+    .line 519
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mHandler:Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$WeakHandler;
 
     if-nez v0, :cond_5
@@ -1557,10 +1557,10 @@
     :cond_5
     const/4 v1, 0x0
 
-    .line 520
+    .line 522
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 521
+    .line 523
     iput-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mHandler:Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$WeakHandler;
 
     return-void
@@ -1571,16 +1571,16 @@
 
     const/4 v0, 0x0
 
-    .line 399
+    .line 401
     iput-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mSaleModeList:Ljava/util/List;
 
-    .line 400
+    .line 402
     iput-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mModeList:Ljava/util/List;
 
-    .line 401
+    .line 403
     iput-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mFunctionList:Ljava/util/List;
 
-    .line 402
+    .line 404
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mCacheManager:Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;->getImageryGuideBean()Lcom/transsion/camera/feature/imageryguide/bean/ImageryGuideBean;
@@ -1589,7 +1589,7 @@
 
     if-eqz v0, :cond_12
 
-    .line 403
+    .line 405
     invoke-virtual {p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->requestImageryGuideResourceIfNeed()Z
 
     :cond_12
@@ -1599,7 +1599,7 @@
 .method public onRequestFailed()V
     .registers 3
 
-    .line 492
+    .line 494
     sget v0, Lcom/transsion/camera/feature/imageryguide/R$string;->imagery_guide_net_weak_tips:I
 
     const/4 v1, 0x0
@@ -1612,7 +1612,7 @@
 .method public onRequestSourceFailed()V
     .registers 3
 
-    .line 192
+    .line 194
     sget v0, Lcom/transsion/camera/feature/imageryguide/R$string;->imagery_guide_net_weak_tips:I
 
     const/4 v1, 0x0
@@ -1625,7 +1625,7 @@
 .method public onResume()V
     .registers 1
 
-    .line 525
+    .line 527
     invoke-direct {p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->requestImageryDataIfNeed()V
 
     return-void
@@ -1634,7 +1634,7 @@
 .method public requestImageryGuideResourceIfNeed()Z
     .registers 9
 
-    .line 449
+    .line 451
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mCacheManager:Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/imageryguide/cache/CacheManager;->getImageryGuideBean()Lcom/transsion/camera/feature/imageryguide/bean/ImageryGuideBean;
@@ -1645,15 +1645,15 @@
 
     if-nez v0, :cond_18
 
-    .line 451
+    .line 453
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mGuideManagerListener:Lcom/transsion/camera/feature/imageryguide/callBack/IGuideManagerListener;
 
     if-eqz p0, :cond_10
 
-    .line 452
+    .line 454
     invoke-interface {p0}, Lcom/transsion/camera/feature/imageryguide/callBack/IGuideManagerListener;->requestImageryJsonData()V
 
-    .line 454
+    .line 456
     :cond_10
     sget-object p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1663,7 +1663,7 @@
 
     return v1
 
-    .line 458
+    .line 460
     :cond_18
     invoke-virtual {v0}, Lcom/transsion/camera/feature/imageryguide/bean/ImageryGuideBean;->getSaleModeBeanList()Ljava/util/List;
 
@@ -1673,7 +1673,7 @@
 
     if-eqz v2, :cond_67
 
-    .line 460
+    .line 462
     invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
 
     move-result v4
@@ -1684,7 +1684,7 @@
 
     move v5, v4
 
-    .line 461
+    .line 463
     :goto_27
     invoke-interface {v2}, Ljava/util/List;->size()I
 
@@ -1692,7 +1692,7 @@
 
     if-ge v4, v6, :cond_68
 
-    .line 462
+    .line 464
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -1707,7 +1707,7 @@
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 463
+    .line 465
     invoke-interface {v2, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v7
@@ -1728,7 +1728,7 @@
 
     move-result-object v6
 
-    .line 464
+    .line 466
     invoke-interface {v2, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v7
@@ -1755,7 +1755,7 @@
     :cond_67
     move v5, v1
 
-    .line 470
+    .line 472
     :cond_68
     invoke-virtual {v0}, Lcom/transsion/camera/feature/imageryguide/bean/ImageryGuideBean;->getModeBeanList()Ljava/util/List;
 
@@ -1763,14 +1763,14 @@
 
     if-eqz v0, :cond_b4
 
-    .line 471
+    .line 473
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v2
 
     if-nez v2, :cond_b4
 
-    .line 472
+    .line 474
     :goto_74
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -1778,7 +1778,7 @@
 
     if-ge v1, v2, :cond_b4
 
-    .line 473
+    .line 475
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -1793,7 +1793,7 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 474
+    .line 476
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v4
@@ -1814,7 +1814,7 @@
 
     move-result-object v2
 
-    .line 475
+    .line 477
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v4
@@ -1845,15 +1845,15 @@
 .method public setEnable(Z)V
     .registers 3
 
-    .line 204
+    .line 206
     iput-boolean p1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mEnable:Z
 
-    .line 205
+    .line 207
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mExitImageView:Landroid/widget/ImageView;
 
     invoke-virtual {v0, p1}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 206
+    .line 208
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageGuideAdapter:Lcom/transsion/camera/feature/imageryguide/adapter/imageryguide/ImageGuideAdapter;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/imageryguide/adapter/imageryguide/ImageGuideAdapter;->setEnable(Z)V
@@ -1864,7 +1864,7 @@
 .method public startExitAnimation()V
     .registers 3
 
-    .line 257
+    .line 259
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mRootView:Landroid/view/View;
 
     if-eqz v0, :cond_20
@@ -1875,28 +1875,28 @@
 
     goto :goto_20
 
-    .line 261
+    .line 263
     :cond_9
     invoke-direct {p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->initExitAnim()Ljava/util/List;
 
     move-result-object v0
 
-    .line 262
+    .line 264
     new-instance v1, Landroid/animation/AnimatorSet;
 
     invoke-direct {v1}, Landroid/animation/AnimatorSet;-><init>()V
 
-    .line 263
+    .line 265
     invoke-virtual {v1, v0}, Landroid/animation/AnimatorSet;->playTogether(Ljava/util/Collection;)V
 
-    .line 264
+    .line 266
     new-instance v0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$3;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$3;-><init>(Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;)V
 
     invoke-virtual {v1, v0}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    .line 278
+    .line 280
     invoke-virtual {v1}, Landroid/animation/AnimatorSet;->start()V
 
     :cond_20
@@ -1907,7 +1907,7 @@
 .method public updateImageryGuideResource()V
     .registers 4
 
-    .line 408
+    .line 410
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mSaleModeList:Ljava/util/List;
 
     if-eqz v0, :cond_14
@@ -1920,7 +1920,7 @@
 
     if-eqz v0, :cond_14
 
-    .line 409
+    .line 411
     sget-object p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "[updateImageryGuideResource]:  don\'t update imageryGuide !"
@@ -1929,11 +1929,11 @@
 
     return-void
 
-    .line 412
+    .line 414
     :cond_14
     invoke-direct {p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->updateList()V
 
-    .line 413
+    .line 415
     invoke-direct {p0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->allResourceDownLoad()Z
 
     move-result v0
@@ -1942,7 +1942,7 @@
 
     return-void
 
-    .line 418
+    .line 420
     :cond_1e
     sget v0, Lcom/transsion/camera/feature/imageryguide/R$string;->imagery_guide_content_is_newest:I
 
@@ -1950,7 +1950,7 @@
 
     invoke-direct {p0, v0, v1}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->sendShowSnackBarMessage(II)V
 
-    .line 419
+    .line 421
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mImageGuideAdapter:Lcom/transsion/camera/feature/imageryguide/adapter/imageryguide/ImageGuideAdapter;
 
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->mSaleModeList:Ljava/util/List;

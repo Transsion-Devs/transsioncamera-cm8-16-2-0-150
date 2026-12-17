@@ -233,12 +233,12 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/ModePickerUI;I)V
     .registers 3
 
-    .line 2504
+    .line 2523
     iput-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2505
+    .line 2524
     iput p2, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->MAX_MODES_NUMBER_IN_TAB:I
 
     return-void
@@ -247,7 +247,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/ModePickerUI;Lcom/transsion/camera/app/mode/ModeOrderProvider;)V
     .registers 4
 
-    .line 2509
+    .line 2528
     invoke-virtual {p2}, Lcom/transsion/camera/app/mode/ModeOrderProvider;->getConfig()Lcom/transsion/camera/app/mode/ModePickerConfig;
 
     move-result-object v0
@@ -258,7 +258,7 @@
 
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;-><init>(Lcom/transsion/camera/app/ui/ModePickerUI;I)V
 
-    .line 2510
+    .line 2529
     invoke-virtual {p2}, Lcom/transsion/camera/app/mode/ModeOrderProvider;->getConfig()Lcom/transsion/camera/app/mode/ModePickerConfig;
 
     move-result-object p1
@@ -275,7 +275,7 @@
 .method private currentIsTabLayoutMode(I)V
     .registers 5
 
-    .line 2603
+    .line 2622
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmModeOrderProvider(Lcom/transsion/camera/app/ui/ModePickerUI;)Lcom/transsion/camera/app/mode/ModeOrderProvider;
@@ -296,7 +296,7 @@
 
     if-eqz v0, :cond_26
 
-    .line 2604
+    .line 2623
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmModeOrderProvider(Lcom/transsion/camera/app/ui/ModePickerUI;)Lcom/transsion/camera/app/mode/ModeOrderProvider;
@@ -320,7 +320,7 @@
 
     return-void
 
-    .line 2606
+    .line 2625
     :cond_26
     iget v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->MAX_MODES_NUMBER_IN_TAB:I
 
@@ -337,7 +337,7 @@
 .method private currentIsTabLayoutMode()Z
     .registers 1
 
-    .line 2611
+    .line 2630
     iget-boolean p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mCurrentIsTabLayoutMode:Z
 
     return p0
@@ -346,7 +346,7 @@
 .method private currentModeFeatureName()Ljava/lang/String;
     .registers 1
 
-    .line 2642
+    .line 2661
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mCurrentModeItem:Lcom/transsion/camera/app/common/FeatureResource;
 
     if-nez p0, :cond_6
@@ -355,7 +355,7 @@
 
     return-object p0
 
-    .line 2645
+    .line 2664
     :cond_6
     iget-object p0, p0, Lcom/transsion/camera/app/common/FeatureResource;->mFeatureName:Ljava/lang/String;
 
@@ -365,7 +365,7 @@
 .method private currentModeIndexInTabLayout()I
     .registers 1
 
-    .line 2615
+    .line 2634
     iget p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mCurrentModeIndexInTabLayout:I
 
     return p0
@@ -374,7 +374,7 @@
 .method private currentModeShowName()Ljava/lang/String;
     .registers 1
 
-    .line 2634
+    .line 2653
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mCurrentModeItem:Lcom/transsion/camera/app/common/FeatureResource;
 
     if-nez p0, :cond_6
@@ -383,7 +383,7 @@
 
     return-object p0
 
-    .line 2637
+    .line 2656
     :cond_6
     iget-object p0, p0, Lcom/transsion/camera/app/common/FeatureResource;->mFeatureTitle:Ljava/lang/String;
 
@@ -393,7 +393,7 @@
 .method private defaultSelectedMode(Lcom/transsion/camera/app/common/FeatureResource;Z)Z
     .registers 3
 
-    .line 2543
+    .line 2562
     iget-object p1, p1, Lcom/transsion/camera/app/common/FeatureResource;->mFeatureName:Ljava/lang/String;
 
     if-eqz p2, :cond_7
@@ -416,7 +416,7 @@
 .method private getAllMode()Ljava/util/List;
     .registers 1
 
-    .line 2630
+    .line 2649
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mModeItems:Ljava/util/List;
 
     return-object p0
@@ -425,12 +425,12 @@
 .method private getDefaultModeTitle()Ljava/lang/String;
     .registers 5
 
-    .line 2574
+    .line 2593
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mModeItems:Ljava/util/List;
 
     if-eqz v0, :cond_21
 
-    .line 2575
+    .line 2594
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
@@ -448,7 +448,7 @@
 
     check-cast v1, Lcom/transsion/camera/app/common/FeatureResource;
 
-    .line 2576
+    .line 2595
     iget-object v2, v1, Lcom/transsion/camera/app/common/FeatureResource;->mFeatureName:Ljava/lang/String;
 
     iget-object v3, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mDefaultModeFeatureName:Ljava/lang/String;
@@ -459,7 +459,7 @@
 
     if-eqz v2, :cond_8
 
-    .line 2577
+    .line 2596
     iget-object p0, v1, Lcom/transsion/camera/app/common/FeatureResource;->mFeatureTitle:Ljava/lang/String;
 
     return-object p0
@@ -473,7 +473,7 @@
 .method private getTabLayoutMode(I)Lcom/transsion/camera/app/common/FeatureResource;
     .registers 2
 
-    .line 2547
+    .line 2566
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mTabLayoutModeItems:Ljava/util/List;
 
     invoke-interface {p0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -488,7 +488,7 @@
 .method private getTabLayoutMode()Ljava/util/List;
     .registers 1
 
-    .line 2539
+    .line 2558
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mTabLayoutModeItems:Ljava/util/List;
 
     return-object p0
@@ -497,12 +497,12 @@
 .method private isTabLayoutMode(Ljava/lang/String;)Z
     .registers 3
 
-    .line 2619
+    .line 2638
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mTabLayoutModeItems:Ljava/util/List;
 
     if-eqz p0, :cond_1e
 
-    .line 2620
+    .line 2639
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -520,7 +520,7 @@
 
     check-cast v0, Lcom/transsion/camera/app/common/FeatureResource;
 
-    .line 2621
+    .line 2640
     iget-object v0, v0, Lcom/transsion/camera/app/common/FeatureResource;->mFeatureName:Ljava/lang/String;
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -542,21 +542,21 @@
 .method private updateCurrentMode()V
     .registers 2
 
-    .line 2555
+    .line 2574
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->currentIsDVMode()Z
 
     move-result v0
 
     if-eqz v0, :cond_c
 
-    .line 2556
+    .line 2575
     const-string v0, "com.transsion.camera.feature.mode.video.VideoModeEntry"
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->updateCurrentMode(Ljava/lang/String;)V
 
     return-void
 
-    .line 2558
+    .line 2577
     :cond_c
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mDefaultModeFeatureName:Ljava/lang/String;
 
@@ -568,7 +568,7 @@
 .method private updateCurrentMode(I)V
     .registers 5
 
-    .line 2563
+    .line 2582
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mTabLayoutModeItems:Ljava/util/List;
 
     if-eqz v0, :cond_21
@@ -583,7 +583,7 @@
 
     goto :goto_21
 
-    .line 2567
+    .line 2586
     :cond_d
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mTabLayoutModeItems:Ljava/util/List;
 
@@ -597,20 +597,20 @@
 
     const/4 v1, 0x1
 
-    .line 2568
+    .line 2587
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mCurrentIsTabLayoutMode:Z
 
-    .line 2569
+    .line 2588
     iput p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mCurrentModeIndexInTabLayout:I
 
-    .line 2570
+    .line 2589
     iget-object p1, v0, Lcom/transsion/camera/app/common/FeatureResource;->mFeatureName:Ljava/lang/String;
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mDefaultSelectedMode:Ljava/lang/String;
 
     return-void
 
-    .line 2564
+    .line 2583
     :cond_21
     :goto_21
     invoke-static {}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -647,12 +647,12 @@
 .method private updateCurrentMode(Ljava/lang/String;)V
     .registers 5
 
-    .line 2585
+    .line 2604
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mModeItems:Ljava/util/List;
 
     if-eqz v0, :cond_57
 
-    .line 2586
+    .line 2605
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v0
@@ -662,7 +662,7 @@
     :goto_9
     if-ge v1, v0, :cond_57
 
-    .line 2588
+    .line 2607
     iget-object v2, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mModeItems:Ljava/util/List;
 
     invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -679,7 +679,7 @@
 
     if-eqz v2, :cond_54
 
-    .line 2589
+    .line 2608
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mModeItems:Ljava/util/List;
 
     invoke-interface {p1, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -690,10 +690,10 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mCurrentModeItem:Lcom/transsion/camera/app/common/FeatureResource;
 
-    .line 2590
+    .line 2609
     invoke-direct {p0, v1}, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->currentIsTabLayoutMode(I)V
 
-    .line 2591
+    .line 2610
     invoke-static {}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -716,7 +716,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2592
+    .line 2611
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mCurrentIsTabLayoutMode:Z
 
     if-eqz p1, :cond_48
@@ -731,7 +731,7 @@
 
     if-eqz p1, :cond_57
 
-    .line 2594
+    .line 2613
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mCurrentModeItem:Lcom/transsion/camera/app/common/FeatureResource;
 
     iget-object p1, p1, Lcom/transsion/camera/app/common/FeatureResource;->mFeatureName:Ljava/lang/String;
@@ -752,23 +752,23 @@
 .method private updateModeListAndDefaultMode(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
     .registers 5
 
-    .line 2514
+    .line 2533
     iput-object p3, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mDefaultModeFeatureName:Ljava/lang/String;
 
-    .line 2515
+    .line 2534
     iput-object p2, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mDefaultSelectedMode:Ljava/lang/String;
 
-    .line 2516
+    .line 2535
     iput-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mModeItems:Ljava/util/List;
 
-    .line 2517
+    .line 2536
     iget-boolean p2, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mIsSupportMoreMode:Z
 
     const/4 p3, 0x0
 
     if-eqz p2, :cond_37
 
-    .line 2518
+    .line 2537
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmContext(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/content/Context;
@@ -781,7 +781,7 @@
 
     if-eqz p1, :cond_2a
 
-    .line 2519
+    .line 2538
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mModeItems:Ljava/util/List;
 
     iget p2, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->MAX_MODES_NUMBER_IN_TAB:I
@@ -802,7 +802,7 @@
 
     goto :goto_47
 
-    .line 2521
+    .line 2540
     :cond_2a
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
@@ -818,7 +818,7 @@
 
     goto :goto_47
 
-    .line 2524
+    .line 2543
     :cond_37
     iget p2, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->MAX_MODES_NUMBER_IN_TAB:I
 
@@ -836,7 +836,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mTabLayoutModeItems:Ljava/util/List;
 
-    .line 2526
+    .line 2545
     :goto_47
     invoke-static {}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -866,7 +866,7 @@
 .method private validModeList()Z
     .registers 1
 
-    .line 2535
+    .line 2554
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->mModeItems:Ljava/util/List;
 
     if-eqz p0, :cond_c
@@ -892,7 +892,7 @@
 .method public currentIsDVMode()Z
     .registers 2
 
-    .line 2551
+    .line 2570
     const-string v0, "com.transsion.camera.feature.mode.video.DVVideoModeEntry"
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->currentModeFeatureName()Ljava/lang/String;

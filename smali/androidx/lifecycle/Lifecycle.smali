@@ -6,29 +6,31 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/lifecycle/Lifecycle$State;,
-        Landroidx/lifecycle/Lifecycle$Event;
+        Landroidx/lifecycle/Lifecycle$Event;,
+        Landroidx/lifecycle/Lifecycle$State;
     }
 .end annotation
 
 
 # instance fields
-.field mInternalScopeRef:Ljava/util/concurrent/atomic/AtomicReference;
+.field private internalScopeRef:Ljava/util/concurrent/atomic/AtomicReference;
 
 
 # direct methods
 .method public constructor <init>()V
-    .registers 2
+    .registers 3
 
-    .line 45
+    .line 53
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 52
+    .line 62
     new-instance v0, Ljava/util/concurrent/atomic/AtomicReference;
 
-    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicReference;-><init>()V
+    const/4 v1, 0x0
 
-    iput-object v0, p0, Landroidx/lifecycle/Lifecycle;->mInternalScopeRef:Ljava/util/concurrent/atomic/AtomicReference;
+    invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicReference;-><init>(Ljava/lang/Object;)V
+
+    iput-object v0, p0, Landroidx/lifecycle/Lifecycle;->internalScopeRef:Ljava/util/concurrent/atomic/AtomicReference;
 
     return-void
 .end method

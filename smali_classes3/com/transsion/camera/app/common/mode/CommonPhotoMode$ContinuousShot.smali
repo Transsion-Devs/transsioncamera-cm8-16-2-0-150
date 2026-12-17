@@ -90,12 +90,12 @@
 .method public constructor <init>(Lcom/transsion/camera/app/common/mode/CommonPhotoMode;Landroid/content/Context;II)V
     .registers 7
 
-    .line 2767
+    .line 2785
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2740
+    .line 2758
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "ContinuousShot"
@@ -104,7 +104,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    .line 2748
+    .line 2766
     new-instance v0, Ljava/util/concurrent/atomic/AtomicInteger;
 
     const/4 v1, 0x0
@@ -113,7 +113,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mBurstProgress:Ljava/util/concurrent/atomic/AtomicInteger;
 
-    .line 2749
+    .line 2767
     new-instance v0, Ljava/util/concurrent/atomic/AtomicInteger;
 
     invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicInteger;-><init>(I)V
@@ -122,24 +122,24 @@
 
     const/4 v0, 0x1
 
-    .line 2751
+    .line 2769
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotDone:Z
 
-    .line 2753
+    .line 2771
     new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStopped:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    .line 2754
+    .line 2772
     new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShutterState:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    .line 2757
+    .line 2775
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
@@ -150,12 +150,12 @@
 
     const/16 p2, 0x14
 
-    .line 2769
+    .line 2787
     iput p2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mMaxBurstNumber:I
 
     goto :goto_46
 
-    .line 2771
+    .line 2789
     :cond_3c
     invoke-virtual {p2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -167,11 +167,11 @@
 
     iput p2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mMaxBurstNumber:I
 
-    .line 2774
+    .line 2792
     :goto_46
     iput p4, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSoundResId:I
 
-    .line 2775
+    .line 2793
     iget-object p2, p1, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {p2}, Lcom/transsion/camera/app/common/IAppUI;->getActionSound()Lcom/transsion/camera/utils/sound/IActionSound;
@@ -180,14 +180,14 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
-    .line 2777
+    .line 2795
     new-instance p2, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot$InterceptShutterListener;
 
     invoke-direct {p2, p0, p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot$InterceptShutterListener;-><init>(Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;)V
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShutterListener:Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot$InterceptShutterListener;
 
-    .line 2778
+    .line 2796
     iget-object p0, p1, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 p1, 0x9
@@ -202,7 +202,7 @@
 
     if-eqz p1, :cond_9
 
-    .line 2822
+    .line 2840
     sget-object p0, Lcom/transsion/camera/app/common/mode/IAeAfLock$State;->UNLOCK:Lcom/transsion/camera/app/common/mode/IAeAfLock$State;
 
     if-ne p1, p0, :cond_7
@@ -224,7 +224,7 @@
 .method private synthetic lambda$onContinuousShotStop$1()V
     .registers 4
 
-    .line 3038
+    .line 3056
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -233,7 +233,7 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 3039
+    .line 3057
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -252,18 +252,18 @@
 .method private synthetic lambda$onPreviewStarted$0(Lcom/transsion/camera/utils/sound/IActionSound;I)V
     .registers 5
 
-    .line 2797
+    .line 2815
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSoundLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 2798
+    .line 2816
     :try_start_3
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-nez v1, :cond_d
 
-    .line 2799
+    .line 2817
     invoke-interface {p1, p2}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
     goto :goto_f
@@ -273,11 +273,11 @@
 
     goto :goto_11
 
-    .line 2801
+    .line 2819
     :cond_d
     iput p2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSoundSampleId:I
 
-    .line 2803
+    .line 2821
     :goto_f
     monitor-exit v0
 
@@ -296,21 +296,21 @@
 
     if-eqz p1, :cond_15
 
-    .line 2827
+    .line 2845
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object p1, p1, Lcom/transsion/camera/app/common/mode/CameraMode;->mLockState:Lcom/transsion/camera/app/common/mode/IAeAfLock$State;
 
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mAeAfLockState:Lcom/transsion/camera/app/common/mode/IAeAfLock$State;
 
-    .line 2828
+    .line 2846
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->aeAfUnLock(Lcom/transsion/camera/app/common/mode/IAeAfLock$State;)Z
 
     move-result p1
 
     if-eqz p1, :cond_23
 
-    .line 2829
+    .line 2847
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     const/4 p1, 0x1
@@ -319,7 +319,7 @@
 
     return-void
 
-    .line 2832
+    .line 2850
     :cond_15
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mAeAfLockState:Lcom/transsion/camera/app/common/mode/IAeAfLock$State;
 
@@ -329,7 +329,7 @@
 
     if-eqz p1, :cond_23
 
-    .line 2833
+    .line 2851
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     const/4 p1, 0x0
@@ -343,14 +343,14 @@
 .method private onContinuousShotDone()V
     .registers 5
 
-    .line 3081
+    .line 3099
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onContinuousShotDone"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3082
+    .line 3100
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mImageProcessor:Lcom/transsion/camera/app/common/mode/IImageProcessor;
@@ -359,7 +359,7 @@
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CommonPhotoImageProcessor;->onContinuousShotStop()V
 
-    .line 3083
+    .line 3101
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -368,20 +368,20 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUI;->setContinuousShotEnd(Z)V
 
-    .line 3084
+    .line 3102
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->resetState()V
 
-    .line 3085
+    .line 3103
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotDone:Z
 
-    .line 3086
+    .line 3104
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->onContinuousShotDone()V
 
-    .line 3087
+    .line 3105
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -402,7 +402,7 @@
 
     if-eqz v0, :cond_41
 
-    .line 3088
+    .line 3106
     :cond_38
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
@@ -414,7 +414,7 @@
 
     invoke-interface {v0, v1, v2, v3}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->updateUIState(IILjava/lang/String;)V
 
-    .line 3090
+    .line 3108
     :cond_41
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
@@ -430,7 +430,7 @@
 .method private onContinuousShotStop()V
     .registers 6
 
-    .line 3016
+    .line 3034
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -459,7 +459,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3019
+    .line 3037
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mBurstProgress:Ljava/util/concurrent/atomic/AtomicInteger;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
@@ -468,7 +468,7 @@
 
     if-nez v0, :cond_33
 
-    .line 3020
+    .line 3038
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mImageProcessor:Lcom/transsion/camera/app/common/mode/IImageProcessor;
@@ -480,24 +480,24 @@
     :cond_33
     const/4 v0, 0x0
 
-    .line 3022
+    .line 3040
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->lock3AForContinuousShot(Z)V
 
-    .line 3023
+    .line 3041
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v1, v1, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v1, v0}, Lcom/transsion/camera/app/common/IAppUI;->setContinuousShotEnd(Z)V
 
-    .line 3024
+    .line 3042
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v1, v1, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v1}, Lcom/transsion/camera/app/common/IAppUIControl$IContinuousShotControl;->onContinuousShotStop()V
 
-    .line 3025
+    .line 3043
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->currentModeSupportLivePhoto()Z
@@ -522,12 +522,12 @@
 
     if-eqz v1, :cond_74
 
-    .line 3026
+    .line 3044
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     invoke-static {v1, v0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->-$$Nest$fputmLiveShotStopped(Lcom/transsion/camera/app/common/mode/CommonPhotoMode;Z)V
 
-    .line 3027
+    .line 3045
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     invoke-static {v1}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->-$$Nest$fgetmLivePhotoManager(Lcom/transsion/camera/app/common/mode/CommonPhotoMode;)Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;
@@ -536,17 +536,17 @@
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->start()V
 
-    .line 3028
+    .line 3046
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v1, v1, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     if-eqz v1, :cond_74
 
-    .line 3029
+    .line 3047
     invoke-interface {v1}, Lcom/transsion/camera/app/common/IAppUI;->playLivePhotoLottieAnimation()V
 
-    .line 3032
+    .line 3050
     :cond_74
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mBurstProgress:Ljava/util/concurrent/atomic/AtomicInteger;
 
@@ -565,7 +565,7 @@
     :cond_7f
     move v1, v0
 
-    .line 3033
+    .line 3051
     :goto_80
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mBurstProgress:Ljava/util/concurrent/atomic/AtomicInteger;
 
@@ -588,7 +588,7 @@
     :cond_90
     if-eqz v0, :cond_c2
 
-    .line 3034
+    .line 3052
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     invoke-static {v2}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->-$$Nest$fgetmContinuousHideSaveAnimation(Lcom/transsion/camera/app/common/mode/CommonPhotoMode;)Z
@@ -597,10 +597,10 @@
 
     if-eqz v2, :cond_c2
 
-    .line 3035
+    .line 3053
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->updateBurstCaptureThumbnail()V
 
-    .line 3036
+    .line 3054
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -621,7 +621,7 @@
 
     if-eqz v0, :cond_e1
 
-    .line 3037
+    .line 3055
     :cond_b1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
@@ -642,7 +642,7 @@
     :cond_c2
     if-eqz v0, :cond_c8
 
-    .line 3044
+    .line 3062
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->updateUIStateSaving()V
 
     goto :goto_e1
@@ -650,7 +650,7 @@
     :cond_c8
     if-eqz v1, :cond_de
 
-    .line 3046
+    .line 3064
     iget v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mMaxBurstNumber:I
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mBurstProgress:Ljava/util/concurrent/atomic/AtomicInteger;
@@ -661,22 +661,22 @@
 
     if-eq v0, v1, :cond_de
 
-    .line 3047
+    .line 3065
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->updateBurstCaptureThumbnail()V
 
-    .line 3048
+    .line 3066
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->updateUIStateSaving()V
 
-    .line 3049
+    .line 3067
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->onContinuousShotDone()V
 
     goto :goto_e1
 
-    .line 3051
+    .line 3069
     :cond_de
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->onContinuousShotDone()V
 
-    .line 3056
+    .line 3074
     :cond_e1
     :goto_e1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSound:Lcom/transsion/camera/utils/sound/IActionSound;
@@ -693,7 +693,7 @@
 
     move-object/from16 v0, p0
 
-    .line 2976
+    .line 2994
     iget-object v1, v0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v1, v1, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -708,14 +708,14 @@
 
     move-result-object v6
 
-    .line 2977
+    .line 2995
     iget-object v1, v0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v3, v1, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->mPhotoHelper:Lcom/transsion/camera/app/common/mode/CommonPhotoHelper;
 
     iget-object v1, v1, Lcom/transsion/camera/app/common/mode/CameraMode;->mInternalStorageOperator:Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
 
-    .line 2978
+    .line 2996
     invoke-interface {v1}, Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;->getCameraDirectory()Ljava/lang/String;
 
     move-result-object v7
@@ -728,12 +728,12 @@
 
     move/from16 v10, p2
 
-    .line 2977
+    .line 2995
     invoke-virtual/range {v3 .. v10}, Lcom/transsion/camera/app/common/mode/CommonPhotoHelper;->createContentValues([BLandroid/graphics/Bitmap;Landroid/location/Location;Ljava/lang/String;JI)Landroid/content/ContentValues;
 
     move-result-object v11
 
-    .line 2979
+    .line 2997
     iget-object v1, v0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v10, v1, Lcom/transsion/camera/app/common/mode/CameraMode;->mInternalStorageOperator:Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
@@ -758,17 +758,17 @@
 .method private updateBurstCaptureThumbnail()V
     .registers 4
 
-    .line 3060
+    .line 3078
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mLatestBurstJpegData:[B
 
     if-eqz v0, :cond_15
 
-    .line 3061
+    .line 3079
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     invoke-virtual {v1, v0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->updateThumbnailView([B)V
 
-    .line 3062
+    .line 3080
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -779,12 +779,12 @@
 
     invoke-interface {v0, v2, v1}, Lcom/transsion/camera/app/common/IAppUI;->updateBurstBrowserData(Landroid/net/Uri;Z)V
 
-    .line 3063
+    .line 3081
     iput-object v2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mLatestBurstJpegData:[B
 
     return-void
 
-    .line 3065
+    .line 3083
     :cond_15
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -798,7 +798,7 @@
 .method private updateUIStateSaving()V
     .registers 4
 
-    .line 3070
+    .line 3088
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-boolean v1, v0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->mResumed:Z
@@ -807,14 +807,14 @@
 
     if-nez v1, :cond_19
 
-    .line 3071
+    .line 3089
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string/jumbo v1, "update UI to idle state if not resumed"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3072
+    .line 3090
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -827,7 +827,7 @@
 
     return-void
 
-    .line 3076
+    .line 3094
     :cond_19
     iget-object p0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
@@ -847,7 +847,7 @@
 
     monitor-enter p0
 
-    .line 2947
+    .line 2965
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -877,7 +877,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2948
+    .line 2966
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStarted:Z
     :try_end_25
     .catchall {:try_start_1 .. :try_end_25} :catchall_27
@@ -908,7 +908,7 @@
 
     monitor-enter p0
 
-    .line 2860
+    .line 2878
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -938,12 +938,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2862
+    .line 2880
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotDone:Z
 
     if-eqz v0, :cond_34
 
-    .line 2863
+    .line 2881
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -954,7 +954,7 @@
     :try_end_30
     .catchall {:try_start_1 .. :try_end_30} :catchall_32
 
-    .line 2864
+    .line 2882
     monitor-exit p0
 
     return-void
@@ -964,7 +964,7 @@
 
     goto :goto_49
 
-    .line 2866
+    .line 2884
     :cond_34
     :try_start_34
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStopped:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -977,19 +977,19 @@
 
     if-nez v0, :cond_47
 
-    .line 2867
+    .line 2885
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->stopContinuousShot()V
 
-    .line 2868
+    .line 2886
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->onContinuousShotStop()V
     :try_end_47
     .catchall {:try_start_34 .. :try_end_47} :catchall_32
 
-    .line 2870
+    .line 2888
     :cond_47
     monitor-exit p0
 
@@ -1009,7 +1009,7 @@
 
     monitor-enter p0
 
-    .line 2878
+    .line 2896
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1055,12 +1055,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2881
+    .line 2899
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotDone:Z
 
     if-eqz v0, :cond_49
 
-    .line 2882
+    .line 2900
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object p1, p1, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1071,7 +1071,7 @@
     :try_end_44
     .catchall {:try_start_1 .. :try_end_44} :catchall_46
 
-    .line 2883
+    .line 2901
     monitor-exit p0
 
     return-void
@@ -1081,7 +1081,7 @@
 
     goto/16 :goto_d2
 
-    .line 2885
+    .line 2903
     :cond_49
     :try_start_49
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStopped:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -1092,7 +1092,7 @@
 
     if-eqz v0, :cond_5c
 
-    .line 2886
+    .line 2904
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object p1, p1, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1103,12 +1103,12 @@
     :try_end_5a
     .catchall {:try_start_49 .. :try_end_5a} :catchall_46
 
-    .line 2887
+    .line 2905
     monitor-exit p0
 
     return-void
 
-    .line 2890
+    .line 2908
     :cond_5c
     :try_start_5c
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
@@ -1131,22 +1131,22 @@
 
     if-gtz v0, :cond_79
 
-    .line 2891
+    .line 2909
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStopped:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {p1, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
-    .line 2892
+    .line 2910
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->onContinuousShotStop()V
     :try_end_77
     .catchall {:try_start_5c .. :try_end_77} :catchall_46
 
-    .line 2893
+    .line 2911
     monitor-exit p0
 
     return-void
 
-    .line 2896
+    .line 2914
     :cond_79
     :try_start_79
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mBurstProgress:Ljava/util/concurrent/atomic/AtomicInteger;
@@ -1157,7 +1157,7 @@
 
     if-ne v1, v0, :cond_8b
 
-    .line 2898
+    .line 2916
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v2, v2, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1170,7 +1170,7 @@
 
     invoke-interface {v2, v5, v3, v4}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->updateUIState(IILjava/lang/String;)V
 
-    .line 2900
+    .line 2918
     :cond_8b
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
@@ -1180,7 +1180,7 @@
 
     invoke-interface {v2, v0, v3}, Lcom/transsion/camera/app/common/IAppUIControl$IContinuousShotControl;->onContinuousShotProgress(II)V
 
-    .line 2902
+    .line 2920
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1209,40 +1209,40 @@
 
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2905
+    .line 2923
     iget v2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mMaxBurstNumber:I
 
     if-ne v2, v0, :cond_cb
 
-    .line 2906
+    .line 2924
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStopped:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v2, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
-    .line 2907
+    .line 2925
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v1, v1, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     if-eqz v1, :cond_c8
 
-    .line 2908
+    .line 2926
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->stopContinuousShotCount()V
 
-    .line 2910
+    .line 2928
     :cond_c8
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->onContinuousShotStop()V
 
-    .line 2913
+    .line 2931
     :cond_cb
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mLatestBurstJpegData:[B
 
-    .line 2914
+    .line 2932
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->saveJpegToFile([BI)V
     :try_end_d0
     .catchall {:try_start_79 .. :try_end_d0} :catchall_46
 
-    .line 2915
+    .line 2933
     monitor-exit p0
 
     return-void
@@ -1261,13 +1261,13 @@
 
     monitor-enter p0
 
-    .line 2989
+    .line 3007
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mSaveProgress:Ljava/util/concurrent/atomic/AtomicInteger;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->incrementAndGet()I
 
-    .line 2991
+    .line 3009
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1302,7 +1302,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2994
+    .line 3012
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mSaveProgress:Ljava/util/concurrent/atomic/AtomicInteger;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
@@ -1321,7 +1321,7 @@
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStopped:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    .line 2995
+    .line 3013
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
     move-result v0
@@ -1349,7 +1349,7 @@
     :goto_54
     if-eqz p1, :cond_65
 
-    .line 2997
+    .line 3015
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1358,14 +1358,14 @@
 
     invoke-interface {v0, p1, v1}, Lcom/transsion/camera/app/common/IAppUI;->updateThumbnailUri(Landroid/net/Uri;Z)V
 
-    .line 2998
+    .line 3016
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v0, p1, v2}, Lcom/transsion/camera/app/common/IAppUI;->updateBurstBrowserData(Landroid/net/Uri;Z)V
 
-    .line 3000
+    .line 3018
     :cond_65
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
@@ -1375,10 +1375,10 @@
 
     if-nez p1, :cond_70
 
-    .line 3001
+    .line 3019
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->updateBurstCaptureThumbnail()V
 
-    .line 3004
+    .line 3022
     :cond_70
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
@@ -1392,14 +1392,14 @@
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setBurstProgress(I)V
 
-    .line 3005
+    .line 3023
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p1
 
     invoke-virtual {p1}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->captureDone()V
 
-    .line 3006
+    .line 3024
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->onContinuousShotDone()V
 
     goto :goto_98
@@ -1407,14 +1407,14 @@
     :cond_88
     if-eqz p1, :cond_98
 
-    .line 3009
+    .line 3027
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v0, p1, v2}, Lcom/transsion/camera/app/common/IAppUI;->updateThumbnailUri(Landroid/net/Uri;Z)V
 
-    .line 3010
+    .line 3028
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1423,7 +1423,7 @@
     :try_end_98
     .catchall {:try_start_1 .. :try_end_98} :catchall_52
 
-    .line 3013
+    .line 3031
     :cond_98
     :goto_98
     monitor-exit p0
@@ -1442,20 +1442,20 @@
 .method public onPreviewStarted()V
     .registers 4
 
-    .line 2791
+    .line 2809
     iget v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSoundSampleId:I
 
     if-eqz v0, :cond_5
 
     goto :goto_13
 
-    .line 2795
+    .line 2813
     :cond_5
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-eqz v0, :cond_13
 
-    .line 2796
+    .line 2814
     iget v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSoundResId:I
 
     new-instance v2, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot$$ExternalSyntheticLambda1;
@@ -1472,25 +1472,25 @@
 .method public release()V
     .registers 4
 
-    .line 2966
+    .line 2984
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSoundLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 2967
+    .line 2985
     :try_start_3
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-eqz v1, :cond_12
 
-    .line 2968
+    .line 2986
     iget v2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSoundSampleId:I
 
     invoke-interface {v1, v2}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
     const/4 v1, 0x0
 
-    .line 2969
+    .line 2987
     iput-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     goto :goto_12
@@ -1500,14 +1500,14 @@
 
     goto :goto_1d
 
-    .line 2971
+    .line 2989
     :cond_12
     :goto_12
     monitor-exit v0
     :try_end_13
     .catchall {:try_start_3 .. :try_end_13} :catchall_10
 
-    .line 2972
+    .line 2990
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1518,7 +1518,7 @@
 
     return-void
 
-    .line 2971
+    .line 2989
     :goto_1d
     :try_start_1d
     monitor-exit v0
@@ -1531,27 +1531,27 @@
 .method resetState()V
     .registers 3
 
-    .line 2782
+    .line 2800
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mBurstProgress:Ljava/util/concurrent/atomic/AtomicInteger;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
 
-    .line 2783
+    .line 2801
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mSaveProgress:Ljava/util/concurrent/atomic/AtomicInteger;
 
     invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
 
-    .line 2784
+    .line 2802
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStarted:Z
 
-    .line 2785
+    .line 2803
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStopped:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
-    .line 2786
+    .line 2804
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShutterState:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {p0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
@@ -1562,14 +1562,14 @@
 .method public startContinuousShot()V
     .registers 4
 
-    .line 2810
+    .line 2828
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startContinuousShot"
+    const-string/jumbo v1, "startContinuousShot"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2811
+    .line 2829
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1578,27 +1578,27 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 2812
+    .line 2830
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->resetState()V
 
     const/4 v0, 0x0
 
-    .line 2813
+    .line 2831
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotDone:Z
 
     const/4 v0, 0x1
 
-    .line 2814
+    .line 2832
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStarted:Z
 
-    .line 2815
+    .line 2833
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v1
 
     iput-wide v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStartTime:J
 
-    .line 2816
+    .line 2834
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v1, v1, Lcom/transsion/camera/app/common/mode/CameraMode;->mImageProcessor:Lcom/transsion/camera/app/common/mode/IImageProcessor;
@@ -1607,10 +1607,10 @@
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/mode/CommonPhotoImageProcessor;->onContinuousShotStart()V
 
-    .line 2817
+    .line 2835
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->lock3AForContinuousShot(Z)V
 
-    .line 2818
+    .line 2836
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
@@ -1627,7 +1627,7 @@
 
     monitor-enter p0
 
-    .line 2919
+    .line 2937
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1635,7 +1635,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startContinuousShutter mShotDone: "
+    const-string/jumbo v2, "startContinuousShutter mShotDone: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1665,7 +1665,7 @@
 
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStopped:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    .line 2920
+    .line 2938
     invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
     move-result v2
@@ -1676,15 +1676,15 @@
 
     move-result-object v1
 
-    .line 2919
+    .line 2937
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2922
+    .line 2940
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStarted:Z
 
-    if-nez v0, :cond_4c
+    if-nez v0, :cond_4d
 
-    .line 2923
+    .line 2941
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1692,27 +1692,27 @@
     const-string v1, "do nothing is continuous shot not start"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_48
-    .catchall {:try_start_1 .. :try_end_48} :catchall_4a
+    :try_end_49
+    .catchall {:try_start_1 .. :try_end_49} :catchall_4b
 
-    .line 2924
+    .line 2942
     monitor-exit p0
 
     return-void
 
-    :catchall_4a
+    :catchall_4b
     move-exception v0
 
-    goto :goto_9d
+    goto :goto_9e
 
-    .line 2926
-    :cond_4c
-    :try_start_4c
+    .line 2944
+    :cond_4d
+    :try_start_4d
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotDone:Z
 
-    if-eqz v0, :cond_5b
+    if-eqz v0, :cond_5c
 
-    .line 2927
+    .line 2945
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1720,26 +1720,26 @@
     const-string v1, "mShotDone startContinuousShutter"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_59
-    .catchall {:try_start_4c .. :try_end_59} :catchall_4a
+    :try_end_5a
+    .catchall {:try_start_4d .. :try_end_5a} :catchall_4b
 
-    .line 2928
+    .line 2946
     monitor-exit p0
 
     return-void
 
-    .line 2931
-    :cond_5b
-    :try_start_5b
+    .line 2949
+    :cond_5c
+    :try_start_5c
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStopped:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
 
     move-result v0
 
-    if-eqz v0, :cond_6e
+    if-eqz v0, :cond_6f
 
-    .line 2932
+    .line 2950
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1747,17 +1747,17 @@
     const-string v1, "mShotStopped startContinuousShutter"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_6c
-    .catchall {:try_start_5b .. :try_end_6c} :catchall_4a
+    :try_end_6d
+    .catchall {:try_start_5c .. :try_end_6d} :catchall_4b
 
-    .line 2933
+    .line 2951
     monitor-exit p0
 
     return-void
 
-    .line 2936
-    :cond_6e
-    :try_start_6e
+    .line 2954
+    :cond_6f
+    :try_start_6f
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -1768,16 +1768,16 @@
 
     move-result-object v0
 
-    .line 2937
+    .line 2955
     const-string v1, "on"
 
     invoke-static {v1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_8b
+    if-nez v0, :cond_8c
 
-    .line 2938
+    .line 2956
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1785,17 +1785,17 @@
     const-string v1, "do nothing if shutter is not on"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_89
-    .catchall {:try_start_6e .. :try_end_89} :catchall_4a
+    :try_end_8a
+    .catchall {:try_start_6f .. :try_end_8a} :catchall_4b
 
-    .line 2939
+    .line 2957
     monitor-exit p0
 
     return-void
 
-    .line 2941
-    :cond_8b
-    :try_start_8b
+    .line 2959
+    :cond_8c
+    :try_start_8c
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShutterState:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x1
@@ -1804,28 +1804,28 @@
 
     move-result v0
 
-    if-nez v0, :cond_9b
+    if-nez v0, :cond_9c
 
-    .line 2942
+    .line 2960
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     iget v2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mCaptureSoundSampleId:I
 
     invoke-interface {v0, v2, v1}, Lcom/transsion/camera/utils/sound/IActionSound;->play(IZ)V
-    :try_end_9b
-    .catchall {:try_start_8b .. :try_end_9b} :catchall_4a
+    :try_end_9c
+    .catchall {:try_start_8c .. :try_end_9c} :catchall_4b
 
-    .line 2944
-    :cond_9b
+    .line 2962
+    :cond_9c
     monitor-exit p0
 
     return-void
 
-    :goto_9d
-    :try_start_9d
+    :goto_9e
+    :try_start_9e
     monitor-exit p0
-    :try_end_9e
-    .catchall {:try_start_9d .. :try_end_9e} :catchall_4a
+    :try_end_9f
+    .catchall {:try_start_9e .. :try_end_9f} :catchall_4b
 
     throw v0
 .end method
@@ -1835,7 +1835,7 @@
 
     monitor-enter p0
 
-    .line 2840
+    .line 2858
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1843,7 +1843,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stopContinuousShot mShotDone: "
+    const-string/jumbo v2, "stopContinuousShot mShotDone: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1865,12 +1865,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2843
+    .line 2861
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotDone:Z
 
-    if-eqz v0, :cond_34
+    if-eqz v0, :cond_35
 
-    .line 2844
+    .line 2862
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1878,22 +1878,22 @@
     const-string v1, "mShotDone stopContinuousShot"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_30
-    .catchall {:try_start_1 .. :try_end_30} :catchall_32
+    :try_end_31
+    .catchall {:try_start_1 .. :try_end_31} :catchall_33
 
-    .line 2845
+    .line 2863
     monitor-exit p0
 
     return-void
 
-    :catchall_32
+    :catchall_33
     move-exception v0
 
-    goto :goto_66
+    goto :goto_5e
 
-    .line 2847
-    :cond_34
-    :try_start_34
+    .line 2865
+    :cond_35
+    :try_start_35
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->-$$Nest$fgetmContinuousHideSaveAnimation(Lcom/transsion/camera/app/common/mode/CommonPhotoMode;)Z
@@ -1902,21 +1902,12 @@
 
     const/4 v1, 0x1
 
-    if-eqz v0, :cond_52
+    if-eqz v0, :cond_4a
 
-    .line 2848
+    .line 2866
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->updateBurstCaptureThumbnail()V
 
-    .line 2849
-    iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
-
-    iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
-
-    const/16 v2, 0x25
-
-    invoke-interface {v0, v2}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
-
-    .line 2850
+    .line 2868
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1927,39 +1918,39 @@
 
     invoke-interface {v0, v1, v2, v3}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->updateUIState(IILjava/lang/String;)V
 
-    .line 2852
-    :cond_52
+    .line 2870
+    :cond_4a
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotStopped:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
 
     move-result v0
 
-    if-nez v0, :cond_64
+    if-nez v0, :cond_5c
 
-    .line 2853
+    .line 2871
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->stopContinuousShot()V
 
-    .line 2854
+    .line 2872
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->onContinuousShotStop()V
-    :try_end_64
-    .catchall {:try_start_34 .. :try_end_64} :catchall_32
+    :try_end_5c
+    .catchall {:try_start_35 .. :try_end_5c} :catchall_33
 
-    .line 2856
-    :cond_64
+    .line 2874
+    :cond_5c
     monitor-exit p0
 
     return-void
 
-    :goto_66
-    :try_start_66
+    :goto_5e
+    :try_start_5e
     monitor-exit p0
-    :try_end_67
-    .catchall {:try_start_66 .. :try_end_67} :catchall_32
+    :try_end_5f
+    .catchall {:try_start_5e .. :try_end_5f} :catchall_33
 
     throw v0
 .end method
@@ -1969,7 +1960,7 @@
 
     monitor-enter p0
 
-    .line 2953
+    .line 2971
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1999,12 +1990,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2956
+    .line 2974
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->mShotDone:Z
 
     if-eqz v0, :cond_35
 
-    .line 2957
+    .line 2975
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -2015,7 +2006,7 @@
     :try_end_31
     .catchall {:try_start_1 .. :try_end_31} :catchall_33
 
-    .line 2958
+    .line 2976
     monitor-exit p0
 
     return-void
@@ -2025,14 +2016,14 @@
 
     goto :goto_3a
 
-    .line 2961
+    .line 2979
     :cond_35
     :try_start_35
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->stopContinuousShot()V
     :try_end_38
     .catchall {:try_start_35 .. :try_end_38} :catchall_33
 
-    .line 2962
+    .line 2980
     monitor-exit p0
 
     return-void

@@ -21,6 +21,10 @@
 
 .field public channel:Lcom/transsion/camera/adapter/CameraDataChannel;
 
+.field public mBadgePreviewSize:Landroid/util/Size;
+
+.field public mSupportBadgePreview:Z
+
 .field public previewSize:Landroid/util/Size;
 
 .field public previewSurfaceType:I
@@ -33,35 +37,41 @@
 
 
 # direct methods
-.method public constructor <init>(Landroid/util/Size;Landroid/util/Size;Landroid/util/Size;ZZZILcom/transsion/camera/adapter/CameraDataChannel;)V
-    .registers 9
-
-    .line 32
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 33
-    iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->previewSize:Landroid/util/Size;
-
-    .line 34
-    iput-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->auxPreviewSize:Landroid/util/Size;
-
-    .line 35
-    iput-object p3, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->backgroundPreviewSize:Landroid/util/Size;
+.method public constructor <init>(Landroid/util/Size;Landroid/util/Size;Landroid/util/Size;Landroid/util/Size;ZZZZILcom/transsion/camera/adapter/CameraDataChannel;)V
+    .registers 11
 
     .line 36
-    iput-boolean p4, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportAuxPreview:Z
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 37
-    iput-boolean p5, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportBackgroundPreview:Z
+    iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->previewSize:Landroid/util/Size;
 
     .line 38
-    iput-boolean p6, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportSlavePreview:Z
+    iput-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->auxPreviewSize:Landroid/util/Size;
 
     .line 39
-    iput p7, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->previewSurfaceType:I
+    iput-object p3, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->backgroundPreviewSize:Landroid/util/Size;
 
     .line 40
-    iput-object p8, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->channel:Lcom/transsion/camera/adapter/CameraDataChannel;
+    iput-object p4, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->mBadgePreviewSize:Landroid/util/Size;
+
+    .line 41
+    iput-boolean p5, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportAuxPreview:Z
+
+    .line 42
+    iput-boolean p6, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportBackgroundPreview:Z
+
+    .line 43
+    iput-boolean p8, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->mSupportBadgePreview:Z
+
+    .line 44
+    iput-boolean p7, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportSlavePreview:Z
+
+    .line 45
+    iput p9, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->previewSurfaceType:I
+
+    .line 46
+    iput-object p10, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->channel:Lcom/transsion/camera/adapter/CameraDataChannel;
 
     return-void
 .end method
@@ -71,7 +81,7 @@
 .method public toString()Ljava/lang/String;
     .registers 3
 
-    .line 46
+    .line 52
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -97,6 +107,14 @@
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->backgroundPreviewSize:Landroid/util/Size;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", badgePreviewSize="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->mBadgePreviewSize:Landroid/util/Size;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 

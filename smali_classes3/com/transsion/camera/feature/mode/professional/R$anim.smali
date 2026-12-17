@@ -14,7 +14,7 @@
 
 
 # static fields
-.field public static interpolator_new:I = 0x7f01003b
+.field public static interpolator_new:I = 0x7f01003d
 
 
 # direct methods

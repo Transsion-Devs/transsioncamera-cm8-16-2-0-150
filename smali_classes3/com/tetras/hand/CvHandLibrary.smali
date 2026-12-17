@@ -8,7 +8,7 @@
     .registers 1
 
     .line 9
-    const-string v0, "stmobile_hand"
+    const-string/jumbo v0, "stmobile_hand"
 
     invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
 

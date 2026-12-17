@@ -22,10 +22,10 @@
 .method public constructor <init>(Lcom/transsion/camera/app/ui/BaseAppUI;Lcom/transsion/camera/app/ui/BaseAppUI$UIInflateStage;)V
     .registers 3
 
-    .line 5735
+    .line 5939
     iput-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$OverlayUIInflateStage;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
-    .line 5736
+    .line 5940
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ui/BaseAppUI$UIInflateStage;-><init>(Lcom/transsion/camera/app/ui/BaseAppUI;Lcom/transsion/camera/app/ui/BaseAppUI$UIInflateStage;)V
 
     return-void
@@ -36,44 +36,44 @@
 .method public process()V
     .registers 3
 
-    .line 5741
+    .line 5945
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$OverlayUIInflateStage;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$mdoInflateOverlayUI(Lcom/transsion/camera/app/ui/BaseAppUI;)V
 
-    .line 5742
+    .line 5946
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$OverlayUIInflateStage;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     const/4 v1, 0x1
 
     invoke-static {v0, v1}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$mdoUpdateOverlaySettingUIList(Lcom/transsion/camera/app/ui/BaseAppUI;Z)V
 
-    .line 5744
+    .line 5948
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$OverlayUIInflateStage;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$mdoInflateHelpUI(Lcom/transsion/camera/app/ui/BaseAppUI;)V
 
-    .line 5745
+    .line 5949
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$OverlayUIInflateStage;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$mdoUpdateHelpGuide(Lcom/transsion/camera/app/ui/BaseAppUI;)V
 
-    .line 5746
+    .line 5950
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$OverlayUIInflateStage;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$mdoInflateMasterGuideUI(Lcom/transsion/camera/app/ui/BaseAppUI;)V
 
-    .line 5748
+    .line 5952
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$OverlayUIInflateStage;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object v0, v0, Lcom/transsion/camera/app/ui/BaseAppUI;->mModePickerUIManager:Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;
 
     if-eqz v0, :cond_23
 
-    .line 5749
+    .line 5953
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;->showMoreModeGuideAnim()V
 
-    .line 5751
+    .line 5955
     :cond_23
     invoke-super {p0}, Lcom/transsion/camera/app/ui/BaseAppUI$UIInflateStage;->process()V
 

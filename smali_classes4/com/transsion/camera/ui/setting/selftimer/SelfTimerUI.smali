@@ -196,6 +196,15 @@
     return-void
 .end method
 
+.method static bridge synthetic -$$Nest$fgetmSelfTimerState(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;)Ljava/lang/String;
+    .registers 1
+
+    .line 0
+    iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
+
+    return-object p0
+.end method
+
 .method static bridge synthetic -$$Nest$fgetmShutterControl(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;)Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;
     .registers 1
 
@@ -250,6 +259,15 @@
     return-void
 .end method
 
+.method static bridge synthetic -$$Nest$minterruptTimerDirectly(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;Z)V
+    .registers 2
+
+    .line 0
+    invoke-direct {p0, p1}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->interruptTimerDirectly(Z)V
+
+    return-void
+.end method
+
 .method static bridge synthetic -$$Nest$mloadSelfTimerSoundIfNeed(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;)V
     .registers 1
 
@@ -298,7 +316,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 57
+    .line 58
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "SelfTimerUI"
@@ -307,32 +325,32 @@
 
     sput-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    .line 84
+    .line 85
     sget v0, Lcom/transsion/camera/R$raw;->beep_once:I
 
     sput v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->BEEP_ONCE_ID:I
 
-    .line 85
+    .line 86
     sget v0, Lcom/transsion/camera/R$raw;->beep_twice:I
 
     sput v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->BEEP_TWICE_ID:I
 
-    .line 87
+    .line 88
     sget v0, Lcom/transsion/camera/R$raw;->countdown_eight_beeps:I
 
     sput v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->COUNTDOWN_EIGHT_BEEPS_ID:I
 
-    .line 88
+    .line 89
     sget v0, Lcom/transsion/camera/R$raw;->countdown_four_beeps:I
 
     sput v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->COUNTDOWN_FOUR_BEEPS_ID:I
 
-    .line 89
+    .line 90
     sget v0, Lcom/transsion/camera/R$raw;->countdown_twice_beeps:I
 
     sput v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->COUNTDOWN_TWICE_BEEPS_ID:I
 
-    .line 90
+    .line 91
     sget v0, Lcom/transsion/camera/R$raw;->countdown_once_beep:I
 
     sput v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->COUNTDOWN_ONCE_BEEPS_ID:I
@@ -343,84 +361,84 @@
 .method public constructor <init>(Landroid/content/res/Resources;)V
     .registers 5
 
-    .line 129
+    .line 130
     invoke-direct {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;-><init>()V
 
     const/4 v0, 0x0
 
-    .line 96
+    .line 97
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerSoundLoaded:Z
 
-    .line 97
+    .line 98
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mHasStartLoadSound:Z
 
-    .line 98
+    .line 99
     new-instance v1, Ljava/lang/Object;
 
     invoke-direct {v1}, Ljava/lang/Object;-><init>()V
 
     iput-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mActionSoundLock:Ljava/lang/Object;
 
-    .line 99
+    .line 100
     new-instance v1, Lcom/transsion/camera/utils/StateWait;
 
     invoke-direct {v1}, Lcom/transsion/camera/utils/StateWait;-><init>()V
 
     iput-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSoundLoadStateWait:Lcom/transsion/camera/utils/StateWait;
 
-    .line 108
+    .line 109
     const-string v1, "self_timer_idle"
 
     iput-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
 
-    .line 109
+    .line 110
     new-instance v1, Landroid/graphics/Rect;
 
     invoke-direct {v1}, Landroid/graphics/Rect;-><init>()V
 
     iput-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mPreviewViewRect:Landroid/graphics/Rect;
 
-    .line 115
+    .line 116
     iput v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerNumBeforeDelay:I
 
-    .line 117
+    .line 118
     const-string v1, "0"
 
     iput-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurrentCameraId:Ljava/lang/String;
 
-    .line 119
+    .line 120
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsFunVideoRecordingStart:Z
 
-    .line 120
+    .line 121
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsSuperNightLiteStart:Z
 
-    .line 121
+    .line 122
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mLongExposureCapturing:Z
 
-    .line 759
+    .line 770
     new-instance v1, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;-><init>(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;)V
 
     iput-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
-    .line 130
+    .line 131
     sget-object v1, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v2, "init"
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 131
+    .line 132
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsPause:Z
 
-    .line 132
+    .line 133
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerSoundLoaded:Z
 
-    .line 133
+    .line 134
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mResources:Landroid/content/res/Resources;
 
-    .line 134
+    .line 135
     new-instance v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     const/4 v1, 0x0
@@ -429,7 +447,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
-    .line 135
+    .line 136
     sget v0, Lcom/transsion/camera/R$integer;->self_timer_sound_effect_type:I
 
     invoke-virtual {p1, v0}, Landroid/content/res/Resources;->getInteger(I)I
@@ -438,7 +456,7 @@
 
     iput v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerType:I
 
-    .line 136
+    .line 137
     invoke-static {}, Lcom/transsion/camera/app_info/AppInfo;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -449,7 +467,7 @@
 
     if-eqz v0, :cond_71
 
-    .line 137
+    .line 138
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -458,7 +476,7 @@
 
     if-eqz v0, :cond_71
 
-    .line 138
+    .line 139
     const-string v0, "com.transsion.camera.ui.setting.selftimer.FlipFunnyShot"
 
     filled-new-array {p1}, [Ljava/lang/Object;
@@ -480,14 +498,14 @@
 .method private hideSelfTimerTextView()V
     .registers 2
 
-    .line 754
+    .line 765
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
     if-eqz p0, :cond_8
 
     const/4 v0, 0x4
 
-    .line 755
+    .line 766
     invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
 
     :cond_8
@@ -497,7 +515,7 @@
 .method private hideSelfTimerView(ZZ)V
     .registers 6
 
-    .line 619
+    .line 630
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -516,33 +534,33 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 620
+    .line 631
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerSoundLoaded:Z
 
     if-eqz v0, :cond_36
 
-    .line 621
+    .line 632
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     iget v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepOnceSampleId:I
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/utils/sound/IActionSound;->stop(I)V
 
-    .line 622
+    .line 633
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     iget v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepTwiceSampleId:I
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/utils/sound/IActionSound;->stop(I)V
 
-    .line 623
+    .line 634
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     iget v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepFourSampleId:I
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/utils/sound/IActionSound;->stop(I)V
 
-    .line 624
+    .line 635
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     iget v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepEightSampleId:I
@@ -552,32 +570,32 @@
     :cond_36
     const/4 v0, 0x0
 
-    .line 627
+    .line 638
     iput v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStartSelfTimerNum:I
 
     if-eqz p1, :cond_3e
 
-    .line 629
+    .line 640
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->hookTranLed()V
 
-    .line 631
+    .line 642
     :cond_3e
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
     invoke-virtual {p1}, Landroid/view/View;->clearAnimation()V
 
-    .line 632
+    .line 643
     iput v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurSelfTimerNum:I
 
-    .line 633
+    .line 644
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mFlipFunnyShot:Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;
 
     if-eqz p1, :cond_4c
 
-    .line 634
+    .line 645
     invoke-interface {p1}, Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;->hide()V
 
-    .line 636
+    .line 647
     :cond_4c
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
@@ -585,7 +603,7 @@
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 637
+    .line 648
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIStateControl:Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;
 
     const/4 v0, -0x1
@@ -598,19 +616,19 @@
 
     if-eqz p2, :cond_68
 
-    .line 639
+    .line 650
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCameraOperateActionControl:Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;
 
     const/16 p2, 0xc
 
     invoke-interface {p1, p2}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 640
+    .line 651
     const-string p1, "status_self_timer_end"
 
     invoke-direct {p0, p1}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->sendStatusChanged(Ljava/lang/String;)V
 
-    .line 642
+    .line 653
     :cond_68
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
@@ -624,7 +642,7 @@
 .method private hookTranLed()V
     .registers 9
 
-    .line 656
+    .line 667
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     const-string v1, "key_mood_light"
@@ -643,7 +661,7 @@
 
     goto :goto_52
 
-    .line 660
+    .line 671
     :cond_11
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -663,7 +681,7 @@
 
     if-eqz v0, :cond_70
 
-    .line 661
+    .line 672
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -672,7 +690,7 @@
 
     if-eqz v0, :cond_53
 
-    .line 663
+    .line 674
     iget v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurSelfTimerNum:I
 
     invoke-static {v5}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -685,7 +703,7 @@
 
     goto :goto_45
 
-    .line 665
+    .line 676
     :cond_34
     iget v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurSelfTimerNum:I
 
@@ -699,7 +717,7 @@
 
     goto :goto_45
 
-    .line 667
+    .line 678
     :cond_3e
     iget v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurSelfTimerNum:I
 
@@ -712,7 +730,7 @@
     :cond_44
     move-object v3, v2
 
-    .line 670
+    .line 681
     :goto_45
     invoke-static {v3, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
@@ -720,7 +738,7 @@
 
     if-nez v0, :cond_52
 
-    .line 671
+    .line 682
     invoke-static {v3}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v0
@@ -731,7 +749,7 @@
     :goto_52
     return-void
 
-    .line 675
+    .line 686
     :cond_53
     iget v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurSelfTimerNum:I
 
@@ -764,7 +782,7 @@
     :cond_68
     const/16 v0, 0x72
 
-    .line 690
+    .line 701
     :goto_6a
     iget-object p0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mContext:Landroid/content/Context;
 
@@ -772,7 +790,7 @@
 
     return-void
 
-    .line 692
+    .line 703
     :cond_70
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -782,14 +800,14 @@
 
     if-eqz v0, :cond_7e
 
-    .line 693
+    .line 704
     iget v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStartSelfTimerNum:I
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->hookTranLightV2(I)V
 
     return-void
 
-    .line 695
+    .line 706
     :cond_7e
     iget v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStartSelfTimerNum:I
 
@@ -868,7 +886,7 @@
     :pswitch_b5
     const/16 v0, 0x69
 
-    .line 708
+    .line 719
     :goto_b7
     iget-object p0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mContext:Landroid/content/Context;
 
@@ -896,7 +914,7 @@
 .method private hookTranLightV2(I)V
     .registers 6
 
-    .line 715
+    .line 726
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object p1
@@ -986,7 +1004,7 @@
     :pswitch_3f
     const/16 p1, 0x32b
 
-    .line 728
+    .line 739
     :goto_41
     iget v3, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mLastScene:I
 
@@ -999,34 +1017,34 @@
 
     if-eq p1, v0, :cond_71
 
-    .line 732
+    .line 743
     invoke-static {p1}, Lcom/transsion/camera/utils/CameraUtil;->getTranLightScenePlayTime(I)I
 
     move-result v0
 
     if-eq v0, v2, :cond_70
 
-    .line 734
+    .line 745
     invoke-static {p1}, Lcom/transsion/camera/utils/CameraUtil;->startTranLightScene(I)V
 
-    .line 735
+    .line 746
     iget v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mLastScene:I
 
     if-eqz v1, :cond_59
 
-    .line 736
+    .line 747
     invoke-static {v1}, Lcom/transsion/camera/utils/CameraUtil;->stopTranLightScene(I)V
 
-    .line 738
+    .line 749
     :cond_59
     iput p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mLastScene:I
 
-    .line 740
+    .line 751
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     invoke-virtual {v1, v3}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 741
+    .line 752
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1037,7 +1055,7 @@
 
     move-result-object p1
 
-    .line 742
+    .line 753
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     int-to-long v0, v0
@@ -1048,21 +1066,21 @@
     :goto_70
     return-void
 
-    .line 745
+    .line 756
     :cond_71
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     invoke-virtual {p1, v3}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 746
+    .line 757
     iget p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mLastScene:I
 
     if-eqz p1, :cond_7d
 
-    .line 747
+    .line 758
     invoke-static {p1}, Lcom/transsion/camera/utils/CameraUtil;->stopTranLightScene(I)V
 
-    .line 749
+    .line 760
     :cond_7d
     iput v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mLastScene:I
 
@@ -1086,45 +1104,45 @@
 .method private interruptTimer()V
     .registers 3
 
-    .line 499
+    .line 510
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "interruptTimer"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 500
+    .line 511
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     const/4 v1, 0x3
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 501
+    .line 512
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     const/4 v1, 0x2
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 502
+    .line 513
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
-    .line 503
+    .line 514
     const-string v0, "status_self_timer_cancel"
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->sendStatusChanged(Ljava/lang/String;)V
 
-    .line 504
+    .line 515
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCameraOperateActionControl:Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;
 
     if-eqz p0, :cond_26
 
     const/16 v0, 0x191
 
-    .line 505
+    .line 516
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
     :cond_26
@@ -1134,38 +1152,38 @@
 .method private interruptTimerDirectly(Z)V
     .registers 4
 
-    .line 490
+    .line 501
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "interruptTimerDirectly"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 491
+    .line 502
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     const/4 v1, 0x3
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 492
+    .line 503
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     const/4 v1, 0x2
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 493
+    .line 504
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 494
+    .line 505
     invoke-direct {p0, v1, p1}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->hideSelfTimerView(ZZ)V
 
-    .line 495
+    .line 506
     const-string p1, "self_timer_idle"
 
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
@@ -1176,7 +1194,7 @@
 .method private isMainThread()Z
     .registers 2
 
-    .line 486
+    .line 497
     invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
 
     move-result-object p0
@@ -1200,18 +1218,18 @@
 .method private synthetic lambda$loadSelfTimerSound$1(Lcom/transsion/camera/utils/sound/IActionSound;I)V
     .registers 5
 
-    .line 857
+    .line 873
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mActionSoundLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 858
+    .line 874
     :try_start_3
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-nez v1, :cond_d
 
-    .line 859
+    .line 875
     invoke-interface {p1, p2}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
     goto :goto_f
@@ -1221,11 +1239,11 @@
 
     goto :goto_11
 
-    .line 861
+    .line 877
     :cond_d
     iput p2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepOnceSampleId:I
 
-    .line 863
+    .line 879
     :goto_f
     monitor-exit v0
 
@@ -1242,18 +1260,18 @@
 .method private synthetic lambda$loadSelfTimerSound$2(Lcom/transsion/camera/utils/sound/IActionSound;I)V
     .registers 5
 
-    .line 866
+    .line 882
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mActionSoundLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 867
+    .line 883
     :try_start_3
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-nez v1, :cond_d
 
-    .line 868
+    .line 884
     invoke-interface {p1, p2}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
     goto :goto_f
@@ -1263,11 +1281,11 @@
 
     goto :goto_11
 
-    .line 870
+    .line 886
     :cond_d
     iput p2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepTwiceSampleId:I
 
-    .line 872
+    .line 888
     :goto_f
     monitor-exit v0
 
@@ -1284,18 +1302,18 @@
 .method private synthetic lambda$loadSelfTimerSound$3(Lcom/transsion/camera/utils/sound/IActionSound;I)V
     .registers 5
 
-    .line 875
+    .line 891
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mActionSoundLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 876
+    .line 892
     :try_start_3
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-nez v1, :cond_d
 
-    .line 877
+    .line 893
     invoke-interface {p1, p2}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
     goto :goto_f
@@ -1305,11 +1323,11 @@
 
     goto :goto_11
 
-    .line 879
+    .line 895
     :cond_d
     iput p2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepFourSampleId:I
 
-    .line 881
+    .line 897
     :goto_f
     monitor-exit v0
 
@@ -1326,18 +1344,18 @@
 .method private synthetic lambda$loadSelfTimerSound$4(Lcom/transsion/camera/utils/sound/IActionSound;I)V
     .registers 5
 
-    .line 884
+    .line 900
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mActionSoundLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 885
+    .line 901
     :try_start_3
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-nez v1, :cond_d
 
-    .line 886
+    .line 902
     invoke-interface {p1, p2}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
     goto :goto_f
@@ -1347,11 +1365,11 @@
 
     goto :goto_11
 
-    .line 888
+    .line 904
     :cond_d
     iput p2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepEightSampleId:I
 
-    .line 890
+    .line 906
     :goto_f
     monitor-exit v0
 
@@ -1368,7 +1386,7 @@
 .method private synthetic lambda$loadSelfTimerSound$5(Ljava/lang/Runnable;)V
     .registers 5
 
-    .line 892
+    .line 908
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1389,17 +1407,17 @@
 
     const/4 v0, 0x1
 
-    .line 893
+    .line 909
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerSoundLoaded:Z
 
-    .line 894
+    .line 910
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSoundLoadStateWait:Lcom/transsion/camera/utils/StateWait;
 
     invoke-virtual {p0}, Lcom/transsion/camera/utils/StateWait;->notifyState()V
 
     if-eqz p1, :cond_23
 
-    .line 896
+    .line 912
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
     :cond_23
@@ -1409,12 +1427,12 @@
 .method private synthetic lambda$startSelfTimerImmediately$0(I)V
     .registers 3
 
-    .line 815
+    .line 831
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsPause:Z
 
     if-nez v0, :cond_7
 
-    .line 816
+    .line 832
     invoke-direct {p0, p1}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->startSelfTimer(I)V
 
     :cond_7
@@ -1424,7 +1442,7 @@
 .method private loadSelfTimerSound(Ljava/lang/Runnable;)V
     .registers 6
 
-    .line 840
+    .line 856
     iget v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStartSelfTimerNum:I
 
     if-eqz v0, :cond_88
@@ -1435,7 +1453,7 @@
 
     goto/16 :goto_88
 
-    .line 848
+    .line 864
     :cond_a
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1463,14 +1481,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 849
+    .line 865
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mHasStartLoadSound:Z
 
     if-eqz v0, :cond_2f
 
     goto :goto_8d
 
-    .line 853
+    .line 869
     :cond_2f
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
@@ -1482,10 +1500,10 @@
 
     const/4 v1, 0x1
 
-    .line 854
+    .line 870
     iput-boolean v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mHasStartLoadSound:Z
 
-    .line 855
+    .line 871
     iget v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerType:I
 
     if-ne v2, v1, :cond_3f
@@ -1498,7 +1516,7 @@
     :goto_40
     if-eqz v1, :cond_45
 
-    .line 856
+    .line 872
     sget v2, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->COUNTDOWN_ONCE_BEEPS_ID:I
 
     goto :goto_47
@@ -1513,7 +1531,7 @@
 
     invoke-interface {v0, v2, v3}, Lcom/transsion/camera/utils/sound/IActionSound;->load(ILcom/transsion/camera/utils/sound/IActionSound$SoundCallback;)V
 
-    .line 865
+    .line 881
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-eqz v1, :cond_56
@@ -1532,7 +1550,7 @@
 
     invoke-interface {v0, v2, v3}, Lcom/transsion/camera/utils/sound/IActionSound;->load(ILcom/transsion/camera/utils/sound/IActionSound$SoundCallback;)V
 
-    .line 874
+    .line 890
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-eqz v1, :cond_67
@@ -1551,7 +1569,7 @@
 
     invoke-interface {v0, v2, v3}, Lcom/transsion/camera/utils/sound/IActionSound;->load(ILcom/transsion/camera/utils/sound/IActionSound$SoundCallback;)V
 
-    .line 883
+    .line 899
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-eqz v1, :cond_78
@@ -1580,7 +1598,7 @@
     :goto_88
     if-eqz p1, :cond_8d
 
-    .line 844
+    .line 860
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
     :cond_8d
@@ -1593,7 +1611,7 @@
 
     const/4 v0, 0x0
 
-    .line 836
+    .line 852
     invoke-direct {p0, v0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->loadSelfTimerSound(Ljava/lang/Runnable;)V
 
     return-void
@@ -1602,7 +1620,7 @@
 .method private onSelfTimerStatusChanged(Ljava/lang/String;)V
     .registers 4
 
-    .line 824
+    .line 840
     const-string v0, "off"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -1615,14 +1633,14 @@
 
     if-eqz p1, :cond_28
 
-    .line 825
+    .line 841
     invoke-static {p1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result p1
 
     iput p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStartSelfTimerNum:I
 
-    .line 826
+    .line 842
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mShutterControl:Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;
@@ -1641,12 +1659,12 @@
 
     invoke-virtual {p1}, Landroid/os/Message;->sendToTarget()V
 
-    .line 829
+    .line 845
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->loadSelfTimerSoundIfNeed()V
 
     return-void
 
-    .line 831
+    .line 847
     :cond_28
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
@@ -1672,12 +1690,12 @@
 .method private querySettingValue(Ljava/lang/String;)Ljava/lang/String;
     .registers 2
 
-    .line 916
+    .line 932
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-eqz p0, :cond_9
 
-    .line 917
+    .line 933
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/setting/ISetting;->queryValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -1693,40 +1711,40 @@
 .method private realCapture()V
     .registers 3
 
-    .line 445
+    .line 456
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[realCapture]: "
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 446
+    .line 457
     iget v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerNumBeforeDelay:I
 
     if-eqz v0, :cond_10
 
-    .line 447
+    .line 458
     iput v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStartSelfTimerNum:I
 
     const/4 v0, 0x0
 
-    .line 448
+    .line 459
     iput v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerNumBeforeDelay:I
 
-    .line 450
+    .line 461
     :cond_10
     const-string v0, "self_timer_capture"
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
 
-    .line 451
+    .line 462
     iget v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurrentPriority:I
 
     const/4 v1, 0x2
 
     if-ne v0, v1, :cond_21
 
-    .line 452
+    .line 463
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCameraOperateActionControl:Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;
 
     const/16 v1, 0x4f
@@ -1740,14 +1758,14 @@
 
     if-ne v0, v1, :cond_2b
 
-    .line 454
+    .line 465
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCameraOperateActionControl:Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;
 
     const/16 v1, 0x8c
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 456
+    .line 467
     :cond_2b
     :goto_2b
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mShutterControl:Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;
@@ -1756,14 +1774,14 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;->updateTriggerSelfTimerPriority(I)V
 
-    .line 457
+    .line 468
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mShutterControl:Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;
 
     const/16 v1, 0xa
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;->triggerShutterClick(I)V
 
-    .line 459
+    .line 470
     const-string v0, "self_timer_idle"
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
@@ -1774,7 +1792,7 @@
 .method private sendStatusChanged(Ljava/lang/String;)V
     .registers 3
 
-    .line 510
+    .line 521
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_self_timer_status"
@@ -1785,7 +1803,7 @@
 
     if-eqz p0, :cond_d
 
-    .line 512
+    .line 523
     invoke-virtual {p0, v0, p1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     :cond_d
@@ -1795,34 +1813,34 @@
 .method private showSelfTimerView()V
     .registers 3
 
-    .line 646
+    .line 657
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "showSelfTimerView"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 647
+    .line 658
     iget v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStartSelfTimerNum:I
 
     iput v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurSelfTimerNum:I
 
-    .line 648
+    .line 659
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     const/4 v1, 0x3
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
-    .line 649
+    .line 660
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mFlipFunnyShot:Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;
 
     if-eqz v0, :cond_18
 
-    .line 650
+    .line 661
     invoke-interface {v0}, Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;->startFunnyShot()V
 
-    .line 652
+    .line 663
     :cond_18
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->hookTranLed()V
 
@@ -1832,14 +1850,14 @@
 .method private startSelfTimer(I)V
     .registers 4
 
-    .line 463
+    .line 474
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->getEntryView()Landroid/view/View;
 
     move-result-object v0
 
     if-nez v0, :cond_e
 
-    .line 464
+    .line 475
     sget-object p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "startSelfTimer mEntryRootLayout is null"
@@ -1848,7 +1866,7 @@
 
     return-void
 
-    .line 467
+    .line 478
     :cond_e
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1860,7 +1878,7 @@
 
     if-ne p1, v0, :cond_20
 
-    .line 469
+    .line 480
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mShutterControl:Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;
 
     const/16 v1, 0x12
@@ -1869,7 +1887,7 @@
 
     goto :goto_29
 
-    .line 471
+    .line 482
     :cond_20
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mShutterControl:Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;
 
@@ -1879,47 +1897,47 @@
 
     invoke-interface {p1, v1}, Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;->updateShutterType(I)V
 
-    .line 473
+    .line 484
     :goto_29
     const-string p1, "self_timer_start"
 
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
 
-    .line 474
+    .line 485
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIStateControl:Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;
 
     const/4 v1, 0x0
 
     invoke-interface {p1, v0, v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->updateUIState(IILjava/lang/String;)V
 
-    .line 475
+    .line 486
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCameraOperateActionControl:Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;
 
     const/16 v0, 0xb
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 476
+    .line 487
     invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->resetState()V
 
-    .line 477
+    .line 488
     const-string p1, "status_self_timer_begin"
 
     invoke-direct {p0, p1}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->sendStatusChanged(Ljava/lang/String;)V
 
-    .line 478
+    .line 489
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->isMainThread()Z
 
     move-result p1
 
     if-eqz p1, :cond_4c
 
-    .line 479
+    .line 490
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->showSelfTimerView()V
 
     return-void
 
-    .line 481
+    .line 492
     :cond_4c
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
@@ -1933,7 +1951,7 @@
 .method private startSelfTimerImmediately(Ljava/lang/String;I)V
     .registers 6
 
-    .line 789
+    .line 805
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1966,7 +1984,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 790
+    .line 806
     invoke-static {p1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result p1
@@ -1987,61 +2005,61 @@
 
     goto :goto_2f
 
-    .line 796
+    .line 812
     :cond_36
     :goto_36
     iget v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStartSelfTimerNum:I
 
     iput v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerNumBeforeDelay:I
 
-    .line 797
+    .line 813
     iput p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStartSelfTimerNum:I
 
-    .line 798
+    .line 814
     iget-boolean p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerSoundLoaded:Z
 
     if-eqz p1, :cond_44
 
-    .line 799
+    .line 815
     invoke-direct {p0, p2}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->startSelfTimer(I)V
 
     return-void
 
-    .line 801
+    .line 817
     :cond_44
     iget-boolean p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mHasStartLoadSound:Z
 
     if-eqz p1, :cond_6b
 
-    .line 802
+    .line 818
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSoundLoadStateWait:Lcom/transsion/camera/utils/StateWait;
 
     invoke-virtual {p1}, Lcom/transsion/camera/utils/StateWait;->resetState()V
 
-    .line 804
+    .line 820
     :try_start_4d
     const-string p1, "startSelfTimerImmediately wait for sound load"
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 805
+    .line 821
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSoundLoadStateWait:Lcom/transsion/camera/utils/StateWait;
 
     const-wide/16 v1, 0x7d0
 
     invoke-virtual {p1, v1, v2}, Lcom/transsion/camera/utils/StateWait;->waitState(J)V
 
-    .line 806
+    .line 822
     iget-boolean p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsPause:Z
 
     if-nez p1, :cond_65
 
-    .line 807
+    .line 823
     const-string p1, "startSelfTimerImmediately wait for sound load finish"
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 808
+    .line 824
     invoke-direct {p0, p2}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->startSelfTimer(I)V
     :try_end_65
     .catch Ljava/lang/InterruptedException; {:try_start_4d .. :try_end_65} :catch_66
@@ -2052,12 +2070,12 @@
     :catch_66
     move-exception p0
 
-    .line 811
+    .line 827
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
 
-    .line 814
+    .line 830
     :cond_6b
     new-instance p1, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$$ExternalSyntheticLambda0;
 
@@ -2071,12 +2089,12 @@
 .method private unloadSelfTimerSound()V
     .registers 4
 
-    .line 903
+    .line 919
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mActionSoundLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 904
+    .line 920
     :try_start_3
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
@@ -2086,26 +2104,26 @@
 
     if-eqz v2, :cond_28
 
-    .line 905
+    .line 921
     iget v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepOnceSampleId:I
 
     invoke-interface {v1, v2}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
-    .line 906
+    .line 922
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     iget v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepTwiceSampleId:I
 
     invoke-interface {v1, v2}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
-    .line 907
+    .line 923
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     iget v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepFourSampleId:I
 
     invoke-interface {v1, v2}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
-    .line 908
+    .line 924
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     iget v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepEightSampleId:I
@@ -2123,15 +2141,15 @@
     :goto_28
     const/4 v1, 0x0
 
-    .line 910
+    .line 926
     iput-boolean v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mHasStartLoadSound:Z
 
     const/4 v1, 0x0
 
-    .line 911
+    .line 927
     iput-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
-    .line 912
+    .line 928
     monitor-exit v0
 
     return-void
@@ -2147,7 +2165,7 @@
 .method private updateRootLayoutRect()V
     .registers 6
 
-    .line 923
+    .line 939
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->getEntryView()Landroid/view/View;
 
     move-result-object v0
@@ -2156,7 +2174,7 @@
 
     return-void
 
-    .line 927
+    .line 943
     :cond_7
     invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
@@ -2164,7 +2182,7 @@
 
     check-cast v1, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 928
+    .line 944
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mPreviewViewRect:Landroid/graphics/Rect;
 
     iget v3, v2, Landroid/graphics/Rect;->left:I
@@ -2175,7 +2193,7 @@
 
     invoke-virtual {v1, v3, v2, v4, v4}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
-    .line 929
+    .line 945
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mPreviewViewRect:Landroid/graphics/Rect;
 
     invoke-virtual {v2}, Landroid/graphics/Rect;->width()I
@@ -2184,7 +2202,7 @@
 
     iput v2, v1, Landroid/view/ViewGroup$MarginLayoutParams;->width:I
 
-    .line 930
+    .line 946
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mPreviewViewRect:Landroid/graphics/Rect;
 
     invoke-virtual {p0}, Landroid/graphics/Rect;->height()I
@@ -2193,7 +2211,7 @@
 
     iput p0, v1, Landroid/view/ViewGroup$MarginLayoutParams;->height:I
 
-    .line 931
+    .line 947
     invoke-virtual {v0, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     return-void
@@ -2202,7 +2220,7 @@
 .method private updateSelfTimerLayout()V
     .registers 12
 
-    .line 185
+    .line 186
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
     invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -2213,52 +2231,52 @@
 
     const/4 v1, 0x0
 
-    .line 186
+    .line 187
     invoke-virtual {v0, v1, v1, v1, v1}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
     const/16 v2, 0x9
 
-    .line 187
+    .line 188
     invoke-virtual {v0, v2}, Landroid/widget/RelativeLayout$LayoutParams;->removeRule(I)V
 
     const/16 v3, 0xa
 
-    .line 188
+    .line 189
     invoke-virtual {v0, v3}, Landroid/widget/RelativeLayout$LayoutParams;->removeRule(I)V
 
     const/16 v4, 0xb
 
-    .line 189
+    .line 190
     invoke-virtual {v0, v4}, Landroid/widget/RelativeLayout$LayoutParams;->removeRule(I)V
 
     const/16 v5, 0xc
 
-    .line 190
+    .line 191
     invoke-virtual {v0, v5}, Landroid/widget/RelativeLayout$LayoutParams;->removeRule(I)V
 
     const/16 v6, 0xf
 
-    .line 191
+    .line 192
     invoke-virtual {v0, v6}, Landroid/widget/RelativeLayout$LayoutParams;->removeRule(I)V
 
     const/16 v7, 0xe
 
-    .line 192
+    .line 193
     invoke-virtual {v0, v7}, Landroid/widget/RelativeLayout$LayoutParams;->removeRule(I)V
 
     const/16 v8, 0xd
 
-    .line 193
+    .line 194
     invoke-virtual {v0, v8}, Landroid/widget/RelativeLayout$LayoutParams;->removeRule(I)V
 
-    .line 194
+    .line 195
     iget v9, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mScreenFormType:I
 
     const/4 v10, 0x6
 
     if-ne v9, v10, :cond_94
 
-    .line 195
+    .line 196
     iget v8, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mOrientation:I
 
     const/16 v9, 0x5a
@@ -2273,13 +2291,13 @@
 
     if-eq v8, v2, :cond_53
 
-    .line 214
+    .line 215
     invoke-virtual {v0, v3}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
 
-    .line 215
+    .line 216
     invoke-virtual {v0, v7}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
 
-    .line 216
+    .line 217
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->aod_self_timer_view_margin_top:I
@@ -2292,14 +2310,14 @@
 
     goto :goto_85
 
-    .line 207
+    .line 208
     :cond_53
     invoke-virtual {v0, v4}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
 
-    .line 208
+    .line 209
     invoke-virtual {v0, v6}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
 
-    .line 209
+    .line 210
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->aod_self_timer_view_margin_top:I
@@ -2312,14 +2330,14 @@
 
     goto :goto_85
 
-    .line 202
+    .line 203
     :cond_64
     invoke-virtual {v0, v5}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
 
-    .line 203
+    .line 204
     invoke-virtual {v0, v7}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
 
-    .line 204
+    .line 205
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->aod_self_timer_view_margin_top:I
@@ -2332,14 +2350,14 @@
 
     goto :goto_85
 
-    .line 197
+    .line 198
     :cond_75
     invoke-virtual {v0, v2}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
 
-    .line 198
+    .line 199
     invoke-virtual {v0, v6}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
 
-    .line 199
+    .line 200
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->aod_self_timer_view_margin_top:I
@@ -2350,7 +2368,7 @@
 
     iput v2, v0, Landroid/widget/RelativeLayout$LayoutParams;->leftMargin:I
 
-    .line 218
+    .line 219
     :goto_85
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
@@ -2358,40 +2376,40 @@
 
     sget v4, Lcom/transsion/camera/R$dimen;->aod_self_timer_text_size:I
 
-    .line 219
+    .line 220
     invoke-virtual {v3, v4}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
 
     move-result v3
 
     int-to-float v3, v3
 
-    .line 218
+    .line 219
     invoke-virtual {v2, v1, v3}, Landroid/widget/TextView;->setTextSize(IF)V
 
     goto :goto_a5
 
-    .line 221
+    .line 222
     :cond_94
     invoke-virtual {v0, v8}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
 
-    .line 222
+    .line 223
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mResources:Landroid/content/res/Resources;
 
     sget v4, Lcom/transsion/camera/R$dimen;->self_timer_text_size:I
 
-    .line 223
+    .line 224
     invoke-virtual {v3, v4}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
 
     move-result v3
 
     int-to-float v3, v3
 
-    .line 222
+    .line 223
     invoke-virtual {v2, v1, v3}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 225
+    .line 226
     :goto_a5
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
@@ -2403,14 +2421,14 @@
 .method private updateSelfTimerNum()V
     .registers 7
 
-    .line 554
+    .line 565
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->getEntryView()Landroid/view/View;
 
     move-result-object v0
 
     if-nez v0, :cond_e
 
-    .line 555
+    .line 566
     sget-object p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "updateSelfTimerNum mEntryRootLayout is null"
@@ -2419,7 +2437,7 @@
 
     return-void
 
-    .line 558
+    .line 569
     :cond_e
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2449,7 +2467,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 559
+    .line 570
     iget v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurSelfTimerNum:I
 
     const/4 v1, 0x0
@@ -2458,7 +2476,7 @@
 
     if-lez v0, :cond_12c
 
-    .line 560
+    .line 571
     sget-object v3, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
 
     const-string v4, "%d"
@@ -2475,12 +2493,12 @@
 
     move-result-object v0
 
-    .line 561
+    .line 572
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 562
+    .line 573
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->getEntryView()Landroid/view/View;
 
     move-result-object v0
@@ -2507,7 +2525,7 @@
 
     if-nez v0, :cond_83
 
-    .line 566
+    .line 577
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mPreviewViewRect:Landroid/graphics/Rect;
 
     invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
@@ -2524,7 +2542,7 @@
 
     if-ne v0, v3, :cond_83
 
-    .line 567
+    .line 578
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->getEntryView()Landroid/view/View;
 
     move-result-object v0
@@ -2544,7 +2562,7 @@
 
     goto :goto_92
 
-    .line 569
+    .line 580
     :cond_83
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->getEntryView()Landroid/view/View;
 
@@ -2562,7 +2580,7 @@
 
     goto :goto_81
 
-    .line 571
+    .line 582
     :goto_92
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->getEntryView()Landroid/view/View;
 
@@ -2572,37 +2590,37 @@
 
     invoke-virtual {v3, v0}, Landroid/view/View;->setTranslationY(F)V
 
-    .line 573
+    .line 584
     :cond_9a
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCountDownAnim:Landroid/view/animation/Animation;
 
     if-eqz v0, :cond_ad
 
-    .line 574
+    .line 585
     invoke-virtual {v0}, Landroid/view/animation/Animation;->reset()V
 
-    .line 575
+    .line 586
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
     invoke-virtual {v0}, Landroid/view/View;->clearAnimation()V
 
-    .line 576
+    .line 587
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCountDownAnim:Landroid/view/animation/Animation;
 
     invoke-virtual {v0, v3}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
 
-    .line 578
+    .line 589
     :cond_ad
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mFlipFunnyShot:Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;
 
     if-eqz v0, :cond_b4
 
-    .line 579
+    .line 590
     invoke-interface {v0}, Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;->startAnim()V
 
-    .line 581
+    .line 592
     :cond_b4
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -2616,7 +2634,7 @@
 
     const-string v3, "com.transsion.camera.feature.mode.autoscenedetection.ASDModeEntry"
 
-    .line 582
+    .line 593
     invoke-static {v0, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -2627,7 +2645,7 @@
 
     const-string v3, "key_live_photo"
 
-    .line 583
+    .line 594
     invoke-direct {p0, v3}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->querySettingValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
@@ -2640,7 +2658,7 @@
 
     move v1, v2
 
-    .line 584
+    .line 595
     :cond_d5
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSoundEnable:Z
 
@@ -2654,12 +2672,12 @@
 
     if-nez v1, :cond_114
 
-    .line 585
+    .line 596
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mActionSoundLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 586
+    .line 597
     :try_start_e3
     iget v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurSelfTimerNum:I
 
@@ -2675,7 +2693,7 @@
 
     if-eq v1, v4, :cond_f9
 
-    .line 598
+    .line 609
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
     iget v4, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mBeepOnceSampleId:I
@@ -2689,7 +2707,7 @@
 
     goto :goto_112
 
-    .line 595
+    .line 606
     :cond_f9
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
@@ -2699,7 +2717,7 @@
 
     goto :goto_110
 
-    .line 591
+    .line 602
     :cond_101
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
@@ -2709,7 +2727,7 @@
 
     goto :goto_110
 
-    .line 588
+    .line 599
     :cond_109
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mActionSound:Lcom/transsion/camera/utils/sound/IActionSound;
 
@@ -2717,7 +2735,7 @@
 
     invoke-interface {v1, v4}, Lcom/transsion/camera/utils/sound/IActionSound;->play(I)V
 
-    .line 601
+    .line 612
     :goto_110
     monitor-exit v0
 
@@ -2730,7 +2748,7 @@
 
     throw p0
 
-    .line 603
+    .line 614
     :cond_114
     :goto_114
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
@@ -2741,10 +2759,10 @@
 
     if-eqz v0, :cond_11f
 
-    .line 604
+    .line 615
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->hookTranLed()V
 
-    .line 606
+    .line 617
     :cond_11f
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
@@ -2752,7 +2770,7 @@
 
     invoke-virtual {v0, v3, v4, v5}, Landroid/os/Handler;->sendEmptyMessageDelayed(IJ)Z
 
-    .line 607
+    .line 618
     iget v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurSelfTimerNum:I
 
     sub-int/2addr v0, v2
@@ -2761,7 +2779,7 @@
 
     return-void
 
-    .line 610
+    .line 621
     :cond_12c
     const-string v0, "on"
 
@@ -2793,11 +2811,11 @@
 
     move v1, v2
 
-    .line 613
+    .line 624
     :cond_149
     invoke-direct {p0, v1, v2}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->hideSelfTimerView(ZZ)V
 
-    .line 614
+    .line 625
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->realCapture()V
 
     return-void
@@ -2808,7 +2826,7 @@
 .method protected doCreateEntryView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Landroid/view/View;
     .registers 6
 
-    .line 161
+    .line 162
     sget v0, Lcom/transsion/camera/R$layout;->self_timer_view:I
 
     const/4 v1, 0x0
@@ -2817,7 +2835,7 @@
 
     move-result-object p2
 
-    .line 162
+    .line 163
     sget v0, Lcom/transsion/camera/R$id;->self_timer:I
 
     invoke-virtual {p2, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -2828,7 +2846,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerRoot:Landroid/view/ViewGroup;
 
-    .line 163
+    .line 164
     sget v0, Lcom/transsion/camera/R$id;->self_timer_num:I
 
     invoke-virtual {p2, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -2839,7 +2857,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
-    .line 164
+    .line 165
     invoke-virtual {p2}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -2852,14 +2870,14 @@
 
     if-eqz v0, :cond_35
 
-    .line 165
+    .line 166
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "use LAYER_TYPE_SOFTWARE"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 166
+    .line 167
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
     const/4 v1, 0x1
@@ -2868,11 +2886,11 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/view/View;->setLayerType(ILandroid/graphics/Paint;)V
 
-    .line 168
+    .line 169
     :cond_35
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->hideSelfTimerTextView()V
 
-    .line 169
+    .line 170
     invoke-virtual {p2}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -2885,12 +2903,12 @@
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCountDownAnim:Landroid/view/animation/Animation;
 
-    .line 171
+    .line 172
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mFlipFunnyShot:Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;
 
     if-eqz v0, :cond_4d
 
-    .line 172
+    .line 173
     iget-object p0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mCameraRootView:Landroid/view/ViewGroup;
 
     invoke-interface {v0, p1, p0}, Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;->createEntryView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)V
@@ -2913,7 +2931,7 @@
 .method public getKey()Ljava/lang/String;
     .registers 1
 
-    .line 301
+    .line 304
     const-string p0, "key_self_timer"
 
     return-object p0
@@ -2922,7 +2940,7 @@
 .method protected getSelfTimerRoot()Landroid/view/ViewGroup;
     .registers 1
 
-    .line 517
+    .line 528
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerRoot:Landroid/view/ViewGroup;
 
     return-object p0
@@ -2931,7 +2949,7 @@
 .method public getValue()Ljava/lang/String;
     .registers 1
 
-    .line 292
+    .line 295
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-nez p0, :cond_6
@@ -2940,7 +2958,7 @@
 
     return-object p0
 
-    .line 295
+    .line 298
     :cond_6
     invoke-interface {p0}, Lcom/transsion/camera/app/common/setting/ISetting;->getSettingValue()Ljava/lang/String;
 
@@ -2952,15 +2970,15 @@
 .method public initSettingUI(IILandroid/content/Context;)V
     .registers 4
 
-    .line 145
+    .line 146
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->initSettingUI(IILandroid/content/Context;)V
 
-    .line 146
+    .line 147
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mFlipFunnyShot:Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;
 
     if-eqz p0, :cond_a
 
-    .line 147
+    .line 148
     invoke-interface {p0, p1}, Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;->init(I)V
 
     :cond_a
@@ -3045,70 +3063,70 @@
 
     goto :goto_6a
 
-    .line 386
+    .line 389
     :cond_3c
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mLongExposureCapturing:Z
 
     return-void
 
-    .line 383
+    .line 386
     :cond_3f
     iput-boolean v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mLongExposureCapturing:Z
 
     return-void
 
-    .line 372
+    .line 375
     :cond_42
     iput-boolean v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsSuperNightLiteStart:Z
 
     return-void
 
-    .line 369
+    .line 372
     :cond_45
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsFunVideoRecordingStart:Z
 
     return-void
 
-    .line 366
+    .line 369
     :cond_48
     iput-boolean v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsFunVideoRecordingStart:Z
 
     return-void
 
-    .line 380
+    .line 383
     :cond_4b
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsSuperNightLiteStart:Z
 
     return-void
 
-    .line 349
+    .line 352
     :cond_4e
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsPause:Z
 
     return-void
 
-    .line 352
+    .line 355
     :cond_51
     iput-boolean v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsPause:Z
 
-    .line 353
+    .line 356
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsFunVideoRecordingStart:Z
 
-    .line 354
+    .line 357
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsSuperNightLiteStart:Z
 
-    .line 355
+    .line 358
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mLongExposureCapturing:Z
 
     goto :goto_5d
 
-    .line 376
+    .line 379
     :cond_5a
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsSuperNightLiteStart:Z
 
     return-void
 
-    .line 361
+    .line 364
     :cond_5d
     :goto_5d
     const-string p1, "self_timer_start"
@@ -3121,7 +3139,7 @@
 
     if-eqz p1, :cond_6a
 
-    .line 362
+    .line 365
     invoke-direct {p0, v0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->interruptTimerDirectly(Z)V
 
     :cond_6a
@@ -3132,7 +3150,7 @@
 .method public onBackPressed(Z)Z
     .registers 5
 
-    .line 434
+    .line 445
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3153,7 +3171,7 @@
 
     if-eqz p1, :cond_27
 
-    .line 436
+    .line 447
     const-string p1, "self_timer_start"
 
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
@@ -3164,7 +3182,7 @@
 
     if-eqz p1, :cond_27
 
-    .line 437
+    .line 448
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->interruptTimer()V
 
     const/4 p0, 0x1
@@ -3180,17 +3198,17 @@
 .method public onConfigurationChanged()V
     .registers 3
 
-    .line 319
+    .line 322
     invoke-super {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->onConfigurationChanged()V
 
-    .line 320
+    .line 323
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onConfigurationChanged"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 321
+    .line 324
     const-string v0, "self_timer_start"
 
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
@@ -3203,7 +3221,7 @@
 
     const/4 v0, 0x1
 
-    .line 322
+    .line 325
     invoke-direct {p0, v0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->interruptTimerDirectly(Z)V
 
     :cond_18
@@ -3222,12 +3240,12 @@
 .method public onOrientationChanged(I)V
     .registers 4
 
-    .line 306
+    .line 309
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->onOrientationChanged(I)V
 
     const/4 v0, 0x6
 
-    .line 307
+    .line 310
     iget v1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mScreenFormType:I
 
     if-ne v0, v1, :cond_11
@@ -3242,16 +3260,16 @@
 
     goto :goto_1e
 
-    .line 311
+    .line 314
     :cond_11
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
     if-eqz v0, :cond_1e
 
-    .line 312
+    .line 315
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->updateSelfTimerLayout()V
 
-    .line 313
+    .line 316
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerTextView:Lcom/transsion/camera/app/ui/widget/RotateTextView;
 
     const/4 v0, 0x1
@@ -3266,15 +3284,15 @@
 .method public onScreenFormChanged(IZ)V
     .registers 3
 
-    .line 153
+    .line 154
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->onScreenFormChanged(IZ)V
 
-    .line 154
+    .line 155
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mFlipFunnyShot:Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;
 
     if-eqz p0, :cond_a
 
-    .line 155
+    .line 156
     invoke-interface {p0, p1}, Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;->onScreenFormChanged(I)V
 
     :cond_a
@@ -3282,137 +3300,177 @@
 .end method
 
 .method public onShutterClick(II)Z
-    .registers 5
+    .registers 6
 
-    .line 394
+    .line 397
     iput p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurrentPriority:I
 
-    .line 395
-    iget-boolean p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsFunVideoRecordingStart:Z
-
-    const/4 p2, 0x0
-
-    if-eqz p1, :cond_8
-
-    return p2
-
     .line 398
+    iget-boolean p2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsFunVideoRecordingStart:Z
+
+    const/4 v0, 0x0
+
+    if-eqz p2, :cond_8
+
+    return v0
+
+    .line 401
     :cond_8
-    iget-boolean p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mLongExposureCapturing:Z
+    iget-boolean p2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mLongExposureCapturing:Z
 
-    if-eqz p1, :cond_d
+    if-eqz p2, :cond_d
 
-    return p2
+    return v0
 
-    .line 402
+    .line 405
     :cond_d
-    sget-object p1, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+    sget-object p2, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, " mIsSuperNightLiteStart = "
+    const-string v2, " mIsSuperNightLiteStart = "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-boolean v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsSuperNightLiteStart:Z
+    iget-boolean v2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsSuperNightLiteStart:Z
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {p2, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 403
-    iget-boolean p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsSuperNightLiteStart:Z
+    .line 406
+    iget-boolean p2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mIsSuperNightLiteStart:Z
 
-    const/4 v0, 0x1
+    const/4 v1, 0x1
 
-    if-eqz p1, :cond_2b
+    if-eqz p2, :cond_2b
 
-    return v0
-
-    .line 407
-    :cond_2b
-    iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
-
-    const-string v1, "self_timer_capture"
-
-    invoke-static {p1, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_36
-
-    return v0
+    return v1
 
     .line 410
+    :cond_2b
+    iget-object p2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
+
+    const-string v2, "self_timer_capture"
+
+    invoke-static {p2, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_36
+
+    return v1
+
+    .line 413
     :cond_36
-    iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
+    iget-object p2, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
 
-    const-string v1, "self_timer_start"
+    const-string v2, "self_timer_start"
 
-    invoke-static {p1, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    invoke-static {p2, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
-    move-result p1
+    move-result p2
 
-    if-eqz p1, :cond_44
-
-    .line 411
-    invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->interruptTimer()V
-
-    return v0
+    if-eqz p2, :cond_60
 
     .line 414
-    :cond_44
-    invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->getValue()Ljava/lang/String;
+    sget-boolean p2, Lcom/transsion/camera/app/common/badge/AbstractBadgeServiceController;->sIsFromBadgeCamera:Z
 
-    move-result-object p1
+    if-eqz p2, :cond_5c
 
-    const-string v1, "off"
-
-    invoke-static {p1, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_58
+    if-eq p1, v1, :cond_5c
 
     .line 415
-    iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mShutterControl:Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;
+    invoke-direct {p0, v1}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->interruptTimerDirectly(Z)V
 
-    iget p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurrentPriority:I
+    const/4 p2, 0x4
 
-    invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;->updateTriggerSelfTimerPriority(I)V
+    if-ne p1, p2, :cond_4e
 
-    return p2
+    move v0, v1
 
-    .line 418
-    :cond_58
+    goto :goto_52
+
+    :cond_4e
+    const/4 p2, 0x3
+
+    if-ne p1, p2, :cond_52
+
+    const/4 v0, 0x2
+
+    .line 419
+    :cond_52
+    :goto_52
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     invoke-interface {p1}, Lcom/transsion/camera/app/common/setting/ISetting;->getSettingValue()Ljava/lang/String;
 
     move-result-object p1
 
-    invoke-direct {p0, p1, p2}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->startSelfTimerImmediately(Ljava/lang/String;I)V
+    invoke-direct {p0, p1, v0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->startSelfTimerImmediately(Ljava/lang/String;I)V
+
+    goto :goto_5f
+
+    .line 421
+    :cond_5c
+    invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->interruptTimer()V
+
+    :goto_5f
+    return v1
+
+    .line 425
+    :cond_60
+    invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->getValue()Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string p2, "off"
+
+    invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_74
+
+    .line 426
+    iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mShutterControl:Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;
+
+    iget p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCurrentPriority:I
+
+    invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;->updateTriggerSelfTimerPriority(I)V
 
     return v0
+
+    .line 429
+    :cond_74
+    iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
+
+    invoke-interface {p1}, Lcom/transsion/camera/app/common/setting/ISetting;->getSettingValue()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1, v0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->startSelfTimerImmediately(Ljava/lang/String;I)V
+
+    return v1
 .end method
 
 .method public onShutterLongClick(II)Z
     .registers 6
 
-    .line 424
+    .line 435
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onShutterLongClick"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 425
+    .line 436
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSelfTimerState:Ljava/lang/String;
 
     const-string v2, "self_timer_idle"
@@ -3423,7 +3481,7 @@
 
     if-nez v1, :cond_18
 
-    .line 426
+    .line 437
     const-string p0, "intercept long click event when self timer start"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
@@ -3432,13 +3490,22 @@
 
     return p0
 
-    .line 429
+    .line 440
     :cond_18
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->onShutterLongClick(II)Z
 
     move-result p0
 
     return p0
+.end method
+
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
+
+    return-void
 .end method
 
 .method public bridge synthetic queryState(Ljava/lang/String;)Lcom/transsion/camera/app/common/IAppUI$UIState;
@@ -3455,7 +3522,7 @@
 .method public setCameraOperateActionControl(Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;)V
     .registers 2
 
-    .line 342
+    .line 345
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCameraOperateActionControl:Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;
 
     return-void
@@ -3464,24 +3531,24 @@
 .method public setDeviceSetting(Lcom/transsion/camera/app/common/setting/ISetting;)V
     .registers 3
 
-    .line 230
+    .line 231
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
-    .line 231
+    .line 232
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mFlipFunnyShot:Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;
 
     if-eqz v0, :cond_9
 
-    .line 232
+    .line 233
     invoke-interface {v0, p1}, Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;->setDeviceSetting(Lcom/transsion/camera/app/common/setting/ISetting;)V
 
-    .line 234
+    .line 235
     :cond_9
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-nez p1, :cond_15
 
-    .line 235
+    .line 236
     sget-object p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "mDeviceSetting is null!"
@@ -3490,7 +3557,7 @@
 
     return-void
 
-    .line 238
+    .line 239
     :cond_15
     const-string p1, "key_shutter_sound"
 
@@ -3506,7 +3573,7 @@
 
     iput-boolean p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mSoundEnable:Z
 
-    .line 239
+    .line 240
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     invoke-interface {p1}, Lcom/transsion/camera/app/common/setting/ISetting;->getSettingValue()Ljava/lang/String;
@@ -3515,7 +3582,7 @@
 
     invoke-direct {p0, p1}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->onSelfTimerStatusChanged(Ljava/lang/String;)V
 
-    .line 240
+    .line 241
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     invoke-interface {p1}, Lcom/transsion/camera/app/common/setting/ISetting;->getCurrentCameraId()Ljava/lang/String;
@@ -3545,12 +3612,12 @@
 .method public setSettingMonitor(Lcom/transsion/camera/app/common/setting/StatusMonitor;)V
     .registers 4
 
-    .line 256
+    .line 257
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-nez p1, :cond_c
 
-    .line 258
+    .line 259
     sget-object p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "mStatusMonitor is null!"
@@ -3559,7 +3626,7 @@
 
     return-void
 
-    .line 261
+    .line 262
     :cond_c
     sget-object p1, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -3567,7 +3634,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 262
+    .line 263
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_shutter_sound"
@@ -3576,7 +3643,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 263
+    .line 264
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_self_timer"
@@ -3585,7 +3652,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 264
+    .line 265
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_start_self_timer"
@@ -3594,10 +3661,19 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 265
+    .line 266
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_start_gesture_self_timer"
+
+    iget-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
+
+    invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
+
+    .line 267
+    iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
+
+    const-string v0, "key_stop_self_timer"
 
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
@@ -3609,14 +3685,14 @@
 .method public setShutterControl(Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;)V
     .registers 3
 
-    .line 333
+    .line 336
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mShutterControl:Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;
 
     if-eqz p1, :cond_9
 
     const/16 v0, 0xa
 
-    .line 335
+    .line 338
     invoke-interface {p1, p0, v0}, Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;->registerShutterListener(Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;I)V
 
     :cond_9
@@ -3626,7 +3702,7 @@
 .method public setUIStateControl(Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;)V
     .registers 2
 
-    .line 328
+    .line 331
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIStateControl:Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;
 
     return-void
@@ -3635,10 +3711,10 @@
 .method public setupEntryView()V
     .registers 1
 
-    .line 180
+    .line 181
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->updateSelfTimerLayout()V
 
-    .line 181
+    .line 182
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->loadSelfTimerSoundIfNeed()V
 
     return-void
@@ -3647,48 +3723,30 @@
 .method public unInit()V
     .registers 5
 
-    .line 270
+    .line 272
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "unInit"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 271
+    .line 273
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mUIHandler:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 272
-    invoke-super {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->unInit()V
-
-    .line 273
-    iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
-
-    if-eqz v0, :cond_36
-
     .line 274
-    const-string v2, "key_shutter_sound"
-
-    iget-object v3, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
-
-    invoke-virtual {v0, v2, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
+    invoke-super {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->unInit()V
 
     .line 275
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
-    const-string v2, "key_self_timer"
-
-    iget-object v3, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
-
-    invoke-virtual {v0, v2, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
+    if-eqz v0, :cond_3f
 
     .line 276
-    iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
-
-    const-string v2, "key_start_self_timer"
+    const-string v2, "key_shutter_sound"
 
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
@@ -3697,54 +3755,81 @@
     .line 277
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
-    const-string v2, "key_start_gesture_self_timer"
+    const-string v2, "key_self_timer"
+
+    iget-object v3, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
+
+    invoke-virtual {v0, v2, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
+
+    .line 278
+    iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
+
+    const-string v2, "key_start_self_timer"
 
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
     invoke-virtual {v0, v2, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
     .line 279
-    :cond_36
-    invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->unloadSelfTimerSound()V
+    iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
+
+    const-string v2, "key_start_gesture_self_timer"
+
+    iget-object v3, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
+
+    invoke-virtual {v0, v2, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
     .line 280
+    iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
+
+    const-string v2, "key_stop_self_timer"
+
+    iget-object v3, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
+
+    invoke-virtual {v0, v2, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
+
+    .line 282
+    :cond_3f
+    invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->unloadSelfTimerSound()V
+
+    .line 283
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mShutterControl:Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;
 
     invoke-interface {v0, p0}, Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;->unRegisterShutterListener(Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;)V
 
-    .line 281
+    .line 284
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCountDownAnim:Landroid/view/animation/Animation;
 
-    if-eqz v0, :cond_47
-
-    .line 282
-    invoke-virtual {v0}, Landroid/view/animation/Animation;->reset()V
-
-    .line 283
-    iput-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCountDownAnim:Landroid/view/animation/Animation;
+    if-eqz v0, :cond_50
 
     .line 285
-    :cond_47
-    iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mFlipFunnyShot:Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;
-
-    if-eqz p0, :cond_4e
+    invoke-virtual {v0}, Landroid/view/animation/Animation;->reset()V
 
     .line 286
+    iput-object v1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mCountDownAnim:Landroid/view/animation/Animation;
+
+    .line 288
+    :cond_50
+    iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mFlipFunnyShot:Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;
+
+    if-eqz p0, :cond_57
+
+    .line 289
     invoke-interface {p0}, Lcom/transsion/camera/ui/setting/selftimer/IFlipFunnyShot;->unInit()V
 
-    :cond_4e
+    :cond_57
     return-void
 .end method
 
 .method public updatePreviewRect(Landroid/graphics/Rect;)V
     .registers 3
 
-    .line 245
+    .line 246
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->mPreviewViewRect:Landroid/graphics/Rect;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V
 
-    .line 246
+    .line 247
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->updateRootLayoutRect()V
 
     return-void

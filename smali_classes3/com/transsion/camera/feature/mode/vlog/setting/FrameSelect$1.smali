@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;)V
     .registers 2
 
-    .line 348
+    .line 360
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$1;->this$0:Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onPreviewStarted()V
     .registers 2
 
-    .line 355
+    .line 367
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$1;->this$0:Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;

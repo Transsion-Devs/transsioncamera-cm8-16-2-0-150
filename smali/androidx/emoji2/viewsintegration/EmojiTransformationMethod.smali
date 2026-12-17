@@ -58,17 +58,38 @@
     move-result-object p1
 
     :cond_f
-    if-nez p1, :cond_12
-
-    return-object p1
+    if-eqz p1, :cond_26
 
     .line 54
-    :cond_12
     invoke-static {}, Landroidx/emoji2/text/EmojiCompat;->get()Landroidx/emoji2/text/EmojiCompat;
 
-    const/4 p0, 0x0
+    move-result-object p0
 
-    throw p0
+    invoke-virtual {p0}, Landroidx/emoji2/text/EmojiCompat;->getLoadState()I
+
+    move-result p0
+
+    const/4 p2, 0x1
+
+    if-eq p0, p2, :cond_1d
+
+    goto :goto_26
+
+    .line 56
+    :cond_1d
+    invoke-static {}, Landroidx/emoji2/text/EmojiCompat;->get()Landroidx/emoji2/text/EmojiCompat;
+
+    move-result-object p0
+
+    invoke-virtual {p0, p1}, Landroidx/emoji2/text/EmojiCompat;->process(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_26
+    :goto_26
+    return-object p1
 .end method
 
 .method public onFocusChanged(Landroid/view/View;Ljava/lang/CharSequence;ZILandroid/graphics/Rect;)V

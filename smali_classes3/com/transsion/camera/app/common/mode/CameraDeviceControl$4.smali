@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;)V
     .registers 2
 
-    .line 2143
+    .line 2221
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;->this$0:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,16 +38,16 @@
 .method public executeSwitchToOffline()V
     .registers 2
 
-    .line 2146
+    .line 2224
     invoke-static {}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
 
-    const-string v0, "switchToOfflineSessionCallback, [executeSwitchToOffline]"
+    const-string/jumbo v0, "switchToOfflineSessionCallback, [executeSwitchToOffline]"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2147
+    .line 2225
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object p0
@@ -62,16 +62,16 @@
 .method public onClosed()V
     .registers 3
 
-    .line 2189
+    .line 2267
     invoke-static {}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
 
-    const-string v1, "switchToOfflineSessionCallback, [onClosed]"
+    const-string/jumbo v1, "switchToOfflineSessionCallback, [onClosed]"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2190
+    .line 2268
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object v0
@@ -80,7 +80,7 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->countOfflineSession(Z)V
 
-    .line 2191
+    .line 2269
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;->this$0:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$fgetmDeviceState(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;)I
@@ -89,9 +89,9 @@
 
     const/4 v1, 0x6
 
-    if-ne v0, v1, :cond_3a
+    if-ne v0, v1, :cond_3b
 
-    .line 2192
+    .line 2270
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object v0
@@ -102,9 +102,9 @@
 
     const/4 v1, 0x1
 
-    if-ge v0, v1, :cond_3a
+    if-ge v0, v1, :cond_3b
 
-    .line 2193
+    .line 2271
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object v0
@@ -113,9 +113,9 @@
 
     move-result v0
 
-    if-eqz v0, :cond_3a
+    if-eqz v0, :cond_3b
 
-    .line 2194
+    .line 2272
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;->this$0:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$fgetmAppUI(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;)Lcom/transsion/camera/app/common/IAppUI;
@@ -126,23 +126,23 @@
 
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    :cond_3a
+    :cond_3b
     return-void
 .end method
 
 .method public onError(IZ)V
     .registers 5
 
-    .line 2179
+    .line 2257
     invoke-static {}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
 
-    const-string v1, "switchToOfflineSessionCallback, [onError]"
+    const-string/jumbo v1, "switchToOfflineSessionCallback, [onError]"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2180
+    .line 2258
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object v0
@@ -151,15 +151,15 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->setSwitchingOffline(Z)V
 
-    if-eqz p2, :cond_18
+    if-eqz p2, :cond_19
 
-    .line 2182
+    .line 2260
     iget-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;->this$0:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->checkNotifyBgOfflineErr()V
 
-    .line 2184
-    :cond_18
+    .line 2262
+    :cond_19
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;->this$0:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-static {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$mnotifyCaptureOfflineLock(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;I)V
@@ -170,12 +170,12 @@
 .method public onIdle()V
     .registers 2
 
-    .line 2174
+    .line 2252
     invoke-static {}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
 
-    const-string v0, "switchToOfflineSessionCallback, [onIdle]"
+    const-string/jumbo v0, "switchToOfflineSessionCallback, [onIdle]"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -185,7 +185,7 @@
 .method public onReady(I)V
     .registers 5
 
-    .line 2152
+    .line 2230
     invoke-static {}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -194,7 +194,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "switchToOfflineSessionCallback, [onReady] , offlineType:"
+    const-string/jumbo v2, "switchToOfflineSessionCallback, [onReady] , offlineType:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -218,7 +218,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2153
+    .line 2231
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object v0
@@ -227,21 +227,21 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->setSwitchingOffline(Z)V
 
-    .line 2154
+    .line 2232
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;->this$0:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-static {v0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$mnotifyCaptureOfflineLock(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;I)V
 
-    .line 2155
+    .line 2233
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;->this$0:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$fgetmOfflineSwitchCallback(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;)Lcom/transsion/camera/app/common/IAppUIListener$IBGOfflineSwitchCallback;
 
     move-result-object v0
 
-    if-eqz v0, :cond_44
+    if-eqz v0, :cond_45
 
-    .line 2156
+    .line 2234
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;->this$0:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$fgetmOfflineSwitchCallback(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;)Lcom/transsion/camera/app/common/IAppUIListener$IBGOfflineSwitchCallback;
@@ -250,14 +250,14 @@
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/IAppUIListener$IBGOfflineSwitchCallback;->onOfflineSwitchFinish(I)V
 
-    :cond_44
+    :cond_45
     return-void
 .end method
 
 .method public onSwitchFailed(I)V
     .registers 5
 
-    .line 2162
+    .line 2240
     invoke-static {}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -266,7 +266,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "switchToOfflineSessionCallback, [onSwitchFailed], offlineType:"
+    const-string/jumbo v2, "switchToOfflineSessionCallback, [onSwitchFailed], offlineType:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -278,12 +278,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2163
+    .line 2241
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;->this$0:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->checkNotifyBgOfflineErr()V
 
-    .line 2164
+    .line 2242
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object v0
@@ -292,28 +292,28 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->setSwitchingOffline(Z)V
 
-    .line 2165
+    .line 2243
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object v0
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->countOfflineSession(Z)V
 
-    .line 2166
+    .line 2244
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;->this$0:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-static {v0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$mnotifyCaptureOfflineLock(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;I)V
 
-    .line 2167
+    .line 2245
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;->this$0:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$fgetmOfflineSwitchCallback(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;)Lcom/transsion/camera/app/common/IAppUIListener$IBGOfflineSwitchCallback;
 
     move-result-object v0
 
-    if-eqz v0, :cond_42
+    if-eqz v0, :cond_43
 
-    .line 2168
+    .line 2246
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;->this$0:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->-$$Nest$fgetmOfflineSwitchCallback(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;)Lcom/transsion/camera/app/common/IAppUIListener$IBGOfflineSwitchCallback;
@@ -322,6 +322,6 @@
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/IAppUIListener$IBGOfflineSwitchCallback;->onOfflineSwitchFinish(I)V
 
-    :cond_42
+    :cond_43
     return-void
 .end method

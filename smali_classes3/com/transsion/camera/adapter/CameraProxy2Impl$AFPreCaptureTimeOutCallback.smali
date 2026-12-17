@@ -27,10 +27,10 @@
 
     const/4 v0, 0x0
 
-    .line 2367
+    .line 2444
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$TimeOutCallback;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;Lcom/transsion/camera/adapter/CameraProxy2Impl-IA;)V
 
-    .line 2368
+    .line 2445
     iput-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$AFPreCaptureTimeOutCallback;->mDelegate:Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusCallback;
 
     return-void
@@ -41,10 +41,10 @@
 
     const/4 v0, 0x0
 
-    .line 2372
+    .line 2449
     invoke-direct {p0, p1, p3, p4, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$TimeOutCallback;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;JLcom/transsion/camera/adapter/CameraProxy2Impl-IA;)V
 
-    .line 2373
+    .line 2450
     iput-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$AFPreCaptureTimeOutCallback;->mDelegate:Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusCallback;
 
     return-void
@@ -73,14 +73,14 @@
 .method public onAutoFocus(Z)V
     .registers 5
 
-    .line 2384
+    .line 2461
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$TimeOutCallback;->shouldTriggerCallBack()Z
 
     move-result v0
 
     if-eqz v0, :cond_26
 
-    .line 2385
+    .line 2462
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -101,10 +101,10 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2386
+    .line 2463
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$TimeOutCallback;->removeTimeOutCallback()V
 
-    .line 2387
+    .line 2464
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$AFPreCaptureTimeOutCallback;->mDelegate:Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusCallback;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusCallback;->onAutoFocus(Z)V
@@ -116,7 +116,7 @@
 .method protected triggerTimeOutCallBack()V
     .registers 3
 
-    .line 2378
+    .line 2455
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -125,7 +125,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2379
+    .line 2456
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$AFPreCaptureTimeOutCallback;->mDelegate:Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusCallback;
 
     const/4 v0, 0x0

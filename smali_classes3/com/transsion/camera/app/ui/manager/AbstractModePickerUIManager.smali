@@ -38,15 +38,18 @@
 .method public abstract flashModeListCurrentCamera()V
 .end method
 
+.method public abstract forceHide()V
+.end method
+
 .method protected generateOrderModeList([Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
     .registers 9
 
-    .line 248
+    .line 252
     new-instance p0, Ljava/util/ArrayList;
 
     invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 249
+    .line 253
     array-length v0, p1
 
     const/4 v1, 0x0
@@ -56,7 +59,7 @@
 
     aget-object v2, p1, v1
 
-    .line 251
+    .line 255
     invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
@@ -75,7 +78,7 @@
 
     check-cast v4, Lcom/transsion/camera/app/common/FeatureResource;
 
-    .line 252
+    .line 256
     iget-object v5, v4, Lcom/transsion/camera/app/common/FeatureResource;->mFeatureName:Ljava/lang/String;
 
     invoke-virtual {v2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -84,7 +87,7 @@
 
     if-eqz v5, :cond_f
 
-    .line 253
+    .line 257
     invoke-virtual {p0, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_f
@@ -174,7 +177,7 @@
 .method public setModePickerListener(Lcom/transsion/camera/app/common/IAppUIListener$IModeChangedListener;)V
     .registers 2
 
-    .line 163
+    .line 167
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;->mModeChangedListener:Lcom/transsion/camera/app/common/IAppUIListener$IModeChangedListener;
 
     return-void
@@ -192,7 +195,7 @@
 .method public setScrollListener(Lcom/transsion/camera/app/ui/IModeScrollUI$ModeScrollListener;)V
     .registers 2
 
-    .line 115
+    .line 119
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;->mModeScrollUI:Lcom/transsion/camera/app/ui/IModeScrollUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IModeScrollUI;->setScrollListener(Lcom/transsion/camera/app/ui/IModeScrollUI$ModeScrollListener;)V
@@ -203,7 +206,7 @@
 .method public setSecureCamera(Z)V
     .registers 2
 
-    .line 111
+    .line 115
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;->mIsSecureCamera:Z
 
     return-void
@@ -237,7 +240,7 @@
 
     const/4 v1, 0x0
 
-    .line 223
+    .line 227
     invoke-virtual {p0, p1, p2, v0, v1}, Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;->showOrHideModePickerRootUI(ZZZZ)V
 
     return-void
@@ -249,7 +252,7 @@
 .method public updateCurrentCamera(Ljava/lang/String;Z)V
     .registers 3
 
-    .line 151
+    .line 155
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;->mModeScrollUI:Lcom/transsion/camera/app/ui/IModeScrollUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IModeScrollUI;->updateCurrentCamera(Ljava/lang/String;)V
@@ -260,7 +263,7 @@
 .method public updateCurrentMode(Ljava/lang/String;ZZZ)V
     .registers 5
 
-    .line 133
+    .line 137
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;->mModeScrollUI:Lcom/transsion/camera/app/ui/IModeScrollUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IModeScrollUI;->updateSelectedMode(Ljava/lang/String;)V
@@ -269,7 +272,7 @@
 
     goto :goto_15
 
-    .line 137
+    .line 141
     :cond_8
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isLaunchWithDeveloperMode()Z
 
@@ -277,12 +280,12 @@
 
     if-eqz p0, :cond_15
 
-    .line 138
+    .line 142
     invoke-static {}, Lcom/transsion/camera/utils/tuning/TuningFeatureApi;->getInstance()Lcom/transsion/camera/utils/tuning/TuningFeatureApi;
 
     move-result-object p0
 
-    .line 139
+    .line 143
     invoke-interface {p0, p1}, Lcom/transsion/camera/utils/tuning/ITuningFeatureApi$ICamInfoTracker;->setCurrentModeName(Ljava/lang/String;)V
 
     :cond_15
@@ -293,7 +296,7 @@
 .method public updateCurrentModes(Ljava/util/List;)V
     .registers 2
 
-    .line 155
+    .line 159
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;->mModeScrollUI:Lcom/transsion/camera/app/ui/IModeScrollUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IModeScrollUI;->setModeList(Ljava/util/List;)V

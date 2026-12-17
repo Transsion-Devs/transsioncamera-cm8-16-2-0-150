@@ -60,11 +60,19 @@
 
 .field private mIsTakePicture:Z
 
+.field private final mNV21Buffer:Lcom/transsion/camera/utils/DoubleBuffer;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lcom/transsion/camera/utils/DoubleBuffer;"
+        }
+    .end annotation
+.end field
+
 .field private mPreviewStateCallback:Lcom/transsion/camera/app/common/setting/ICameraSetting$PreviewStateCallback;
 
 .field private mResumed:Z
 
-.field private mSettingPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;
+.field private mSettingPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
 
 .field private mSmileAlgorithm:Lcom/transsion/camera/feature/setting/smiledetection/ISmileDetectAlgorithm;
 
@@ -72,13 +80,35 @@
 
 
 # direct methods
-.method public static synthetic $r8$lambda$yblkHMvmNBSHi-sB9ddQjIPvSxo(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;Landroid/media/Image;III)V
-    .registers 5
+.method public static synthetic $r8$lambda$ZZjvHAhrNrTqarraF0u5U338IrM(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
+    .registers 2
 
     .line 0
-    invoke-direct {p0, p1, p2, p3, p4}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->lambda$new$0(Landroid/media/Image;III)V
+    invoke-direct {p0, p1}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->lambda$new$2(Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
 
     return-void
+.end method
+
+.method public static synthetic $r8$lambda$e589O8sXYUktFhrfYwSk-vK38nc([B)Ljava/lang/Integer;
+    .registers 1
+
+    .line 82
+    array-length p0, p0
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static synthetic $r8$lambda$mponAR3oIBmXA5HliNF86IEgAyc(I)[B
+    .registers 1
+
+    .line 82
+    new-array p0, p0, [B
+
+    return-object p0
 .end method
 
 .method static bridge synthetic -$$Nest$fgetmAllowSmileCapture(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;)Z
@@ -228,7 +258,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 55
+    .line 57
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "SmileDetection"
@@ -239,7 +269,7 @@
 
     const/4 v0, 0x0
 
-    .line 67
+    .line 69
     sput-boolean v0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mInit:Z
 
     return-void
@@ -248,54 +278,69 @@
 .method public constructor <init>()V
     .registers 4
 
-    .line 54
+    .line 56
     invoke-direct {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;-><init>()V
 
     const/4 v0, 0x0
 
-    .line 69
+    .line 71
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsModeSupport:Z
 
     const/4 v1, 0x1
 
-    .line 71
+    .line 73
     iput-boolean v1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mSupportCapture:Z
 
-    .line 72
+    .line 74
     iput-boolean v1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mResumed:Z
 
-    .line 73
+    .line 75
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsPause:Z
 
-    .line 74
+    .line 76
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsTakePicture:Z
 
     const/4 v2, 0x0
 
-    .line 77
+    .line 79
     iput-object v2, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mDefaultValue:Ljava/lang/String;
 
-    .line 78
+    .line 80
     iput-boolean v1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mAllowSmileCapture:Z
 
-    .line 79
+    .line 81
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mCloseByFlashSnapLite:Z
 
-    .line 81
-    new-instance v0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$$ExternalSyntheticLambda0;
+    .line 82
+    new-instance v0, Lcom/transsion/camera/utils/DoubleBuffer;
 
-    invoke-direct {v0, p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;)V
+    new-instance v1, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$$ExternalSyntheticLambda0;
 
-    iput-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mSettingPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;
+    invoke-direct {v1}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$$ExternalSyntheticLambda0;-><init>()V
 
-    .line 250
+    new-instance v2, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$$ExternalSyntheticLambda1;
+
+    invoke-direct {v2}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$$ExternalSyntheticLambda1;-><init>()V
+
+    invoke-direct {v0, v1, v2}, Lcom/transsion/camera/utils/DoubleBuffer;-><init>(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+
+    iput-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mNV21Buffer:Lcom/transsion/camera/utils/DoubleBuffer;
+
+    .line 84
+    new-instance v0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$$ExternalSyntheticLambda2;
+
+    invoke-direct {v0, p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$$ExternalSyntheticLambda2;-><init>(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;)V
+
+    iput-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mSettingPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
+
+    .line 268
     new-instance v0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$1;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$1;-><init>(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;)V
 
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mDevicePictureStateCallback:Lcom/transsion/camera/app/common/setting/ICameraSetting$DevicePictureStateCallback;
 
-    .line 306
+    .line 327
     new-instance v0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$2;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$2;-><init>(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;)V
@@ -308,7 +353,7 @@
 .method static synthetic access$000(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
     .registers 1
 
-    .line 54
+    .line 56
     iget-object p0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
     return-object p0
@@ -317,7 +362,7 @@
 .method static synthetic access$100(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;)Lcom/transsion/camera/app/common/setting/StatusMonitor;
     .registers 1
 
-    .line 54
+    .line 56
     iget-object p0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     return-object p0
@@ -326,7 +371,7 @@
 .method private clearRemoteCaptureSmileState()V
     .registers 5
 
-    .line 383
+    .line 414
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
@@ -344,135 +389,175 @@
     return-void
 .end method
 
-.method private detectorImage(Landroid/media/Image;II)V
-    .registers 6
+.method private detectorImage([BII)V
+    .registers 8
 
-    .line 102
-    invoke-static {p1}, Lcom/transsion/camera/utils/CameraUtil;->getNV21Buffer(Landroid/media/Image;)[B
+    .line 109
+    iget-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
+
+    if-eqz v0, :cond_2d
+
+    if-eqz p1, :cond_2d
+
+    .line 111
+    iget-object v1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mNV21Buffer:Lcom/transsion/camera/utils/DoubleBuffer;
+
+    array-length v2, p1
+
+    invoke-virtual {v1, v2}, Lcom/transsion/camera/utils/DoubleBuffer;->acquireWriteBuffer(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, [B
+
+    .line 112
+    array-length v2, p1
+
+    const/4 v3, 0x0
+
+    invoke-static {p1, v3, v1, v3, v2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    .line 113
+    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mNV21Buffer:Lcom/transsion/camera/utils/DoubleBuffer;
+
+    invoke-virtual {p0}, Lcom/transsion/camera/utils/DoubleBuffer;->swap()V
+
+    const/16 p0, 0x66
+
+    .line 114
+    invoke-virtual {v0, p0}, Landroid/os/Handler;->removeMessages(I)V
+
+    .line 115
+    invoke-virtual {v0}, Landroid/os/Handler;->obtainMessage()Landroid/os/Message;
 
     move-result-object p1
 
-    .line 103
-    iget-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
+    .line 116
+    iput p0, p1, Landroid/os/Message;->what:I
 
-    const/16 v1, 0x66
+    .line 117
+    iput-object v1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
-    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
+    .line 118
+    iput p2, p1, Landroid/os/Message;->arg1:I
 
-    .line 104
-    new-instance v0, Landroid/os/Message;
+    .line 119
+    iput p3, p1, Landroid/os/Message;->arg2:I
 
-    invoke-direct {v0}, Landroid/os/Message;-><init>()V
+    .line 120
+    invoke-virtual {v0, p1}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
 
-    .line 105
-    iput v1, v0, Landroid/os/Message;->what:I
-
-    .line 106
-    iput-object p1, v0, Landroid/os/Message;->obj:Ljava/lang/Object;
-
-    .line 107
-    iput p2, v0, Landroid/os/Message;->arg1:I
-
-    .line 108
-    iput p3, v0, Landroid/os/Message;->arg2:I
-
-    .line 109
-    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
-
-    invoke-virtual {p0, v0}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
-
+    :cond_2d
     return-void
 .end method
 
-.method private synthetic lambda$new$0(Landroid/media/Image;III)V
-    .registers 6
+.method private synthetic lambda$new$2(Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
+    .registers 4
 
-    .line 82
-    const-string p4, "off"
+    .line 85
+    const-string v0, "off"
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-static {p4, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
-    move-result p4
+    move-result v0
 
-    if-nez p4, :cond_40
+    if-nez v0, :cond_4f
 
-    iget-boolean p4, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsModeSupport:Z
+    iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsModeSupport:Z
 
-    if-eqz p4, :cond_40
+    if-eqz v0, :cond_4f
 
-    iget-boolean p4, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsPause:Z
+    iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsPause:Z
 
-    if-eqz p4, :cond_15
+    if-eqz v0, :cond_15
 
-    goto :goto_40
+    goto :goto_4f
 
-    .line 85
+    .line 88
     :cond_15
-    sget-boolean p4, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mInit:Z
+    sget-boolean v0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mInit:Z
 
-    if-nez p4, :cond_26
+    if-nez v0, :cond_26
 
-    .line 86
+    .line 89
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
-    const/16 p2, 0x64
+    const/16 v0, 0x64
 
-    invoke-virtual {p1, p2}, Landroid/os/Handler;->removeMessages(I)V
-
-    .line 87
-    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
-
-    invoke-virtual {p0, p2}, Landroid/os/Handler;->sendEmptyMessage(I)Z
-
-    return-void
+    invoke-virtual {p1, v0}, Landroid/os/Handler;->removeMessages(I)V
 
     .line 90
-    :cond_26
-    iget-boolean p4, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mSupportCapture:Z
+    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
-    if-eqz p4, :cond_39
-
-    .line 91
-    iget p4, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIgnoreFrame:I
-
-    const/16 v0, 0xa
-
-    if-le p4, v0, :cond_34
-
-    .line 92
-    invoke-direct {p0, p1, p2, p3}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->detectorImage(Landroid/media/Image;II)V
+    invoke-virtual {p0, v0}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
     return-void
 
-    :cond_34
-    add-int/lit8 p4, p4, 0x1
+    .line 93
+    :cond_26
+    iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mSupportCapture:Z
+
+    if-eqz v0, :cond_48
 
     .line 94
-    iput p4, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIgnoreFrame:I
+    iget v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIgnoreFrame:I
+
+    const/16 v1, 0xa
+
+    if-le v0, v1, :cond_43
+
+    .line 95
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getData()[B
+
+    move-result-object v0
+
+    if-nez v0, :cond_37
+
+    goto :goto_4f
+
+    .line 99
+    :cond_37
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getWidth()I
+
+    move-result v1
+
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getHeight()I
+
+    move-result p1
+
+    invoke-direct {p0, v0, v1, p1}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->detectorImage([BII)V
 
     return-void
 
-    .line 97
-    :cond_39
+    :cond_43
+    add-int/lit8 v0, v0, 0x1
+
+    .line 101
+    iput v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIgnoreFrame:I
+
+    return-void
+
+    .line 104
+    :cond_48
     sget-object p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "mSupportCapture = false"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :cond_40
-    :goto_40
+    :cond_4f
+    :goto_4f
     return-void
 .end method
 
 .method private syncRemoteCaptureFragment()V
     .registers 5
 
-    .line 379
+    .line 410
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     iget-boolean v1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsModeSupport:Z
@@ -505,7 +590,7 @@
 .method public configCommand(Lcom/transsion/camera/adapter/CameraProxy;)V
     .registers 4
 
-    .line 404
+    .line 435
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsModeSupport:Z
 
     if-eqz v0, :cond_16
@@ -522,18 +607,18 @@
 
     if-eqz v0, :cond_16
 
-    .line 405
-    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mSettingPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;
+    .line 436
+    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mSettingPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
 
-    invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy;->registerSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+    invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy;->registerSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 
-    .line 407
+    .line 438
     :cond_16
-    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mSettingPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;
+    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mSettingPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
 
-    invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy;->unRegisterSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+    invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy;->unRegisterSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 .end method
@@ -567,7 +652,7 @@
 .method public getDevicePictureStateCallback()Lcom/transsion/camera/app/common/setting/ICameraSetting$DevicePictureStateCallback;
     .registers 1
 
-    .line 247
+    .line 265
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mDevicePictureStateCallback:Lcom/transsion/camera/app/common/setting/ICameraSetting$DevicePictureStateCallback;
 
     return-object p0
@@ -576,7 +661,7 @@
 .method public getKey()Ljava/lang/String;
     .registers 1
 
-    .line 207
+    .line 224
     const-string p0, "key_smile_detection"
 
     return-object p0
@@ -591,7 +676,7 @@
 .method public getPreviewStateCallback()Lcom/transsion/camera/app/common/setting/ICameraSetting$PreviewStateCallback;
     .registers 1
 
-    .line 303
+    .line 324
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mPreviewStateCallback:Lcom/transsion/camera/app/common/setting/ICameraSetting$PreviewStateCallback;
 
     return-object p0
@@ -611,7 +696,7 @@
 .method public getSettingType()Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;
     .registers 1
 
-    .line 202
+    .line 219
     sget-object p0, Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;->PHOTO_AND_VIDEO:Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;
 
     return-object p0
@@ -628,7 +713,7 @@
         }
     .end annotation
 
-    .line 298
+    .line 319
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getEntryValues()Ljava/util/List;
 
     move-result-object p0
@@ -650,23 +735,23 @@
 .method public init(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/storage/DataStore;)V
     .registers 6
 
-    .line 115
+    .line 127
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->init(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/storage/DataStore;)V
 
-    .line 116
+    .line 128
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mContext:Landroid/content/Context;
 
-    .line 117
+    .line 129
     new-instance p3, Landroid/os/HandlerThread;
 
     const-string v0, "smiledetection"
 
     invoke-direct {p3, v0}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
 
-    .line 118
+    .line 130
     invoke-virtual {p3}, Ljava/lang/Thread;->start()V
 
-    .line 119
+    .line 131
     new-instance v0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$SmileDetectionHandler;
 
     invoke-virtual {p3}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
@@ -679,52 +764,59 @@
 
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
-    .line 120
+    .line 132
     new-instance p3, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetectAlgorithmImpl;
 
     invoke-direct {p3, p1, p2}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetectAlgorithmImpl;-><init>(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;)V
 
     iput-object p3, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mSmileAlgorithm:Lcom/transsion/camera/feature/setting/smiledetection/ISmileDetectAlgorithm;
 
-    .line 121
+    .line 133
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
-    if-eqz p1, :cond_47
+    if-eqz p1, :cond_4e
 
-    .line 122
+    .line 134
     const-string p2, "key_smile_state"
 
     invoke-virtual {p1, p2, p0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 123
+    .line 135
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p2, "key_remote_capture"
 
     invoke-virtual {p1, p2, p0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 124
+    .line 136
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p2, "key_shutter_guide_layout_action"
 
     invoke-virtual {p1, p2, p0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 125
+    .line 137
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p2, "key_ui_state_action"
 
     invoke-virtual {p1, p2, p0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 126
+    .line 138
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p2, "key_touch_capture_status"
 
     invoke-virtual {p1, p2, p0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    :cond_47
+    .line 139
+    iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
+
+    const-string p2, "key_start_self_timer"
+
+    invoke-virtual {p1, p2, p0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
+
+    :cond_4e
     return-void
 .end method
 
@@ -741,7 +833,7 @@
         }
     .end annotation
 
-    .line 179
+    .line 196
     sget-object v0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -766,22 +858,22 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 180
+    .line 197
     iput-object p2, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mDefaultValue:Ljava/lang/String;
 
-    .line 181
+    .line 198
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setSupportedPlatformValues(Ljava/util/List;)V
 
-    .line 182
+    .line 199
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setSupportedEntryValues(Ljava/util/List;)V
 
-    .line 183
+    .line 200
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setEntryValues(Ljava/util/List;)V
 
-    .line 184
+    .line 201
     invoke-virtual {p0, p2}, Lcom/transsion/camera/app/common/setting/SettingBase;->setDefaultValue(Ljava/lang/String;)V
 
-    .line 185
+    .line 202
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result p1
@@ -790,7 +882,7 @@
 
     if-le p1, v1, :cond_43
 
-    .line 186
+    .line 203
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->getKey()Ljava/lang/String;
@@ -807,13 +899,13 @@
 
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mDefaultValue:Ljava/lang/String;
 
-    .line 188
+    .line 205
     :cond_43
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mDefaultValue:Ljava/lang/String;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setValue(Ljava/lang/String;)V
 
-    .line 189
+    .line 206
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -838,7 +930,7 @@
 .method public isModeSupport()Z
     .registers 1
 
-    .line 375
+    .line 406
     iget-boolean p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsModeSupport:Z
 
     return p0
@@ -851,24 +943,29 @@
 
     const/4 v0, 0x0
 
-    .line 238
+    .line 255
     :try_start_2
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsModeSupport:Z
 
-    .line 239
+    .line 256
+    iget-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mNV21Buffer:Lcom/transsion/camera/utils/DoubleBuffer;
+
+    invoke-virtual {v0}, Lcom/transsion/camera/utils/DoubleBuffer;->clear()V
+
+    .line 257
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->syncRemoteCaptureFragment()V
 
-    .line 240
+    .line 258
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->onModeClosed(Ljava/lang/String;)V
 
-    .line 241
+    .line 259
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     const/16 v0, 0x69
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
-    .line 242
+    .line 260
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->getKey()Ljava/lang/String;
@@ -876,21 +973,21 @@
     move-result-object v0
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;->requestChangeCommand(Ljava/lang/String;)V
-    :try_end_1a
-    .catchall {:try_start_2 .. :try_end_1a} :catchall_1c
+    :try_end_1f
+    .catchall {:try_start_2 .. :try_end_1f} :catchall_21
 
-    .line 243
+    .line 261
     monitor-exit p0
 
     return-void
 
-    :catchall_1c
+    :catchall_21
     move-exception p1
 
-    :try_start_1d
+    :try_start_22
     monitor-exit p0
-    :try_end_1e
-    .catchall {:try_start_1d .. :try_end_1e} :catchall_1c
+    :try_end_23
+    .catchall {:try_start_22 .. :try_end_23} :catchall_21
 
     throw p1
 .end method
@@ -898,10 +995,10 @@
 .method public onModeOpened(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;[Ljava/lang/String;)V
     .registers 4
 
-    .line 228
+    .line 245
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->onModeOpened(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;[Ljava/lang/String;)V
 
-    .line 229
+    .line 246
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->getKey()Ljava/lang/String;
 
     move-result-object p1
@@ -912,10 +1009,10 @@
 
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsModeSupport:Z
 
-    .line 230
+    .line 247
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->syncRemoteCaptureFragment()V
 
-    .line 231
+    .line 248
     iget-boolean p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsModeSupport:Z
 
     if-eqz p1, :cond_29
@@ -932,7 +1029,7 @@
 
     if-eqz p1, :cond_29
 
-    .line 232
+    .line 249
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     const/16 p1, 0x68
@@ -946,9 +1043,9 @@
 .end method
 
 .method public onStatusChanged(Ljava/lang/String;Ljava/lang/Object;)V
-    .registers 8
+    .registers 9
 
-    .line 329
+    .line 353
     sget-object v0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -973,94 +1070,113 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 330
+    .line 354
+    iget-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
+
+    .line 355
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
 
-    move-result v0
+    move-result v1
 
-    const/4 v1, 0x0
+    const/4 v2, 0x0
 
-    const/4 v2, -0x1
+    const/4 v3, -0x1
 
-    sparse-switch v0, :sswitch_data_110
+    sparse-switch v1, :sswitch_data_11c
 
-    goto :goto_56
+    goto :goto_63
 
-    :sswitch_2b
-    const-string v0, "key_remote_capture"
+    :sswitch_2d
+    const-string v1, "key_remote_capture"
 
-    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_34
-
-    goto :goto_56
-
-    :cond_34
-    const/4 v2, 0x3
-
-    goto :goto_56
-
-    :sswitch_36
-    const-string v0, "key_smile_state"
-
-    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_3f
+    if-nez p1, :cond_36
 
-    goto :goto_56
+    goto :goto_63
 
-    :cond_3f
-    const/4 v2, 0x2
+    :cond_36
+    const/4 v3, 0x4
 
-    goto :goto_56
+    goto :goto_63
 
-    :sswitch_41
-    const-string v0, "key_touch_capture_status"
+    :sswitch_38
+    const-string v1, "key_smile_state"
 
-    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_4a
-
-    goto :goto_56
-
-    :cond_4a
-    const/4 v2, 0x1
-
-    goto :goto_56
-
-    :sswitch_4c
-    const-string v0, "key_ui_state_action"
-
-    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_55
+    if-nez p1, :cond_41
 
-    goto :goto_56
+    goto :goto_63
 
-    :cond_55
-    move v2, v1
+    :cond_41
+    const/4 v3, 0x3
 
-    :goto_56
-    const-wide/16 v3, 0x7d0
+    goto :goto_63
+
+    :sswitch_43
+    const-string v1, "key_start_self_timer"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_4c
+
+    goto :goto_63
+
+    :cond_4c
+    const/4 v3, 0x2
+
+    goto :goto_63
+
+    :sswitch_4e
+    const-string v1, "key_touch_capture_status"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_57
+
+    goto :goto_63
+
+    :cond_57
+    const/4 v3, 0x1
+
+    goto :goto_63
+
+    :sswitch_59
+    const-string v1, "key_ui_state_action"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_62
+
+    goto :goto_63
+
+    :cond_62
+    move v3, v2
+
+    :goto_63
+    const-wide/16 v4, 0x7d0
 
     const/16 p1, 0x6a
 
-    packed-switch v2, :pswitch_data_122
+    packed-switch v3, :pswitch_data_132
 
-    goto/16 :goto_ff
+    goto/16 :goto_10a
 
-    .line 347
-    :pswitch_5f
+    .line 375
+    :pswitch_6c
     const-string p1, "remote_capture_state_smile"
 
     check-cast p2, Ljava/lang/CharSequence;
@@ -1069,9 +1185,9 @@
 
     move-result p1
 
-    if-eqz p1, :cond_ff
+    if-eqz p1, :cond_10a
 
-    .line 348
+    .line 376
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->getKey()Ljava/lang/String;
@@ -1092,83 +1208,86 @@
 
     return-void
 
-    .line 332
-    :pswitch_7d
+    :pswitch_8a
+    if-nez v0, :cond_8e
+
+    goto/16 :goto_10a
+
+    .line 360
+    :cond_8e
     check-cast p2, Ljava/lang/CharSequence;
 
-    const-string v0, "smile_normal_state"
+    const-string p0, "smile_normal_state"
 
-    invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    invoke-static {p0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
-    move-result v0
+    move-result p0
 
-    if-eqz v0, :cond_9d
+    if-eqz p0, :cond_a9
 
-    .line 333
-    new-instance p2, Landroid/os/Message;
+    .line 361
+    invoke-virtual {v0}, Landroid/os/Handler;->obtainMessage()Landroid/os/Message;
 
-    invoke-direct {p2}, Landroid/os/Message;-><init>()V
+    move-result-object p0
 
-    .line 334
-    iput p1, p2, Landroid/os/Message;->what:I
-
-    .line 335
-    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-
-    iput-object v0, p2, Landroid/os/Message;->obj:Ljava/lang/Object;
-
-    .line 336
-    iget-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
-
-    invoke-virtual {v0, p1}, Landroid/os/Handler;->removeMessages(I)V
-
-    .line 337
-    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
-
-    invoke-virtual {p0, p2, v3, v4}, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message;J)Z
-
-    return-void
-
-    .line 338
-    :cond_9d
-    const-string v0, "smile_invalid_state"
-
-    invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_ff
-
-    .line 339
-    new-instance p2, Landroid/os/Message;
-
-    invoke-direct {p2}, Landroid/os/Message;-><init>()V
-
-    .line 340
-    iput p1, p2, Landroid/os/Message;->what:I
-
-    .line 341
-    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-
-    iput-object v0, p2, Landroid/os/Message;->obj:Ljava/lang/Object;
-
-    .line 342
-    iget-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
-
-    invoke-virtual {v0, p1}, Landroid/os/Handler;->removeMessages(I)V
-
-    .line 343
-    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
-
-    invoke-virtual {p0, p2}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
-
-    return-void
+    .line 362
+    iput p1, p0, Landroid/os/Message;->what:I
 
     .line 363
-    :pswitch_bb
+    sget-object p2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    iput-object p2, p0, Landroid/os/Message;->obj:Ljava/lang/Object;
+
+    .line 364
+    invoke-virtual {v0, p1}, Landroid/os/Handler;->removeMessages(I)V
+
+    .line 365
+    invoke-virtual {v0, p0, v4, v5}, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message;J)Z
+
+    return-void
+
+    .line 366
+    :cond_a9
+    const-string p0, "smile_invalid_state"
+
+    invoke-static {p0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_10a
+
+    .line 367
+    invoke-virtual {v0}, Landroid/os/Handler;->obtainMessage()Landroid/os/Message;
+
+    move-result-object p0
+
+    .line 368
+    iput p1, p0, Landroid/os/Message;->what:I
+
+    .line 369
+    sget-object p2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    iput-object p2, p0, Landroid/os/Message;->obj:Ljava/lang/Object;
+
+    .line 370
+    invoke-virtual {v0, p1}, Landroid/os/Handler;->removeMessages(I)V
+
+    .line 371
+    invoke-virtual {v0, p0}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
+
+    return-void
+
+    .line 397
+    :pswitch_c2
+    invoke-direct {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->syncRemoteCaptureFragment()V
+
+    return-void
+
+    .line 391
+    :pswitch_c6
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsTakePicture:Z
 
-    if-eqz v0, :cond_ff
+    if-eqz v0, :cond_10a
 
     check-cast p2, Ljava/lang/CharSequence;
 
@@ -1178,14 +1297,14 @@
 
     move-result p2
 
-    if-eqz p2, :cond_ff
+    if-eqz p2, :cond_10a
 
-    .line 364
+    .line 392
     iget-object p2, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p2, p1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 365
+    .line 393
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     sget-object p2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
@@ -1198,8 +1317,8 @@
 
     return-void
 
-    .line 352
-    :pswitch_db
+    .line 380
+    :pswitch_e6
     check-cast p2, Ljava/lang/CharSequence;
 
     const-string/jumbo p1, "value_state_process"
@@ -1210,81 +1329,85 @@
 
     const/16 v0, 0x6b
 
-    if-nez p1, :cond_100
+    if-nez p1, :cond_10b
 
     const-string p1, "shutter_guide_layout_show"
 
-    .line 353
+    .line 381
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_f1
+    if-eqz p1, :cond_fc
 
-    goto :goto_100
+    goto :goto_10b
 
-    .line 358
-    :cond_f1
+    .line 386
+    :cond_fc
     const-string/jumbo p1, "value_state_idle"
 
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_ff
+    if-eqz p1, :cond_10a
 
-    .line 359
+    .line 387
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
-    invoke-virtual {p0, v0, v3, v4}, Landroid/os/Handler;->sendEmptyMessageDelayed(IJ)Z
+    invoke-virtual {p0, v0, v4, v5}, Landroid/os/Handler;->sendEmptyMessageDelayed(IJ)Z
 
-    :cond_ff
-    :goto_ff
+    :cond_10a
+    :goto_10a
     return-void
 
-    .line 354
-    :cond_100
-    :goto_100
+    .line 382
+    :cond_10b
+    :goto_10b
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->hasMessages(I)Z
 
     move-result p1
 
-    if-eqz p1, :cond_10d
+    if-eqz p1, :cond_118
 
-    .line 355
+    .line 383
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 357
-    :cond_10d
-    iput-boolean v1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mAllowSmileCapture:Z
+    .line 385
+    :cond_118
+    iput-boolean v2, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mAllowSmileCapture:Z
 
     return-void
 
-    :sswitch_data_110
+    nop
+
+    :sswitch_data_11c
     .sparse-switch
-        -0x7b365c71 -> :sswitch_4c
-        -0x5babce15 -> :sswitch_41
-        0x529edaba -> :sswitch_36
-        0x5465262d -> :sswitch_2b
+        -0x7b365c71 -> :sswitch_59
+        -0x5babce15 -> :sswitch_4e
+        0x2cf55e6f -> :sswitch_43
+        0x529edaba -> :sswitch_38
+        0x5465262d -> :sswitch_2d
     .end sparse-switch
 
-    :pswitch_data_122
+    :pswitch_data_132
     .packed-switch 0x0
-        :pswitch_db
-        :pswitch_bb
-        :pswitch_7d
-        :pswitch_5f
+        :pswitch_e6
+        :pswitch_c6
+        :pswitch_c2
+        :pswitch_8a
+        :pswitch_6c
     .end packed-switch
 .end method
 
 .method public onValueChanged(Ljava/lang/String;)V
     .registers 6
 
-    .line 271
+    .line 292
     sget-object v0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1303,7 +1426,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 272
+    .line 293
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->getKey()Ljava/lang/String;
@@ -1318,7 +1441,7 @@
 
     invoke-virtual {v0, v1, p1, v2, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 273
+    .line 294
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
     move-result-object v0
@@ -1329,10 +1452,10 @@
 
     if-nez v0, :cond_7b
 
-    .line 274
+    .line 295
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setValue(Ljava/lang/String;)V
 
-    .line 275
+    .line 296
     invoke-static {}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetectionRestriction;->getRestriction()Lcom/transsion/camera/app/common/relation/RelationGroup;
 
     move-result-object v0
@@ -1345,12 +1468,12 @@
 
     move-result-object v0
 
-    .line 276
+    .line 297
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     invoke-interface {v1, v0}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->postRestriction(Lcom/transsion/camera/app/common/relation/Relation;)V
 
-    .line 277
+    .line 298
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->getKey()Ljava/lang/String;
@@ -1359,7 +1482,7 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;->requestChangeSettingValue(Ljava/lang/String;)V
 
-    .line 279
+    .line 300
     const-string v0, "on"
 
     invoke-static {v0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -1368,14 +1491,14 @@
 
     if-eqz p1, :cond_64
 
-    .line 280
+    .line 301
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     const/16 v0, 0x68
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
-    .line 281
+    .line 302
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     const/16 v0, 0x64
@@ -1386,7 +1509,7 @@
 
     goto :goto_72
 
-    .line 283
+    .line 304
     :cond_64
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
@@ -1394,14 +1517,14 @@
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
-    .line 284
+    .line 305
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     const/16 v0, 0x65
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
-    .line 286
+    .line 307
     :goto_72
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
@@ -1437,7 +1560,7 @@
         }
     .end annotation
 
-    .line 499
+    .line 530
     const-string p3, "key_best_moment_detect"
 
     invoke-virtual {p1, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1446,7 +1569,7 @@
 
     if-eqz p1, :cond_10
 
-    .line 500
+    .line 531
     const-string p1, "off"
 
     invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1462,15 +1585,15 @@
 .method public pause()V
     .registers 4
 
-    .line 217
+    .line 234
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->pause()V
 
     const/4 v0, 0x1
 
-    .line 218
+    .line 235
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsPause:Z
 
-    .line 219
+    .line 236
     const-string v1, "on"
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
@@ -1483,18 +1606,18 @@
 
     if-eqz v1, :cond_19
 
-    .line 220
+    .line 237
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     const/16 v2, 0x69
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
-    .line 222
+    .line 239
     :cond_19
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mAllowSmileCapture:Z
 
-    .line 223
+    .line 240
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->clearRemoteCaptureSmileState()V
 
     return-void
@@ -1503,7 +1626,7 @@
 .method public postRestrictionAfterInitialized()V
     .registers 4
 
-    .line 194
+    .line 211
     invoke-static {}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetectionRestriction;->getRestriction()Lcom/transsion/camera/app/common/relation/RelationGroup;
 
     move-result-object v0
@@ -1520,7 +1643,7 @@
 
     if-eqz v0, :cond_14
 
-    .line 196
+    .line 213
     iget-object p0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->postRestriction(Lcom/transsion/camera/app/common/relation/Relation;)V
@@ -1532,10 +1655,10 @@
 .method public restoreToSupportedPlatformValue()V
     .registers 1
 
-    .line 292
+    .line 313
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->restoreToSupportedPlatformValue()V
 
-    .line 293
+    .line 314
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->syncRemoteCaptureFragment()V
 
     return-void
@@ -1544,18 +1667,18 @@
 .method public resume()V
     .registers 5
 
-    .line 132
+    .line 145
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->resume()V
 
     const/4 v0, 0x0
 
-    .line 133
+    .line 146
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mIsPause:Z
 
-    .line 134
+    .line 147
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->syncRemoteCaptureFragment()V
 
-    .line 135
+    .line 148
     const-string v0, "on"
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
@@ -1568,7 +1691,7 @@
 
     if-eqz v0, :cond_2b
 
-    .line 136
+    .line 149
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     const/16 v1, 0x68
@@ -1577,7 +1700,7 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->sendEmptyMessageDelayed(IJ)Z
 
-    .line 137
+    .line 150
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     const/16 v0, 0x6a
@@ -1603,22 +1726,22 @@
 .method public setCameraCapabilities(Lcom/transsion/camera/adapter/ICameraCapabilities;)V
     .registers 3
 
-    .line 391
+    .line 422
     new-instance p1, Ljava/util/ArrayList;
 
     invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 392
+    .line 423
     const-string v0, "on"
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 393
+    .line 424
     const-string v0, "off"
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 394
+    .line 425
     invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->initValueAndSupport(Ljava/util/List;Ljava/lang/String;)V
 
     return-void
@@ -1645,12 +1768,12 @@
 .method public turnOnSwitch(Z)V
     .registers 5
 
-    .line 161
+    .line 175
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->turnOnSwitch(Z)V
 
     if-eqz p1, :cond_e
 
-    .line 162
+    .line 176
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mContext:Landroid/content/Context;
 
     invoke-static {v0}, Lcom/transsion/camera/utils/CameraUtil;->hasVisibleFragment(Landroid/content/Context;)Z
@@ -1659,9 +1782,9 @@
 
     if-eqz v0, :cond_e
 
-    return-void
+    goto :goto_44
 
-    .line 165
+    .line 179
     :cond_e
     sget-object v0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1681,72 +1804,73 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 166
-    new-instance v0, Landroid/os/Message;
+    .line 180
+    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
-    invoke-direct {v0}, Landroid/os/Message;-><init>()V
+    if-eqz p0, :cond_44
+
+    .line 182
+    invoke-virtual {p0}, Landroid/os/Handler;->obtainMessage()Landroid/os/Message;
+
+    move-result-object v0
 
     const/16 v1, 0x67
 
-    .line 167
+    .line 183
     iput v1, v0, Landroid/os/Message;->what:I
 
-    .line 168
+    .line 184
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object v2
 
     iput-object v2, v0, Landroid/os/Message;->obj:Ljava/lang/Object;
 
-    .line 169
-    iget-object v2, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
+    .line 185
+    invoke-virtual {p0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    invoke-virtual {v2, v1}, Landroid/os/Handler;->removeMessages(I)V
-
-    if-eqz p1, :cond_42
-
-    .line 171
-    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
+    if-eqz p1, :cond_41
 
     const-wide/16 v1, 0x7d0
 
+    .line 187
     invoke-virtual {p0, v0, v1, v2}, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message;J)Z
 
     return-void
 
-    .line 173
-    :cond_42
-    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
-
+    .line 189
+    :cond_41
     invoke-virtual {p0, v0}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
 
+    :cond_44
+    :goto_44
     return-void
 .end method
 
 .method public unInit()V
     .registers 3
 
-    .line 143
+    .line 156
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->unInit()V
 
-    .line 144
+    .line 157
     sget-object v0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string/jumbo v1, "unInit"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 145
+    .line 158
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_1d
 
     const/16 v1, 0x65
 
-    .line 146
+    .line 159
     invoke-virtual {v0, v1}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
-    .line 147
+    .line 160
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {v0}, Landroid/os/Handler;->getLooper()Landroid/os/Looper;
@@ -1755,47 +1879,54 @@
 
     invoke-virtual {v0}, Landroid/os/Looper;->quitSafely()V
 
-    .line 149
+    .line 162
     :cond_1d
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
-    if-eqz v0, :cond_42
+    if-eqz v0, :cond_49
 
-    .line 150
+    .line 163
     const-string v1, "key_smile_state"
 
     invoke-virtual {v0, v1, p0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 151
+    .line 164
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_remote_capture"
 
     invoke-virtual {v0, v1, p0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 152
+    .line 165
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_shutter_guide_layout_action"
 
     invoke-virtual {v0, v1, p0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 153
+    .line 166
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_ui_state_action"
 
     invoke-virtual {v0, v1, p0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 154
+    .line 167
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_touch_capture_status"
 
     invoke-virtual {v0, v1, p0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 156
-    :cond_42
+    .line 168
+    iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
+
+    const-string v1, "key_start_self_timer"
+
+    invoke-virtual {v0, v1, p0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
+
+    .line 170
+    :cond_49
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->clearRemoteCaptureSmileState()V
 
     return-void

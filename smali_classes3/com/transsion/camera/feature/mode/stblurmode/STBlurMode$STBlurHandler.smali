@@ -40,10 +40,10 @@
 .method private constructor <init>(Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;Landroid/os/Looper;)V
     .registers 3
 
-    .line 780
+    .line 747
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode$STBlurHandler;->this$0:Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;
 
-    .line 781
+    .line 748
     invoke-direct {p0, p2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
     return-void
@@ -63,15 +63,15 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 4
 
-    .line 786
+    .line 753
     invoke-super {p0, p1}, Landroid/os/Handler;->handleMessage(Landroid/os/Message;)V
 
-    .line 788
+    .line 755
     iget v0, p1, Landroid/os/Message;->what:I
 
     packed-switch v0, :pswitch_data_66
 
-    .line 821
+    .line 788
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode$STBlurHandler;->this$0:Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -99,7 +99,7 @@
 
     return-void
 
-    .line 816
+    .line 783
     :pswitch_25
     iget-object p1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
@@ -109,19 +109,19 @@
 
     move-result p1
 
-    .line 817
+    .line 784
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode$STBlurHandler;->this$0:Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;
 
     invoke-static {v0, p1}, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;->-$$Nest$mhandleChangeLevel(Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;I)V
 
-    .line 818
+    .line 785
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode$STBlurHandler;->this$0:Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;
 
     invoke-static {p0, p1}, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;->-$$Nest$mhandleChangeKernel(Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;I)V
 
     return-void
 
-    .line 813
+    .line 780
     :pswitch_38
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode$STBlurHandler;->this$0:Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;
 
@@ -129,7 +129,7 @@
 
     return-void
 
-    .line 810
+    .line 777
     :pswitch_3e
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode$STBlurHandler;->this$0:Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;
 
@@ -141,7 +141,7 @@
 
     return-void
 
-    .line 806
+    .line 773
     :pswitch_48
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode$STBlurHandler;->this$0:Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;
 
@@ -149,7 +149,7 @@
 
     return-void
 
-    .line 802
+    .line 769
     :pswitch_4e
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode$STBlurHandler;->this$0:Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;
 
@@ -157,7 +157,7 @@
 
     return-void
 
-    .line 798
+    .line 765
     :pswitch_54
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode$STBlurHandler;->this$0:Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;
 
@@ -165,7 +165,7 @@
 
     return-void
 
-    .line 794
+    .line 761
     :pswitch_5a
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode$STBlurHandler;->this$0:Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;
 
@@ -173,7 +173,7 @@
 
     return-void
 
-    .line 790
+    .line 757
     :pswitch_60
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode$STBlurHandler;->this$0:Lcom/transsion/camera/feature/mode/stblurmode/STBlurMode;
 

@@ -22,10 +22,10 @@
 .method private constructor <init>(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;Landroid/os/Looper;)V
     .registers 3
 
-    .line 456
+    .line 462
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$VoiceDetectionHandler;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
-    .line 457
+    .line 463
     invoke-direct {p0, p2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
     return-void
@@ -45,7 +45,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 4
 
-    .line 462
+    .line 468
     iget v0, p1, Landroid/os/Message;->what:I
 
     const/4 v1, 0x1
@@ -54,7 +54,7 @@
 
     goto/16 :goto_ba
 
-    .line 497
+    .line 503
     :pswitch_8
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$VoiceDetectionHandler;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
@@ -62,7 +62,7 @@
 
     return-void
 
-    .line 485
+    .line 491
     :pswitch_e
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$VoiceDetectionHandler;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
@@ -81,7 +81,7 @@
 
     invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 486
+    .line 492
     invoke-static {}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -92,7 +92,7 @@
 
     return-void
 
-    .line 489
+    .line 495
     :pswitch_2a
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$VoiceDetectionHandler;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
@@ -106,7 +106,7 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fputmIsTakePicture(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;Z)V
 
-    .line 490
+    .line 496
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$VoiceDetectionHandler;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->getSettingDataCallback()Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;
@@ -115,7 +115,7 @@
 
     if-eqz p1, :cond_6e
 
-    .line 491
+    .line 497
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$VoiceDetectionHandler;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->getSettingDataCallback()Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;
@@ -138,7 +138,7 @@
 
     move-result-object v0
 
-    .line 492
+    .line 498
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$VoiceDetectionHandler;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-static {v1}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fgetmIsTakePicture(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)Z
@@ -166,10 +166,10 @@
 
     move-result v1
 
-    .line 491
+    .line 497
     invoke-interface {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;->onDataCallback(Ljava/lang/Object;I)V
 
-    .line 494
+    .line 500
     :cond_6e
     invoke-static {}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -199,7 +199,7 @@
 
     return-void
 
-    .line 481
+    .line 487
     :pswitch_8d
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$VoiceDetectionHandler;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
@@ -207,7 +207,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fputmResumed(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;Z)V
 
-    .line 482
+    .line 488
     invoke-static {}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -236,7 +236,7 @@
 
     return-void
 
-    .line 474
+    .line 480
     :pswitch_b2
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$VoiceDetectionHandler;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
@@ -249,13 +249,13 @@
     :goto_ba
     return-void
 
-    .line 477
+    .line 483
     :cond_bb
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$VoiceDetectionHandler;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-static {p1, v1}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fputmResumed(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;Z)V
 
-    .line 478
+    .line 484
     invoke-static {}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -284,7 +284,7 @@
 
     return-void
 
-    .line 470
+    .line 476
     :pswitch_df
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$VoiceDetectionHandler;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
@@ -298,7 +298,7 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fputmSupportCapture(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;Z)V
 
-    .line 471
+    .line 477
     invoke-static {}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -327,7 +327,7 @@
 
     return-void
 
-    .line 467
+    .line 473
     :pswitch_10b
     invoke-static {}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -339,7 +339,7 @@
 
     return-void
 
-    .line 464
+    .line 470
     :pswitch_115
     invoke-static {}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 

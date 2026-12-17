@@ -379,7 +379,7 @@
 .method public final setLengths([Ljava/lang/String;)V
     .registers 7
 
-    const-string v0, "strings"
+    const-string/jumbo v0, "strings"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -393,16 +393,16 @@
 
     move-result v1
 
-    if-ne v0, v1, :cond_2a
+    if-ne v0, v1, :cond_2b
 
     .line 929
-    :try_start_e
+    :try_start_f
     array-length v0, p1
 
     const/4 v1, 0x0
 
-    :goto_10
-    if-ge v1, v0, :cond_24
+    :goto_11
+    if-ge v1, v0, :cond_25
 
     .line 930
     iget-object v2, p0, Lcom/ss/ugc/effectplatform/cache/disklrucache/DiskLruCache$Entry;->lengths:Lbytekn/foundation/collections/SharedMutableList;
@@ -418,18 +418,18 @@
     move-result-object v3
 
     invoke-virtual {v2, v1, v3}, Lbytekn/foundation/collections/SharedMutableList;->set(ILjava/lang/Object;)Ljava/lang/Object;
-    :try_end_21
-    .catch Ljava/lang/NumberFormatException; {:try_start_e .. :try_end_21} :catch_25
+    :try_end_22
+    .catch Ljava/lang/NumberFormatException; {:try_start_f .. :try_end_22} :catch_26
 
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_10
+    goto :goto_11
 
-    :cond_24
+    :cond_25
     return-void
 
     .line 933
-    :catch_25
+    :catch_26
     invoke-direct {p0, p1}, Lcom/ss/ugc/effectplatform/cache/disklrucache/DiskLruCache$Entry;->invalidLengths([Ljava/lang/String;)Lbytekn/foundation/io/file/IOException;
 
     move-result-object p0
@@ -437,7 +437,7 @@
     throw p0
 
     .line 925
-    :cond_2a
+    :cond_2b
     invoke-direct {p0, p1}, Lcom/ss/ugc/effectplatform/cache/disklrucache/DiskLruCache$Entry;->invalidLengths([Ljava/lang/String;)Lbytekn/foundation/io/file/IOException;
 
     move-result-object p0

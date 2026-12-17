@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
     .registers 2
 
-    .line 546
+    .line 550
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$2;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 549
+    .line 553
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$2;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmAuxSurfaceModeSupport(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Z
@@ -49,7 +49,7 @@
 
     return-void
 
-    .line 552
+    .line 556
     :cond_9
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$2;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
@@ -59,7 +59,7 @@
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 553
+    .line 557
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$2;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;

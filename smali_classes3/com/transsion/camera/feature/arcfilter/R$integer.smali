@@ -14,7 +14,7 @@
 
 
 # static fields
-.field public static arc_filter_version:I = 0x7f0c0021
+.field public static arc_filter_version:I = 0x7f0c0022
 
 
 # direct methods

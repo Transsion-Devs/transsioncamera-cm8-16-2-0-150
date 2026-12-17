@@ -1319,7 +1319,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_ea
+    if-nez v2, :cond_eb
 
     .line 112
     :cond_c9
@@ -1327,7 +1327,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "still can\'t find target pictureSize,find from entry values. "
+    const-string/jumbo v2, "still can\'t find target pictureSize,find from entry values. "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1352,10 +1352,10 @@
 
     check-cast v1, Ljava/lang/String;
 
-    if-eqz v1, :cond_11e
+    if-eqz v1, :cond_11f
 
     .line 118
-    :cond_ea
+    :cond_eb
     invoke-static {v1}, Lcom/transsion/camera/utils/PictureSizeHelper;->getStandardAspectRatioOfString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
@@ -1364,19 +1364,19 @@
 
     move-result p2
 
-    if-nez p2, :cond_10f
+    if-nez p2, :cond_110
 
     .line 119
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p2
 
-    :cond_f8
+    :cond_f9
     invoke-interface {p2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_10f
+    if-eqz v2, :cond_110
 
     invoke-interface {p2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1393,12 +1393,12 @@
 
     move-result v4
 
-    if-eqz v4, :cond_f8
+    if-eqz v4, :cond_f9
 
     move-object v1, v2
 
     .line 126
-    :cond_10f
+    :cond_110
     invoke-direct {p0, p1, v1}, Lcom/transsion/camera/feature/setting/picturesize/PictureSize;->setValueInStore(Ljava/util/List;Ljava/lang/String;)V
 
     .line 127
@@ -1415,7 +1415,7 @@
     return-void
 
     .line 115
-    :cond_11e
+    :cond_11f
     new-instance p0, Ljava/lang/NullPointerException;
 
     const-string p1, "can\'t find a proper preview size."

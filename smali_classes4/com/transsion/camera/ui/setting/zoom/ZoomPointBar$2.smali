@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)V
     .registers 2
 
-    .line 399
+    .line 401
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$2;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
@@ -35,10 +35,10 @@
 .method public onAnimationCancel(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 402
+    .line 404
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationCancel(Landroid/animation/Animator;)V
 
-    .line 403
+    .line 405
     invoke-virtual {p0, p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$2;->onAnimationEnd(Landroid/animation/Animator;)V
 
     return-void
@@ -47,10 +47,10 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 3
 
-    .line 408
+    .line 410
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationEnd(Landroid/animation/Animator;)V
 
-    .line 409
+    .line 411
     invoke-static {}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -59,14 +59,14 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 410
+    .line 412
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$2;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
     const/4 v0, 0x0
 
     invoke-static {p1, v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->-$$Nest$fputmIsTypeSwitching(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;Z)V
 
-    .line 411
+    .line 413
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$2;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
     invoke-static {p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->-$$Nest$fgetmTypeSwitchingItems(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)Ljava/util/Set;
@@ -75,7 +75,7 @@
 
     invoke-interface {p1}, Ljava/util/Set;->clear()V
 
-    .line 412
+    .line 414
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$2;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
     invoke-static {p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->-$$Nest$fgetmPreType(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
@@ -84,7 +84,7 @@
 
     if-eqz p1, :cond_32
 
-    .line 413
+    .line 415
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$2;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
     invoke-static {p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->-$$Nest$fgetmPreType(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
@@ -93,7 +93,7 @@
 
     invoke-interface {p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->exit()V
 
-    .line 414
+    .line 416
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$2;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
     const/4 p1, 0x0
@@ -107,17 +107,17 @@
 .method public onAnimationStart(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 420
+    .line 422
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationStart(Landroid/animation/Animator;)V
 
-    .line 421
+    .line 423
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$2;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
     const/4 p1, 0x1
 
     invoke-static {p0, p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->-$$Nest$fputmIsTypeSwitching(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;Z)V
 
-    .line 422
+    .line 424
     invoke-static {}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0

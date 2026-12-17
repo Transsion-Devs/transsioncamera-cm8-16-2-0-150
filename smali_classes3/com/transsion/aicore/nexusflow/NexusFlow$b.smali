@@ -61,15 +61,15 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_1f
+    if-eqz v0, :cond_20
 
-    const-string v0, "success"
+    const-string/jumbo v0, "success"
 
     invoke-virtual {p1, v0, v1}, Landroid/os/BaseBundle;->getBoolean(Ljava/lang/String;Z)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1f
+    if-eqz v0, :cond_20
 
     .line 2
     iget-object v0, p0, Lcom/transsion/aicore/nexusflow/NexusFlow$b;->b:Lcom/transsion/aicore/nexusflow/NexusFlow;
@@ -78,10 +78,10 @@
 
     invoke-static {v0, v1}, Lcom/transsion/aicore/nexusflow/NexusFlow;->access$setLocalMode$p(Lcom/transsion/aicore/nexusflow/NexusFlow;Z)V
 
-    goto :goto_2e
+    goto :goto_2f
 
     .line 3
-    :cond_1f
+    :cond_20
     iget-object v0, p0, Lcom/transsion/aicore/nexusflow/NexusFlow$b;->a:Ljava/lang/String;
 
     const-string v2, "FLOW_DEINIT"
@@ -90,7 +90,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2e
+    if-eqz v0, :cond_2f
 
     .line 4
     iget-object v0, p0, Lcom/transsion/aicore/nexusflow/NexusFlow$b;->b:Lcom/transsion/aicore/nexusflow/NexusFlow;
@@ -98,14 +98,14 @@
     invoke-static {v0, v1}, Lcom/transsion/aicore/nexusflow/NexusFlow;->access$setLocalMode$p(Lcom/transsion/aicore/nexusflow/NexusFlow;Z)V
 
     .line 6
-    :cond_2e
-    :goto_2e
+    :cond_2f
+    :goto_2f
     iget-object p0, p0, Lcom/transsion/aicore/nexusflow/NexusFlow$b;->c:Lkotlin/jvm/functions/Function1;
 
-    if-eqz p0, :cond_35
+    if-eqz p0, :cond_36
 
     invoke-interface {p0, p1}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
-    :cond_35
+    :cond_36
     return-void
 .end method

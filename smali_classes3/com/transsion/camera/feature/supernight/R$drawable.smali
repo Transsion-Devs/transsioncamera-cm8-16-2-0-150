@@ -14,15 +14,15 @@
 
 
 # static fields
-.field public static ic_guide_supernight_content:I = 0x7f0804e2
+.field public static ic_guide_supernight_content:I = 0x7f0804f8
 
-.field public static ic_guide_supernight_steady:I = 0x7f0804e3
+.field public static ic_guide_supernight_steady:I = 0x7f0804f9
 
-.field public static ic_super_night:I = 0x7f0806dd
+.field public static ic_super_night:I = 0x7f0806f5
 
-.field public static ic_supernight_stabilizer:I = 0x7f0806e2
+.field public static ic_supernight_stabilizer:I = 0x7f0806fa
 
-.field public static ic_supernight_stabilizer_origin:I = 0x7f0806e3
+.field public static ic_supernight_stabilizer_origin:I = 0x7f0806fb
 
 
 # direct methods

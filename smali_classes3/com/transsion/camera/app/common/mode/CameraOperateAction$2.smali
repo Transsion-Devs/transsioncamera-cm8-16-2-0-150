@@ -535,14 +535,14 @@
     const/16 v0, 0xa0
 
     .line 570
-    const-string v1, "switch_form_begin"
+    const-string/jumbo v1, "switch_form_begin"
 
     invoke-virtual {p0, v0, v1}, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
 
     const/16 v0, 0xa1
 
     .line 571
-    const-string v1, "switch_form_end"
+    const-string/jumbo v1, "switch_form_end"
 
     invoke-virtual {p0, v0, v1}, Landroid/util/SparseArray;->put(ILjava/lang/Object;)V
 

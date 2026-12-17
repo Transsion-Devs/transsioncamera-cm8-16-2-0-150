@@ -68,11 +68,11 @@
     return-object v0
 .end method
 
-.method static bridge synthetic -$$Nest$smgetBufferFromImage(Landroid/media/Image;)[B
-    .registers 1
+.method static bridge synthetic -$$Nest$smgetBufferFromImage(Landroid/media/Image;Z)[B
+    .registers 2
 
     .line 0
-    invoke-static {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface;->getBufferFromImage(Landroid/media/Image;)[B
+    invoke-static {p0, p1}, Lcom/transsion/camera/app/common/mode/CaptureSurface;->getBufferFromImage(Landroid/media/Image;Z)[B
 
     move-result-object p0
 
@@ -119,52 +119,54 @@
 .method private constructor <init>(Ljava/lang/String;IIIIZLcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;)V
     .registers 19
 
+    move/from16 v0, p6
+
     move-object/from16 v6, p8
 
     .line 89
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    const-wide/16 v0, 0x0
+    const-wide/16 v3, 0x0
 
     .line 60
-    iput-wide v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mPreReleaseTime:J
+    iput-wide v3, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mPreReleaseTime:J
 
     .line 90
     sget-object v7, Lcom/transsion/camera/app/common/mode/CaptureSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "[CaptureSurface] name= "
+    const-string v3, "[CaptureSurface] name= "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, ", width= "
+    const-string v3, ", width= "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v1, ", height= "
+    const-string v3, ", height= "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v1, ", format= "
+    const-string v3, ", format= "
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, p4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-static {v7, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {v7, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 91
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mName:Ljava/lang/String;
@@ -178,10 +180,10 @@
     .line 94
     iput p4, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mFormat:I
 
-    move-object/from16 v0, p7
+    move-object/from16 v1, p7
 
     .line 95
-    iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mBackgroundServiceType:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
+    iput-object v1, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mBackgroundServiceType:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
 
     .line 96
     iput-object v6, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
@@ -190,37 +192,40 @@
     invoke-virtual {v6, p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->addCaptureSurface(Lcom/transsion/camera/app/common/mode/CaptureSurface;)V
 
     .line 98
-    new-instance v0, Lcom/transsion/camera/app/common/mode/CaptureSurface$$ExternalSyntheticLambda0;
+    iput-boolean v0, v6, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->mIsPostViewSurface:Z
 
-    invoke-direct {v0, p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/app/common/mode/CaptureSurface;)V
+    .line 99
+    new-instance v1, Lcom/transsion/camera/app/common/mode/CaptureSurface$$ExternalSyntheticLambda0;
 
-    invoke-virtual {v6, v0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->setRealReleaseSurface(Ljava/util/function/Consumer;)V
+    invoke-direct {v1, p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/app/common/mode/CaptureSurface;)V
 
-    if-eqz p6, :cond_59
+    invoke-virtual {v6, v1}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->setRealReleaseSurface(Ljava/util/function/Consumer;)V
+
+    if-eqz v0, :cond_5d
 
     const-wide v0, 0x80000003L
 
-    :goto_57
+    :goto_5b
     move-wide v8, v0
 
-    goto :goto_5c
+    goto :goto_60
 
-    :cond_59
+    :cond_5d
     const-wide/16 v0, 0x3
 
-    goto :goto_57
+    goto :goto_5b
 
-    :goto_5c
+    :goto_60
     const/16 v0, 0x23
 
-    if-ne v0, p4, :cond_82
+    if-ne v0, p4, :cond_86
 
-    .line 103
+    .line 104
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->shouldForceConvertNV21()Z
 
     move-result v0
 
-    if-eqz v0, :cond_82
+    if-eqz v0, :cond_86
 
     const-wide/32 v0, 0x2000000
 
@@ -234,14 +239,14 @@
 
     move v3, p5
 
-    .line 104
+    .line 105
     invoke-static/range {v0 .. v5}, Landroid/media/ImageReader;->newInstance(IIIIJ)Landroid/media/ImageReader;
 
     move-result-object p2
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mImageReader:Landroid/media/ImageReader;
 
-    .line 105
+    .line 106
     invoke-virtual {v6, p1}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->getImageAvailableListener(Ljava/lang/String;)Landroid/media/ImageReader$OnImageAvailableListener;
 
     move-result-object p1
@@ -254,9 +259,9 @@
 
     move-wide v4, v8
 
-    goto :goto_98
+    goto :goto_9c
 
-    :cond_82
+    :cond_86
     move v0, p2
 
     move v1, p3
@@ -267,14 +272,14 @@
 
     move-wide v4, v8
 
-    .line 107
+    .line 108
     invoke-static/range {v0 .. v5}, Landroid/media/ImageReader;->newInstance(IIIIJ)Landroid/media/ImageReader;
 
     move-result-object p2
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mImageReader:Landroid/media/ImageReader;
 
-    .line 108
+    .line 109
     invoke-virtual {v6, p1}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->getImageAvailableListener(Ljava/lang/String;)Landroid/media/ImageReader$OnImageAvailableListener;
 
     move-result-object p1
@@ -285,8 +290,8 @@
 
     invoke-virtual {p2, p1, p3}, Landroid/media/ImageReader;->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
 
-    .line 110
-    :goto_98
+    .line 111
+    :goto_9c
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mImageReader:Landroid/media/ImageReader;
 
     invoke-virtual {p1}, Ljava/lang/Object;->hashCode()I
@@ -295,7 +300,7 @@
 
     iput p1, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mId:I
 
-    .line 111
+    .line 112
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
@@ -369,10 +374,10 @@
     return-void
 .end method
 
-.method private static getBufferFromImage(Landroid/media/Image;)[B
+.method private static getBufferFromImage(Landroid/media/Image;Z)[B
     .registers 7
 
-    .line 324
+    .line 325
     sget-object v0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -389,125 +394,141 @@
 
     invoke-virtual {v1, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
+    const-string v2, ", isPostView="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 325
+    .line 327
     invoke-virtual {p0}, Landroid/media/Image;->getFormat()I
 
     move-result v1
 
     const/16 v2, 0x100
 
-    if-ne v1, v2, :cond_3a
-
-    .line 328
-    invoke-virtual {p0}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
-
-    move-result-object v1
-
-    const/4 v2, 0x0
-
-    aget-object v1, v1, v2
-
-    .line 329
-    invoke-virtual {v1}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
-
-    move-result-object v1
+    if-ne v1, v2, :cond_42
 
     .line 330
-    invoke-virtual {v1}, Ljava/nio/Buffer;->remaining()I
+    invoke-virtual {p0}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
 
-    move-result v2
+    move-result-object p1
 
-    new-array v2, v2, [B
+    const/4 v1, 0x0
+
+    aget-object p1, p1, v1
 
     .line 331
-    invoke-virtual {v1, v2}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
+    invoke-virtual {p1}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
+
+    move-result-object p1
 
     .line 332
-    invoke-virtual {v1}, Ljava/nio/ByteBuffer;->rewind()Ljava/nio/Buffer;
+    invoke-virtual {p1}, Ljava/nio/Buffer;->remaining()I
 
-    goto :goto_44
+    move-result v1
 
-    :cond_3a
+    new-array v1, v1, [B
+
+    .line 333
+    invoke-virtual {p1, v1}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
+
+    .line 334
+    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->rewind()Ljava/nio/Buffer;
+
+    goto :goto_53
+
+    :cond_42
     const/16 v2, 0x23
 
-    if-ne v1, v2, :cond_43
+    if-ne v1, v2, :cond_52
 
-    .line 336
-    invoke-static {p0}, Lcom/transsion/camera/utils/CameraUtil;->getNV21Buffer(Landroid/media/Image;)[B
+    if-eqz p1, :cond_4d
 
-    move-result-object v2
-
-    goto :goto_44
-
-    :cond_43
-    const/4 v2, 0x0
-
-    :goto_44
-    if-nez v2, :cond_49
-
-    .line 340
-    const-string v1, "null"
-
-    goto :goto_5b
-
-    :cond_49
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, ""
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    array-length v3, v2
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    .line 339
+    invoke-static {p0}, Lcom/transsion/camera/utils/CameraUtil;->getNV21FromImage(Landroid/media/Image;)[B
 
     move-result-object v1
 
+    goto :goto_53
+
     .line 341
-    :goto_5b
-    new-instance v3, Ljava/lang/StringBuilder;
+    :cond_4d
+    invoke-static {p0}, Lcom/transsion/camera/utils/CameraUtil;->getNV21Buffer(Landroid/media/Image;)[B
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object v1
 
-    const-string v4, "getBufferFromImage: end timestamp: "
+    goto :goto_53
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :cond_52
+    const/4 v1, 0x0
+
+    :goto_53
+    if-nez v1, :cond_58
+
+    .line 344
+    const-string p1, "null"
+
+    goto :goto_6a
+
+    :cond_58
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, ""
+
+    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    array-length v2, v1
+
+    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 345
+    :goto_6a
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "getBufferFromImage: end timestamp: "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {p0}, Landroid/media/Image;->getTimestamp()J
 
-    move-result-wide v4
+    move-result-wide v3
 
-    invoke-virtual {v3, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     const-string p0, ", length = "
 
-    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    return-object v2
+    return-object v1
 .end method
 
 .method private synthetic lambda$new$0(Ljava/lang/Void;)V
     .registers 2
 
-    .line 98
+    .line 99
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface;->realReleaseSurface()V
 
     return-void
@@ -516,7 +537,7 @@
 .method private realReleaseSurface()V
     .registers 4
 
-    .line 260
+    .line 261
     sget-object v0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -541,7 +562,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 261
+    .line 262
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->isReleased()Z
@@ -552,7 +573,7 @@
 
     goto :goto_5e
 
-    .line 264
+    .line 265
     :cond_25
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -570,46 +591,46 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 265
+    .line 266
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->setImageCallback(Lcom/transsion/camera/app/common/mode/CaptureSurface$ImageCallback;)V
 
-    .line 266
+    .line 267
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->onImageReaderClose()V
 
-    .line 267
+    .line 268
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mImageReader:Landroid/media/ImageReader;
 
     invoke-virtual {v0}, Landroid/media/ImageReader;->close()V
 
-    .line 268
+    .line 269
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {v0, p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->onRelease(Lcom/transsion/camera/app/common/mode/CaptureSurface;)V
 
-    .line 269
+    .line 270
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mSurfaceStateListener:Lcom/transsion/camera/app/common/mode/CaptureSurface$SurfaceStateListener;
 
     if-eqz v0, :cond_57
 
-    .line 270
+    .line 271
     invoke-interface {v0, p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$SurfaceStateListener;->onSurfaceReleased(Lcom/transsion/camera/app/common/mode/CaptureSurface;)V
 
-    .line 271
+    .line 272
     iput-object v1, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mSurfaceStateListener:Lcom/transsion/camera/app/common/mode/CaptureSurface$SurfaceStateListener;
 
-    .line 273
+    .line 274
     :cond_57
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mProcessMediaManager:Lcom/transsion/camera/app/common/provider/ProcessMediaManager;
 
     if-eqz v0, :cond_5e
 
-    .line 274
+    .line 275
     invoke-virtual {v0, p0}, Lcom/transsion/camera/app/common/provider/ProcessMediaManager;->onCaptureSurfaceReleased(Lcom/transsion/camera/app/common/mode/CaptureSurface;)V
 
     :cond_5e
@@ -620,7 +641,7 @@
 .method private shouldReleaseSurface()Z
     .registers 4
 
-    .line 279
+    .line 280
     sget-object v0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -641,7 +662,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 280
+    .line 281
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->getPictureCount()I
@@ -654,7 +675,7 @@
 
     return p0
 
-    .line 283
+    .line 284
     :cond_22
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
@@ -670,12 +691,12 @@
 .method public checkNotifyBgOfflineErr()V
     .registers 5
 
-    .line 313
+    .line 314
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface;->getPictureCount()I
 
     move-result v0
 
-    .line 314
+    .line 315
     sget-object v1, Lcom/transsion/camera/app/common/mode/CaptureSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -701,10 +722,10 @@
     :goto_1d
     if-ge v1, v0, :cond_28
 
-    .line 317
+    .line 318
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface;->decreasePicCount()V
 
-    .line 318
+    .line 319
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface;->decreaseCaptureCount()V
 
     add-int/lit8 v1, v1, 0x1
@@ -718,7 +739,7 @@
 .method public decreaseCaptureCount()V
     .registers 1
 
-    .line 234
+    .line 235
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->decreaseCaptureCount()V
@@ -729,7 +750,7 @@
 .method public decreasePicCount()V
     .registers 1
 
-    .line 242
+    .line 243
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->decreasePicCount()V
@@ -740,7 +761,7 @@
 .method public disableBGEnable()V
     .registers 1
 
-    .line 213
+    .line 214
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->disableBGEnable()V
@@ -751,7 +772,7 @@
 .method public forceReleaseSurface()V
     .registers 4
 
-    .line 301
+    .line 302
     sget-object v0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -770,7 +791,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 302
+    .line 303
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->getReleaseLock()Ljava/lang/Object;
@@ -779,11 +800,11 @@
 
     monitor-enter v0
 
-    .line 303
+    .line 304
     :try_start_1d
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface;->realReleaseSurface()V
 
-    .line 304
+    .line 305
     monitor-exit v0
 
     return-void
@@ -801,7 +822,7 @@
 .method public getFormat()I
     .registers 1
 
-    .line 205
+    .line 206
     iget p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mFormat:I
 
     return p0
@@ -810,7 +831,7 @@
 .method public getHeight()I
     .registers 1
 
-    .line 201
+    .line 202
     iget p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHeight:I
 
     return p0
@@ -819,7 +840,7 @@
 .method public getId()I
     .registers 1
 
-    .line 146
+    .line 147
     iget p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mId:I
 
     return p0
@@ -828,7 +849,7 @@
 .method public getImageReader()Landroid/media/ImageReader;
     .registers 1
 
-    .line 156
+    .line 157
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mImageReader:Landroid/media/ImageReader;
 
     return-object p0
@@ -837,7 +858,7 @@
 .method public getListener()Landroid/media/ImageReader$OnImageAvailableListener;
     .registers 2
 
-    .line 161
+    .line 162
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mName:Ljava/lang/String;
@@ -852,7 +873,7 @@
 .method public getPictureCount()I
     .registers 1
 
-    .line 226
+    .line 227
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->getPictureCount()I
@@ -865,7 +886,7 @@
 .method public getPreReleaseTime()J
     .registers 3
 
-    .line 256
+    .line 257
     iget-wide v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mPreReleaseTime:J
 
     return-wide v0
@@ -874,7 +895,7 @@
 .method public getSurface()Landroid/view/Surface;
     .registers 1
 
-    .line 151
+    .line 152
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mImageReader:Landroid/media/ImageReader;
 
     invoke-virtual {p0}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
@@ -887,7 +908,7 @@
 .method public getWidth()I
     .registers 1
 
-    .line 197
+    .line 198
     iget p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mWidth:I
 
     return p0
@@ -896,7 +917,7 @@
 .method public increaseCaptureCount()V
     .registers 1
 
-    .line 230
+    .line 231
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->increaseCaptureCount()V
@@ -907,7 +928,7 @@
 .method public increasePicCount(J)V
     .registers 3
 
-    .line 238
+    .line 239
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->increasePicCount(J)V
@@ -918,7 +939,7 @@
 .method public isBGEnable()Z
     .registers 1
 
-    .line 166
+    .line 167
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->isEnable()Z
@@ -931,7 +952,7 @@
 .method public isBGOfflineEnable()Z
     .registers 1
 
-    .line 171
+    .line 172
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->isEnable()Z
@@ -944,7 +965,7 @@
 .method public isOfflineJniEnable()Z
     .registers 1
 
-    .line 176
+    .line 177
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->isEnable()Z
@@ -957,7 +978,7 @@
 .method public isSurfaceDirty()Z
     .registers 1
 
-    .line 186
+    .line 187
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->isSurfaceDirty()Z
@@ -970,7 +991,7 @@
 .method public isUserBGService()Z
     .registers 4
 
-    .line 134
+    .line 135
     sget-object v0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -991,7 +1012,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 135
+    .line 136
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mBackgroundServiceType:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
 
     sget-object v0, Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;->BG_SERVICE:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
@@ -1011,7 +1032,7 @@
 .method public isUserTZService()Z
     .registers 4
 
-    .line 140
+    .line 141
     sget-object v0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1032,7 +1053,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 141
+    .line 142
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mBackgroundServiceType:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
 
     sget-object v0, Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;->TZ_SERVICE:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
@@ -1052,7 +1073,7 @@
 .method public notifyEventCallback(Ljava/lang/Class;Ljava/lang/Object;)V
     .registers 6
 
-    .line 308
+    .line 309
     sget-object v0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1077,7 +1098,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 309
+    .line 310
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->notifyEventCallback(Ljava/lang/Class;Ljava/lang/Object;)V
@@ -1088,14 +1109,14 @@
 .method public onBGServiceDied()V
     .registers 3
 
-    .line 246
+    .line 247
     sget-object v0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onBGServiceDied"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 247
+    .line 248
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->onBGServiceDied()V
@@ -1106,14 +1127,14 @@
 .method public onPostAlgoServiceDied()V
     .registers 3
 
-    .line 251
+    .line 252
     sget-object v0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onPostAlgoServiceDied"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 252
+    .line 253
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->onBGServiceDied()V
@@ -1124,12 +1145,12 @@
 .method public releaseSurface()V
     .registers 5
 
-    .line 287
+    .line 288
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface;->shouldReleaseSurface()Z
 
     move-result v0
 
-    .line 288
+    .line 289
     sget-object v1, Lcom/transsion/camera/app/common/mode/CaptureSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1154,7 +1175,7 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 289
+    .line 290
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->getReleaseLock()Ljava/lang/Object;
@@ -1165,7 +1186,7 @@
 
     if-eqz v0, :cond_31
 
-    .line 291
+    .line 292
     :try_start_2b
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CaptureSurface;->realReleaseSurface()V
 
@@ -1176,7 +1197,7 @@
 
     goto :goto_3f
 
-    .line 293
+    .line 294
     :cond_31
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -1184,14 +1205,14 @@
 
     iput-wide v2, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mPreReleaseTime:J
 
-    .line 294
+    .line 295
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->setCanReleaseCaptureSurface(Z)V
 
-    .line 296
+    .line 297
     :goto_3d
     monitor-exit v1
 
@@ -1208,7 +1229,7 @@
 .method public resetBGEnable(ZZ)V
     .registers 3
 
-    .line 209
+    .line 210
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->resetBGEnable(ZZ)V
@@ -1219,14 +1240,14 @@
 .method public setCameraProxy(Lcom/transsion/camera/adapter/CameraProxy;)V
     .registers 3
 
-    .line 115
+    .line 116
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     instance-of v0, p0, Lcom/transsion/camera/app/common/bgservice/BgOfflineJniHelper;
 
     if-eqz v0, :cond_b
 
-    .line 116
+    .line 117
     check-cast p0, Lcom/transsion/camera/app/common/bgservice/BgOfflineJniHelper;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/bgservice/BgOfflineJniHelper;->setCameraProxy(Lcom/transsion/camera/adapter/CameraProxy;)V
@@ -1238,7 +1259,7 @@
 .method public setContinuousShot(Z)V
     .registers 2
 
-    .line 217
+    .line 218
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->setContinuousShot(Z)V
@@ -1249,7 +1270,7 @@
 .method public setImageCallback(Lcom/transsion/camera/app/common/mode/CaptureSurface$ImageCallback;)V
     .registers 2
 
-    .line 121
+    .line 122
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->setImageCallback(Lcom/transsion/camera/app/common/mode/CaptureSurface$ImageCallback;)V
@@ -1260,7 +1281,7 @@
 .method public setProcessMediaManager(Lcom/transsion/camera/app/common/provider/ProcessMediaManager;)V
     .registers 2
 
-    .line 129
+    .line 130
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mProcessMediaManager:Lcom/transsion/camera/app/common/provider/ProcessMediaManager;
 
     return-void
@@ -1269,7 +1290,7 @@
 .method public setSurfaceStateListener(Lcom/transsion/camera/app/common/mode/CaptureSurface$SurfaceStateListener;)V
     .registers 2
 
-    .line 125
+    .line 126
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mSurfaceStateListener:Lcom/transsion/camera/app/common/mode/CaptureSurface$SurfaceStateListener;
 
     return-void
@@ -1278,7 +1299,7 @@
 .method public toString()Ljava/lang/String;
     .registers 3
 
-    .line 192
+    .line 193
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1311,7 +1332,7 @@
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
-    .line 193
+    .line 194
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->getCaptureCount()I
 
     move-result v1
@@ -1348,7 +1369,7 @@
 .method public updateBGOfflineState(I)V
     .registers 2
 
-    .line 181
+    .line 182
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface;->mHelper:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->updateBGOfflineState(I)V

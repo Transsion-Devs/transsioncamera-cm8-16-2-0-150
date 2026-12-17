@@ -97,16 +97,16 @@
 
     const-string v2, "AnimPlayer.EGLUtil"
 
-    const-string v0, "surfaceTexture"
+    const-string/jumbo v0, "surfaceTexture"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
-    :try_start_9
+    :try_start_a
     invoke-static {}, Ljavax/microedition/khronos/egl/EGLContext;->getEGL()Ljavax/microedition/khronos/egl/EGL;
 
     move-result-object v0
 
-    if-eqz v0, :cond_cb
+    if-eqz v0, :cond_cc
 
     check-cast v0, Ljavax/microedition/khronos/egl/EGL10;
 
@@ -126,21 +126,21 @@
 
     iget-object v5, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOif:Ljavax/microedition/khronos/egl/EGL10;
 
-    if-eqz v5, :cond_2a
+    if-eqz v5, :cond_2b
 
     invoke-interface {v5, v0, v4}, Ljavax/microedition/khronos/egl/EGL10;->eglInitialize(Ljavax/microedition/khronos/egl/EGLDisplay;[I)Z
 
-    goto :goto_2a
+    goto :goto_2b
 
-    :catchall_26
+    :catchall_27
     move-exception v0
 
     move-object p0, v0
 
-    goto/16 :goto_d3
+    goto/16 :goto_d4
 
-    :cond_2a
-    :goto_2a
+    :cond_2b
+    :goto_2b
     const/4 v0, 0x1
 
     new-array v9, v0, [I
@@ -159,7 +159,7 @@
 
     const/4 v11, 0x0
 
-    if-eqz v4, :cond_48
+    if-eqz v4, :cond_49
 
     iget-object v5, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOfor:Ljavax/microedition/khronos/egl/EGLDisplay;
 
@@ -169,21 +169,21 @@
 
     move-result v4
 
-    if-ne v4, v0, :cond_48
+    if-ne v4, v0, :cond_49
 
     aget-object v0, v7, v10
 
-    goto :goto_49
+    goto :goto_4a
 
-    :cond_48
+    :cond_49
     move-object v0, v11
 
-    :goto_49
+    :goto_4a
     iput-object v0, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOtry:Ljavax/microedition/khronos/egl/EGLConfig;
 
     iget-object v4, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOif:Ljavax/microedition/khronos/egl/EGL10;
 
-    if-eqz v4, :cond_5b
+    if-eqz v4, :cond_5c
 
     iget-object v5, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOfor:Ljavax/microedition/khronos/egl/EGLDisplay;
 
@@ -195,12 +195,12 @@
 
     move-result-object p1
 
-    goto :goto_5c
+    goto :goto_5d
 
-    :cond_5b
+    :cond_5c
     move-object p1, v11
 
-    :goto_5c
+    :goto_5d
     iput-object p1, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOint:Ljavax/microedition/khronos/egl/EGLSurface;
 
     iget-object p1, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOif:Ljavax/microedition/khronos/egl/EGL10;
@@ -217,7 +217,7 @@
 
     move-result-object v3
 
-    if-eqz p1, :cond_74
+    if-eqz p1, :cond_75
 
     sget-object v5, Ljavax/microedition/khronos/egl/EGL10;->EGL_NO_CONTEXT:Ljavax/microedition/khronos/egl/EGLContext;
 
@@ -225,12 +225,12 @@
 
     move-result-object v11
 
-    :cond_74
+    :cond_75
     iput-object v11, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOnew:Ljavax/microedition/khronos/egl/EGLContext;
 
     iget-object p1, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOint:Ljavax/microedition/khronos/egl/EGLSurface;
 
-    if-eqz p1, :cond_b0
+    if-eqz p1, :cond_b1
 
     sget-object v0, Ljavax/microedition/khronos/egl/EGL10;->EGL_NO_SURFACE:Ljavax/microedition/khronos/egl/EGLSurface;
 
@@ -238,14 +238,14 @@
 
     move-result p1
 
-    if-eqz p1, :cond_83
+    if-eqz p1, :cond_84
 
-    goto :goto_b0
+    goto :goto_b1
 
-    :cond_83
+    :cond_84
     iget-object p1, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOif:Ljavax/microedition/khronos/egl/EGL10;
 
-    if-eqz p1, :cond_af
+    if-eqz p1, :cond_b0
 
     iget-object v0, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOfor:Ljavax/microedition/khronos/egl/EGLDisplay;
 
@@ -257,7 +257,7 @@
 
     move-result p1
 
-    if-nez p1, :cond_af
+    if-nez p1, :cond_b0
 
     sget-object p1, Lcom/tencent/qgame/animplayer/util/ALog;->INSTANCE:Lcom/tencent/qgame/animplayer/util/ALog;
 
@@ -269,29 +269,29 @@
 
     iget-object p0, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOif:Ljavax/microedition/khronos/egl/EGL10;
 
-    if-eqz p0, :cond_a4
+    if-eqz p0, :cond_a5
 
     invoke-interface {p0}, Ljavax/microedition/khronos/egl/EGL10;->eglGetError()I
 
     move-result v10
 
-    :cond_a4
+    :cond_a5
     invoke-static {v10}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
 
     move-result-object p0
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    goto :goto_c6
+    goto :goto_c7
 
-    :goto_ac
+    :goto_ad
     invoke-virtual {p1, v2, p0}, Lcom/tencent/qgame/animplayer/util/ALog;->e(Ljava/lang/String;Ljava/lang/String;)V
 
-    :cond_af
+    :cond_b0
     return-void
 
-    :cond_b0
-    :goto_b0
+    :cond_b1
+    :goto_b1
     sget-object p1, Lcom/tencent/qgame/animplayer/util/ALog;->INSTANCE:Lcom/tencent/qgame/animplayer/util/ALog;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -300,27 +300,27 @@
 
     iget-object p0, p0, Lcom/tencent/qgame/animplayer/z1OoOtry;->z1OoOif:Ljavax/microedition/khronos/egl/EGL10;
 
-    if-eqz p0, :cond_bf
+    if-eqz p0, :cond_c0
 
     invoke-interface {p0}, Ljavax/microedition/khronos/egl/EGL10;->eglGetError()I
 
     move-result v10
 
-    :cond_bf
+    :cond_c0
     invoke-static {v10}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
 
     move-result-object p0
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    :goto_c6
+    :goto_c7
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
-    goto :goto_ac
+    goto :goto_ad
 
-    :cond_cb
+    :cond_cc
     new-instance p0, Lkotlin/TypeCastException;
 
     const-string p1, "null cannot be cast to non-null type javax.microedition.khronos.egl.EGL10"
@@ -328,10 +328,10 @@
     invoke-direct {p0, p1}, Lkotlin/TypeCastException;-><init>(Ljava/lang/String;)V
 
     throw p0
-    :try_end_d3
-    .catchall {:try_start_9 .. :try_end_d3} :catchall_26
+    :try_end_d4
+    .catchall {:try_start_a .. :try_end_d4} :catchall_27
 
-    :goto_d3
+    :goto_d4
     sget-object p1, Lcom/tencent/qgame/animplayer/util/ALog;->INSTANCE:Lcom/tencent/qgame/animplayer/util/ALog;
 
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
@@ -345,8 +345,6 @@
     invoke-virtual {p1, v2, v0, p0}, Lcom/tencent/qgame/animplayer/util/ALog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     return-void
-
-    nop
 
     :array_e2
     .array-data 4

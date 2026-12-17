@@ -18,9 +18,9 @@
     .line 118
     sget-object v0, Lcom/transsion/camera/app/common/provider/PhotoOemApi$Type;->LOW_QUALITY:Lcom/transsion/camera/app/common/provider/PhotoOemApi$Type;
 
-    const-string v1, "string"
+    const-string/jumbo v1, "string"
 
-    if-ne p1, v0, :cond_19
+    if-ne p1, v0, :cond_1a
 
     .line 119
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -46,7 +46,7 @@
     return-object p0
 
     .line 122
-    :cond_19
+    :cond_1a
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1

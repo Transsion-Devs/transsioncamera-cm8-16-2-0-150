@@ -2382,12 +2382,12 @@
     :try_start_a
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;->mVideoPlayer:Lcom/transsion/camera/feature/mode/vlog/player/VideoPlayer;
 
-    if-nez v1, :cond_19
+    if-nez v1, :cond_1a
 
     .line 565
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "start, but mVideoPlayer is null"
+    const-string/jumbo v1, "start, but mVideoPlayer is null"
 
     invoke-static {p0, v1}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -2396,33 +2396,33 @@
 
     return-void
 
-    :catchall_17
+    :catchall_18
     move-exception p0
 
-    goto :goto_68
+    goto :goto_6c
 
     .line 569
-    :cond_19
+    :cond_1a
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;->mReadyForPlayback:Lcom/transsion/camera/feature/mode/vlog/widget/VideoView$ReadyForPlayback;
 
     invoke-virtual {v1}, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView$ReadyForPlayback;->isReadyForPlayback()Z
 
     move-result v1
 
-    if-eqz v1, :cond_27
+    if-eqz v1, :cond_28
 
     .line 570
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;->mVideoPlayer:Lcom/transsion/camera/feature/mode/vlog/player/VideoPlayer;
 
     invoke-virtual {v1}, Lcom/transsion/camera/feature/mode/vlog/player/VideoPlayer;->start()V
 
-    goto :goto_5f
+    goto :goto_63
 
     .line 572
-    :cond_27
+    :cond_28
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v2, "start, >> wait"
+    const-string/jumbo v2, "start, >> wait"
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -2432,48 +2432,48 @@
     invoke-virtual {v1}, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView$ReadyForPlayback;->isFailedToPrepareUiForPlayback()Z
 
     move-result v1
-    :try_end_34
-    .catchall {:try_start_a .. :try_end_34} :catchall_17
+    :try_end_36
+    .catchall {:try_start_a .. :try_end_36} :catchall_18
 
-    if-nez v1, :cond_58
+    if-nez v1, :cond_5b
 
     .line 575
-    :try_start_36
+    :try_start_38
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;->mReadyForPlayback:Lcom/transsion/camera/feature/mode/vlog/widget/VideoView$ReadyForPlayback;
 
     invoke-virtual {v1}, Ljava/lang/Object;->wait()V
-    :try_end_3b
-    .catch Ljava/lang/InterruptedException; {:try_start_36 .. :try_end_3b} :catch_51
-    .catchall {:try_start_36 .. :try_end_3b} :catchall_17
+    :try_end_3d
+    .catch Ljava/lang/InterruptedException; {:try_start_38 .. :try_end_3d} :catch_54
+    .catchall {:try_start_38 .. :try_end_3d} :catchall_18
 
     .line 580
-    :try_start_3b
+    :try_start_3d
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;->mReadyForPlayback:Lcom/transsion/camera/feature/mode/vlog/widget/VideoView$ReadyForPlayback;
 
     invoke-virtual {v1}, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView$ReadyForPlayback;->isReadyForPlayback()Z
 
     move-result v1
 
-    if-eqz v1, :cond_49
+    if-eqz v1, :cond_4b
 
     .line 581
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;->mVideoPlayer:Lcom/transsion/camera/feature/mode/vlog/player/VideoPlayer;
 
     invoke-virtual {v1}, Lcom/transsion/camera/feature/mode/vlog/player/VideoPlayer;->start()V
 
-    goto :goto_5f
+    goto :goto_63
 
     .line 583
-    :cond_49
+    :cond_4b
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v2, "start, video is not ready, Player become STARTED state, but it will actually don\'t play"
+    const-string/jumbo v2, "start, video is not ready, Player become STARTED state, but it will actually don\'t play"
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    goto :goto_5f
+    goto :goto_63
 
-    :catch_51
+    :catch_54
     move-exception p0
 
     .line 577
@@ -2484,18 +2484,18 @@
     throw v1
 
     .line 587
-    :cond_58
+    :cond_5b
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v2, "start, video is not ready. Video size will not become available"
+    const-string/jumbo v2, "start, video is not ready. Video size will not become available"
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 591
-    :goto_5f
+    :goto_63
     monitor-exit v0
-    :try_end_60
-    .catchall {:try_start_3b .. :try_end_60} :catchall_17
+    :try_end_64
+    .catchall {:try_start_3d .. :try_end_64} :catchall_18
 
     .line 593
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -2507,11 +2507,11 @@
     return-void
 
     .line 591
-    :goto_68
-    :try_start_68
+    :goto_6c
+    :try_start_6c
     monitor-exit v0
-    :try_end_69
-    .catchall {:try_start_68 .. :try_end_69} :catchall_17
+    :try_end_6d
+    .catchall {:try_start_6c .. :try_end_6d} :catchall_18
 
     throw p0
 .end method

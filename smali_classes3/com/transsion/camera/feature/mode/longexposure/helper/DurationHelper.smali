@@ -262,9 +262,9 @@
 
     const/4 v2, -0x1
 
-    sparse-switch v0, :sswitch_data_6e
+    sparse-switch v0, :sswitch_data_70
 
-    goto :goto_53
+    goto :goto_55
 
     :sswitch_1c
     const-string v0, "lightpainting"
@@ -275,93 +275,93 @@
 
     if-nez v0, :cond_25
 
-    goto :goto_53
+    goto :goto_55
 
     :cond_25
     const/4 v2, 0x4
 
-    goto :goto_53
+    goto :goto_55
 
     :sswitch_27
-    const-string v0, "star"
+    const-string/jumbo v0, "star"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_30
+    if-nez v0, :cond_31
 
-    goto :goto_53
+    goto :goto_55
 
-    :cond_30
+    :cond_31
     const/4 v2, 0x3
 
-    goto :goto_53
+    goto :goto_55
 
-    :sswitch_32
+    :sswitch_33
     const-string v0, "flowingwater"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_3b
+    if-nez v0, :cond_3c
 
-    goto :goto_53
+    goto :goto_55
 
-    :cond_3b
+    :cond_3c
     const/4 v2, 0x2
 
-    goto :goto_53
+    goto :goto_55
 
-    :sswitch_3d
+    :sswitch_3e
     const-string/jumbo v0, "traffic"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_47
+    if-nez v0, :cond_48
 
-    goto :goto_53
+    goto :goto_55
 
-    :cond_47
+    :cond_48
     const/4 v2, 0x1
 
-    goto :goto_53
+    goto :goto_55
 
-    :sswitch_49
-    const-string v0, "stellartrack"
+    :sswitch_4a
+    const-string/jumbo v0, "stellartrack"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_52
+    if-nez v0, :cond_54
 
-    goto :goto_53
+    goto :goto_55
 
-    :cond_52
+    :cond_54
     const/4 v2, 0x0
 
-    :goto_53
-    packed-switch v2, :pswitch_data_84
+    :goto_55
+    packed-switch v2, :pswitch_data_86
 
     return-object v1
 
     .line 100
-    :pswitch_57
+    :pswitch_59
     const-string p0, "auto"
 
     return-object p0
 
     .line 108
-    :pswitch_5a
+    :pswitch_5c
     invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/mode/longexposure/helper/DurationHelper;->bulbOn(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_63
+    if-eqz v0, :cond_65
 
     .line 109
     const-string p0, "infinity"
@@ -369,7 +369,7 @@
     return-object p0
 
     .line 111
-    :cond_63
+    :cond_65
     invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/mode/longexposure/helper/DurationHelper;->getDuration(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -377,7 +377,7 @@
     return-object p0
 
     .line 103
-    :pswitch_68
+    :pswitch_6a
     invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/mode/longexposure/helper/DurationHelper;->getDuration(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -386,22 +386,22 @@
 
     nop
 
-    :sswitch_data_6e
+    :sswitch_data_70
     .sparse-switch
-        -0x7e5d776a -> :sswitch_49
-        -0x3f9dde03 -> :sswitch_3d
-        -0x3a4e425d -> :sswitch_32
+        -0x7e5d776a -> :sswitch_4a
+        -0x3f9dde03 -> :sswitch_3e
+        -0x3a4e425d -> :sswitch_33
         0x360652 -> :sswitch_27
         0x533119da -> :sswitch_1c
     .end sparse-switch
 
-    :pswitch_data_84
+    :pswitch_data_86
     .packed-switch 0x0
-        :pswitch_68
-        :pswitch_5a
-        :pswitch_5a
-        :pswitch_57
-        :pswitch_5a
+        :pswitch_6a
+        :pswitch_5c
+        :pswitch_5c
+        :pswitch_59
+        :pswitch_5c
     .end packed-switch
 .end method
 

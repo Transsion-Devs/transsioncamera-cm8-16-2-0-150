@@ -95,7 +95,7 @@
 
     move-result-object v0
 
-    const-string v1, "sys_storage_threshold_percentage"
+    const-string/jumbo v1, "sys_storage_threshold_percentage"
 
     const/4 v2, 0x5
 
@@ -121,7 +121,7 @@
 
     move-result-object p0
 
-    const-string p1, "sys_storage_threshold_max_bytes"
+    const-string/jumbo p1, "sys_storage_threshold_max_bytes"
 
     sget-wide v0, Lcom/transsion/camera/app/common/storage/InternalStorageOperator;->DEFAULT_THRESHOLD_MAX_BYTES:J
 
@@ -647,7 +647,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_88
+    if-eqz v2, :cond_89
 
     invoke-virtual {v1}, Ljava/io/File;->canWrite()Z
 
@@ -655,7 +655,7 @@
 
     if-nez v1, :cond_4d
 
-    goto :goto_88
+    goto :goto_89
 
     .line 106
     :cond_4d
@@ -695,7 +695,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "storage getAvailableSpaceInDirectory : "
+    const-string/jumbo v4, "storage getAvailableSpaceInDirectory : "
 
     invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -706,12 +706,12 @@
     move-result-object v1
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_7c
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_4d .. :try_end_7c} :catch_7d
+    :try_end_7d
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_4d .. :try_end_7d} :catch_7e
 
     return-wide v2
 
-    :catch_7d
+    :catch_7e
     move-exception v0
 
     .line 112
@@ -725,8 +725,8 @@
 
     return-wide v0
 
-    :cond_88
-    :goto_88
+    :cond_89
+    :goto_89
     return-wide v3
 .end method
 

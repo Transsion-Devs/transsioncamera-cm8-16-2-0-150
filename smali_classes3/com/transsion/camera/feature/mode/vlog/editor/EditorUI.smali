@@ -5470,7 +5470,7 @@
     .line 734
     sget-object p1, Lcom/transsion/camera/feature/mode/vlog/editor/EditorUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p2, "surfaceChanged"
+    const-string/jumbo p2, "surfaceChanged"
 
     invoke-static {p1, p2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -5488,7 +5488,7 @@
     .line 728
     sget-object p1, Lcom/transsion/camera/feature/mode/vlog/editor/EditorUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "surfaceCreated"
+    const-string/jumbo v0, "surfaceCreated"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -5506,7 +5506,7 @@
     .line 740
     sget-object p1, Lcom/transsion/camera/feature/mode/vlog/editor/EditorUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "surfaceDestroyed"
+    const-string/jumbo v0, "surfaceDestroyed"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

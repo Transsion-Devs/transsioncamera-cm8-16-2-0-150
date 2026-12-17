@@ -55,7 +55,15 @@
 
 .field private mLastRecognizeTime:J
 
-.field private final mPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;
+.field private final mNV21Buffer:Lcom/transsion/camera/utils/DoubleBuffer;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lcom/transsion/camera/utils/DoubleBuffer;"
+        }
+    .end annotation
+.end field
+
+.field private final mPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
 
 .field private final mPreviewStateCallback:Lcom/transsion/camera/app/common/setting/ICameraSetting$PreviewStateCallback;
 
@@ -71,11 +79,33 @@
 
 
 # direct methods
-.method public static synthetic $r8$lambda$hQb5-y-ysM6t6DTnN0a9edf7Xzc(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;Landroid/media/Image;III)V
-    .registers 5
+.method public static synthetic $r8$lambda$MZyX_KCY468NGZXCRm5o87xKDIw([B)Ljava/lang/Integer;
+    .registers 1
+
+    .line 71
+    array-length p0, p0
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static synthetic $r8$lambda$vQvNBeZpyGQBnfm9lKgEoNCKAsY(I)[B
+    .registers 1
+
+    .line 71
+    new-array p0, p0, [B
+
+    return-object p0
+.end method
+
+.method public static synthetic $r8$lambda$wFaYoFw5JAliy2ja-nJ4xVqRkk0(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
+    .registers 2
 
     .line 0
-    invoke-direct {p0, p1, p2, p3, p4}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->lambda$new$0(Landroid/media/Image;III)V
+    invoke-direct {p0, p1}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->lambda$new$2(Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
 
     return-void
 .end method
@@ -139,7 +169,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 45
+    .line 46
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "Vlog_FrameSelect"
@@ -152,19 +182,19 @@
 .end method
 
 .method public constructor <init>()V
-    .registers 3
+    .registers 4
 
-    .line 44
+    .line 45
     invoke-direct {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;-><init>()V
 
-    .line 56
+    .line 57
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mHLResults:Ljava/util/List;
 
-    .line 57
+    .line 58
     new-instance v0, Ljava/util/concurrent/atomic/AtomicInteger;
 
     const/4 v1, 0x0
@@ -173,32 +203,47 @@
 
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mRecognizeFrames:Ljava/util/concurrent/atomic/AtomicInteger;
 
-    .line 62
+    .line 63
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isModeSupport:Z
 
-    .line 63
+    .line 64
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isFrameSelectAvailable:Z
 
-    .line 64
+    .line 65
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mFirstSelect:Z
 
-    .line 65
+    .line 66
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mSupportFreeShot:Z
 
-    .line 67
+    .line 68
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mInitialed:Z
 
-    .line 68
+    .line 69
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isRecording:Z
 
-    .line 202
-    new-instance v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$$ExternalSyntheticLambda0;
+    .line 71
+    new-instance v0, Lcom/transsion/camera/utils/DoubleBuffer;
 
-    invoke-direct {v0, p0}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;)V
+    new-instance v1, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$$ExternalSyntheticLambda0;
 
-    iput-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;
+    invoke-direct {v1}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$$ExternalSyntheticLambda0;-><init>()V
 
-    .line 348
+    new-instance v2, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$$ExternalSyntheticLambda1;
+
+    invoke-direct {v2}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$$ExternalSyntheticLambda1;-><init>()V
+
+    invoke-direct {v0, v1, v2}, Lcom/transsion/camera/utils/DoubleBuffer;-><init>(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+
+    iput-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mNV21Buffer:Lcom/transsion/camera/utils/DoubleBuffer;
+
+    .line 206
+    new-instance v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$$ExternalSyntheticLambda2;
+
+    invoke-direct {v0, p0}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$$ExternalSyntheticLambda2;-><init>(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;)V
+
+    iput-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
+
+    .line 360
     new-instance v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$1;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$1;-><init>(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;)V
@@ -211,7 +256,7 @@
 .method static synthetic access$000(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
     .registers 1
 
-    .line 44
+    .line 45
     iget-object p0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
     return-object p0
@@ -267,116 +312,148 @@
     return v0
 .end method
 
-.method private synthetic lambda$new$0(Landroid/media/Image;III)V
-    .registers 13
+.method private synthetic lambda$new$2(Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
+    .registers 11
+
+    .line 207
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getWidth()I
+
+    move-result v1
 
     .line 208
-    iget-boolean p4, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isRecording:Z
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getHeight()I
 
-    if-eqz p4, :cond_5a
+    move-result v2
+
+    .line 215
+    iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isRecording:Z
+
+    if-eqz v0, :cond_74
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isSupport()Z
 
-    move-result p4
+    move-result v0
 
-    if-eqz p4, :cond_5a
+    if-eqz v0, :cond_74
 
-    iget-object p4, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
+    iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
 
-    if-nez p4, :cond_f
+    if-nez v0, :cond_17
 
-    goto :goto_5a
-
-    .line 212
-    :cond_f
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v0
-
-    .line 213
-    iget-boolean p4, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mFirstSelect:Z
-
-    if-nez p4, :cond_21
-
-    iget-wide v2, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mLastRecognizeTime:J
-
-    sub-long v2, v0, v2
-
-    const-wide/16 v4, 0x3e8
-
-    cmp-long p4, v2, v4
-
-    if-ltz p4, :cond_5a
-
-    .line 214
-    :cond_21
-    iget-boolean p4, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mInitialed:Z
-
-    if-nez p4, :cond_34
-
-    .line 215
-    iget-object p4, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
-
-    const/4 v2, 0x1
-
-    invoke-virtual {p4, v2}, Landroid/os/Handler;->removeMessages(I)V
-
-    .line 216
-    iget-object p4, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
-
-    invoke-virtual {p4, v2}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
-
-    move-result-object p4
-
-    invoke-virtual {p4}, Landroid/os/Message;->sendToTarget()V
+    goto :goto_74
 
     .line 219
-    :cond_34
-    iget-object p4, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mRecognizeFrames:Ljava/util/concurrent/atomic/AtomicInteger;
-
-    invoke-virtual {p4}, Ljava/util/concurrent/atomic/AtomicInteger;->incrementAndGet()I
-
-    .line 220
-    invoke-static {p1}, Lcom/transsion/camera/utils/CameraUtil;->getNV21Buffer(Landroid/media/Image;)[B
-
-    move-result-object v7
-
-    .line 221
+    :cond_17
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v2
+    move-result-wide v3
 
-    iput-wide v2, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mLastRecognizeTime:J
+    .line 220
+    iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mFirstSelect:Z
+
+    if-nez v0, :cond_29
+
+    iget-wide v5, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mLastRecognizeTime:J
+
+    sub-long v5, v3, v5
+
+    const-wide/16 v7, 0x3e8
+
+    cmp-long v0, v5, v7
+
+    if-ltz v0, :cond_74
+
+    .line 221
+    :cond_29
+    iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mInitialed:Z
+
+    if-nez v0, :cond_3c
 
     .line 222
-    iget-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
+    iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
 
-    new-instance v2, Lcom/transsion/camera/feature/mode/vlog/bean/FrameSelectInfo;
+    const/4 v5, 0x1
 
-    iget-wide v3, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mRecordStartTime:J
+    invoke-virtual {v0, v5}, Landroid/os/Handler;->removeMessages(I)V
 
-    sub-long v5, v0, v3
+    .line 223
+    iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
 
-    move v3, p2
+    invoke-virtual {v0, v5}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
-    move v4, p3
+    move-result-object v0
 
-    invoke-direct/range {v2 .. v7}, Lcom/transsion/camera/feature/mode/vlog/bean/FrameSelectInfo;-><init>(IIJ[B)V
+    invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    const/4 p2, 0x0
+    .line 226
+    :cond_3c
+    iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mRecognizeFrames:Ljava/util/concurrent/atomic/AtomicInteger;
 
-    invoke-virtual {p1, p2, v2}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->incrementAndGet()I
+
+    .line 227
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v5
+
+    iput-wide v5, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mLastRecognizeTime:J
+
+    .line 228
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getData()[B
 
     move-result-object p1
 
-    .line 223
+    const/4 v6, 0x0
+
+    if-eqz p1, :cond_72
+
+    .line 230
+    iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mNV21Buffer:Lcom/transsion/camera/utils/DoubleBuffer;
+
+    array-length v5, p1
+
+    invoke-virtual {v0, v5}, Lcom/transsion/camera/utils/DoubleBuffer;->acquireWriteBuffer(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    move-object v5, v0
+
+    check-cast v5, [B
+
+    .line 231
+    array-length v0, p1
+
+    invoke-static {p1, v6, v5, v6, v0}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    .line 232
+    iget-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mNV21Buffer:Lcom/transsion/camera/utils/DoubleBuffer;
+
+    invoke-virtual {p1}, Lcom/transsion/camera/utils/DoubleBuffer;->swap()V
+
+    .line 233
+    iget-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
+
+    new-instance v0, Lcom/transsion/camera/feature/mode/vlog/bean/FrameSelectInfo;
+
+    iget-wide v7, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mRecordStartTime:J
+
+    sub-long/2addr v3, v7
+
+    invoke-direct/range {v0 .. v5}, Lcom/transsion/camera/feature/mode/vlog/bean/FrameSelectInfo;-><init>(IIJ[B)V
+
+    invoke-virtual {p1, v6, v0}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
+
+    move-result-object p1
+
+    .line 234
     invoke-virtual {p1}, Landroid/os/Message;->sendToTarget()V
 
-    .line 224
-    iput-boolean p2, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mFirstSelect:Z
+    .line 236
+    :cond_72
+    iput-boolean v6, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mFirstSelect:Z
 
-    :cond_5a
-    :goto_5a
+    :cond_74
+    :goto_74
     return-void
 .end method
 
@@ -385,12 +462,12 @@
 .method public configCommand(Lcom/transsion/camera/adapter/CameraProxy;)V
     .registers 4
 
-    .line 338
+    .line 350
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy;->getCameraParameters()Lcom/transsion/camera/adapter/CameraParameters;
 
     move-result-object v0
 
-    .line 339
+    .line 351
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isSupport()Z
 
     move-result v1
@@ -399,26 +476,26 @@
 
     const/4 v1, 0x1
 
-    .line 340
+    .line 352
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/CameraParameters;->openYUVDataWhenRecording(Z)V
 
-    .line 341
-    iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;
+    .line 353
+    iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
 
-    invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy;->registerSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+    invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy;->registerSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 
     :cond_14
     const/4 v1, 0x0
 
-    .line 343
+    .line 355
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/CameraParameters;->openYUVDataWhenRecording(Z)V
 
-    .line 344
-    iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;
+    .line 356
+    iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mPreviewDataCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
 
-    invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy;->unRegisterSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+    invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy;->unRegisterSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 .end method
@@ -452,14 +529,14 @@
 .method public getHLResult(JJ)Lcom/volcengine/ck/highlight/data/HLExtractorResult;
     .registers 7
 
-    .line 156
+    .line 160
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "getHLResult START"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 157
+    .line 161
     new-instance v1, Lcom/volcengine/ck/highlight/config/HLExtractorRequirement;
 
     long-to-int p1, p1
@@ -470,7 +547,7 @@
 
     invoke-direct {v1, p1, p2}, Lcom/volcengine/ck/highlight/config/HLExtractorRequirement;-><init>(ILjava/util/List;)V
 
-    .line 158
+    .line 162
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mHLResults:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->size()I
@@ -479,7 +556,7 @@
 
     if-lez p1, :cond_38
 
-    .line 160
+    .line 164
     sget-object p1, Lcom/volcengine/ck/highlight/HLSDK;->INSTANCE:Lcom/volcengine/ck/highlight/HLSDK;
 
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mHLResults:Ljava/util/List;
@@ -490,7 +567,7 @@
 
     move-result-object p0
 
-    .line 161
+    .line 165
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -526,7 +603,7 @@
         }
     .end annotation
 
-    .line 169
+    .line 173
     new-instance v0, Ljava/util/ArrayList;
 
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mHLResults:Ljava/util/List;
@@ -539,7 +616,7 @@
 .method public getKey()Ljava/lang/String;
     .registers 1
 
-    .line 129
+    .line 133
     const-string p0, "key_frame_select"
 
     return-object p0
@@ -554,7 +631,7 @@
 .method public getPreviewStateCallback()Lcom/transsion/camera/app/common/setting/ICameraSetting$PreviewStateCallback;
     .registers 1
 
-    .line 119
+    .line 123
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mPreviewStateCallback:Lcom/transsion/camera/app/common/setting/ICameraSetting$PreviewStateCallback;
 
     return-object p0
@@ -574,7 +651,7 @@
 .method public getSettingType()Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;
     .registers 1
 
-    .line 109
+    .line 113
     sget-object p0, Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;->VIDEO:Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;
 
     return-object p0
@@ -610,10 +687,10 @@
 .method public init(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/storage/DataStore;)V
     .registers 4
 
-    .line 76
+    .line 79
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->init(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/storage/DataStore;)V
 
-    .line 78
+    .line 81
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -648,7 +725,7 @@
 .method public initWorkHandlerIfNeed()V
     .registers 4
 
-    .line 191
+    .line 195
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
 
     if-nez v0, :cond_1f
@@ -657,17 +734,17 @@
 
     if-eqz v0, :cond_1f
 
-    .line 192
+    .line 196
     new-instance v0, Landroid/os/HandlerThread;
 
     const-string/jumbo v1, "vlog-frame-select-thread"
 
     invoke-direct {v0, v1}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
 
-    .line 193
+    .line 197
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 194
+    .line 198
     new-instance v1, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$FrameSelectHandler;
 
     invoke-virtual {v0}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
@@ -687,7 +764,7 @@
 .method public isHLInitialized()Z
     .registers 1
 
-    .line 199
+    .line 203
     iget-boolean p0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mInitialed:Z
 
     return p0
@@ -696,7 +773,7 @@
 .method public isSupport()Z
     .registers 2
 
-    .line 99
+    .line 103
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isModeSupport:Z
 
     if-eqz v0, :cond_a
@@ -720,11 +797,11 @@
 
     monitor-enter p0
 
-    .line 90
+    .line 93
     :try_start_1
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->onModeClosed(Ljava/lang/String;)V
 
-    .line 91
+    .line 94
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -743,7 +820,7 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 92
+    .line 95
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
 
     if-eqz p1, :cond_2f
@@ -752,7 +829,7 @@
 
     if-eqz p1, :cond_2f
 
-    .line 93
+    .line 96
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
 
     const/4 v0, 0x2
@@ -768,27 +845,32 @@
     :catchall_2d
     move-exception p1
 
-    goto :goto_34
+    goto :goto_39
 
+    .line 98
     :cond_2f
     :goto_2f
+    iget-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mNV21Buffer:Lcom/transsion/camera/utils/DoubleBuffer;
+
+    invoke-virtual {p1}, Lcom/transsion/camera/utils/DoubleBuffer;->clear()V
+
     const/4 p1, 0x0
 
-    .line 95
+    .line 99
     iput-boolean p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isModeSupport:Z
-    :try_end_32
-    .catchall {:try_start_1 .. :try_end_32} :catchall_2d
+    :try_end_37
+    .catchall {:try_start_1 .. :try_end_37} :catchall_2d
 
-    .line 96
+    .line 100
     monitor-exit p0
 
     return-void
 
-    :goto_34
-    :try_start_34
+    :goto_39
+    :try_start_39
     monitor-exit p0
-    :try_end_35
-    .catchall {:try_start_34 .. :try_end_35} :catchall_2d
+    :try_end_3a
+    .catchall {:try_start_39 .. :try_end_3a} :catchall_2d
 
     throw p1
 .end method
@@ -796,10 +878,10 @@
 .method public onModeOpened(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;[Ljava/lang/String;)V
     .registers 6
 
-    .line 83
+    .line 86
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->onModeOpened(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;[Ljava/lang/String;)V
 
-    .line 84
+    .line 87
     sget-object p2, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -836,7 +918,7 @@
 
     invoke-static {p2, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 85
+    .line 88
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->getKey()Ljava/lang/String;
 
     move-result-object p1
@@ -859,7 +941,7 @@
 .method public onVideoRecordStart(I)V
     .registers 5
 
-    .line 133
+    .line 137
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -878,32 +960,32 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 134
+    .line 138
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mRecordStartTime:J
 
-    .line 135
+    .line 139
     iput p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mVideoHintOrientation:I
 
     const/4 p1, 0x1
 
-    .line 136
+    .line 140
     iput-boolean p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isRecording:Z
 
-    .line 137
+    .line 141
     iput-boolean p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mFirstSelect:Z
 
-    .line 138
+    .line 142
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mRecognizeFrames:Ljava/util/concurrent/atomic/AtomicInteger;
 
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
 
-    .line 139
+    .line 143
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mHLResults:Ljava/util/List;
 
     invoke-interface {p0}, Ljava/util/List;->clear()V
@@ -914,7 +996,7 @@
 .method public onVideoRecordStop()V
     .registers 4
 
-    .line 143
+    .line 147
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -953,7 +1035,7 @@
 
     const/4 v0, 0x0
 
-    .line 144
+    .line 148
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isRecording:Z
 
     return-void
@@ -971,7 +1053,7 @@
 .method public sendFrameInitMsg()V
     .registers 4
 
-    .line 180
+    .line 184
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1016,10 +1098,10 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 182
+    .line 186
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->initWorkHandlerIfNeed()V
 
-    .line 184
+    .line 188
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_58
@@ -1036,14 +1118,14 @@
 
     if-eqz v0, :cond_58
 
-    .line 185
+    .line 189
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 186
+    .line 190
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
 
     invoke-virtual {p0, v1}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
@@ -1071,12 +1153,12 @@
 .method public setFrameSelectAvailable(Z)V
     .registers 4
 
-    .line 173
+    .line 177
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isFrameSelectAvailable:Z
 
     if-eq v0, p1, :cond_f
 
-    .line 174
+    .line 178
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->getKey()Ljava/lang/String;
@@ -1085,7 +1167,7 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;->requestChangeCommand(Ljava/lang/String;)V
 
-    .line 175
+    .line 179
     iput-boolean p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->isFrameSelectAvailable:Z
 
     :cond_f
@@ -1113,12 +1195,12 @@
 .method public unInit()V
     .registers 2
 
-    .line 149
+    .line 153
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_e
 
-    .line 150
+    .line 154
     invoke-virtual {v0}, Landroid/os/Handler;->getLooper()Landroid/os/Looper;
 
     move-result-object v0
@@ -1127,7 +1209,7 @@
 
     const/4 v0, 0x0
 
-    .line 151
+    .line 155
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->mWorkHandler:Landroid/os/Handler;
 
     :cond_e

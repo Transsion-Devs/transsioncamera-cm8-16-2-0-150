@@ -31,7 +31,7 @@
     .line 44
     new-instance v2, Lcom/transsion/camera/app/common/relation/Relation$Builder;
 
-    const-string v3, "star"
+    const-string/jumbo v3, "star"
 
     invoke-direct {v2, v1, v3}, Lcom/transsion/camera/app/common/relation/Relation$Builder;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -64,7 +64,7 @@
     .line 49
     new-instance v2, Lcom/transsion/camera/app/common/relation/Relation$Builder;
 
-    const-string v7, "stellartrack"
+    const-string/jumbo v7, "stellartrack"
 
     invoke-direct {v2, v1, v7}, Lcom/transsion/camera/app/common/relation/Relation$Builder;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 

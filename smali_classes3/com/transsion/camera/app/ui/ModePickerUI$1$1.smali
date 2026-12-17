@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/ModePickerUI$1;)V
     .registers 2
 
-    .line 590
+    .line 594
     iput-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$1$1;->this$1:Lcom/transsion/camera/app/ui/ModePickerUI$1;
 
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
@@ -35,10 +35,10 @@
 .method public onAnimationCancel(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 593
+    .line 597
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationCancel(Landroid/animation/Animator;)V
 
-    .line 594
+    .line 598
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$1$1;->this$1:Lcom/transsion/camera/app/ui/ModePickerUI$1;
 
     iget-object p1, p1, Lcom/transsion/camera/app/ui/ModePickerUI$1;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
@@ -49,7 +49,7 @@
 
     if-eqz p1, :cond_1a
 
-    .line 595
+    .line 599
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$1$1;->this$1:Lcom/transsion/camera/app/ui/ModePickerUI$1;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$1;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;

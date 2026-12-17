@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;)V
     .registers 2
 
-    .line 218
+    .line 236
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$1;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,14 +38,14 @@
 .method public onPreviewStarted()V
     .registers 3
 
-    .line 230
+    .line 248
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$1;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
     const/4 v1, 0x1
 
     invoke-static {v0, v1}, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;->-$$Nest$fputmIsPreviewStart(Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;Z)V
 
-    .line 231
+    .line 249
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$1;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
@@ -61,7 +61,7 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;->requestChangeCommand(Ljava/lang/String;)V
 
-    .line 232
+    .line 250
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$1;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
@@ -71,7 +71,7 @@
 
     if-eqz v0, :cond_2e
 
-    .line 233
+    .line 251
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$1;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
@@ -96,14 +96,14 @@
 .method public onPreviewStopped()V
     .registers 3
 
-    .line 221
+    .line 239
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$1;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
     const/4 v1, 0x0
 
     invoke-static {v0, v1}, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;->-$$Nest$fputmIsPreviewStart(Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;Z)V
 
-    .line 222
+    .line 240
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$1;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
@@ -119,7 +119,7 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;->requestChangeCommand(Ljava/lang/String;)V
 
-    .line 223
+    .line 241
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$1;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
@@ -129,7 +129,7 @@
 
     if-eqz v0, :cond_2e
 
-    .line 224
+    .line 242
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$1;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;

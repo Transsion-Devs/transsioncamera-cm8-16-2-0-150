@@ -14,7 +14,7 @@
 
 
 # static fields
-.field public static ic_bokeh:I = 0x7f0803f6
+.field public static ic_bokeh:I = 0x7f08040c
 
 
 # direct methods

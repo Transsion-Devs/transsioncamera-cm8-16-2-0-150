@@ -807,7 +807,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_a6
+    if-eqz v0, :cond_a7
 
     .line 655
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -816,7 +816,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "storingVideoFile duration too short, duration:"
+    const-string/jumbo v3, "storingVideoFile duration too short, duration:"
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -835,7 +835,7 @@
 
     return v1
 
-    :cond_a6
+    :cond_a7
     const/4 p0, 0x0
 
     return p0
@@ -2303,6 +2303,15 @@
     throw p0
 .end method
 
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
+
+    return-void
+.end method
+
 .method protected prepareVideoData()I
     .registers 6
 
@@ -2643,7 +2652,7 @@
     :goto_25
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "storingVideoFile mVideoFileInfo or mStorageOperator is null,we have not information to save"
+    const-string/jumbo v0, "storingVideoFile mVideoFileInfo or mStorageOperator is null,we have not information to save"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

@@ -101,7 +101,7 @@
 .method public static synthetic $r8$lambda$bGAjczgrAIr9rfK_Fu7XwOYpucU(Ljava/util/ArrayList;Ljava/io/File;Ljava/lang/String;)Z
     .registers 4
 
-    .line 993
+    .line 1020
     invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object p1
@@ -315,7 +315,7 @@
 .method public constructor <init>(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)V
     .registers 7
 
-    .line 836
+    .line 861
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -330,7 +330,7 @@
 
     const/16 v4, 0x3c
 
-    .line 707
+    .line 732
     filled-new-array {v2, v3, v4, v0, v1}, [I
 
     move-result-object v0
@@ -339,34 +339,34 @@
 
     const/4 v0, 0x0
 
-    .line 708
+    .line 733
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingFlag:Z
 
-    .line 709
+    .line 734
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mPreparingFlag:Z
 
-    .line 713
+    .line 738
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingDocumentFiles:Ljava/util/ArrayList;
 
-    .line 714
+    .line 739
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingFiles:Ljava/util/ArrayList;
 
-    .line 717
+    .line 742
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoFileSpecs:Ljava/util/HashMap;
 
-    .line 837
+    .line 862
     new-instance v0, Landroid/os/HandlerThread;
 
     const-string v1, "RecordingThread"
@@ -375,10 +375,10 @@
 
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingThread:Landroid/os/HandlerThread;
 
-    .line 838
+    .line 863
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 839
+    .line 864
     new-instance v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder$RecordingHandler;
 
     invoke-virtual {v0}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
@@ -389,7 +389,7 @@
 
     iput-object v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingHandler:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder$RecordingHandler;
 
-    .line 840
+    .line 865
     new-instance v0, Ljava/text/SimpleDateFormat;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mVideoHelper:Lcom/transsion/camera/app/common/mode/CommonVideoHelper;
@@ -413,9 +413,9 @@
 .end method
 
 .method private configRecorder()V
-    .registers 5
+    .registers 6
 
-    .line 860
+    .line 885
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
@@ -425,7 +425,7 @@
 
     if-eqz v0, :cond_12
 
-    .line 861
+    .line 886
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
@@ -437,58 +437,88 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->enableVideoAutoFlash(Z)V
 
-    .line 865
+    .line 890
     :cond_12
     :try_start_12
-    new-instance v0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;
+    iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
-    iget v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoWidth:I
+    # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$2500(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
-    iget v2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoHeight:I
+    move-result-object v0
+
+    if-eqz v0, :cond_27
+
+    .line 891
+    iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
+
+    # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$2600(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
+
+    move-result-object v0
+
+    const-string v1, "key_hevc_encorder"
+
+    invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->queryValue(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_28
+
+    :cond_27
+    const/4 v0, 0x0
+
+    .line 892
+    :goto_28
+    new-instance v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;
+
+    iget v2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoWidth:I
+
+    iget v3, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoHeight:I
+
+    iget-object v4, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
+
+    invoke-direct {v1, v2, v3, v4}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;-><init>(IILcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder$IMediaCodecErrorListener;)V
+
+    iput-object v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoEncoder:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;
+
+    .line 893
+    iget-object v2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
+
+    invoke-static {v2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$fgetmVideoSurface(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Landroid/view/Surface;
+
+    move-result-object v2
 
     iget-object v3, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
-    invoke-direct {v0, v1, v2, v3}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;-><init>(IILcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder$IMediaCodecErrorListener;)V
+    invoke-static {v3}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$fgetmTimelapseEncodeRatio(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)I
 
-    iput-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoEncoder:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;
+    move-result v3
 
-    .line 866
-    iget-object v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
+    invoke-virtual {v1, v2, v3, v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->setInputSurface(Landroid/view/Surface;ILjava/lang/String;)V
 
-    invoke-static {v1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$fgetmVideoSurface(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Landroid/view/Surface;
-
-    move-result-object v1
-
-    iget-object v2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
-
-    invoke-static {v2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$fgetmTimelapseEncodeRatio(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)I
-
-    move-result v2
-
-    invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->setInputSurface(Landroid/view/Surface;I)V
-
-    .line 871
+    .line 898
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # invokes: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->getVideoOrientation()I
-    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$2500(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)I
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$2700(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)I
 
     move-result v0
 
-    .line 872
+    .line 899
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->needSwapVideoDimensions()Z
 
     move-result v1
 
-    if-eqz v1, :cond_3e
+    if-eqz v1, :cond_54
 
     add-int/lit8 v0, v0, 0x5a
 
-    .line 873
+    .line 900
     rem-int/lit16 v0, v0, 0x168
 
-    .line 875
-    :cond_3e
+    .line 902
+    :cond_54
     invoke-static {}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v1
@@ -521,19 +551,19 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 876
+    .line 903
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoEncoder:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->setVideoOrientation(I)V
-    :try_end_69
-    .catch Ljava/lang/Exception; {:try_start_12 .. :try_end_69} :catch_6a
+    :try_end_7f
+    .catch Ljava/lang/Exception; {:try_start_12 .. :try_end_7f} :catch_80
 
     return-void
 
-    :catch_6a
+    :catch_80
     move-exception p0
 
-    .line 878
+    .line 905
     invoke-static {}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -558,27 +588,27 @@
 
     move-object/from16 v1, p0
 
-    .line 925
+    .line 952
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
-    .line 926
+    .line 953
     iget-object v0, v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoFileSpecs:Ljava/util/HashMap;
 
     invoke-virtual {v0}, Ljava/util/HashMap;->clear()V
 
-    .line 927
+    .line 954
     iget-object v0, v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingDocumentFiles:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 928
+    .line 955
     iget-object v0, v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingFiles:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 929
+    .line 956
     iget-object v0, v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->AUTO_TIME_LAPSE_RATES:[I
 
     invoke-static {v0}, Ljava/util/Arrays;->stream([I)Ljava/util/stream/IntStream;
@@ -601,11 +631,11 @@
 
     check-cast v7, Ljava/util/ArrayList;
 
-    .line 930
+    .line 957
     iget-object v0, v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
-    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3400(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3600(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     move-result-object v0
 
@@ -615,7 +645,7 @@
 
     move-result-object v0
 
-    .line 932
+    .line 959
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v2
@@ -624,7 +654,7 @@
 
     if-nez v2, :cond_43
 
-    .line 933
+    .line 960
     invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v0
@@ -637,10 +667,10 @@
     :goto_44
     if-lez v0, :cond_50
 
-    .line 936
+    .line 963
     invoke-virtual {v7}, Ljava/util/ArrayList;->clear()V
 
-    .line 937
+    .line 964
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
@@ -652,14 +682,14 @@
 
     const v0, 0x186a0
 
-    .line 942
+    .line 969
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v0
 
     invoke-virtual {v7, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 944
+    .line 971
     :cond_5c
     invoke-virtual {v7}, Ljava/util/ArrayList;->size()I
 
@@ -682,13 +712,13 @@
 
     move-result v4
 
-    .line 945
+    .line 972
     new-instance v11, Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;
 
     iget-object v0, v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mStorageOperator:Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
-    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3500(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3700(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
 
     move-result-object v0
 
@@ -702,21 +732,21 @@
 
     invoke-direct {v11, v0, v3, v5}, Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 946
+    .line 973
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v12
 
     const/4 v0, 0x1
 
-    .line 947
+    .line 974
     new-array v14, v0, [Landroidx/documentfile/provider/DocumentFile;
 
-    .line 948
+    .line 975
     iget-object v0, v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mStorageOperator:Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
-    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3600(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3800(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
 
     move-result-object v0
 
@@ -726,7 +756,7 @@
 
     if-eqz v0, :cond_e8
 
-    .line 949
+    .line 976
     invoke-static {}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -757,12 +787,12 @@
 
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 950
+    .line 977
     iget-object v0, v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoFileSpecs:Ljava/util/HashMap;
 
     invoke-virtual {v0, v2, v11}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 951
+    .line 978
     new-instance v0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder$TimeLapseParams;
 
     invoke-virtual {v11}, Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;->getFileTempPath()Ljava/lang/String;
@@ -779,19 +809,19 @@
 
     invoke-virtual {v6, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 952
+    .line 979
     aget-object v0, v14, v8
 
     if-eqz v0, :cond_da
 
-    .line 953
+    .line 980
     iget-object v2, v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingDocumentFiles:Ljava/util/ArrayList;
 
     invoke-virtual {v2, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_e8
 
-    .line 955
+    .line 982
     :cond_da
     iget-object v0, v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingFiles:Ljava/util/ArrayList;
 
@@ -805,13 +835,13 @@
 
     invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 958
+    .line 985
     :cond_e8
     :goto_e8
     iget-object v0, v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mPaused:Z
-    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3700(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3900(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
 
     move-result v0
 
@@ -832,7 +862,7 @@
 .method private deleteNewTempFiles()V
     .registers 6
 
-    .line 966
+    .line 993
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingDocumentFiles:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
@@ -854,12 +884,12 @@
 
     check-cast v4, Landroidx/documentfile/provider/DocumentFile;
 
-    .line 967
+    .line 994
     invoke-virtual {v4}, Landroidx/documentfile/provider/DocumentFile;->delete()Z
 
     goto :goto_8
 
-    .line 969
+    .line 996
     :cond_16
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingFiles:Ljava/util/ArrayList;
 
@@ -878,7 +908,7 @@
 
     check-cast v1, Ljava/io/File;
 
-    .line 970
+    .line 997
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
 
     goto :goto_1c
@@ -890,12 +920,12 @@
 .method private deleteOldTempFiles()V
     .registers 3
 
-    .line 975
+    .line 1002
     new-instance v0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder$$ExternalSyntheticLambda1;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder$$ExternalSyntheticLambda1;-><init>(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;)V
 
-    .line 1002
+    .line 1029
     invoke-static {}, Lcom/transsion/camera/utils/threads/WorkThreadPools;->getInstance()Lcom/transsion/camera/utils/threads/WorkThreadPools;
 
     move-result-object p0
@@ -910,7 +940,7 @@
 .method private doStartEncoder()V
     .registers 4
 
-    .line 911
+    .line 938
     invoke-static {}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -926,7 +956,7 @@
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mPaused:Z
-    invoke-static {v2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3200(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
+    invoke-static {v2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3400(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
 
     move-result v2
 
@@ -938,11 +968,11 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 912
+    .line 939
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mPaused:Z
-    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3300(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3500(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
 
     move-result v0
 
@@ -950,36 +980,36 @@
 
     if-eqz v0, :cond_2d
 
-    .line 913
+    .line 940
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mPreparingFlag:Z
 
-    .line 914
+    .line 941
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->stopTimeLapseVideoRecording()V
 
     return-void
 
-    .line 917
+    .line 944
     :cond_2d
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoEncoder:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->startRecording()V
 
-    .line 918
+    .line 945
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->onMediaRecorderStarted()V
 
-    .line 919
+    .line 946
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mPreparingFlag:Z
 
-    .line 920
+    .line 947
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mStartRecordTime:J
 
-    .line 921
+    .line 948
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->deleteOldTempFiles()V
 
     return-void
@@ -988,12 +1018,12 @@
 .method private getCurrentDuration()J
     .registers 3
 
-    .line 1033
+    .line 1060
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoEncoder:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;
 
     if-eqz p0, :cond_9
 
-    .line 1034
+    .line 1061
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->getCurrentDuration()J
 
     move-result-wide v0
@@ -1009,21 +1039,21 @@
 .method private init()V
     .registers 3
 
-    .line 848
+    .line 873
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$mgetCurrentVideoSize(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Landroid/util/Size;
 
     move-result-object v0
 
-    .line 849
+    .line 874
     invoke-virtual {v0}, Landroid/util/Size;->getWidth()I
 
     move-result v1
 
     iput v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoWidth:I
 
-    .line 850
+    .line 875
     invoke-virtual {v0}, Landroid/util/Size;->getHeight()I
 
     move-result v0
@@ -1036,13 +1066,13 @@
 .method private synthetic lambda$deleteOldTempFiles$1()V
     .registers 9
 
-    .line 977
+    .line 1004
     :try_start_0
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 978
+    .line 1005
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingDocumentFiles:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
@@ -1053,7 +1083,7 @@
 
     if-lez v1, :cond_5e
 
-    .line 979
+    .line 1006
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingDocumentFiles:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
@@ -1073,7 +1103,7 @@
 
     check-cast v5, Landroidx/documentfile/provider/DocumentFile;
 
-    .line 980
+    .line 1007
     invoke-virtual {v5}, Landroidx/documentfile/provider/DocumentFile;->getName()Ljava/lang/String;
 
     move-result-object v5
@@ -1082,7 +1112,7 @@
 
     goto :goto_15
 
-    .line 982
+    .line 1009
     :cond_27
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingDocumentFiles:Ljava/util/ArrayList;
 
@@ -1109,14 +1139,14 @@
 
     aget-object v5, v1, v4
 
-    .line 983
+    .line 1010
     iget-boolean v6, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingFlag:Z
 
     if-nez v6, :cond_42
 
     goto :goto_5e
 
-    .line 984
+    .line 1011
     :cond_42
     invoke-virtual {v5}, Landroidx/documentfile/provider/DocumentFile;->getName()Ljava/lang/String;
 
@@ -1140,7 +1170,7 @@
 
     if-nez v6, :cond_5b
 
-    .line 985
+    .line 1012
     invoke-virtual {v5}, Landroidx/documentfile/provider/DocumentFile;->delete()Z
 
     :cond_5b
@@ -1148,7 +1178,7 @@
 
     goto :goto_39
 
-    .line 989
+    .line 1016
     :cond_5e
     :goto_5e
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingFiles:Ljava/util/ArrayList;
@@ -1159,7 +1189,7 @@
 
     if-lez v1, :cond_a0
 
-    .line 990
+    .line 1017
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingFiles:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
@@ -1179,7 +1209,7 @@
 
     check-cast v5, Ljava/io/File;
 
-    .line 991
+    .line 1018
     invoke-virtual {v5}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v5
@@ -1188,7 +1218,7 @@
 
     goto :goto_6d
 
-    .line 993
+    .line 1020
     :cond_7f
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mUsingFiles:Ljava/util/ArrayList;
 
@@ -1213,14 +1243,14 @@
 
     aget-object v3, v0, v2
 
-    .line 994
+    .line 1021
     iget-boolean v4, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingFlag:Z
 
     if-nez v4, :cond_9a
 
     goto :goto_a0
 
-    .line 995
+    .line 1022
     :cond_9a
     invoke-virtual {v3}, Ljava/io/File;->delete()Z
     :try_end_9d
@@ -1237,7 +1267,7 @@
     :catch_a1
     move-exception p0
 
-    .line 999
+    .line 1026
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -1246,7 +1276,7 @@
 .method private needSwapVideoDimensions()Z
     .registers 5
 
-    .line 728
+    .line 753
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -1258,7 +1288,7 @@
 
     move-result-object v0
 
-    .line 729
+    .line 754
     const-string v1, "0"
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
@@ -1271,7 +1301,7 @@
 
     move-result-object v0
 
-    .line 730
+    .line 755
     const-string v1, "1"
 
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -1282,7 +1312,7 @@
 
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
-    .line 731
+    .line 756
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$100(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
@@ -1315,7 +1345,7 @@
 .method private onMediaCodecError()V
     .registers 6
 
-    .line 1039
+    .line 1066
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingFlag:Z
 
     const/4 v1, 0x0
@@ -1325,27 +1355,27 @@
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
-    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3800(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$4000(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     move-result-object v0
 
     if-eqz v0, :cond_16
 
-    .line 1040
+    .line 1067
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
-    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3900(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$4100(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     move-result-object v0
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->enableVideoAutoFlash(Z)V
 
-    .line 1042
+    .line 1069
     :cond_16
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingFlag:Z
 
-    .line 1043
+    .line 1070
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     const/4 v2, 0x2
@@ -1354,12 +1384,12 @@
 
     invoke-virtual {v0, v2, v3}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->onMediaRecorderStopped(IZ)V
 
-    .line 1044
+    .line 1071
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CommonVideoMode;->onVideoRestartPreviewed()V
 
-    .line 1045
+    .line 1072
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     const/4 v2, -0x1
@@ -1367,16 +1397,16 @@
     const/4 v4, 0x0
 
     # invokes: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->notifyToAppUI(IILjava/lang/String;)V
-    invoke-static {v0, v3, v2, v4}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$4000(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;IILjava/lang/String;)V
+    invoke-static {v0, v3, v2, v4}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$4200(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;IILjava/lang/String;)V
 
-    .line 1046
+    .line 1073
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     sget-object v2, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_PREVIEW:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     invoke-virtual {v0, v2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->notifyToVideoUI(Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;)V
 
-    .line 1047
+    .line 1074
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mPreparingFlag:Z
 
     return-void
@@ -1385,7 +1415,7 @@
 .method private pauseResumeRecording()V
     .registers 2
 
-    .line 1025
+    .line 1052
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoEncoder:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->pauseResumeRecording()Z
@@ -1394,14 +1424,14 @@
 
     if-eqz v0, :cond_e
 
-    .line 1026
+    .line 1053
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CommonVideoMode;->onMediaRecorderPaused()V
 
     return-void
 
-    .line 1028
+    .line 1055
     :cond_e
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
@@ -1413,7 +1443,7 @@
 .method private prepareRecorder(Landroid/media/CamcorderProfile;)V
     .registers 4
 
-    .line 1016
+    .line 1043
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingHandler:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder$RecordingHandler;
 
     const/4 v1, 0x2
@@ -1422,7 +1452,7 @@
 
     move-result-object p1
 
-    .line 1017
+    .line 1044
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingHandler:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder$RecordingHandler;
 
     invoke-virtual {p0, p1}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
@@ -1433,7 +1463,7 @@
 .method private quit()V
     .registers 1
 
-    .line 844
+    .line 869
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingThread:Landroid/os/HandlerThread;
 
     invoke-virtual {p0}, Landroid/os/HandlerThread;->quitSafely()Z
@@ -1444,11 +1474,11 @@
 .method private saveVideo(ILjava/lang/String;Landroidx/documentfile/provider/DocumentFile;)V
     .registers 11
 
-    .line 1164
+    .line 1191
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
-    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$5900(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/utils/debug/Log$Tag;
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6100(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
 
@@ -1468,12 +1498,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1165
+    .line 1192
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 1167
+    .line 1194
     :try_start_1e
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
@@ -1482,7 +1512,7 @@
     move-result-wide v3
 
     # setter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mDuration:J
-    invoke-static {v2, v3, v4}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6002(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;J)J
+    invoke-static {v2, v3, v4}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6202(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;J)J
     :try_end_27
     .catch Ljava/io/IOException; {:try_start_1e .. :try_end_27} :catch_28
 
@@ -1491,10 +1521,10 @@
     :catch_28
     move-exception p2
 
-    .line 1169
+    .line 1196
     invoke-virtual {p2}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 1171
+    .line 1198
     :goto_2c
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoNameFormat:Ljava/text/SimpleDateFormat;
 
@@ -1508,16 +1538,16 @@
 
     move-result-object p2
 
-    .line 1172
+    .line 1199
     const-string v2, ".videorecorder"
 
     if-eqz p3, :cond_47
 
-    .line 1173
+    .line 1200
     iget-object v3, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mStorageOperator:Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
-    invoke-static {v3}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6100(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
+    invoke-static {v3}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6300(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
 
     move-result-object v3
 
@@ -1525,12 +1555,12 @@
 
     goto :goto_8f
 
-    .line 1175
+    .line 1202
     :cond_47
     iget-object p3, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mStorageOperator:Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
-    invoke-static {p3}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6200(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
+    invoke-static {p3}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6400(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
 
     move-result-object p3
 
@@ -1550,11 +1580,11 @@
 
     invoke-interface {p3, v3, v2}, Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;->renameTempVideoFile(Ljava/lang/String;Ljava/lang/String;)Z
 
-    .line 1176
+    .line 1203
     iget-object p3, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mStorageOperator:Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
-    invoke-static {p3}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6300(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
+    invoke-static {p3}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6500(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
 
     move-result-object p3
 
@@ -1590,7 +1620,7 @@
 
     invoke-interface {p3, v2, v3}, Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;->renameTempVideoFile(Ljava/lang/String;Ljava/lang/String;)Z
 
-    .line 1179
+    .line 1206
     :goto_8f
     iget-object p3, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoFileSpecs:Ljava/util/HashMap;
 
@@ -1604,15 +1634,15 @@
 
     check-cast p1, Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;
 
-    .line 1180
+    .line 1207
     invoke-virtual {p1, p2}, Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;->createFileData(Ljava/lang/String;)V
 
-    .line 1181
+    .line 1208
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;->getFilePath()Ljava/lang/String;
 
     move-result-object p2
 
-    .line 1182
+    .line 1209
     new-instance p3, Ljava/io/File;
 
     invoke-direct {p3, p2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
@@ -1621,16 +1651,16 @@
 
     move-result-wide v2
 
-    .line 1183
+    .line 1210
     new-instance p3, Landroid/content/ContentValues;
 
     invoke-direct {p3}, Landroid/content/ContentValues;-><init>()V
 
-    .line 1184
+    .line 1211
     iget-object v4, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
-    invoke-static {v4}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6400(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
+    invoke-static {v4}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6600(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     move-result-object v4
 
@@ -1644,7 +1674,7 @@
 
     move-result-object v4
 
-    .line 1185
+    .line 1212
     const-string/jumbo v5, "title"
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;->getFileTitle()Ljava/lang/String;
@@ -1653,7 +1683,7 @@
 
     invoke-virtual {p3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1186
+    .line 1213
     const-string v5, "_display_name"
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;->getFileName()Ljava/lang/String;
@@ -1664,7 +1694,7 @@
 
     const-wide/16 v5, 0x3e8
 
-    .line 1187
+    .line 1214
     div-long v5, v0, v5
 
     invoke-static {v5, v6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1675,7 +1705,7 @@
 
     invoke-virtual {p3, v6, v5}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    .line 1188
+    .line 1215
     const-string v5, "mime_type"
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;->getMimeType()Ljava/lang/String;
@@ -1684,7 +1714,7 @@
 
     invoke-virtual {p3, v5, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1189
+    .line 1216
     const-string v5, "_data"
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;->getFilePath()Ljava/lang/String;
@@ -1693,7 +1723,7 @@
 
     invoke-virtual {p3, v5, p1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1190
+    .line 1217
     const-string p1, "datetaken"
 
     invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1702,11 +1732,11 @@
 
     invoke-virtual {p3, p1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    .line 1191
+    .line 1218
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mDuration:J
-    invoke-static {p1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6500(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)J
+    invoke-static {p1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6700(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)J
 
     move-result-wide v0
 
@@ -1718,7 +1748,7 @@
 
     invoke-virtual {p3, v0, p1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    .line 1192
+    .line 1219
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1743,7 +1773,7 @@
 
     invoke-virtual {p3, v0, p1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1193
+    .line 1220
     const-string p1, "_size"
 
     invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1752,11 +1782,11 @@
 
     invoke-virtual {p3, p1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    .line 1194
+    .line 1221
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
-    invoke-static {p1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6600(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/utils/debug/Log$Tag;
+    invoke-static {p1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6800(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
 
@@ -1778,7 +1808,7 @@
 
     if-eqz v4, :cond_167
 
-    .line 1196
+    .line 1223
     invoke-virtual {v4}, Landroid/location/Location;->getLatitude()D
 
     move-result-wide v0
@@ -1791,7 +1821,7 @@
 
     invoke-virtual {p3, v0, p1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Double;)V
 
-    .line 1197
+    .line 1224
     invoke-virtual {v4}, Landroid/location/Location;->getLongitude()D
 
     move-result-wide v0
@@ -1804,18 +1834,18 @@
 
     invoke-virtual {p3, v0, p1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Double;)V
 
-    .line 1199
+    .line 1226
     :cond_167
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # setter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mCurrentFile:Ljava/lang/String;
-    invoke-static {p1, p2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6702(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p1, p2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6902(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;Ljava/lang/String;)Ljava/lang/String;
 
-    .line 1200
+    .line 1227
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mStorageOperator:Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
-    invoke-static {p1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6800(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
+    invoke-static {p1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$7000(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
 
     move-result-object p1
 
@@ -1825,20 +1855,20 @@
 
     invoke-interface {p1, p3, p2, v0}, Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;->addVideoSaveRequest(Landroid/content/ContentValues;Ljava/lang/String;Lcom/transsion/camera/app/common/storage/MediaSaver$MediaSaverListener;)V
 
-    .line 1201
+    .line 1228
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoFileSpecs:Ljava/util/HashMap;
 
     invoke-virtual {p1}, Ljava/util/HashMap;->clear()V
 
     const/4 p1, 0x0
 
-    .line 1202
+    .line 1229
     iput-boolean p1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingFlag:Z
 
-    .line 1203
+    .line 1230
     iput-boolean p1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mPreparingFlag:Z
 
-    .line 1204
+    .line 1231
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p1
@@ -1846,7 +1876,7 @@
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
-    invoke-static {p2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$6900(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
+    invoke-static {p2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$7100(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     move-result-object p2
 
@@ -1858,7 +1888,7 @@
 
     invoke-virtual {p1, p2}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setVideoTimeLapseRate(Ljava/lang/String;)V
 
-    .line 1205
+    .line 1232
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p1
@@ -1866,7 +1896,7 @@
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
-    invoke-static {p2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$7000(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
+    invoke-static {p2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$7200(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     move-result-object p2
 
@@ -1878,7 +1908,7 @@
 
     invoke-virtual {p1, p2}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setVideoTimeLapseDuration(Ljava/lang/String;)V
 
-    .line 1206
+    .line 1233
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p1
@@ -1886,14 +1916,14 @@
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mVideoQuality:Ljava/lang/String;
-    invoke-static {p2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$7100(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Ljava/lang/String;
+    invoke-static {p2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$7300(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Ljava/lang/String;
 
     move-result-object p2
 
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mDuration:J
-    invoke-static {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$7200(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)J
+    invoke-static {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$7400(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)J
 
     move-result-wide v0
 
@@ -1907,7 +1937,7 @@
 .method private setEncoderParams()V
     .registers 9
 
-    .line 883
+    .line 910
     invoke-static {}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -1923,7 +1953,7 @@
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mPaused:Z
-    invoke-static {v2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$2600(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
+    invoke-static {v2}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$2800(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
 
     move-result v2
 
@@ -1935,11 +1965,11 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 884
+    .line 911
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mPaused:Z
-    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$2700(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$2900(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
 
     move-result v0
 
@@ -1953,40 +1983,40 @@
 
     if-eqz v0, :cond_40
 
-    .line 885
+    .line 912
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mPreparingFlag:Z
 
     if-nez v0, :cond_3a
 
-    .line 886
+    .line 913
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # invokes: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->notifyToAppUI(IILjava/lang/String;)V
-    invoke-static {v0, v4, v2, v1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$2800(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;IILjava/lang/String;)V
+    invoke-static {v0, v4, v2, v1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3000(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;IILjava/lang/String;)V
 
-    .line 887
+    .line 914
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     sget-object v1, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_PREVIEW:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->notifyToVideoUI(Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;)V
 
-    .line 889
+    .line 916
     :cond_3a
     iput-boolean v3, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mPreparingFlag:Z
 
-    .line 890
+    .line 917
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->stopTimeLapseVideoRecording()V
 
     return-void
 
-    .line 893
+    .line 920
     :cond_40
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->createParams()Ljava/util/ArrayList;
 
     move-result-object v0
 
-    .line 894
+    .line 921
     invoke-static {}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v5
@@ -2002,7 +2032,7 @@
     iget-object v7, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mPaused:Z
-    invoke-static {v7}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$2900(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
+    invoke-static {v7}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3100(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
 
     move-result v7
 
@@ -2014,35 +2044,35 @@
 
     invoke-static {v5, v6}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 895
+    .line 922
     iget-object v5, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mPaused:Z
-    invoke-static {v5}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3000(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
+    invoke-static {v5}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3200(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Z
 
     move-result v5
 
     if-nez v5, :cond_70
 
-    .line 896
+    .line 923
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoEncoder:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->setRecordParams(Ljava/util/ArrayList;)V
 
     return-void
 
-    .line 898
+    .line 925
     :cond_70
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CommonVideoMode;->onVideoRestartPreviewed()V
 
-    .line 899
+    .line 926
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     invoke-virtual {v0, v4}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->stopRecording(Z)Z
 
-    .line 900
+    .line 927
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$fgetmVideoUI(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;)Lcom/transsion/camera/app/ui/mode/timelapsevideo/ProductTimeLapseVideoUI;
@@ -2051,31 +2081,31 @@
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/mode/timelapsevideo/ProductTimeLapseVideoUI;->showFileTooShortInfo()V
 
-    .line 901
+    .line 928
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     # invokes: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->notifyToAppUI(IILjava/lang/String;)V
-    invoke-static {v0, v4, v2, v1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3100(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;IILjava/lang/String;)V
+    invoke-static {v0, v4, v2, v1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->access$3300(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;IILjava/lang/String;)V
 
-    .line 902
+    .line 929
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->this$0:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;
 
     sget-object v1, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_PREVIEW:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->notifyToVideoUI(Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;)V
 
-    .line 903
+    .line 930
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoEncoder:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->stopRecording()V
 
-    .line 904
+    .line 931
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->deleteNewTempFiles()V
 
-    .line 905
+    .line 932
     iput-boolean v3, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingFlag:Z
 
-    .line 906
+    .line 933
     iput-boolean v3, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mPreparingFlag:Z
 
     return-void
@@ -2084,7 +2114,7 @@
 .method private startTimeLapseVideoRecording()V
     .registers 2
 
-    .line 1006
+    .line 1033
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingFlag:Z
 
     if-nez v0, :cond_15
@@ -2098,13 +2128,13 @@
     :cond_9
     const/4 v0, 0x1
 
-    .line 1010
+    .line 1037
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mPreparingFlag:Z
 
-    .line 1011
+    .line 1038
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingFlag:Z
 
-    .line 1012
+    .line 1039
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingHandler:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder$RecordingHandler;
 
     const/4 v0, 0x0
@@ -2113,14 +2143,14 @@
 
     return-void
 
-    .line 1007
+    .line 1034
     :cond_15
     :goto_15
     invoke-static {}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
 
-    const-string v0, "startTimeLapseVideoRecording record is true, return"
+    const-string/jumbo v0, "startTimeLapseVideoRecording record is true, return"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -2130,7 +2160,7 @@
 .method private stopTimeLapseVideoRecording()V
     .registers 2
 
-    .line 1021
+    .line 1048
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mRecordingHandler:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder$RecordingHandler;
 
     const/4 v0, 0x1
@@ -2145,12 +2175,12 @@
 .method public onPause()V
     .registers 1
 
-    .line 854
+    .line 879
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoMode$TimeLapseRecorder;->mVideoEncoder:Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;
 
     if-eqz p0, :cond_7
 
-    .line 855
+    .line 880
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->onPause()V
 
     :cond_7

@@ -337,7 +337,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startCodec surface : "
+    const-string/jumbo v2, "startCodec surface : "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -357,12 +357,12 @@
     iput-object v1, p0, Lcom/transsion/camera/app/ui/widget/AutoPlayTextureView;->mPlayer:Landroid/media/MediaPlayer;
 
     .line 86
-    :try_start_1d
+    :try_start_1e
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startCodec mVideoSource : "
+    const-string/jumbo v2, "startCodec mVideoSource : "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -418,12 +418,12 @@
     invoke-direct {v0, p0}, Lcom/transsion/camera/app/ui/widget/AutoPlayTextureView$$ExternalSyntheticLambda1;-><init>(Lcom/transsion/camera/app/ui/widget/AutoPlayTextureView;)V
 
     invoke-virtual {p1, v0}, Landroid/media/MediaPlayer;->setOnInfoListener(Landroid/media/MediaPlayer$OnInfoListener;)V
-    :try_end_60
-    .catch Ljava/io/IOException; {:try_start_1d .. :try_end_60} :catch_61
+    :try_end_62
+    .catch Ljava/io/IOException; {:try_start_1e .. :try_end_62} :catch_63
 
     return-void
 
-    :catch_61
+    :catch_63
     move-exception p1
 
     .line 107

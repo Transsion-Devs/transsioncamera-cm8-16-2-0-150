@@ -14,11 +14,11 @@
 
 
 # static fields
-.field public static ic_color_style:I = 0x7f080420
+.field public static ic_color_style:I = 0x7f080436
 
-.field public static ic_color_style_selected:I = 0x7f080421
+.field public static ic_color_style_selected:I = 0x7f080437
 
-.field public static ic_split:I = 0x7f0806cc
+.field public static ic_split:I = 0x7f0806e4
 
 
 # direct methods

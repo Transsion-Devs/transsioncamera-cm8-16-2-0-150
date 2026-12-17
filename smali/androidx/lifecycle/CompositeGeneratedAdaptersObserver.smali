@@ -1,4 +1,4 @@
-.class Landroidx/lifecycle/CompositeGeneratedAdaptersObserver;
+.class public final Landroidx/lifecycle/CompositeGeneratedAdaptersObserver;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -7,18 +7,22 @@
 
 
 # instance fields
-.field private final mGeneratedAdapters:[Landroidx/lifecycle/GeneratedAdapter;
+.field private final generatedAdapters:[Landroidx/lifecycle/GeneratedAdapter;
 
 
 # direct methods
-.method constructor <init>([Landroidx/lifecycle/GeneratedAdapter;)V
-    .registers 2
+.method public constructor <init>([Landroidx/lifecycle/GeneratedAdapter;)V
+    .registers 3
 
-    .line 26
+    const-string v0, "generatedAdapters"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 18
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 27
-    iput-object p1, p0, Landroidx/lifecycle/CompositeGeneratedAdaptersObserver;->mGeneratedAdapters:[Landroidx/lifecycle/GeneratedAdapter;
+    .line 19
+    iput-object p1, p0, Landroidx/lifecycle/CompositeGeneratedAdaptersObserver;->generatedAdapters:[Landroidx/lifecycle/GeneratedAdapter;
 
     return-void
 .end method
@@ -28,13 +32,21 @@
 .method public onStateChanged(Landroidx/lifecycle/LifecycleOwner;Landroidx/lifecycle/Lifecycle$Event;)V
     .registers 4
 
-    .line 32
+    const-string v0, "source"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string p1, "event"
+
+    invoke-static {p2, p1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 23
     new-instance p1, Landroidx/lifecycle/MethodCallsLogger;
 
     invoke-direct {p1}, Landroidx/lifecycle/MethodCallsLogger;-><init>()V
 
-    .line 33
-    iget-object p0, p0, Landroidx/lifecycle/CompositeGeneratedAdaptersObserver;->mGeneratedAdapters:[Landroidx/lifecycle/GeneratedAdapter;
+    .line 24
+    iget-object p0, p0, Landroidx/lifecycle/CompositeGeneratedAdaptersObserver;->generatedAdapters:[Landroidx/lifecycle/GeneratedAdapter;
 
     array-length p1, p0
 
@@ -42,25 +54,25 @@
 
     const/4 v0, 0x0
 
-    if-gtz p1, :cond_13
+    if-gtz p1, :cond_1d
 
-    .line 36
+    .line 27
     array-length p1, p0
 
-    if-gtz p1, :cond_10
+    if-gtz p1, :cond_1a
 
     return-void
 
-    :cond_10
+    :cond_1a
     aget-object p0, p0, v0
 
-    .line 37
+    .line 28
     throw p2
 
-    .line 33
-    :cond_13
+    .line 24
+    :cond_1d
     aget-object p0, p0, v0
 
-    .line 34
+    .line 25
     throw p2
 .end method

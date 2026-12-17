@@ -81,9 +81,6 @@
 .method public abstract unInit()V
 .end method
 
-.method public abstract updateCurrentCamera(Ljava/lang/String;)V
-.end method
-
 .method public abstract updateCurrentMode(Ljava/lang/String;)V
 .end method
 

@@ -402,13 +402,13 @@
     .line 268
     const-string v1, "off"
 
-    if-eqz v0, :cond_9c
+    if-eqz v0, :cond_9d
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/facebeauty/FaceBeauty;->isModeSupport()Z
 
     move-result v2
 
-    if-eqz v2, :cond_9c
+    if-eqz v2, :cond_9d
 
     .line 269
     const-string v2, "ai"
@@ -419,7 +419,7 @@
 
     const-string v5, "aiv2"
 
-    if-nez v4, :cond_81
+    if-nez v4, :cond_82
 
     invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -427,17 +427,17 @@
 
     if-eqz v4, :cond_4a
 
-    goto :goto_81
+    goto :goto_82
 
     .line 276
     :cond_4a
-    const-string v2, "supernight"
+    const-string/jumbo v2, "supernight"
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
-    if-eqz v4, :cond_5e
+    if-eqz v4, :cond_5f
 
     .line 277
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/facebeauty/FaceBeauty;->mSupportModes:Ljava/util/List;
@@ -446,15 +446,15 @@
 
     move-result p0
 
-    if-eqz p0, :cond_a3
+    if-eqz p0, :cond_a4
 
     .line 279
     invoke-virtual {p1, v2}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceBeautyMode(Ljava/lang/String;)V
 
-    goto :goto_a3
+    goto :goto_a4
 
     .line 285
-    :cond_5e
+    :cond_5f
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/facebeauty/FaceBeauty;->mSupportModes:Ljava/util/List;
 
     const-string v2, "on"
@@ -463,26 +463,26 @@
 
     move-result p0
 
-    if-eqz p0, :cond_6b
+    if-eqz p0, :cond_6c
 
     .line 286
     invoke-virtual {p1, v2}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceBeautyMode(Ljava/lang/String;)V
 
     .line 289
-    :cond_6b
+    :cond_6c
     const-string p0, "0"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_76
+    if-eqz p0, :cond_77
 
     .line 290
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceBeautyMode(Ljava/lang/String;)V
 
     .line 292
-    :cond_76
+    :cond_77
     invoke-virtual {p1, v0}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceBeautyLevel(Ljava/lang/String;)V
 
     .line 294
@@ -492,18 +492,18 @@
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setFaceBeautyValue(Ljava/lang/String;)V
 
-    goto :goto_a3
+    goto :goto_a4
 
     .line 270
-    :cond_81
-    :goto_81
+    :cond_82
+    :goto_82
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/facebeauty/FaceBeauty;->mSupportModes:Ljava/util/List;
 
     invoke-interface {v0, v2}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_91
+    if-nez v0, :cond_92
 
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/facebeauty/FaceBeauty;->mSupportModes:Ljava/util/List;
 
@@ -511,10 +511,10 @@
 
     move-result p0
 
-    if-eqz p0, :cond_a3
+    if-eqz p0, :cond_a4
 
     .line 272
-    :cond_91
+    :cond_92
     invoke-virtual {p1, v2}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceBeautyMode(Ljava/lang/String;)V
 
     .line 274
@@ -524,18 +524,18 @@
 
     invoke-virtual {p0, v2}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setFaceBeautyValue(Ljava/lang/String;)V
 
-    goto :goto_a3
+    goto :goto_a4
 
     .line 297
-    :cond_9c
+    :cond_9d
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p0
 
     invoke-virtual {p0, v1}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setFaceBeautyValue(Ljava/lang/String;)V
 
-    :cond_a3
-    :goto_a3
+    :cond_a4
+    :goto_a4
     return v3
 .end method
 
@@ -1399,19 +1399,19 @@
     :goto_5c
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/facebeauty/FaceBeauty;->mSupportModes:Ljava/util/List;
 
-    const-string v2, "supernight"
+    const-string/jumbo v2, "supernight"
 
     invoke-interface {p1, v2}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_69
+    if-eqz p1, :cond_6a
 
     .line 255
     invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 257
-    :cond_69
+    :cond_6a
     invoke-virtual {p0, v0, v1}, Lcom/transsion/camera/feature/setting/facebeauty/FaceBeauty;->initValueAndSupport(Ljava/util/List;Ljava/lang/String;)V
 
     return-void

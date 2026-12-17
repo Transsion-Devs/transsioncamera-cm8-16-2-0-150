@@ -282,11 +282,11 @@
 
     move-result-object v8
 
-    const-string v9, "string"
+    const-string/jumbo v9, "string"
 
     const/4 v10, 0x1
 
-    if-eqz v8, :cond_84
+    if-eqz v8, :cond_85
 
     .line 52
     iget-object v8, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideImageHolder;->mContext:Landroid/content/Context;
@@ -314,7 +314,7 @@
 
     move-result-object v11
 
-    if-eqz v8, :cond_70
+    if-eqz v8, :cond_71
 
     .line 55
     iget-object v11, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideImageHolder;->mContext:Landroid/content/Context;
@@ -328,7 +328,7 @@
     move-result-object v11
 
     .line 57
-    :cond_70
+    :cond_71
     invoke-virtual {v1, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 58
@@ -340,7 +340,7 @@
 
     move-result v8
 
-    if-ne v8, v10, :cond_84
+    if-ne v8, v10, :cond_85
 
     .line 59
     invoke-virtual {v1, v10}, Landroid/view/View;->setLayoutDirection(I)V
@@ -351,23 +351,23 @@
     invoke-virtual {v1, v8}, Landroid/view/View;->setTextDirection(I)V
 
     .line 64
-    :cond_84
+    :cond_85
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v8
 
     const/16 v11, 0x8
 
-    if-gt v8, v10, :cond_8e
+    if-gt v8, v10, :cond_8f
 
     move v8, v11
 
-    goto :goto_8f
+    goto :goto_90
 
-    :cond_8e
+    :cond_8f
     move v8, v7
 
-    :goto_8f
+    :goto_90
     invoke-virtual {v1, v8}, Landroid/view/View;->setVisibility(I)V
 
     .line 65
@@ -393,7 +393,7 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_d8
+    if-eqz v1, :cond_d9
 
     .line 69
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideImageHolder;->mContext:Landroid/content/Context;
@@ -421,7 +421,7 @@
 
     move-result-object v8
 
-    if-eqz v1, :cond_cd
+    if-eqz v1, :cond_ce
 
     .line 72
     iget-object v8, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideImageHolder;->mContext:Landroid/content/Context;
@@ -435,12 +435,12 @@
     move-result-object v8
 
     .line 74
-    :cond_cd
+    :cond_ce
     invoke-virtual {v2, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     const/4 v1, -0x1
 
-    if-eq p1, v1, :cond_d8
+    if-eq p1, v1, :cond_d9
 
     .line 76
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideImageHolder;->mContext:Landroid/content/Context;
@@ -448,19 +448,19 @@
     invoke-static {v1, v2, p1}, Lcom/transsion/camera/utils/UIUtils;->replaceTextViewWithIcon(Landroid/content/Context;Landroid/widget/TextView;I)V
 
     .line 80
-    :cond_d8
+    :cond_d9
     invoke-virtual {v6}, Lcom/transsion/camera/feature/imageryguide/bean/DetailItemBean;->getItemImgVideoFilePath()Ljava/lang/String;
 
     move-result-object p1
 
-    if-nez p1, :cond_f2
+    if-nez p1, :cond_f3
 
     .line 81
     invoke-virtual {v6}, Lcom/transsion/camera/feature/imageryguide/bean/DetailItemBean;->isImgVideoLoadingFailed()Z
 
     move-result p1
 
-    if-eqz p1, :cond_eb
+    if-eqz p1, :cond_ec
 
     .line 82
     invoke-virtual {v4, v7}, Landroid/widget/ImageView;->setVisibility(I)V
@@ -468,19 +468,19 @@
     .line 83
     invoke-virtual {v5, v11}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_12c
+    goto :goto_12d
 
     .line 85
-    :cond_eb
+    :cond_ec
     invoke-virtual {v4, v11}, Landroid/widget/ImageView;->setVisibility(I)V
 
     .line 86
     invoke-virtual {v5, v7}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_12c
+    goto :goto_12d
 
     .line 89
-    :cond_f2
+    :cond_f3
     invoke-virtual {v5, v11}, Landroid/view/View;->setVisibility(I)V
 
     .line 90
@@ -543,7 +543,7 @@
     invoke-virtual {p1, v3}, Lcom/bumptech/glide/RequestBuilder;->into(Landroid/widget/ImageView;)Lcom/bumptech/glide/request/target/ViewTarget;
 
     .line 98
-    :goto_12c
+    :goto_12d
     iget-object p1, p0, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
     new-instance v1, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideImageHolder$$ExternalSyntheticLambda0;

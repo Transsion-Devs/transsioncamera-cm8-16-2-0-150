@@ -852,17 +852,17 @@
     :goto_ad
     packed-switch v2, :pswitch_data_138
 
-    goto :goto_f2
+    goto :goto_f3
 
     .line 594
     :pswitch_b1
-    const-string p1, "super"
+    const-string/jumbo p1, "super"
 
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_ca
+    if-eqz p1, :cond_cb
 
     .line 595
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
@@ -871,7 +871,7 @@
 
     iget-boolean p1, p1, Lcom/transsion/camera/utils/CustomConfigUtil;->mSuperAntivideoSupportWide:Z
 
-    if-eqz p1, :cond_ca
+    if-eqz p1, :cond_cb
 
     .line 596
     sget p1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_06X:I
@@ -883,7 +883,7 @@
     invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/setting/zoom/Zoom5;->setValue(Ljava/lang/String;)V
 
     .line 598
-    :cond_ca
+    :cond_cb
     new-instance p1, Lcom/transsion/camera/feature/setting/zoom/Zoom5$$ExternalSyntheticLambda4;
 
     invoke-direct {p1, p0}, Lcom/transsion/camera/feature/setting/zoom/Zoom5$$ExternalSyntheticLambda4;-><init>(Lcom/transsion/camera/feature/setting/zoom/Zoom5;)V
@@ -893,14 +893,14 @@
     return-void
 
     .line 607
-    :pswitch_d3
+    :pswitch_d4
     iget p1, p0, Lcom/transsion/camera/feature/setting/zoom/Zoom5;->mClickDownZoomValue:I
 
     invoke-static {p2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v0
 
-    if-eq p1, v0, :cond_f2
+    if-eq p1, v0, :cond_f3
 
     .line 608
     invoke-static {p2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -915,14 +915,14 @@
     return-void
 
     .line 577
-    :pswitch_e5
+    :pswitch_e6
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/zoom/Zoom5;->mZoomState:Ljava/lang/String;
 
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-nez p1, :cond_f2
+    if-nez p1, :cond_f3
 
     .line 578
     iput-object p2, p0, Lcom/transsion/camera/feature/setting/zoom/Zoom5;->mZoomState:Ljava/lang/String;
@@ -930,24 +930,24 @@
     .line 579
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/zoom/Zoom5;->sendSettingChangeRequest()V
 
-    :cond_f2
-    :goto_f2
+    :cond_f3
+    :goto_f3
     return-void
 
     .line 601
-    :pswitch_f3
+    :pswitch_f4
     iput-boolean v1, p0, Lcom/transsion/camera/feature/setting/zoom/Zoom5;->mApplyConfiguredDefaultRatio:Z
 
     return-void
 
     .line 574
-    :pswitch_f6
+    :pswitch_f7
     iput-boolean v1, p0, Lcom/transsion/camera/feature/setting/zoom/Zoom5;->mNeedSaveZoomValue:Z
 
     return-void
 
     .line 604
-    :pswitch_f9
+    :pswitch_fa
     invoke-static {p2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result p1
@@ -957,7 +957,7 @@
     return-void
 
     .line 591
-    :pswitch_100
+    :pswitch_101
     new-instance p1, Lcom/transsion/camera/feature/setting/zoom/Zoom5$$ExternalSyntheticLambda3;
 
     invoke-direct {p1, p0}, Lcom/transsion/camera/feature/setting/zoom/Zoom5$$ExternalSyntheticLambda3;-><init>(Lcom/transsion/camera/feature/setting/zoom/Zoom5;)V
@@ -965,8 +965,6 @@
     invoke-direct {p0, p1}, Lcom/transsion/camera/feature/setting/zoom/Zoom5;->runOnMainThread(Ljava/lang/Runnable;)V
 
     return-void
-
-    nop
 
     :sswitch_data_10a
     .sparse-switch
@@ -985,16 +983,16 @@
 
     :pswitch_data_138
     .packed-switch 0x0
-        :pswitch_100
-        :pswitch_100
-        :pswitch_f9
-        :pswitch_100
-        :pswitch_100
-        :pswitch_100
-        :pswitch_f6
-        :pswitch_f3
-        :pswitch_e5
-        :pswitch_d3
+        :pswitch_101
+        :pswitch_101
+        :pswitch_fa
+        :pswitch_101
+        :pswitch_101
+        :pswitch_101
+        :pswitch_f7
+        :pswitch_f4
+        :pswitch_e6
+        :pswitch_d4
         :pswitch_b1
     .end packed-switch
 .end method

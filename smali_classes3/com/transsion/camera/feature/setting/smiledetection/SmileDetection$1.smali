@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;)V
     .registers 2
 
-    .line 250
+    .line 268
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$1;->this$0:Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -53,48 +53,46 @@
 .method public takePictureEnd(Z)V
     .registers 4
 
-    .line 261
-    new-instance p1, Landroid/os/Message;
-
-    invoke-direct {p1}, Landroid/os/Message;-><init>()V
-
-    const/16 v0, 0x6a
-
-    .line 262
-    iput v0, p1, Landroid/os/Message;->what:I
-
-    .line 263
-    sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
-
-    iput-object v1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
-
-    .line 264
-    iget-object v1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$1;->this$0:Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;
-
-    invoke-static {v1}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;)Landroid/os/Handler;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v0}, Landroid/os/Handler;->removeMessages(I)V
-
-    .line 265
+    .line 279
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$1;->this$0:Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;)Landroid/os/Handler;
 
     move-result-object p0
 
+    if-eqz p0, :cond_1c
+
+    .line 281
+    invoke-virtual {p0}, Landroid/os/Handler;->obtainMessage()Landroid/os/Message;
+
+    move-result-object p1
+
+    const/16 v0, 0x6a
+
+    .line 282
+    iput v0, p1, Landroid/os/Message;->what:I
+
+    .line 283
+    sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    iput-object v1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
+
+    .line 284
+    invoke-virtual {p0, v0}, Landroid/os/Handler;->removeMessages(I)V
+
     const-wide/16 v0, 0x7d0
 
+    .line 285
     invoke-virtual {p0, p1, v0, v1}, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message;J)Z
 
+    :cond_1c
     return-void
 .end method
 
 .method public takePictureStart()V
     .registers 3
 
-    .line 253
+    .line 271
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$1;->this$0:Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;)Landroid/os/Handler;

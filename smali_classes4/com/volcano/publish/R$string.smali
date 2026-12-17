@@ -3,8 +3,8 @@
 
 
 # static fields
-.field public static cutsame_authentication_failed:I = 0x7f1301d9
+.field public static cutsame_authentication_failed:I = 0x7f1301ea
 
-.field public static cutsame_authentication_file_format_error:I = 0x7f1301da
+.field public static cutsame_authentication_file_format_error:I = 0x7f1301eb
 
-.field public static cutsame_file_not_found:I = 0x7f1301dd
+.field public static cutsame_file_not_found:I = 0x7f1301ee

@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/ModePickerUI;)V
     .registers 2
 
-    .line 693
+    .line 697
     iput-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$3;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
@@ -35,10 +35,10 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 3
 
-    .line 705
+    .line 709
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationEnd(Landroid/animation/Animator;)V
 
-    .line 706
+    .line 710
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$3;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMoreModeGuideLeftRoot(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/view/View;
@@ -51,7 +51,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fputmMoreModeGuideRootTranX(Lcom/transsion/camera/app/ui/ModePickerUI;F)V
 
-    .line 707
+    .line 711
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$3;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     iget-object p1, p1, Lcom/transsion/camera/app/ui/ModePickerUI;->mModeTabLayout:Lcom/transsion/camera/app/ui/widget/TabLayout;
@@ -64,10 +64,10 @@
 
     const/4 p1, 0x2
 
-    .line 708
+    .line 712
     new-array p1, p1, [I
 
-    .line 709
+    .line 713
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$3;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     iget-object v0, v0, Lcom/transsion/camera/app/ui/ModePickerUI;->mModeTabLayout:Lcom/transsion/camera/app/ui/widget/TabLayout;
@@ -78,7 +78,7 @@
 
     invoke-virtual {v0, p1}, Landroid/view/View;->getLocationInWindow([I)V
 
-    .line 710
+    .line 714
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$3;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     const/4 v0, 0x0
@@ -94,10 +94,10 @@
 .method public onAnimationStart(Landroid/animation/Animator;)V
     .registers 3
 
-    .line 696
+    .line 700
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationStart(Landroid/animation/Animator;)V
 
-    .line 697
+    .line 701
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$3;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMoreModeGuideLeftRoot(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/view/View;
@@ -108,7 +108,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 698
+    .line 702
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$3;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->isSupportUI5MoreModeStyle()Z
@@ -129,7 +129,7 @@
 
     if-eqz p1, :cond_2b
 
-    .line 699
+    .line 703
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$3;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMoreModeGuideLeftRoot(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/view/View;

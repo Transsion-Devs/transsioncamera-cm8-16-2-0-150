@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 641
+    .line 673
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,10 +34,10 @@
 
     const/4 p0, 0x0
 
-    .line 658
+    .line 690
     invoke-static {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->-$$Nest$sfputisPostALgoBSSing(Z)V
 
-    .line 659
+    .line 691
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->-$$Nest$sfgetmShot2ShotCallback()Ljava/lang/ref/WeakReference;
 
     move-result-object p0
@@ -54,7 +54,7 @@
 
     if-eqz p0, :cond_21
 
-    .line 660
+    .line 692
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->-$$Nest$sfgetmShot2ShotCallback()Ljava/lang/ref/WeakReference;
 
     move-result-object p0
@@ -76,14 +76,14 @@
 
     if-eqz p1, :cond_f
 
-    .line 644
+    .line 676
     invoke-interface {p1}, Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;->isCusDeferRequestMode()Z
 
     move-result p0
 
     if-eqz p0, :cond_f
 
-    .line 645
+    .line 677
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->-$$Nest$sfgetmCallback()Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;
 
     move-result-object p0
@@ -93,10 +93,10 @@
     :cond_f
     const/4 p0, 0x0
 
-    .line 647
+    .line 679
     invoke-static {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->-$$Nest$sfputisPostALgoShot2Shoting(Z)V
 
-    .line 648
+    .line 680
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->-$$Nest$sfgetmShot2ShotCallback()Ljava/lang/ref/WeakReference;
 
     move-result-object p0
@@ -113,7 +113,7 @@
 
     if-eqz p0, :cond_30
 
-    .line 649
+    .line 681
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->-$$Nest$sfgetmShot2ShotCallback()Ljava/lang/ref/WeakReference;
 
     move-result-object p0
@@ -126,7 +126,7 @@
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->onNextReady(Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
 
-    .line 651
+    .line 683
     :cond_30
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->-$$Nest$sfgetsShot2ShotCallbacks()Ljava/util/List;
 
@@ -149,7 +149,7 @@
 
     check-cast v0, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;
 
-    .line 652
+    .line 684
     invoke-interface {v0, p1}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->onNextReady(Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
 
     goto :goto_38
@@ -161,7 +161,7 @@
 .method public processPreview()V
     .registers 1
 
-    .line 666
+    .line 698
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->-$$Nest$sfgetmShot2ShotCallback()Ljava/lang/ref/WeakReference;
 
     move-result-object p0
@@ -178,7 +178,7 @@
 
     if-eqz p0, :cond_1d
 
-    .line 667
+    .line 699
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->-$$Nest$sfgetmShot2ShotCallback()Ljava/lang/ref/WeakReference;
 
     move-result-object p0
@@ -198,7 +198,7 @@
 .method public saveHighQualityJpegDone()V
     .registers 1
 
-    .line 673
+    .line 705
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->-$$Nest$sfgetmShot2ShotCallback()Ljava/lang/ref/WeakReference;
 
     move-result-object p0
@@ -215,7 +215,7 @@
 
     if-eqz p0, :cond_1d
 
-    .line 674
+    .line 706
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->-$$Nest$sfgetmShot2ShotCallback()Ljava/lang/ref/WeakReference;
 
     move-result-object p0

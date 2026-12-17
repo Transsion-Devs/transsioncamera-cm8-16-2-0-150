@@ -18,176 +18,181 @@
 .method constructor <init>()V
     .registers 2
 
-    .line 2793
+    .line 2812
     invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 2795
+    .line 2814
     const-string v0, "val_def"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2796
+    .line 2815
     const-string v0, "val_asd"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2797
+    .line 2816
     const-string v0, "val_fun"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2798
+    .line 2817
     const-string v0, "val_beauty"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2799
+    .line 2818
     const-string v0, "val_movie"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2800
+    .line 2819
     const-string v0, "val_ar"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2801
+    .line 2820
     const-string v0, "val_pan"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2802
+    .line 2821
     const-string v0, "val_lapse"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2803
+    .line 2822
     const-string v0, "val_doc"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2804
+    .line 2823
     const-string v0, "val_pro"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2805
+    .line 2824
     const-string v0, "val_slow"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2806
+    .line 2825
     const-string v0, "val_video"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2807
+    .line 2826
     const-string v0, "val_super_night"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2808
+    .line 2827
     const-string v0, "val_couti"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2809
+    .line 2828
     const-string v0, "val_super_definition"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2810
+    .line 2829
     const-string v0, "val_stb_blur"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2811
+    .line 2830
     const-string v0, "val_sdof"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2812
+    .line 2831
     const-string v0, "val_hdr"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2813
+    .line 2832
     const-string v0, "val_normal_night"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2814
+    .line 2833
     const-string v0, "val_magic_sky"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2815
+    .line 2834
     const-string v0, "val_pmaster_beauty"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2816
+    .line 2835
     const-string v0, "val_pmaster_portrait"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2817
+    .line 2836
     const-string v0, "val_intent_capture"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2818
+    .line 2837
     const-string v0, "val_intent_video"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2819
+    .line 2838
     const-string v0, "val_super_macro"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2820
+    .line 2839
     const-string v0, "val_dual_video"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2821
+    .line 2840
     const-string v0, "val_dv_video"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2822
+    .line 2841
     const-string v0, "val_motion_capture"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2823
+    .line 2842
     const-string v0, "val_vlog"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2824
+    .line 2843
     const-string v0, "val_aigc"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2825
+    .line 2844
     const-string v0, "val_ai_art_museum"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2826
+    .line 2845
     const-string v0, "val_street_photo"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2827
+    .line 2846
     const-string v0, "val_super_moon"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
-    .line 2828
+    .line 2847
     const-string v0, "val_ultrahd"
+
+    invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+
+    .line 2848
+    const-string v0, "val_ai_document"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 

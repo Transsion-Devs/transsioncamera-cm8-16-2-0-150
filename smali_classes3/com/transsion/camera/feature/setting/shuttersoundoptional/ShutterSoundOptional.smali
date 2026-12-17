@@ -37,7 +37,7 @@
     .line 49
     const-string v6, "short_shutter_sound.ogg"
 
-    const-string v7, "technological.ogg"
+    const-string/jumbo v7, "technological.ogg"
 
     const-string v0, "bubble.ogg"
 

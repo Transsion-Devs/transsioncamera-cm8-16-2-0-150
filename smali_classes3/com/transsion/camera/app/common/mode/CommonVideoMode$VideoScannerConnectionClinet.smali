@@ -25,10 +25,10 @@
 .method public constructor <init>(Lcom/transsion/camera/app/common/mode/CommonVideoMode;)V
     .registers 3
 
-    .line 2047
+    .line 1966
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 2048
+    .line 1967
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -43,7 +43,7 @@
 .method public onMediaScannerConnected()V
     .registers 3
 
-    .line 2053
+    .line 1972
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonVideoMode$VideoScannerConnectionClinet;->mModeRefence:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -54,15 +54,15 @@
 
     if-eqz p0, :cond_19
 
-    .line 2055
+    .line 1974
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mCurrentFile:Ljava/lang/String;
 
-    .line 2056
+    .line 1975
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mVideoFileInfo:Lcom/transsion/camera/app/common/recorder/data/VideoFileInfo;
 
     if-eqz v0, :cond_19
 
-    .line 2058
+    .line 1977
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mVideoScannerConnection:Landroid/media/MediaScannerConnection;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/recorder/data/VideoFileInfo;->getMimeType()Ljava/lang/String;
@@ -78,7 +78,7 @@
 .method public onScanCompleted(Ljava/lang/String;Landroid/net/Uri;)V
     .registers 3
 
-    .line 2065
+    .line 1984
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonVideoMode$VideoScannerConnectionClinet;->mModeRefence:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -89,7 +89,7 @@
 
     if-eqz p0, :cond_f
 
-    .line 2067
+    .line 1986
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mVideoScannerConnection:Landroid/media/MediaScannerConnection;
 
     invoke-virtual {p0}, Landroid/media/MediaScannerConnection;->disconnect()V

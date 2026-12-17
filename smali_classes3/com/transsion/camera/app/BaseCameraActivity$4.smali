@@ -3,12 +3,12 @@
 .source "SourceFile"
 
 # interfaces
-.implements Lcom/transsion/camera/app/common/physicalkey/IKeyEventListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lcom/transsion/camera/app/BaseCameraActivity;
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/transsion/camera/app/BaseCameraActivity;->onStopTasks()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,17 +17,11 @@
 .end annotation
 
 
-# instance fields
-.field final synthetic this$0:Lcom/transsion/camera/app/BaseCameraActivity;
-
-
 # direct methods
 .method constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;)V
     .registers 2
 
-    .line 1464
-    iput-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$4;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
-
+    .line 1413
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -35,52 +29,47 @@
 
 
 # virtual methods
-.method public notifyKeyEvent(Lcom/transsion/camera/app/common/physicalkey/IKeyEventListener$KeyEventType;)V
-    .registers 3
+.method public run()V
+    .registers 4
 
-    .line 1467
-    sget-object v0, Lcom/transsion/camera/app/common/physicalkey/IKeyEventListener$KeyEventType;->FROM_SETTING:Lcom/transsion/camera/app/common/physicalkey/IKeyEventListener$KeyEventType;
+    .line 1418
+    :try_start_0
+    invoke-static {}, Ljava/lang/System;->runFinalization()V
 
-    if-ne p1, v0, :cond_10
-
-    .line 1468
-    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$4;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
-
-    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity;->mAppUI:Lcom/transsion/camera/app/ui/BaseAppUI;
-
-    if-eqz p0, :cond_24
-
-    const/16 p1, 0x1a2
-
-    .line 1469
-    invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/BaseAppUI;->notifyRawActionToAppUI(I)V
+    .line 1419
+    invoke-static {}, Ljava/lang/System;->gc()V
+    :try_end_6
+    .catch Ljava/lang/OutOfMemoryError; {:try_start_0 .. :try_end_6} :catch_7
 
     return-void
 
-    .line 1472
-    :cond_10
-    iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$4;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
+    :catch_7
+    move-exception p0
 
-    iget-object p1, p1, Lcom/transsion/camera/app/BaseCameraActivity;->mAppUI:Lcom/transsion/camera/app/ui/BaseAppUI;
+    .line 1421
+    invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    if-eqz p1, :cond_1b
+    move-result-object v0
 
-    const/16 v0, 0x126
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    .line 1473
-    invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/BaseAppUI;->notifyRawActionToAppUI(I)V
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1475
-    :cond_1b
-    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$4;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
+    const-string v2, "ReleaseGraphicBuffer OutOfMemoryError:"
 
-    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity;->mModeManager:Lcom/transsion/camera/app/common/mode/ModeManager;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    if-eqz p0, :cond_24
+    invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
-    .line 1476
-    invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/ModeManager;->notifyRecentAppChanged()V
+    move-result-object p0
 
-    :cond_24
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
     return-void
 .end method

@@ -14,7 +14,7 @@
 
 
 # static fields
-.field public static magic_sky_guide_video_demo:I = 0x7f120016
+.field public static magic_sky_guide_video_demo:I = 0x7f120018
 
 
 # direct methods

@@ -697,7 +697,7 @@
 
     move-result-object p0
 
-    const-string v0, "template"
+    const-string/jumbo v0, "template"
 
     invoke-virtual {p0, v0}, Landroid/content/res/AssetManager;->list(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -710,8 +710,8 @@
 
     move v2, v1
 
-    :goto_d
-    if-ge v2, v0, :cond_79
+    :goto_e
+    if-ge v2, v0, :cond_7b
 
     aget-object v3, p0, v2
 
@@ -722,12 +722,12 @@
 
     move-result v4
 
-    if-eqz v4, :cond_1a
+    if-eqz v4, :cond_1b
 
-    goto :goto_72
+    goto :goto_74
 
     .line 259
-    :cond_1a
+    :cond_1b
     sget-object v4, Lcom/transsion/camera/feature/mode/vlog/engine/CutSameInitiator;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -753,17 +753,17 @@
 
     move-result v5
 
-    if-eqz v5, :cond_3d
+    if-eqz v5, :cond_3e
 
     .line 264
     invoke-static {v3}, Lcom/transsion/camera/feature/mode/vlog/helper/ResourceHelper;->getLocalTemplatePath(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    goto :goto_57
+    goto :goto_59
 
     .line 267
-    :cond_3d
+    :cond_3e
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -774,7 +774,7 @@
 
     invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, "template.zip"
+    const-string/jumbo v3, "template.zip"
 
     invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -787,7 +787,7 @@
     move-result-object v3
 
     .line 270
-    :goto_57
+    :goto_59
     invoke-static {v3}, Lcom/transsion/camera/feature/mode/vlog/utils/FileUtils;->isFileExists(Ljava/lang/String;)Z
 
     move-result v3
@@ -808,26 +808,26 @@
     move-result-object v5
 
     invoke-static {v4, v5}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_6f
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_6f} :catch_75
+    :try_end_71
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_71} :catch_77
 
-    if-nez v3, :cond_72
+    if-nez v3, :cond_74
 
     return v1
 
-    :cond_72
-    :goto_72
+    :cond_74
+    :goto_74
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_d
+    goto :goto_e
 
-    :catch_75
+    :catch_77
     move-exception p0
 
     .line 278
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    :cond_79
+    :cond_7b
     const/4 p0, 0x1
 
     return p0
@@ -837,13 +837,13 @@
     .registers 14
 
     .line 204
-    const-string v0, "template.zip"
+    const-string/jumbo v0, "template.zip"
 
-    const-string v1, "template"
+    const-string/jumbo v1, "template"
 
     const/4 v2, 0x1
 
-    :try_start_5
+    :try_start_7
     new-instance v3, Ljava/io/File;
 
     invoke-direct {v3, p1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
@@ -859,25 +859,25 @@
 
     move-result-object v3
 
-    if-eqz v3, :cond_f9
+    if-eqz v3, :cond_fb
 
     .line 207
     array-length v4, v3
 
-    if-gtz v4, :cond_1c
+    if-gtz v4, :cond_1e
 
-    goto/16 :goto_f9
+    goto/16 :goto_fb
 
     .line 211
-    :cond_1c
+    :cond_1e
     array-length v4, v3
 
     const/4 v5, 0x0
 
     move v6, v5
 
-    :goto_1f
-    if-ge v6, v4, :cond_bd
+    :goto_21
+    if-ge v6, v4, :cond_bf
 
     aget-object v7, v3, v6
 
@@ -888,12 +888,12 @@
 
     move-result v8
 
-    if-eqz v8, :cond_2d
+    if-eqz v8, :cond_2f
 
-    goto/16 :goto_b9
+    goto/16 :goto_bb
 
     .line 217
-    :cond_2d
+    :cond_2f
     sget-object v8, Lcom/transsion/camera/feature/mode/vlog/engine/CutSameInitiator;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v9, Ljava/lang/StringBuilder;
@@ -919,7 +919,7 @@
 
     move-result v9
 
-    if-eqz v9, :cond_66
+    if-eqz v9, :cond_68
 
     .line 223
     new-instance v9, Ljava/lang/StringBuilder;
@@ -943,15 +943,15 @@
 
     move-result-object v7
 
-    goto :goto_96
+    goto :goto_98
 
-    :catch_64
+    :catch_66
     move-exception v0
 
-    goto :goto_d8
+    goto :goto_da
 
     .line 227
-    :cond_66
+    :cond_68
     new-instance v9, Ljava/lang/StringBuilder;
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
@@ -992,7 +992,7 @@
     move-result-object v7
 
     .line 231
-    :goto_96
+    :goto_98
     new-instance v10, Ljava/lang/StringBuilder;
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
@@ -1022,13 +1022,13 @@
 
     invoke-static {v8, v9, v7}, Lcom/transsion/camera/feature/mode/vlog/utils/FileUtils;->copyAssetFile(Landroid/content/res/AssetManager;Ljava/lang/String;Ljava/lang/String;)V
 
-    :goto_b9
+    :goto_bb
     add-int/lit8 v6, v6, 0x1
 
-    goto/16 :goto_1f
+    goto/16 :goto_21
 
     .line 236
-    :cond_bd
+    :cond_bf
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v0
@@ -1053,13 +1053,13 @@
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/engine/CutSameInitiator;->sResourceCoping:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v0, v5}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
-    :try_end_d7
-    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_d7} :catch_64
+    :try_end_d9
+    .catch Ljava/io/IOException; {:try_start_7 .. :try_end_d9} :catch_66
 
     return-void
 
     .line 241
-    :goto_d8
+    :goto_da
     sget-object v1, Lcom/transsion/camera/feature/mode/vlog/engine/CutSameInitiator;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1087,13 +1087,13 @@
 
     const/4 v1, 0x3
 
-    if-gt v0, v1, :cond_f9
+    if-gt v0, v1, :cond_fb
 
     .line 244
     invoke-static {p0, p1}, Lcom/transsion/camera/feature/mode/vlog/engine/CutSameInitiator;->copyAssetsToLocalPath(Landroid/content/Context;Ljava/lang/String;)V
 
-    :cond_f9
-    :goto_f9
+    :cond_fb
+    :goto_fb
     return-void
 .end method
 

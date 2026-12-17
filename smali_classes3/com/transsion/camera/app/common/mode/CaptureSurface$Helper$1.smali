@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;)V
     .registers 2
 
-    .line 359
+    .line 364
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper$1;->this$0:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,14 +38,14 @@
 .method public onImageAvailable(Landroid/media/ImageReader;)V
     .registers 6
 
-    .line 362
+    .line 367
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper$1;->this$0:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     const/16 v1, -0x10
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->setThreadPriority(I)V
 
-    .line 363
+    .line 368
     invoke-static {}, Lcom/transsion/camera/app/common/mode/CaptureSurface;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -68,7 +68,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 364
+    .line 369
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -89,7 +89,7 @@
 
     invoke-static {v0}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 365
+    .line 370
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -120,7 +120,7 @@
     :goto_4f
     if-eqz v0, :cond_5c
 
-    .line 368
+    .line 373
     invoke-static {}, Lcom/transsion/camera/thub/TranSchedManagerProxy;->getInstance()Lcom/transsion/camera/thub/TranSchedManagerProxy;
 
     move-result-object v2
@@ -131,7 +131,7 @@
 
     invoke-virtual {v2, v3}, Lcom/transsion/camera/thub/TranSchedManagerProxy;->setVipCaptureTranSched(I)V
 
-    .line 370
+    .line 375
     :cond_5c
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper$1;->this$0:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
@@ -139,7 +139,7 @@
 
     if-eqz v0, :cond_6e
 
-    .line 372
+    .line 377
     invoke-static {}, Lcom/transsion/camera/thub/TranSchedManagerProxy;->getInstance()Lcom/transsion/camera/thub/TranSchedManagerProxy;
 
     move-result-object p1
@@ -150,11 +150,11 @@
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/thub/TranSchedManagerProxy;->cancelVipCaptureTranSched(I)V
 
-    .line 374
+    .line 379
     :cond_6e
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
-    .line 375
+    .line 380
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper$1;->this$0:Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;
 
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/common/mode/CaptureSurface$Helper;->setThreadPriority(I)V

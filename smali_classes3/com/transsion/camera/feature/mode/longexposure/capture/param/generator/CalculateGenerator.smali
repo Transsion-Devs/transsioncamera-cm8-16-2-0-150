@@ -186,7 +186,7 @@
 
     const/4 v5, -0x1
 
-    if-nez p2, :cond_b1
+    if-nez p2, :cond_b3
 
     .line 75
     iget-object v6, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mIsoSetting:Lcom/transsion/camera/app/common/setting/ISetting;
@@ -221,12 +221,12 @@
 
     move-result v6
 
-    sparse-switch v6, :sswitch_data_18a
+    sparse-switch v6, :sswitch_data_18c
 
     :goto_38
     move v6, v5
 
-    goto :goto_71
+    goto :goto_73
 
     :sswitch_3a
     const-string v6, "lightpainting"
@@ -242,86 +242,86 @@
     :cond_43
     const/4 v6, 0x4
 
-    goto :goto_71
+    goto :goto_73
 
     :sswitch_45
-    const-string v6, "star"
+    const-string/jumbo v6, "star"
 
     invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v6
 
-    if-nez v6, :cond_4e
+    if-nez v6, :cond_4f
 
     goto :goto_38
 
-    :cond_4e
+    :cond_4f
     const/4 v6, 0x3
 
-    goto :goto_71
+    goto :goto_73
 
-    :sswitch_50
+    :sswitch_51
     const-string v6, "flowingwater"
 
     invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v6
 
-    if-nez v6, :cond_59
+    if-nez v6, :cond_5a
 
     goto :goto_38
 
-    :cond_59
+    :cond_5a
     const/4 v6, 0x2
 
-    goto :goto_71
+    goto :goto_73
 
-    :sswitch_5b
+    :sswitch_5c
     const-string/jumbo v6, "traffic"
 
     invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v6
 
-    if-nez v6, :cond_65
+    if-nez v6, :cond_66
 
     goto :goto_38
 
-    :cond_65
+    :cond_66
     move v6, v0
 
-    goto :goto_71
+    goto :goto_73
 
-    :sswitch_67
-    const-string v6, "stellartrack"
+    :sswitch_68
+    const-string/jumbo v6, "stellartrack"
 
     invoke-virtual {p1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v6
 
-    if-nez v6, :cond_70
+    if-nez v6, :cond_72
 
     goto :goto_38
 
-    :cond_70
+    :cond_72
     move v6, v2
 
-    :goto_71
-    packed-switch v6, :pswitch_data_1a0
+    :goto_73
+    packed-switch v6, :pswitch_data_1a2
 
-    goto :goto_b1
+    goto :goto_b3
 
     .line 79
-    :pswitch_75
+    :pswitch_77
     iput v5, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mIso:I
 
     .line 80
     iput-wide v3, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mExposureTime:J
 
-    goto :goto_b1
+    goto :goto_b3
 
     .line 89
-    :pswitch_7a
+    :pswitch_7c
     iget-object v6, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mResultMonitor:Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;
 
     invoke-virtual {v6}, Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;->getCurrentBv()I
@@ -330,20 +330,20 @@
 
     const/16 v7, 0x23
 
-    if-lt v6, v7, :cond_86
+    if-lt v6, v7, :cond_88
 
     move v6, v5
 
-    goto :goto_8c
+    goto :goto_8e
 
-    :cond_86
+    :cond_88
     iget-object v6, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mResultMonitor:Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;
 
     invoke-virtual {v6}, Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;->getIso()I
 
     move-result v6
 
-    :goto_8c
+    :goto_8e
     iput v6, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mIso:I
 
     .line 90
@@ -353,26 +353,26 @@
 
     move-result v6
 
-    if-lt v6, v7, :cond_98
+    if-lt v6, v7, :cond_9a
 
     move-wide v6, v3
 
-    goto :goto_9e
+    goto :goto_a0
 
-    :cond_98
+    :cond_9a
     iget-object v6, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mResultMonitor:Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;
 
     invoke-virtual {v6}, Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;->getExposureTime()J
 
     move-result-wide v6
 
-    :goto_9e
+    :goto_a0
     iput-wide v6, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mExposureTime:J
 
-    goto :goto_b1
+    goto :goto_b3
 
     .line 84
-    :pswitch_a1
+    :pswitch_a3
     iget-object v6, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mResultMonitor:Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;
 
     invoke-virtual {v6}, Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;->getIso()I
@@ -391,27 +391,27 @@
     iput-wide v6, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mExposureTime:J
 
     .line 97
-    :cond_b1
-    :goto_b1
+    :cond_b3
+    :goto_b3
     iget-object v6, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mIsoSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     invoke-interface {v6}, Lcom/transsion/camera/app/common/setting/ISetting;->getSupport()Ljava/util/List;
 
     move-result-object v6
 
-    if-eqz v6, :cond_182
+    if-eqz v6, :cond_184
 
     .line 98
     invoke-interface {v6}, Ljava/util/List;->size()I
 
     move-result v7
 
-    if-nez v7, :cond_c1
+    if-nez v7, :cond_c3
 
-    goto/16 :goto_182
+    goto/16 :goto_184
 
     .line 103
-    :cond_c1
+    :cond_c3
     invoke-interface {v6}, Ljava/util/Collection;->stream()Ljava/util/stream/Stream;
 
     move-result-object v1
@@ -467,17 +467,17 @@
 
     move-result v2
 
-    if-eqz v2, :cond_f9
+    if-eqz v2, :cond_fb
 
-    goto :goto_13a
+    goto :goto_13c
 
     .line 114
-    :cond_f9
+    :cond_fb
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/longexposure/capture/SceneManager;->isTrafficOrPaintingMode(Ljava/lang/String;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_104
+    if-eqz v2, :cond_106
 
     .line 115
     iget v5, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mIso:I
@@ -485,12 +485,12 @@
     .line 116
     iget-wide v3, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mExposureTime:J
 
-    goto :goto_13a
+    goto :goto_13c
 
-    :cond_104
+    :cond_106
     const/high16 v2, 0x3f800000    # 1.0f
 
-    if-nez p2, :cond_122
+    if-nez p2, :cond_124
 
     .line 119
     iget v0, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mIso:I
@@ -503,22 +503,22 @@
 
     float-to-int v5, v3
 
-    if-lt v5, v1, :cond_114
+    if-lt v5, v1, :cond_116
 
     .line 121
     iget-wide v3, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mExposureTime:J
 
-    goto :goto_13a
+    goto :goto_13c
 
     .line 123
-    :cond_114
+    :cond_116
     iget-wide v3, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mExposureTime:J
 
     long-to-float v3, v3
 
     const/high16 v4, 0x3d800000    # 0.0625f
 
-    :goto_119
+    :goto_11b
     mul-float/2addr v3, v4
 
     int-to-float v0, v0
@@ -535,10 +535,10 @@
 
     move v5, v1
 
-    goto :goto_13a
+    goto :goto_13c
 
-    :cond_122
-    if-ne p2, v0, :cond_136
+    :cond_124
+    if-ne p2, v0, :cond_138
 
     .line 127
     iget v0, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mIso:I
@@ -551,32 +551,32 @@
 
     float-to-int v5, v3
 
-    if-lt v5, v1, :cond_130
+    if-lt v5, v1, :cond_132
 
     .line 129
     iget-wide v3, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mExposureTime:J
 
-    goto :goto_13a
+    goto :goto_13c
 
     .line 131
-    :cond_130
+    :cond_132
     iget-wide v3, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mExposureTime:J
 
     long-to-float v3, v3
 
     const/high16 v4, 0x3e800000    # 0.25f
 
-    goto :goto_119
+    goto :goto_11b
 
     .line 135
-    :cond_136
+    :cond_138
     iget v5, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mIso:I
 
     .line 136
     iget-wide v3, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->mExposureTime:J
 
     .line 140
-    :goto_13a
+    :goto_13c
     sget-object v0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -637,8 +637,8 @@
     return-object p0
 
     .line 99
-    :cond_182
-    :goto_182
+    :cond_184
+    :goto_184
     sget-object p0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/generator/CalculateGenerator;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "iso support is null"
@@ -647,21 +647,21 @@
 
     return-object v1
 
-    :sswitch_data_18a
+    :sswitch_data_18c
     .sparse-switch
-        -0x7e5d776a -> :sswitch_67
-        -0x3f9dde03 -> :sswitch_5b
-        -0x3a4e425d -> :sswitch_50
+        -0x7e5d776a -> :sswitch_68
+        -0x3f9dde03 -> :sswitch_5c
+        -0x3a4e425d -> :sswitch_51
         0x360652 -> :sswitch_45
         0x533119da -> :sswitch_3a
     .end sparse-switch
 
-    :pswitch_data_1a0
+    :pswitch_data_1a2
     .packed-switch 0x0
-        :pswitch_a1
-        :pswitch_7a
-        :pswitch_75
-        :pswitch_a1
-        :pswitch_7a
+        :pswitch_a3
+        :pswitch_7c
+        :pswitch_77
+        :pswitch_a3
+        :pswitch_7c
     .end packed-switch
 .end method

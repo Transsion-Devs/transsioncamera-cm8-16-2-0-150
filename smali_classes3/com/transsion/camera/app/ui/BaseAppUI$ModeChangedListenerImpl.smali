@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/ui/BaseAppUI;)V
     .registers 2
 
-    .line 4144
+    .line 4231
     iput-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,15 +47,15 @@
 .method public onSwitchMode(Ljava/lang/String;)V
     .registers 5
 
-    .line 4147
+    .line 4234
     const-string v0, "onSwitchMode"
 
     invoke-static {v0}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 4148
+    .line 4235
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
-    .line 4149
+    .line 4236
     invoke-static {}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -76,20 +76,20 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->iTrace(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4150
+    .line 4237
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iput-object p1, v0, Lcom/transsion/camera/app/ui/BaseAppUI;->mCurrentModeName:Ljava/lang/String;
 
-    .line 4152
+    .line 4239
     iget-object v0, v0, Lcom/transsion/camera/app/ui/BaseAppUI;->mWideCameraUIManager:Lcom/transsion/camera/app/ui/manager/WideCameraUIManager;
 
     if-eqz v0, :cond_2b
 
-    .line 4153
+    .line 4240
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/ui/manager/WideCameraUIManager;->setCurrentModeName(Ljava/lang/String;)V
 
-    .line 4156
+    .line 4243
     :cond_2b
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isLaunchWithDeveloperMode()Z
 
@@ -97,15 +97,15 @@
 
     if-eqz v0, :cond_38
 
-    .line 4157
+    .line 4244
     invoke-static {}, Lcom/transsion/camera/utils/tuning/TuningFeatureApi;->getInstance()Lcom/transsion/camera/utils/tuning/TuningFeatureApi;
 
     move-result-object v0
 
-    .line 4158
+    .line 4245
     invoke-interface {v0, p1}, Lcom/transsion/camera/utils/tuning/ITuningFeatureApi$ICamInfoTracker;->setCurrentModeName(Ljava/lang/String;)V
 
-    .line 4161
+    .line 4248
     :cond_38
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
@@ -113,7 +113,7 @@
 
     if-eqz v0, :cond_5a
 
-    .line 4166
+    .line 4253
     const-string v0, "com.transsion.camera.feature.mode.gopro.GoProModeEntry"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -122,14 +122,14 @@
 
     if-eqz v0, :cond_4c
 
-    .line 4167
+    .line 4254
     iget-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$menterGoProMode(Lcom/transsion/camera/app/ui/BaseAppUI;)V
 
     goto :goto_5a
 
-    .line 4169
+    .line 4256
     :cond_4c
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
@@ -137,14 +137,14 @@
 
     invoke-interface {v0, p1}, Lcom/transsion/camera/app/common/IAppUIListener$IModeChangedListener;->onSwitchMode(Ljava/lang/String;)V
 
-    .line 4170
+    .line 4257
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object v0, v0, Lcom/transsion/camera/app/ui/BaseAppUI;->mPreviewUIManager:Lcom/transsion/camera/app/ui/manager/PreviewUIManager;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->onSwitchMode(Ljava/lang/String;)V
 
-    .line 4173
+    .line 4260
     :cond_5a
     :goto_5a
     iget-object p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;

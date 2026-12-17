@@ -24,10 +24,10 @@
 .method public constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;Landroid/os/Looper;)V
     .registers 3
 
-    .line 429
+    .line 448
     iput-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
-    .line 430
+    .line 449
     invoke-direct {p0, p2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
     return-void
@@ -38,7 +38,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 4
 
-    .line 435
+    .line 454
     iget v0, p1, Landroid/os/Message;->what:I
 
     const/4 v1, 0x0
@@ -47,33 +47,33 @@
 
     goto/16 :goto_92
 
-    .line 488
+    .line 507
     :pswitch_8
     iget p1, p1, Landroid/os/Message;->arg1:I
 
     if-nez p1, :cond_f
 
-    .line 489
+    .line 508
     const-string p1, "com.android.nfc.CAMERA_ENTER"
 
     goto :goto_11
 
-    .line 490
+    .line 509
     :cond_f
     const-string p1, "com.android.nfc.CAMERA_EXIT"
 
-    .line 491
+    .line 510
     :goto_11
     new-instance v0, Landroid/content/Intent;
 
     invoke-direct {v0, p1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 492
+    .line 511
     const-string p1, "com.android.nfc"
 
     invoke-virtual {v0, p1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 493
+    .line 512
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
@@ -84,7 +84,7 @@
 
     return-void
 
-    .line 481
+    .line 500
     :pswitch_25
     iget-object p0, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
@@ -96,7 +96,7 @@
 
     if-eqz p0, :cond_39
 
-    .line 482
+    .line 501
     invoke-static {}, Lcom/transsion/camera/thub/TranSchedManagerProxy;->getInstance()Lcom/transsion/camera/thub/TranSchedManagerProxy;
 
     move-result-object p0
@@ -107,7 +107,7 @@
 
     return-void
 
-    .line 484
+    .line 503
     :cond_39
     invoke-static {}, Lcom/transsion/camera/thub/TranSchedManagerProxy;->getInstance()Lcom/transsion/camera/thub/TranSchedManagerProxy;
 
@@ -119,7 +119,7 @@
 
     return-void
 
-    .line 437
+    .line 456
     :pswitch_43
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
@@ -129,7 +129,7 @@
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;->start()V
 
-    .line 438
+    .line 457
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p0}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmHomeKeyMonitor(Lcom/transsion/camera/app/BaseCameraActivity;)Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;
@@ -140,7 +140,7 @@
 
     return-void
 
-    .line 468
+    .line 487
     :pswitch_56
     invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -150,15 +150,15 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 469
+    .line 488
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iput-object v1, p1, Lcom/transsion/camera/app/BaseCameraActivity;->mAppStorageManager:Lcom/transsion/camera/app/common/storage/AppStorageManager;
 
-    .line 470
+    .line 489
     invoke-static {p1, v1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fputmBatteryMonitor(Lcom/transsion/camera/app/BaseCameraActivity;Lcom/transsion/camera/app/common/battery/BatteryMonitor;)V
 
-    .line 471
+    .line 490
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmRecentKeyMonitor(Lcom/transsion/camera/app/BaseCameraActivity;)Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;
@@ -167,7 +167,7 @@
 
     if-eqz p1, :cond_7c
 
-    .line 472
+    .line 491
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmRecentKeyMonitor(Lcom/transsion/camera/app/BaseCameraActivity;)Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;
@@ -176,12 +176,12 @@
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;->stop()V
 
-    .line 473
+    .line 492
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1, v1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fputmRecentKeyMonitor(Lcom/transsion/camera/app/BaseCameraActivity;Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;)V
 
-    .line 475
+    .line 494
     :cond_7c
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
@@ -191,7 +191,7 @@
 
     if-eqz p1, :cond_92
 
-    .line 476
+    .line 495
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmHomeKeyMonitor(Lcom/transsion/camera/app/BaseCameraActivity;)Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;
@@ -200,7 +200,7 @@
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;->stop()V
 
-    .line 477
+    .line 496
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p0, v1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fputmHomeKeyMonitor(Lcom/transsion/camera/app/BaseCameraActivity;Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;)V
@@ -209,7 +209,7 @@
     :goto_92
     return-void
 
-    .line 457
+    .line 476
     :pswitch_93
     invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -219,14 +219,14 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 458
+    .line 477
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iget-object p1, p1, Lcom/transsion/camera/app/BaseCameraActivity;->mAppStorageManager:Lcom/transsion/camera/app/common/storage/AppStorageManager;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/storage/AppStorageManager;->stop()V
 
-    .line 459
+    .line 478
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmBatteryMonitor(Lcom/transsion/camera/app/BaseCameraActivity;)Lcom/transsion/camera/app/common/battery/BatteryMonitor;
@@ -235,12 +235,12 @@
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/battery/BatteryMonitor;->stop()V
 
-    .line 461
+    .line 480
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->mHeadsetCaptureReceiver:Landroid/content/BroadcastReceiver;
 
     if-eqz p1, :cond_be
 
-    .line 462
+    .line 481
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
@@ -251,10 +251,10 @@
 
     invoke-virtual {p1, v0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
 
-    .line 463
+    .line 482
     iput-object v1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->mHeadsetCaptureReceiver:Landroid/content/BroadcastReceiver;
 
-    .line 465
+    .line 484
     :cond_be
     invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -266,7 +266,7 @@
 
     return-void
 
-    .line 441
+    .line 460
     :pswitch_c9
     invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -276,14 +276,14 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 442
+    .line 461
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iget-object p1, p1, Lcom/transsion/camera/app/BaseCameraActivity;->mAppStorageManager:Lcom/transsion/camera/app/common/storage/AppStorageManager;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/storage/AppStorageManager;->start()V
 
-    .line 443
+    .line 462
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmBatteryMonitor(Lcom/transsion/camera/app/BaseCameraActivity;)Lcom/transsion/camera/app/common/battery/BatteryMonitor;
@@ -292,12 +292,12 @@
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/battery/BatteryMonitor;->start()V
 
-    .line 445
+    .line 464
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->mHeadsetCaptureReceiver:Landroid/content/BroadcastReceiver;
 
     if-nez p1, :cond_114
 
-    .line 446
+    .line 465
     new-instance p1, Lcom/transsion/camera/app/BaseCameraActivity$HeadSetBroadcastReceiver;
 
     iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
@@ -306,17 +306,17 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->mHeadsetCaptureReceiver:Landroid/content/BroadcastReceiver;
 
-    .line 447
+    .line 466
     new-instance p1, Landroid/content/IntentFilter;
 
     invoke-direct {p1}, Landroid/content/IntentFilter;-><init>()V
 
-    .line 448
+    .line 467
     const-string v0, "android.intent.action.HEADSET_PLUG"
 
     invoke-virtual {p1, v0}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 449
+    .line 468
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -327,12 +327,12 @@
 
     if-eqz v0, :cond_108
 
-    .line 450
+    .line 469
     const-string v0, "com.transsion.nfbd.smartcapture"
 
     invoke-virtual {p1, v0}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 452
+    .line 471
     :cond_108
     iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$BroadcastHandler;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
@@ -346,7 +346,7 @@
 
     invoke-virtual {v0, p0, p1, v1}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
 
-    .line 454
+    .line 473
     :cond_114
     invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 

@@ -66,6 +66,33 @@
     return-object p0
 .end method
 
+.method public getAssetPathFromOdm(Ljava/lang/String;)Ljava/io/File;
+    .registers 3
+
+    .line 35
+    const-string p0, "getAssetPathFromOdm"
+
+    invoke-static {p0}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
+
+    if-nez p1, :cond_9
+
+    .line 36
+    const-string p1, ""
+
+    .line 37
+    :cond_9
+    new-instance p0, Ljava/io/File;
+
+    const-string v0, "/odm/etc/asset/camera"
+
+    invoke-direct {p0, v0, p1}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 38
+    invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
+
+    return-object p0
+.end method
+
 .method public init()V
     .registers 2
 

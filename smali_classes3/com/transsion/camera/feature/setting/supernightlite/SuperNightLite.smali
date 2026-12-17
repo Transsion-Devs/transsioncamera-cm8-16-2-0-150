@@ -1302,7 +1302,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "supportList: "
+    const-string/jumbo v2, "supportList: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1343,7 +1343,7 @@
 
     const/4 v0, 0x1
 
-    if-le p1, v0, :cond_43
+    if-le p1, v0, :cond_44
 
     .line 232
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
@@ -1361,7 +1361,7 @@
     move-result-object p2
 
     .line 234
-    :cond_43
+    :cond_44
     invoke-virtual {p0, p2}, Lcom/transsion/camera/app/common/setting/SettingBase;->setValue(Ljava/lang/String;)V
 
     return-void

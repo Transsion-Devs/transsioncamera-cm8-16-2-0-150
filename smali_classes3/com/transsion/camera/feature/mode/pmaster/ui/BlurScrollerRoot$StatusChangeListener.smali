@@ -36,19 +36,19 @@
 .method private constructor <init>(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)V
     .registers 2
 
-    .line 880
+    .line 884
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     const/4 p1, 0x0
 
-    .line 881
+    .line 885
     iput-boolean p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->restore_settings_begin:Z
 
     const/4 p1, 0x0
 
-    .line 882
+    .line 886
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->currentValue:Ljava/lang/String;
 
     return-void
@@ -68,7 +68,7 @@
 .method public bridge synthetic onStatusChanged(Ljava/lang/String;Ljava/lang/Object;)V
     .registers 3
 
-    .line 880
+    .line 884
     check-cast p2, Ljava/lang/String;
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
@@ -79,7 +79,7 @@
 .method public onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
     .registers 10
 
-    .line 885
+    .line 889
     invoke-static {}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -112,7 +112,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 886
+    .line 890
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -137,7 +137,7 @@
 
     move-result-object v0
 
-    .line 887
+    .line 891
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
@@ -289,13 +289,13 @@
 
     goto/16 :goto_2f6
 
-    .line 980
+    .line 984
     :pswitch_b3
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {v1, p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fputmFaceBeautyValue(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;Ljava/lang/String;)V
 
-    .line 981
+    .line 985
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$misAllConflictFeatureClosed(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Z
@@ -304,7 +304,7 @@
 
     if-eqz p2, :cond_2f6
 
-    .line 982
+    .line 986
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmDataStore(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/app/common/storage/DataStore;
@@ -317,14 +317,14 @@
 
     move-result-object p2
 
-    .line 984
+    .line 988
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p0, p1, p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$mrestoreBlurForConflictOff(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
 
-    .line 889
+    .line 893
     :pswitch_d2
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -334,13 +334,13 @@
 
     if-eqz p1, :cond_e0
 
-    .line 890
+    .line 894
     invoke-static {v3}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$sfputsChangeZoomCount(I)V
 
-    .line 891
+    .line 895
     invoke-static {v3}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$sfputsBlurHasChanged(Z)V
 
-    .line 893
+    .line 897
     :cond_e0
     const-string p1, "begin"
 
@@ -350,24 +350,24 @@
 
     if-eqz p1, :cond_eb
 
-    .line 894
+    .line 898
     iput-boolean v4, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->restore_settings_begin:Z
 
     return-void
 
-    .line 896
+    .line 900
     :cond_eb
     iput-boolean v3, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->restore_settings_begin:Z
 
     return-void
 
-    .line 972
+    .line 976
     :pswitch_ee
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {v0, p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fputmMakeupValue(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;Ljava/lang/String;)V
 
-    .line 973
+    .line 977
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$misAllConflictFeatureClosed(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Z
@@ -376,7 +376,7 @@
 
     if-eqz p2, :cond_2f6
 
-    .line 974
+    .line 978
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmDataStore(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/app/common/storage/DataStore;
@@ -385,26 +385,26 @@
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
-    .line 975
+    .line 979
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$mgetCameraFacingScope(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 974
+    .line 978
     const-string v1, "key_mu_makeup_closed_reason"
 
     invoke-virtual {p2, v1, v6, v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
-    .line 976
+    .line 980
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p0, p1, p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$mrestoreBlurForConflictOff(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
 
-    .line 921
+    .line 925
     :pswitch_113
     const-string v0, "on"
 
@@ -416,7 +416,7 @@
 
     if-eqz p2, :cond_16f
 
-    .line 922
+    .line 926
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmIsBlurOn(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Z
@@ -427,7 +427,7 @@
 
     goto/16 :goto_2f6
 
-    .line 925
+    .line 929
     :cond_127
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -457,7 +457,7 @@
 
     invoke-virtual {p2, v0, v1, v2, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 926
+    .line 930
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$misMainThread(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Z
@@ -466,12 +466,12 @@
 
     if-eqz p2, :cond_163
 
-    .line 927
+    .line 931
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-virtual {p2, p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->closeBlurByConflict(Ljava/lang/String;)V
 
-    .line 928
+    .line 932
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmHideBottomPanelListener(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/IFeature$IBottomPanelHideListener;
@@ -480,7 +480,7 @@
 
     if-eqz p1, :cond_2f6
 
-    .line 929
+    .line 933
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmHideBottomPanelListener(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/IFeature$IBottomPanelHideListener;
@@ -491,7 +491,7 @@
 
     return-void
 
-    .line 932
+    .line 936
     :cond_163
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -505,7 +505,7 @@
 
     return-void
 
-    .line 935
+    .line 939
     :cond_16f
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -517,7 +517,7 @@
 
     goto/16 :goto_2f6
 
-    .line 938
+    .line 942
     :cond_179
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -541,14 +541,14 @@
 
     move-result-object p2
 
-    .line 939
+    .line 943
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {v1}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$mgetClosedReason(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 940
+    .line 944
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {v2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmDataStore(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/app/common/storage/DataStore;
@@ -571,7 +571,7 @@
 
     move-result-object v0
 
-    .line 941
+    .line 945
     const-string v2, "closed_reason_user"
 
     invoke-static {v2, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -580,7 +580,7 @@
 
     if-eqz p2, :cond_2f6
 
-    .line 942
+    .line 946
     invoke-static {p1, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
@@ -593,7 +593,7 @@
 
     move-result-object p1
 
-    .line 943
+    .line 947
     invoke-interface {p1}, Lcom/transsion/camera/app/common/setting/ISetting;->getKey()Ljava/lang/String;
 
     move-result-object p1
@@ -604,20 +604,20 @@
 
     if-eqz p1, :cond_2f6
 
-    .line 944
+    .line 948
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-virtual {p0, v4}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->onBlurButtonSwitch(Z)V
 
     return-void
 
-    .line 949
+    .line 953
     :pswitch_1ce
     iget-object v3, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {v3, p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fputmSlimBodyValue(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;Ljava/lang/String;)V
 
-    .line 950
+    .line 954
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmFaceBeautyValue(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Ljava/lang/String;
@@ -630,7 +630,7 @@
 
     if-eqz p2, :cond_20f
 
-    .line 951
+    .line 955
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmBlurSetting(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/app/common/setting/ISetting;
@@ -645,12 +645,12 @@
 
     move-result p2
 
-    .line 952
+    .line 956
     invoke-static {p2}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(I)Z
 
     move-result p2
 
-    .line 954
+    .line 958
     const-string v3, "aiv2"
 
     if-eqz p2, :cond_1f7
@@ -660,7 +660,7 @@
 
     goto :goto_202
 
-    .line 957
+    .line 961
     :cond_1f7
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -674,7 +674,7 @@
 
     goto :goto_1f5
 
-    .line 963
+    .line 967
     :cond_202
     :goto_202
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
@@ -689,7 +689,7 @@
 
     invoke-static {p2, v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fputmFaceBeautyValue(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;Ljava/lang/String;)V
 
-    .line 965
+    .line 969
     :cond_20f
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -699,7 +699,7 @@
 
     if-eqz p2, :cond_2f6
 
-    .line 966
+    .line 970
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmDataStore(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/app/common/storage/DataStore;
@@ -708,26 +708,26 @@
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
-    .line 967
+    .line 971
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$mgetCameraFacingScope(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 966
+    .line 970
     const-string v1, "key_mu_slimbody_closed_reason"
 
     invoke-virtual {p2, v1, v6, v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
-    .line 968
+    .line 972
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p0, p1, p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$mrestoreBlurForConflictOff(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
 
-    .line 988
+    .line 992
     :pswitch_22f
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -739,7 +739,7 @@
 
     goto/16 :goto_2f6
 
-    .line 991
+    .line 995
     :cond_239
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -757,7 +757,7 @@
 
     if-eqz p1, :cond_2f6
 
-    .line 993
+    .line 997
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
@@ -776,7 +776,7 @@
 
     move-result-object p1
 
-    .line 994
+    .line 998
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmBlurSetting(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/app/common/setting/ISetting;
@@ -789,7 +789,7 @@
 
     invoke-static {p2, v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fputmCurrentBlurValue(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;Ljava/lang/String;)V
 
-    .line 995
+    .line 999
     invoke-static {}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p2
@@ -832,7 +832,7 @@
 
     invoke-static {p2, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 996
+    .line 1000
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmCurrentBlurValue(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Ljava/lang/String;
@@ -847,21 +847,21 @@
 
     if-nez p2, :cond_2bc
 
-    .line 997
+    .line 1001
     invoke-static {}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$sfgetsBlurHasChanged()Z
 
     move-result p2
 
     if-nez p2, :cond_2b4
 
-    .line 998
+    .line 1002
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p2, p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fputmCurrentBlurValue(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;Ljava/lang/String;)V
 
     goto :goto_2bc
 
-    .line 1000
+    .line 1004
     :cond_2b4
     invoke-static {}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$sfgetsChangeZoomCount()I
 
@@ -871,7 +871,7 @@
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$sfputsChangeZoomCount(I)V
 
-    .line 1003
+    .line 1007
     :cond_2bc
     :goto_2bc
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
@@ -882,12 +882,12 @@
 
     if-eqz p2, :cond_2d8
 
-    .line 1004
+    .line 1008
     new-instance p2, Lcom/transsion/camera/app/ui/widget/ScrollerParamsInfo;
 
     invoke-direct {p2, p1, v3, v4, v4}, Lcom/transsion/camera/app/ui/widget/ScrollerParamsInfo;-><init>(Ljava/lang/String;ZZI)V
 
-    .line 1006
+    .line 1010
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmScrollerRulerView(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/app/ui/widget/ScrollerRulerView;
@@ -902,7 +902,7 @@
 
     invoke-virtual {p1, v0, p2}, Lcom/transsion/camera/app/ui/widget/ScrollerRulerView;->setScope(Ljava/util/List;Lcom/transsion/camera/app/ui/widget/ScrollerParamsInfo;)V
 
-    .line 1008
+    .line 1012
     :cond_2d8
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -918,7 +918,7 @@
 
     invoke-interface {p1, p2}, Lcom/transsion/camera/app/common/setting/ISetting;->onValueChanged(Ljava/lang/String;)V
 
-    .line 1009
+    .line 1013
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmScrollerRulerView(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/app/ui/widget/ScrollerRulerView;
@@ -937,7 +937,7 @@
     :goto_2f6
     return-void
 
-    .line 901
+    .line 905
     :pswitch_2f7
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->restore_settings_begin:Z
 
@@ -949,14 +949,14 @@
 
     if-eqz v0, :cond_307
 
-    .line 902
+    .line 906
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
     if-eqz v0, :cond_341
 
-    .line 903
+    .line 907
     :cond_307
     invoke-static {p2, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
@@ -980,7 +980,7 @@
 
     if-nez v0, :cond_341
 
-    .line 904
+    .line 908
     :cond_31d
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -990,14 +990,14 @@
 
     if-eqz v0, :cond_32b
 
-    .line 905
+    .line 909
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->closeBlurByConflict(Ljava/lang/String;)V
 
     goto :goto_369
 
-    .line 907
+    .line 911
     :cond_32b
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -1009,7 +1009,7 @@
 
     move-result-object p1
 
-    .line 908
+    .line 912
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmUIHandler(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$UIHandler;
@@ -1022,7 +1022,7 @@
 
     goto :goto_369
 
-    .line 911
+    .line 915
     :cond_341
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -1036,7 +1036,7 @@
 
     if-eqz p1, :cond_360
 
-    .line 912
+    .line 916
     invoke-static {}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -1045,7 +1045,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 913
+    .line 917
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmUIHandler(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$UIHandler;
@@ -1056,7 +1056,7 @@
 
     goto :goto_369
 
-    .line 915
+    .line 919
     :cond_360
     invoke-static {}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1066,7 +1066,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 918
+    .line 922
     :goto_369
     iput-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$StatusChangeListener;->currentValue:Ljava/lang/String;
 

@@ -375,7 +375,7 @@
     .line 105
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsIntentPhotoModeSaving:Z
 
-    .line 472
+    .line 484
     new-instance p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$2;
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$2;-><init>(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)V
@@ -466,7 +466,7 @@
 .method private isShutterEnable()Z
     .registers 8
 
-    .line 935
+    .line 953
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/4 v1, 0x1
@@ -485,7 +485,7 @@
 
     goto :goto_4b
 
-    .line 938
+    .line 956
     :cond_10
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
@@ -495,7 +495,7 @@
 
     move-result-wide v2
 
-    .line 939
+    .line 957
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 v0, 0xe
@@ -504,7 +504,7 @@
 
     move-result-wide v4
 
-    .line 940
+    .line 958
     sget-object p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -554,7 +554,7 @@
 .method private synthetic lambda$notifyCameraOperateActionToUI$0()V
     .registers 2
 
-    .line 774
+    .line 792
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     const/4 v0, 0x0
@@ -569,7 +569,7 @@
 .method protected createUI(Landroid/content/Context;Lcom/transsion/camera/app/ui/ScreenManager;Lcom/transsion/camera/app/common/IAppUI;)Lcom/transsion/camera/app/ui/ShutterUINew;
     .registers 4
 
-    .line 1020
+    .line 1038
     new-instance p0, Lcom/transsion/camera/app/ui/ShutterUINew;
 
     invoke-direct {p0, p1, p2, p3}, Lcom/transsion/camera/app/ui/ShutterUINew;-><init>(Landroid/content/Context;Lcom/transsion/camera/app/ui/ScreenManager;Lcom/transsion/camera/app/common/IAppUI;)V
@@ -580,7 +580,7 @@
 .method public getCShotButtonViewVisible()I
     .registers 1
 
-    .line 953
+    .line 971
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IShutterUI;->getCShotButtonViewVisible()I
@@ -593,7 +593,7 @@
 .method public getQVButtonViewVisible()I
     .registers 1
 
-    .line 957
+    .line 975
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IShutterUI;->getQVideoButtonViewVisible()I
@@ -615,7 +615,7 @@
 .method public getShutterTypeSelftimerOff()I
     .registers 1
 
-    .line 502
+    .line 514
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IShutterUI;->getShutterTypeSelftimerOff()I
@@ -628,7 +628,7 @@
 .method public getShutterTypeSelftimerOn()I
     .registers 1
 
-    .line 510
+    .line 522
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IShutterUI;->getShutterTypeSelftimerOn()I
@@ -658,12 +658,12 @@
 .method public hideShutterButton()V
     .registers 1
 
-    .line 992
+    .line 1010
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     if-eqz p0, :cond_7
 
-    .line 993
+    .line 1011
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IShutterUI;->hideShutterButton()V
 
     :cond_7
@@ -826,13 +826,13 @@
 
     goto/16 :goto_26f
 
-    .line 843
+    .line 861
     :pswitch_44
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsIntentPhotoModeSaving:Z
 
     goto/16 :goto_26f
 
-    .line 794
+    .line 812
     :pswitch_48
     iget v3, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
 
@@ -842,13 +842,13 @@
 
     if-eqz v3, :cond_26f
 
-    .line 795
+    .line 813
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mVideoMakeupUIShow:Z
 
-    .line 796
+    .line 814
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipSecondaryMenuShow:Z
 
-    .line 797
+    .line 815
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     iget-boolean v4, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mRecording:Z
@@ -859,7 +859,7 @@
 
     goto/16 :goto_26f
 
-    .line 787
+    .line 805
     :pswitch_5e
     iget v3, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
 
@@ -869,20 +869,20 @@
 
     if-nez v3, :cond_26f
 
-    .line 788
+    .line 806
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mVideoMakeupUIShow:Z
 
-    .line 789
+    .line 807
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipSecondaryMenuShow:Z
 
-    .line 790
+    .line 808
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v1, v1}, Lcom/transsion/camera/app/ui/IShutterUI;->updateFlipSecondaryMenuState(ZZ)V
 
     goto/16 :goto_26f
 
-    .line 801
+    .line 819
     :pswitch_71
     iget v3, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
 
@@ -892,58 +892,58 @@
 
     if-nez v3, :cond_26f
 
-    .line 802
+    .line 820
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mVideoPortraitUIShow:Z
 
-    .line 803
+    .line 821
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipSecondaryMenuShow:Z
 
-    .line 804
+    .line 822
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v1, v1}, Lcom/transsion/camera/app/ui/IShutterUI;->updateFlipSecondaryMenuState(ZZ)V
 
     goto/16 :goto_26f
 
-    .line 665
+    .line 683
     :pswitch_84
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInMicroPanTilt:Z
 
     goto/16 :goto_26f
 
-    .line 748
+    .line 766
     :pswitch_88
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v2}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsContinuousShooting(Z)V
 
-    .line 749
+    .line 767
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v2}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsCapturing(Z)V
 
-    .line 750
+    .line 768
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsContinuousShooting:Z
 
     goto/16 :goto_26f
 
-    .line 739
+    .line 757
     :pswitch_96
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v1}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsContinuousShooting(Z)V
 
-    .line 740
+    .line 758
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v1}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsCapturing(Z)V
 
-    .line 741
+    .line 759
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsContinuousShooting:Z
 
     goto/16 :goto_26f
 
-    .line 671
+    .line 689
     :pswitch_a4
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
@@ -951,7 +951,7 @@
 
     goto/16 :goto_26f
 
-    .line 668
+    .line 686
     :pswitch_ab
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
@@ -959,29 +959,29 @@
 
     goto/16 :goto_26f
 
-    .line 753
+    .line 771
     :pswitch_b2
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v2}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsCapturing(Z)V
 
-    .line 754
+    .line 772
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsShot2ShotCapturing:Z
 
     goto/16 :goto_26f
 
-    .line 744
+    .line 762
     :pswitch_bb
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v1}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsCapturing(Z)V
 
-    .line 745
+    .line 763
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsShot2ShotCapturing:Z
 
     goto/16 :goto_26f
 
-    .line 760
+    .line 778
     :pswitch_c4
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
@@ -989,7 +989,7 @@
 
     goto/16 :goto_26f
 
-    .line 757
+    .line 775
     :pswitch_cb
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
@@ -997,55 +997,55 @@
 
     goto/16 :goto_26f
 
-    .line 783
+    .line 801
     :sswitch_d2
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipPageShow:Z
 
-    .line 784
+    .line 802
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->show()V
 
     goto/16 :goto_26f
 
-    .line 778
+    .line 796
     :sswitch_d9
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipPageShow:Z
 
-    .line 779
+    .line 797
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->hide()V
 
     goto/16 :goto_26f
 
-    .line 836
+    .line 854
     :sswitch_e0
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsAIGCContinuousShooting:Z
 
-    .line 837
+    .line 855
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mAIArtMuseumCapturing:Z
 
     goto/16 :goto_26f
 
-    .line 832
+    .line 850
     :sswitch_e6
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsAIGCContinuousShooting:Z
 
-    .line 833
+    .line 851
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mAIArtMuseumCapturing:Z
 
     goto/16 :goto_26f
 
-    .line 733
+    .line 751
     :sswitch_ec
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInShutterSoundOptionalFragment:Z
 
     goto/16 :goto_26f
 
-    .line 730
+    .line 748
     :sswitch_f0
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInShutterSoundOptionalFragment:Z
 
     goto/16 :goto_26f
 
-    .line 849
+    .line 867
     :sswitch_f4
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
@@ -1053,7 +1053,7 @@
 
     goto/16 :goto_26f
 
-    .line 846
+    .line 864
     :sswitch_fb
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
@@ -1061,7 +1061,7 @@
 
     goto/16 :goto_26f
 
-    .line 774
+    .line 792
     :sswitch_102
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mMainHandler:Landroid/os/Handler;
 
@@ -1075,7 +1075,7 @@
 
     goto/16 :goto_26f
 
-    .line 771
+    .line 789
     :sswitch_110
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
@@ -1083,7 +1083,7 @@
 
     goto/16 :goto_26f
 
-    .line 658
+    .line 676
     :sswitch_117
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
@@ -1091,24 +1091,24 @@
 
     goto/16 :goto_26f
 
-    .line 585
+    .line 603
     :sswitch_11e
     iget-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mSwipeTouchUp:Z
 
     if-eqz v3, :cond_26f
 
-    .line 586
+    .line 604
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFloatingShutterHideEnd:Z
 
     goto/16 :goto_26f
 
-    .line 582
+    .line 600
     :sswitch_126
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFloatingShutterHideEnd:Z
 
     goto/16 :goto_26f
 
-    .line 763
+    .line 781
     :sswitch_12a
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
@@ -1118,19 +1118,19 @@
 
     if-nez v3, :cond_26f
 
-    .line 764
+    .line 782
     sget-object v3, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v4, "camera activity lose focus, stop continuous shot"
 
     invoke-static {v3, v4}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 765
+    .line 783
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3}, Lcom/transsion/camera/app/ui/IShutterUI;->notifyLoseFocus()V
 
-    .line 766
+    .line 784
     iget-object v3, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     invoke-interface {v3}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getStatusMonitor()Lcom/transsion/camera/app/common/setting/StatusMonitor;
@@ -1145,12 +1145,12 @@
 
     const-string v5, "key_stop_continuous_shot_action"
 
-    .line 767
+    .line 785
     invoke-virtual {v3, v4, v5}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     goto/16 :goto_26f
 
-    .line 724
+    .line 742
     :sswitch_151
     iget-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsShot2ShotCapturing:Z
 
@@ -1164,30 +1164,30 @@
 
     if-nez v3, :cond_26f
 
-    .line 725
+    .line 743
     :cond_15d
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->setEnable(Z)V
 
     goto/16 :goto_26f
 
-    .line 719
+    .line 737
     :sswitch_162
     iget-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsShot2ShotCapturing:Z
 
     if-nez v3, :cond_26f
 
-    .line 720
+    .line 738
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->setEnable(Z)V
 
     goto/16 :goto_26f
 
-    .line 713
+    .line 731
     :sswitch_16b
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->setEnable(Z)V
 
     goto/16 :goto_26f
 
-    .line 809
+    .line 827
     :pswitch_170
     :sswitch_170
     iget v3, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
@@ -1198,13 +1198,13 @@
 
     if-eqz v3, :cond_26f
 
-    .line 810
+    .line 828
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mVideoPortraitUIShow:Z
 
-    .line 811
+    .line 829
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipSecondaryMenuShow:Z
 
-    .line 812
+    .line 830
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     iget-boolean v4, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mRecording:Z
@@ -1215,194 +1215,194 @@
 
     goto/16 :goto_26f
 
-    .line 840
+    .line 858
     :sswitch_186
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsIntentPhotoModeSaving:Z
 
     goto/16 :goto_26f
 
-    .line 691
+    .line 709
     :sswitch_18a
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsTimelapseForceEnable:Z
 
     goto/16 :goto_26f
 
-    .line 688
+    .line 706
     :sswitch_18e
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsTimelapseForceEnable:Z
 
     goto/16 :goto_26f
 
-    .line 685
+    .line 703
     :sswitch_192
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInRemoteCaptureFragment:Z
 
     goto/16 :goto_26f
 
-    .line 682
+    .line 700
     :sswitch_196
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInRemoteCaptureFragment:Z
 
     goto/16 :goto_26f
 
-    .line 662
+    .line 680
     :pswitch_19a
     :sswitch_19a
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInMicroPanTilt:Z
 
     goto/16 :goto_26f
 
-    .line 678
+    .line 696
     :sswitch_19e
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInEditWaterMarkFragment:Z
 
     goto/16 :goto_26f
 
-    .line 675
+    .line 693
     :sswitch_1a2
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInEditWaterMarkFragment:Z
 
     goto/16 :goto_26f
 
-    .line 736
+    .line 754
     :sswitch_1a6
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsShot2ShotCapturing:Z
 
     goto/16 :goto_26f
 
-    .line 626
+    .line 644
     :sswitch_1aa
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInSwitchingDevice:Z
 
-    .line 627
+    .line 645
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInFragment:Z
 
-    .line 628
+    .line 646
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInOrderEditorFragment:Z
 
-    .line 629
+    .line 647
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInMicroPanTilt:Z
 
-    .line 630
+    .line 648
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInEditWaterMarkFragment:Z
 
-    .line 631
+    .line 649
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInRemoteCaptureFragment:Z
 
-    .line 632
+    .line 650
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsTimelapseForceEnable:Z
 
-    .line 633
+    .line 651
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInModeSwitching:Z
 
-    .line 634
+    .line 652
     iget v3, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
 
     if-ne v4, v3, :cond_1d2
 
-    .line 635
+    .line 653
     iget-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipSecondaryMenuShow:Z
 
     if-eqz v3, :cond_1c9
 
-    .line 636
+    .line 654
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipSecondaryMenuShow:Z
 
-    .line 637
+    .line 655
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v2, v1}, Lcom/transsion/camera/app/ui/IShutterUI;->updateFlipSecondaryMenuState(ZZ)V
 
-    .line 639
+    .line 657
     :cond_1c9
     iget-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipPageShow:Z
 
     if-eqz v3, :cond_1d2
 
-    .line 640
+    .line 658
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipPageShow:Z
 
-    .line 641
+    .line 659
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->show()V
 
-    .line 644
+    .line 662
     :cond_1d2
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mRecording:Z
 
-    .line 645
+    .line 663
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mVideoMakeupUIShow:Z
 
-    .line 646
+    .line 664
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mVideoPortraitUIShow:Z
 
-    .line 647
+    .line 665
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipSecondaryMenuShow:Z
 
-    .line 648
+    .line 666
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInShutterSoundOptionalFragment:Z
 
-    .line 649
+    .line 667
     iget-boolean v3, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mIsShown:Z
 
     if-eqz v3, :cond_1e5
 
-    .line 650
+    .line 668
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3}, Lcom/transsion/camera/app/ui/IShutterUI;->stopQuickVideo()V
 
-    .line 652
+    .line 670
     :cond_1e5
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3}, Lcom/transsion/camera/app/ui/IShutterUI;->notifyContinuousShotStop()V
 
-    .line 653
+    .line 671
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v2}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsCameraSwitching(Z)V
 
-    .line 654
+    .line 672
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v2}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsPhotoSizeChanging(Z)V
 
-    .line 655
+    .line 673
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mContext:Landroid/content/Context;
 
     invoke-static {v3, v1}, Lcom/transsion/camera/utils/CameraUtil;->putFbCameraState(Landroid/content/Context;I)V
 
     goto/16 :goto_26f
 
-    .line 695
+    .line 713
     :pswitch_1fb
     :sswitch_1fb
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mResuming:Z
 
-    .line 696
+    .line 714
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInModeSwitching:Z
 
-    .line 697
+    .line 715
     iget-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mPendingWriting:Z
 
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mWriting:Z
 
     goto/16 :goto_26f
 
-    .line 623
+    .line 641
     :cond_205
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInOrderEditorFragment:Z
 
     goto/16 :goto_26f
 
-    .line 620
+    .line 638
     :cond_209
     :sswitch_209
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInOrderEditorFragment:Z
 
     goto :goto_26f
 
-    .line 826
+    .line 844
     :cond_20c
     :sswitch_20c
     iget v3, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
@@ -1413,133 +1413,133 @@
 
     if-eqz v3, :cond_26f
 
-    .line 827
+    .line 845
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipSecondaryMenuShow:Z
 
-    .line 828
+    .line 846
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v2, v1}, Lcom/transsion/camera/app/ui/IShutterUI;->updateFlipSecondaryMenuState(ZZ)V
 
     goto :goto_26f
 
-    .line 818
+    .line 836
     :cond_21c
     :sswitch_21c
     iget v3, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
 
     if-ne v3, v4, :cond_26f
 
-    .line 819
+    .line 837
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mFlipSecondaryMenuShow:Z
 
-    .line 820
+    .line 838
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v1, v1}, Lcom/transsion/camera/app/ui/IShutterUI;->updateFlipSecondaryMenuState(ZZ)V
 
     goto :goto_26f
 
-    .line 594
+    .line 612
     :cond_228
     :sswitch_228
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInFragment:Z
 
-    .line 595
+    .line 613
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mContext:Landroid/content/Context;
 
     invoke-static {v3, v1}, Lcom/transsion/camera/utils/CameraUtil;->putFbCameraState(Landroid/content/Context;I)V
 
     goto :goto_26f
 
-    .line 577
+    .line 595
     :cond_230
     :sswitch_230
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInFragment:Z
 
-    .line 578
+    .line 596
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mContext:Landroid/content/Context;
 
     invoke-static {v3, v2}, Lcom/transsion/camera/utils/CameraUtil;->putFbCameraState(Landroid/content/Context;I)V
 
     goto :goto_26f
 
-    .line 615
+    .line 633
     :cond_238
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsPhotoSizeChanging:Z
 
-    .line 616
+    .line 634
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v2}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsPhotoSizeChanging(Z)V
 
     goto :goto_26f
 
-    .line 611
+    .line 629
     :cond_240
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsPhotoSizeChanging:Z
 
-    .line 612
+    .line 630
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v1}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsPhotoSizeChanging(Z)V
 
     goto :goto_26f
 
-    .line 705
+    .line 723
     :cond_248
     iget-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mPendingWriting:Z
 
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mWriting:Z
 
-    .line 706
+    .line 724
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInModeSwitching:Z
 
     goto :goto_26f
 
-    .line 700
+    .line 718
     :cond_24f
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v2}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsCapturing(Z)V
 
-    .line 701
+    .line 719
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsShot2ShotCapturing:Z
 
-    .line 702
+    .line 720
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInModeSwitching:Z
 
     goto :goto_26f
 
-    .line 606
+    .line 624
     :cond_259
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v2}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsCameraSwitching(Z)V
 
-    .line 607
+    .line 625
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInSwitchingDevice:Z
 
     goto :goto_26f
 
-    .line 599
+    .line 617
     :cond_261
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v1}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsCameraSwitching(Z)V
 
-    .line 600
+    .line 618
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInSwitchingDevice:Z
 
-    .line 601
+    .line 619
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v3, v2}, Lcom/transsion/camera/app/ui/IShutterUI;->setIsCapturing(Z)V
 
-    .line 602
+    .line 620
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsShot2ShotCapturing:Z
 
-    .line 855
+    .line 873
     :cond_26f
     :goto_26f
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
@@ -1550,17 +1550,17 @@
 
     if-ne p1, v4, :cond_2ef
 
-    .line 857
+    .line 875
     invoke-interface {v3}, Lcom/transsion/camera/app/ui/IShutterUI;->getShutterType()I
 
     move-result v3
 
-    .line 858
+    .line 876
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->getShutterTypeSelftimerOn()I
 
     move-result v4
 
-    .line 859
+    .line 877
     sget-object v5, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v6, Ljava/lang/StringBuilder;
@@ -1573,7 +1573,7 @@
 
     iget-object v7, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
-    .line 860
+    .line 878
     invoke-interface {v7}, Lcom/transsion/camera/app/common/IAppUI;->getShutterPriority()I
 
     move-result v7
@@ -1596,7 +1596,7 @@
 
     move-result-object v6
 
-    .line 859
+    .line 877
     invoke-static {v5, v6}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     if-eq v3, v4, :cond_2b1
@@ -1605,7 +1605,7 @@
 
     if-ne v3, v5, :cond_2bb
 
-    .line 862
+    .line 880
     :cond_2b1
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -1617,7 +1617,7 @@
 
     if-eqz v5, :cond_2df
 
-    .line 863
+    .line 881
     :cond_2bb
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -1627,7 +1627,7 @@
 
     if-eqz p1, :cond_2db
 
-    .line 865
+    .line 883
     const-string p1, "com.transsion.camera.feature.mode.litefacebeauty.LiteFaceBeautyModeEntry"
 
     const-string v0, "com.transsion.camera.feature.mode.stblurmode.STBlurModeEntry"
@@ -1636,7 +1636,7 @@
 
     move-result-object p1
 
-    .line 866
+    .line 884
     invoke-static {p1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
 
     move-result-object p1
@@ -1649,12 +1649,12 @@
 
     if-eqz p1, :cond_401
 
-    .line 868
+    .line 886
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->setEnable(Z)V
 
     return-void
 
-    .line 871
+    .line 889
     :cond_2db
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->setEnable(Z)V
 
@@ -1663,10 +1663,10 @@
     :cond_2df
     if-ne v3, v4, :cond_2ef
 
-    .line 874
+    .line 892
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
-    .line 875
+    .line 893
     invoke-interface {v3}, Lcom/transsion/camera/app/common/IAppUI;->getShutterPriority()I
 
     move-result v3
@@ -1675,7 +1675,7 @@
 
     if-ne v3, v4, :cond_2ef
 
-    .line 876
+    .line 894
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->setEnable(Z)V
 
     return-void
@@ -1683,12 +1683,12 @@
     :cond_2ef
     const/16 v3, 0x3e9
 
-    .line 880
+    .line 898
     invoke-static {v3, p1}, Lcom/transsion/camera/app/common/mode/CameraOperateAction;->respondUIManagerEvent(II)I
 
     move-result v3
 
-    .line 881
+    .line 899
     iget-object v4, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mCameraOperationControl:Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;
 
     if-eqz v4, :cond_39b
@@ -1697,7 +1697,7 @@
 
     if-ne p1, v4, :cond_306
 
-    .line 883
+    .line 901
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isMultiTouchSupport()Z
 
     move-result v3
@@ -1711,7 +1711,7 @@
     :cond_305
     move v3, v1
 
-    .line 889
+    .line 907
     :cond_306
     :goto_306
     iget-boolean v5, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsShot2ShotCapturing:Z
@@ -1730,7 +1730,7 @@
 
     if-ne p1, v4, :cond_32d
 
-    .line 893
+    .line 911
     :cond_316
     sget-object v3, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1752,7 +1752,7 @@
 
     move v3, v1
 
-    .line 896
+    .line 914
     :cond_32d
     iget-boolean v4, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsPhotoSizeChanging:Z
 
@@ -1762,7 +1762,7 @@
 
     if-nez v3, :cond_34c
 
-    .line 897
+    .line 915
     sget-object v0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1783,7 +1783,7 @@
 
     move v3, v1
 
-    .line 900
+    .line 918
     :cond_34c
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInModeSwitching:Z
 
@@ -1806,7 +1806,7 @@
 
     if-nez v3, :cond_391
 
-    .line 903
+    .line 921
     sget-object v0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1831,7 +1831,7 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 904
+    .line 922
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->getInstance()Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;
 
     move-result-object v4
@@ -1846,12 +1846,12 @@
 
     move-result-object v3
 
-    .line 903
+    .line 921
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     move v3, v1
 
-    .line 907
+    .line 925
     :cond_391
     iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mCameraOperationControl:Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;
 
@@ -1874,7 +1874,7 @@
 
     move v3, v1
 
-    .line 919
+    .line 937
     :cond_3a3
     sget-object v0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1902,7 +1902,7 @@
 
     if-ne v3, v1, :cond_3c7
 
-    .line 922
+    .line 940
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->setEnable(Z)V
 
     return-void
@@ -1910,12 +1910,12 @@
     :cond_3c7
     if-nez v3, :cond_3eb
 
-    .line 923
+    .line 941
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInFragment:Z
 
     if-nez p1, :cond_3eb
 
-    .line 924
+    .line 942
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->isShutterEnable()Z
 
     move-result p1
@@ -1942,12 +1942,12 @@
 
     if-nez p1, :cond_3eb
 
-    .line 927
+    .line 945
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->setEnable(Z)V
 
     return-void
 
-    .line 929
+    .line 947
     :cond_3eb
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -2067,10 +2067,10 @@
 
     const/4 v0, 0x0
 
-    .line 562
+    .line 580
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mInSwitchingDevice:Z
 
-    .line 563
+    .line 581
     invoke-super {p0}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onConfigurationChanged()Z
 
     move-result p0
@@ -2152,15 +2152,15 @@
 .method public onScreenFormChanged(IZ)V
     .registers 3
 
-    .line 985
+    .line 1003
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onScreenFormChanged(IZ)V
 
-    .line 986
+    .line 1004
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     if-eqz p0, :cond_a
 
-    .line 987
+    .line 1005
     invoke-interface {p0, p1, p2}, Lcom/transsion/camera/app/ui/IShutterUI;->onScreenFormChanged(IZ)V
 
     :cond_a
@@ -2247,6 +2247,21 @@
     return-void
 .end method
 
+.method public pauseResumeRecording()V
+    .registers 1
+
+    .line 573
+    iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterListenerImpl:Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;
+
+    if-eqz p0, :cond_7
+
+    .line 574
+    invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->pauseResumeRecording()V
+
+    :cond_7
+    return-void
+.end method
+
 .method public registerOnShutterListener(Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;I)V
     .registers 3
 
@@ -2319,28 +2334,28 @@
 .method public setEnable(Z)V
     .registers 5
 
-    .line 962
+    .line 980
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mIsTimelapseForceEnable:Z
 
     if-eqz v0, :cond_d
 
-    .line 963
+    .line 981
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     if-eqz p0, :cond_5c
 
     const/4 p1, 0x1
 
-    .line 964
+    .line 982
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/IRootUI;->setEnable(Z)V
 
     return-void
 
-    .line 967
+    .line 985
     :cond_d
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->setEnable(Z)V
 
-    .line 968
+    .line 986
     invoke-static {}, Lcom/transsion/camera/utils/debug/Log;->isDebugLogEnable()Z
 
     move-result v0
@@ -2349,7 +2364,7 @@
 
     if-eqz v0, :cond_23
 
-    .line 969
+    .line 987
     sget-object v0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/Throwable;
@@ -2360,7 +2375,7 @@
 
     goto :goto_37
 
-    .line 971
+    .line 989
     :cond_23
     sget-object v0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2378,13 +2393,13 @@
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 973
+    .line 991
     :goto_37
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mWriting:Z
 
     if-eqz v0, :cond_55
 
-    .line 974
+    .line 992
     sget-object p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -2407,13 +2422,13 @@
 
     return-void
 
-    .line 977
+    .line 995
     :cond_55
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     if-eqz p0, :cond_5c
 
-    .line 978
+    .line 996
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/IRootUI;->setEnable(Z)V
 
     :cond_5c
@@ -2468,7 +2483,7 @@
 .method public setShutterTypeSelftimerOff(I)V
     .registers 2
 
-    .line 498
+    .line 510
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IShutterUI;->setShutterTypeSelftimerOff(I)V
@@ -2479,7 +2494,7 @@
 .method public setShutterTypeSelftimerOn(I)V
     .registers 2
 
-    .line 506
+    .line 518
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IShutterUI;->setShutterTypeSelftimerOn(I)V
@@ -2490,10 +2505,10 @@
 .method public setWritingState(Z)V
     .registers 5
 
-    .line 1004
+    .line 1022
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mPendingWriting:Z
 
-    .line 1005
+    .line 1023
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     if-eqz v0, :cond_b
@@ -2507,7 +2522,7 @@
     :cond_b
     const/4 v0, 0x0
 
-    .line 1006
+    .line 1024
     :goto_c
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mResuming:Z
 
@@ -2521,11 +2536,11 @@
 
     goto :goto_3b
 
-    .line 1011
+    .line 1029
     :cond_17
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mWriting:Z
 
-    .line 1012
+    .line 1030
     sget-object v0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2546,20 +2561,20 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1013
+    .line 1031
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     if-eqz p0, :cond_3a
 
     xor-int/lit8 p1, p1, 0x1
 
-    .line 1014
+    .line 1032
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/IRootUI;->setEnable(Z)V
 
     :cond_3a
     return-void
 
-    .line 1007
+    .line 1025
     :cond_3b
     :goto_3b
     sget-object p1, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -2604,7 +2619,7 @@
 
     const/4 v0, 0x7
 
-    .line 946
+    .line 964
     iget v1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
 
     if-ne v0, v1, :cond_a
@@ -2615,7 +2630,7 @@
 
     return-void
 
-    .line 949
+    .line 967
     :cond_a
     invoke-super {p0}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->show()V
 
@@ -2640,12 +2655,12 @@
 .method public showShutterButton()V
     .registers 1
 
-    .line 998
+    .line 1016
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     if-eqz p0, :cond_7
 
-    .line 999
+    .line 1017
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IShutterUI;->showShutterButton()V
 
     :cond_7
@@ -2657,7 +2672,7 @@
 
     const/4 v0, 0x1
 
-    .line 519
+    .line 531
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->transitionToIdle(Z)V
 
     return-void
@@ -2666,14 +2681,14 @@
 .method public transitionToIdle(Z)V
     .registers 3
 
-    .line 523
+    .line 535
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/IShutterUI;->transitionToIdle()V
 
     if-nez p1, :cond_d
 
-    .line 525
+    .line 537
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     const/4 p1, 0x0
@@ -2687,7 +2702,7 @@
 .method public transitionToPressed(Z)V
     .registers 2
 
-    .line 538
+    .line 550
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IShutterUI;->transitionToPressed(Z)V
@@ -2698,7 +2713,7 @@
 .method public transitionToProcessing()V
     .registers 1
 
-    .line 515
+    .line 527
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IShutterUI;->transitionToProcessing()V
@@ -2709,7 +2724,7 @@
 .method public transitionToSmile()V
     .registers 1
 
-    .line 530
+    .line 542
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IShutterUI;->transitionToSmile()V
@@ -2720,7 +2735,7 @@
 .method public transitionToVoice()V
     .registers 1
 
-    .line 534
+    .line 546
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IShutterUI;->transitionToVoice()V
@@ -2733,7 +2748,7 @@
 
     const/4 v0, 0x7
 
-    .line 542
+    .line 554
     iget v1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
 
     if-ne v0, v1, :cond_11
@@ -2742,7 +2757,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 543
+    .line 555
     sget-object p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "[triggerShutterClick] interrupted, SCREEN_FORM_TYPE_FLIP"
@@ -2751,7 +2766,7 @@
 
     return-void
 
-    .line 546
+    .line 558
     :cond_11
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterListenerImpl:Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;
 
@@ -2765,7 +2780,7 @@
 
     const/4 v0, 0x7
 
-    .line 550
+    .line 562
     iget v1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
 
     if-ne v0, v1, :cond_a
@@ -2776,7 +2791,7 @@
 
     return-void
 
-    .line 553
+    .line 565
     :cond_a
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterListenerImpl:Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;
 
@@ -2788,7 +2803,7 @@
 .method public triggerShutterUp()V
     .registers 2
 
-    .line 557
+    .line 569
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterListenerImpl:Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;
 
     const/4 v0, 0x0
@@ -2859,7 +2874,7 @@
 .method public updateShutterType(IZ)V
     .registers 3
 
-    .line 494
+    .line 506
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->mShutterUI:Lcom/transsion/camera/app/ui/IShutterUI;
 
     invoke-interface {p0, p1, p2}, Lcom/transsion/camera/app/ui/IShutterUI;->updateShutterType(IZ)V

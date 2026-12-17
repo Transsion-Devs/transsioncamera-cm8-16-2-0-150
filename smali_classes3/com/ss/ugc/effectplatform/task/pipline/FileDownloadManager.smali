@@ -427,7 +427,7 @@
 .method public final syncExec(Lcom/ss/ugc/effectplatform/task/pipline/DownloadTask;)V
     .registers 4
 
-    const-string v0, "task"
+    const-string/jumbo v0, "task"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 

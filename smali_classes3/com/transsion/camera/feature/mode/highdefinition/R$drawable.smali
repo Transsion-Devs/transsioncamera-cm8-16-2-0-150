@@ -14,7 +14,7 @@
 
 
 # static fields
-.field public static ic_highdefinition:I = 0x7f0804f6
+.field public static ic_highdefinition:I = 0x7f08050c
 
 
 # direct methods

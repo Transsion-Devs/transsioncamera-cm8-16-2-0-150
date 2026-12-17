@@ -698,21 +698,21 @@
     .line 321
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/ui/homepage/DemoDisplayUI;->mVideoView:Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;
 
-    if-eqz v0, :cond_eb
+    if-eqz v0, :cond_ec
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/ui/homepage/DemoDisplayUI;->mPlayerManager:Lcom/transsion/camera/feature/mode/vlog/player/IPlayerManager;
 
-    if-eqz v0, :cond_eb
+    if-eqz v0, :cond_ec
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/ui/homepage/DemoDisplayUI;->mTemplateWrapItemData:Lcom/transsion/camera/feature/mode/vlog/bean/TemplateWrapItemData;
 
-    if-eqz v0, :cond_eb
+    if-eqz v0, :cond_ec
 
     iget v0, p0, Lcom/transsion/camera/feature/mode/vlog/ui/homepage/DemoDisplayUI;->mCurrentPage:I
 
     if-eqz v0, :cond_12
 
-    goto/16 :goto_eb
+    goto/16 :goto_ec
 
     .line 329
     :cond_12
@@ -723,7 +723,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startPlay, demo path: "
+    const-string/jumbo v2, "startPlay, demo path: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -747,7 +747,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-eqz p1, :cond_3e
+    if-eqz p1, :cond_3f
 
     .line 332
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/vlog/ui/homepage/DemoDisplayUI;->mRootView:Landroid/widget/FrameLayout;
@@ -757,7 +757,7 @@
     invoke-virtual {v1, v2}, Landroid/view/View;->setAlpha(F)V
 
     .line 334
-    :cond_3e
+    :cond_3f
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/vlog/ui/homepage/DemoDisplayUI;->mOperationControl:Lcom/transsion/camera/feature/mode/vlog/IVlogUIControl$IOperationControl;
 
     const/16 v2, 0x271c
@@ -786,7 +786,7 @@
 
     iget-boolean p1, p1, Lcom/transsion/camera/app/common/CommonConfigUtil;->mTonesAssetSupport:Z
 
-    if-eqz p1, :cond_ab
+    if-eqz p1, :cond_ac
 
     .line 340
     invoke-static {}, Lcom/transsion/camera/utils/manager/CamAssetManager;->getInstance()Lcom/transsion/camera/utils/manager/CamAssetManager;
@@ -863,10 +863,10 @@
 
     invoke-interface/range {v2 .. v9}, Lcom/transsion/camera/feature/mode/vlog/player/IPlayerManager;->playVideo(Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;Ljava/lang/String;ZIIZZ)V
 
-    goto :goto_ca
+    goto :goto_cb
 
     .line 345
-    :cond_ab
+    :cond_ac
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/ui/homepage/DemoDisplayUI;->mContext:Landroid/content/Context;
 
     invoke-virtual {p1}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
@@ -901,14 +901,14 @@
     invoke-interface/range {v1 .. v8}, Lcom/transsion/camera/feature/mode/vlog/player/IPlayerManager;->playVideo(Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;Landroid/content/res/AssetFileDescriptor;ZIIZZ)V
 
     .line 349
-    :goto_ca
+    :goto_cb
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/vlog/ui/homepage/DemoDisplayUI;->updatePlayerContent()V
-    :try_end_cd
-    .catch Ljava/lang/Exception; {:try_start_12 .. :try_end_cd} :catch_ce
+    :try_end_ce
+    .catch Ljava/lang/Exception; {:try_start_12 .. :try_end_ce} :catch_cf
 
     return-void
 
-    :catch_ce
+    :catch_cf
     move-exception v0
 
     move-object p0, v0
@@ -936,8 +936,8 @@
 
     invoke-static {p1, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :cond_eb
-    :goto_eb
+    :cond_ec
+    :goto_ec
     return-void
 .end method
 

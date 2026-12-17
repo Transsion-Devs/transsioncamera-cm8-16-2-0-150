@@ -29,16 +29,16 @@
 .method public constructor <init>(Ljava/lang/String;Ljava/io/FileDescriptor;I)V
     .registers 4
 
-    .line 634
+    .line 631
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 635
+    .line 632
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder$EncoderParams;->mPath:Ljava/lang/String;
 
-    .line 636
+    .line 633
     iput-object p2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder$EncoderParams;->mFD:Ljava/io/FileDescriptor;
 
-    .line 637
+    .line 634
     iput p3, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder$EncoderParams;->mTimeLapse:I
 
     return-void

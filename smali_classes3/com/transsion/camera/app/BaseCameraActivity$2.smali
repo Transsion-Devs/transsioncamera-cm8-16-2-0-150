@@ -3,12 +3,12 @@
 .source "SourceFile"
 
 # interfaces
-.implements Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperatorListener;
+.implements Landroidx/lifecycle/DefaultLifecycleObserver;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/transsion/camera/app/BaseCameraActivity;->initAppStorageManager()V
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/transsion/camera/app/BaseCameraActivity;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;)V
     .registers 2
 
-    .line 880
+    .line 522
     iput-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$2;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,94 +35,137 @@
 
 
 # virtual methods
-.method public onMediaScannerFinished()V
-    .registers 3
+.method public onCreate(Landroidx/lifecycle/LifecycleOwner;)V
+    .registers 2
 
-    .line 894
+    .line 525
+    invoke-super {p0, p1}, Landroidx/lifecycle/DefaultLifecycleObserver;->onCreate(Landroidx/lifecycle/LifecycleOwner;)V
+
+    .line 526
     invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    move-result-object v0
+    move-result-object p0
 
-    const-string v1, "loadLatestThumbnail when onMediaScannerFinished."
+    const-string p1, "mCameraAppLifecycleObserver onCreate"
 
-    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-
-    .line 895
-    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$2;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, v0}, Lcom/transsion/camera/app/BaseCameraActivity;->loadLatestThumbnail(Z)V
+    invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 .end method
 
-.method public onOperatorChanged(Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;I)V
-    .registers 4
+.method public onDestroy(Landroidx/lifecycle/LifecycleOwner;)V
+    .registers 2
 
-    .line 883
-    iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$2;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
+    .line 531
+    invoke-super {p0, p1}, Landroidx/lifecycle/DefaultLifecycleObserver;->onDestroy(Landroidx/lifecycle/LifecycleOwner;)V
 
-    iget-object v0, v0, Lcom/transsion/camera/app/BaseCameraActivity;->mModeManager:Lcom/transsion/camera/app/common/mode/ModeManager;
+    .line 532
+    invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    invoke-virtual {v0, p1, p2}, Lcom/transsion/camera/app/common/mode/ModeManager;->updateStorageOperator(Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;I)V
+    move-result-object p0
 
-    .line 884
-    invoke-static {}, Lcom/transsion/camera/app/common/ai/AIGCManager;->getInstance()Lcom/transsion/camera/app/common/ai/AIGCManager;
+    const-string p1, "mCameraAppLifecycleObserver onDestroy"
 
-    move-result-object v0
-
-    invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/ai/AIGCManager;->setStorageOperator(Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;)V
-
-    .line 885
-    invoke-static {}, Lcom/transsion/camera/app/common/ai/AIArtManager;->getInstance()Lcom/transsion/camera/app/common/ai/AIArtManager;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/ai/AIArtManager;->setStorageOperator(Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;)V
-
-    const/4 p1, 0x1
-
-    if-ne p2, p1, :cond_23
-
-    .line 887
-    iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$2;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
-
-    invoke-virtual {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->showExternalStorageUnmountedTip()V
-
-    .line 888
-    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$2;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
-
-    const/4 p1, 0x0
-
-    invoke-virtual {p0, p1}, Lcom/transsion/camera/app/BaseCameraActivity;->loadLatestThumbnail(Z)V
-
-    :cond_23
-    return-void
-.end method
-
-.method public onSDCardMounted()V
-    .registers 1
-
-    .line 900
-    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$2;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
-
-    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity;->mAppUI:Lcom/transsion/camera/app/ui/BaseAppUI;
-
-    invoke-virtual {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->exitAllFragments()V
+    invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 .end method
 
-.method public onSDCardUnMounted()V
-    .registers 1
+.method public onPause(Landroidx/lifecycle/LifecycleOwner;)V
+    .registers 2
 
-    .line 905
+    .line 549
+    invoke-super {p0, p1}, Landroidx/lifecycle/DefaultLifecycleObserver;->onPause(Landroidx/lifecycle/LifecycleOwner;)V
+
+    .line 550
+    invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    move-result-object p0
+
+    const-string p1, "mCameraAppLifecycleObserver onPause"
+
+    invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public onResume(Landroidx/lifecycle/LifecycleOwner;)V
+    .registers 2
+
+    .line 543
+    invoke-super {p0, p1}, Landroidx/lifecycle/DefaultLifecycleObserver;->onResume(Landroidx/lifecycle/LifecycleOwner;)V
+
+    .line 544
+    invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    move-result-object p0
+
+    const-string p1, "mCameraAppLifecycleObserver onResume"
+
+    invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public onStart(Landroidx/lifecycle/LifecycleOwner;)V
+    .registers 2
+
+    .line 537
+    invoke-super {p0, p1}, Landroidx/lifecycle/DefaultLifecycleObserver;->onStart(Landroidx/lifecycle/LifecycleOwner;)V
+
+    .line 538
+    invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    move-result-object p0
+
+    const-string p1, "mCameraAppLifecycleObserver onStart"
+
+    invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public onStop(Landroidx/lifecycle/LifecycleOwner;)V
+    .registers 3
+
+    .line 555
+    invoke-super {p0, p1}, Landroidx/lifecycle/DefaultLifecycleObserver;->onStop(Landroidx/lifecycle/LifecycleOwner;)V
+
+    .line 556
+    invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    move-result-object p1
+
+    const-string v0, "mCameraAppLifecycleObserver onStop"
+
+    invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 557
+    sget-boolean p1, Lcom/transsion/camera/app/common/badge/AbstractBadgeServiceController;->sIsFromBadgeCamera:Z
+
+    if-eqz p1, :cond_20
+
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$2;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
-    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity;->mAppUI:Lcom/transsion/camera/app/ui/BaseAppUI;
+    iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity;->mBadgeManager:Lcom/transsion/camera/app/common/badge/BadgeManager;
 
-    invoke-virtual {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->exitAllFragments()V
+    if-eqz p1, :cond_20
 
+    .line 558
+    iget-boolean p0, p0, Lcom/transsion/camera/app/BaseCameraActivity;->mGoingToGallery:Z
+
+    if-eqz p0, :cond_1c
+
+    const/4 p0, 0x3
+
+    goto :goto_1d
+
+    :cond_1c
+    const/4 p0, 0x2
+
+    :goto_1d
+    invoke-virtual {p1, p0}, Lcom/transsion/camera/app/common/badge/BadgeManager;->notifyPreviewStateChanged(I)V
+
+    :cond_20
     return-void
 .end method

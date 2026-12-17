@@ -310,56 +310,56 @@
     :cond_5
     const/4 p0, 0x0
 
-    .line 421
+    .line 425
     invoke-virtual {p2}, Landroid/widget/TextView;->getTextSize()F
 
     move-result v0
 
     invoke-virtual {p1, p0, v0}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 422
+    .line 426
     invoke-virtual {p2}, Landroid/widget/TextView;->getCurrentTextColor()I
 
     move-result p0
 
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 423
+    .line 427
     invoke-virtual {p2}, Landroid/widget/TextView;->getGravity()I
 
     move-result p0
 
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 424
+    .line 428
     invoke-virtual {p2}, Landroid/widget/TextView;->getLetterSpacing()F
 
     move-result p0
 
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 425
+    .line 429
     invoke-virtual {p2}, Landroid/widget/TextView;->getIncludeFontPadding()Z
 
     move-result p0
 
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 426
+    .line 430
     invoke-virtual {p2}, Landroid/widget/TextView;->getTextScaleX()F
 
     move-result p0
 
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setTextScaleX(F)V
 
-    .line 427
+    .line 431
     invoke-virtual {p2}, Landroid/widget/TextView;->getEllipsize()Landroid/text/TextUtils$TruncateAt;
 
     move-result-object p0
 
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 428
+    .line 432
     invoke-virtual {p2}, Landroid/view/View;->getPaddingLeft()I
 
     move-result p0
@@ -368,7 +368,7 @@
 
     move-result v0
 
-    .line 429
+    .line 433
     invoke-virtual {p2}, Landroid/view/View;->getPaddingRight()I
 
     move-result v1
@@ -377,7 +377,7 @@
 
     move-result p2
 
-    .line 428
+    .line 432
     invoke-virtual {p1, p0, v0, v1, p2}, Landroid/widget/TextView;->setPadding(IIII)V
 
     :cond_4a
@@ -388,12 +388,12 @@
 .method private getBrandWatermark()I
     .registers 5
 
-    .line 1005
+    .line 1009
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->getBrandWatermarkDrawableName()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 1007
+    .line 1011
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -402,7 +402,7 @@
 
     if-eqz v0, :cond_38
 
-    .line 1008
+    .line 1012
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -411,7 +411,7 @@
 
     move-result-object p0
 
-    .line 1009
+    .line 1013
     sget-object v0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -430,7 +430,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1010
+    .line 1014
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -445,13 +445,13 @@
 
     return p0
 
-    .line 1014
+    .line 1018
     :cond_38
     invoke-static {p0}, Lcom/transsion/camera/utils/CameraUtil;->getWatermarkDrawableId(Ljava/lang/String;)I
 
     move-result v0
 
-    .line 1015
+    .line 1019
     sget-object v1, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -482,19 +482,19 @@
 .method private getBrandWatermarkDrawableName()Ljava/lang/String;
     .registers 4
 
-    .line 1022
+    .line 1026
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isDoodle()Z
 
     move-result v0
 
     if-eqz v0, :cond_9
 
-    .line 1023
+    .line 1027
     const-string p0, "edit_watermark_brand_special"
 
     return-object p0
 
-    .line 1024
+    .line 1028
     :cond_9
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
@@ -506,12 +506,12 @@
 
     if-eqz p0, :cond_16
 
-    .line 1025
+    .line 1029
     const-string p0, "edit_watermark_brand_108m"
 
     return-object p0
 
-    .line 1027
+    .line 1031
     :cond_16
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -519,7 +519,7 @@
 
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mEditWatermarkBrandPreview:Z
 
-    .line 1028
+    .line 1032
     sget-object v0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -540,12 +540,12 @@
 
     if-eqz p0, :cond_37
 
-    .line 1030
+    .line 1034
     const-string p0, "edit_watermark_brand_preview"
 
     return-object p0
 
-    .line 1032
+    .line 1036
     :cond_37
     const-string p0, "edit_watermark_brand"
 
@@ -555,12 +555,12 @@
 .method private getLanguage()Ljava/lang/String;
     .registers 1
 
-    .line 433
+    .line 437
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
     move-result-object p0
 
-    .line 434
+    .line 438
     invoke-virtual {p0}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
 
     move-result-object p0
@@ -571,10 +571,10 @@
 .method private synthetic lambda$onViewCreated$0(Landroid/view/View;)V
     .registers 6
 
-    .line 238
+    .line 242
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->setSortWaterMarkUnEnable()V
 
-    .line 239
+    .line 243
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeSwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {p1}, Landroid/widget/CompoundButton;->isChecked()Z
@@ -585,7 +585,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 240
+    .line 244
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "off"
@@ -604,7 +604,7 @@
 
     if-eqz p1, :cond_34
 
-    .line 241
+    .line 245
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
@@ -629,7 +629,7 @@
     :goto_31
     invoke-virtual {p1, v2, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 243
+    .line 247
     :cond_34
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -654,13 +654,13 @@
 
     invoke-virtual {p1, v2, v0, v1, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 244
+    .line 248
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->removeTextView()V
 
-    .line 245
+    .line 249
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->updateEditWaterMarkItem()V
 
-    .line 246
+    .line 250
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeSwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {p1}, Landroid/widget/CompoundButton;->isChecked()Z
@@ -669,7 +669,7 @@
 
     if-eqz p1, :cond_66
 
-    .line 247
+    .line 251
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTimeWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->getTimeInfo()Ljava/lang/String;
@@ -678,14 +678,14 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 248
+    .line 252
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTimeWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {p1, v3}, Landroid/view/View;->setVisibility(I)V
 
     goto :goto_6d
 
-    .line 250
+    .line 254
     :cond_66
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTimeWaterMark:Landroid/widget/TextView;
 
@@ -693,7 +693,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 252
+    .line 256
     :goto_6d
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->setSortWaterMarkEnable()V
 
@@ -703,17 +703,17 @@
 .method private synthetic lambda$onViewCreated$1(Landroid/view/View;)V
     .registers 7
 
-    .line 256
+    .line 260
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->setSortWaterMarkUnEnable()V
 
-    .line 257
+    .line 261
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkHandler;
 
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 258
+    .line 262
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCitySwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {p1}, Landroid/widget/CompoundButton;->isChecked()Z
@@ -726,7 +726,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 259
+    .line 263
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCitySwitchButton:Landroid/widget/Switch;
@@ -757,7 +757,7 @@
 
     invoke-virtual {p1, v4, v0, v2, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 260
+    .line 264
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCitySwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {p1}, Landroid/widget/CompoundButton;->isChecked()Z
@@ -774,29 +774,29 @@
 
     if-nez p1, :cond_47
 
-    .line 261
+    .line 265
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationPermission:Lcom/transsion/camera/app/common/permission/PermissionManager;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/permission/PermissionManager;->requestCameraLocationPermissions()Z
 
-    .line 262
+    .line 266
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mPermissionRequest:Z
 
     return-void
 
-    .line 265
+    .line 269
     :cond_47
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->removeTextView()V
 
-    .line 266
+    .line 270
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->updateEditWaterMarkItem()V
 
-    .line 267
+    .line 271
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationManager:Lcom/transsion/camera/app/common/location/LocationManager;
 
     if-eqz p1, :cond_5c
 
-    .line 268
+    .line 272
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCitySwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {v0}, Landroid/widget/CompoundButton;->isChecked()Z
@@ -807,7 +807,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/location/LocationManager;->recordLocation(ZLjava/lang/String;)V
 
-    .line 270
+    .line 274
     :cond_5c
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCitySwitchButton:Landroid/widget/Switch;
 
@@ -817,34 +817,34 @@
 
     if-eqz p1, :cond_7b
 
-    .line 271
+    .line 275
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkLocationHandler;
 
     const/16 v0, 0x65
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 272
+    .line 276
     new-instance p1, Landroid/os/Message;
 
     invoke-direct {p1}, Landroid/os/Message;-><init>()V
 
-    .line 273
+    .line 277
     iput v0, p1, Landroid/os/Message;->what:I
 
     const/4 v0, 0x5
 
-    .line 274
+    .line 278
     iput v0, p1, Landroid/os/Message;->arg1:I
 
-    .line 275
+    .line 279
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkLocationHandler;
 
     invoke-virtual {v0, p1}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
 
     goto :goto_82
 
-    .line 277
+    .line 281
     :cond_7b
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowCityWaterMark:Landroid/widget/TextView;
 
@@ -852,7 +852,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 279
+    .line 283
     :goto_82
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->setSortWaterMarkEnable()V
 
@@ -862,10 +862,10 @@
 .method private synthetic lambda$onViewCreated$2(Landroid/view/View;)V
     .registers 7
 
-    .line 283
+    .line 287
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->setSortWaterMarkUnEnable()V
 
-    .line 284
+    .line 288
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandSwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {p1}, Landroid/widget/CompoundButton;->isChecked()Z
@@ -878,7 +878,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 285
+    .line 289
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandSwitchButton:Landroid/widget/Switch;
@@ -909,13 +909,13 @@
 
     invoke-virtual {p1, v3, v0, v2, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 286
+    .line 290
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->removeTextView()V
 
-    .line 287
+    .line 291
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->updateEditWaterMarkItem()V
 
-    .line 288
+    .line 292
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandSwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {p1}, Landroid/widget/CompoundButton;->isChecked()Z
@@ -924,7 +924,7 @@
 
     if-eqz p1, :cond_8b
 
-    .line 289
+    .line 293
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {p1}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
@@ -933,15 +933,15 @@
 
     if-nez p1, :cond_85
 
-    .line 290
+    .line 294
     new-instance p1, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {p1}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 291
+    .line 295
     iput-boolean v1, p1, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
-    .line 292
+    .line 296
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -952,7 +952,7 @@
 
     invoke-static {v0, v1, p1}, Landroid/graphics/BitmapFactory;->decodeResource(Landroid/content/res/Resources;ILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
-    .line 293
+    .line 297
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -965,12 +965,12 @@
 
     move-result-object v0
 
-    .line 294
+    .line 298
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 295
+    .line 299
     iget v0, p1, Landroid/graphics/BitmapFactory$Options;->outWidth:I
 
     int-to-float v0, v0
@@ -981,14 +981,14 @@
 
     div-float/2addr v0, p1
 
-    .line 296
+    .line 300
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object p1
 
-    .line 297
+    .line 301
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -1007,15 +1007,15 @@
 
     float-to-int v0, v1
 
-    .line 298
+    .line 302
     iput v0, p1, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 299
+    .line 303
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v0, p1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 301
+    .line 305
     :cond_85
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
@@ -1023,7 +1023,7 @@
 
     goto :goto_92
 
-    .line 303
+    .line 307
     :cond_8b
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
@@ -1031,7 +1031,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 305
+    .line 309
     :goto_92
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->setSortWaterMarkEnable()V
 
@@ -1041,7 +1041,7 @@
 .method private synthetic lambda$onViewCreated$3(Landroid/view/View;)V
     .registers 6
 
-    .line 310
+    .line 314
     sget-object v0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1060,7 +1060,7 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 311
+    .line 315
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
     const-string v0, "on"
@@ -1077,17 +1077,17 @@
 
     if-nez p1, :cond_3a
 
-    .line 312
+    .line 316
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
-    .line 313
+    .line 317
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
     move-result-object v3
 
-    .line 312
+    .line 316
     invoke-virtual {p0, v2, v1, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -1100,11 +1100,11 @@
 
     return-void
 
-    .line 316
+    .line 320
     :cond_3a
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->setSortWaterMarkUnEnable()V
 
-    .line 317
+    .line 321
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {p1}, Landroid/widget/CompoundButton;->isChecked()Z
@@ -1113,7 +1113,7 @@
 
     invoke-virtual {p1, v3}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 318
+    .line 322
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     iget-object v3, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
@@ -1140,13 +1140,13 @@
 
     invoke-virtual {p1, v2, v0, v1, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 319
+    .line 323
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->removeTextView()V
 
-    .line 320
+    .line 324
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->updateEditWaterMarkItem()V
 
-    .line 321
+    .line 325
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
     if-eqz p1, :cond_7b
@@ -1157,7 +1157,7 @@
 
     if-eqz p1, :cond_7b
 
-    .line 322
+    .line 326
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTextWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->getTextInfo()Ljava/lang/String;
@@ -1166,14 +1166,14 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 323
+    .line 327
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTextWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {p1, v3}, Landroid/view/View;->setVisibility(I)V
 
     goto :goto_82
 
-    .line 325
+    .line 329
     :cond_7b
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTextWaterMark:Landroid/widget/TextView;
 
@@ -1181,7 +1181,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 327
+    .line 331
     :goto_82
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->setSortWaterMarkEnable()V
 
@@ -1191,7 +1191,7 @@
 .method private synthetic lambda$onViewCreated$4(Landroid/view/View;)V
     .registers 2
 
-    .line 334
+    .line 338
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->showCustomizeDialog()V
 
     return-void
@@ -1200,7 +1200,7 @@
 .method private synthetic lambda$setSortWaterMarkEnable$6(Landroid/view/View;)V
     .registers 6
 
-    .line 448
+    .line 452
     invoke-virtual {p0}, Landroid/app/Fragment;->isResumed()Z
 
     move-result p1
@@ -1209,7 +1209,7 @@
 
     return-void
 
-    .line 451
+    .line 455
     :cond_7
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMark:Landroid/widget/RelativeLayout;
 
@@ -1217,32 +1217,32 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 452
+    .line 456
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeWaterMark:Landroid/widget/RelativeLayout;
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 453
+    .line 457
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityWaterMark:Landroid/widget/RelativeLayout;
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 454
+    .line 458
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandWaterMark:Landroid/widget/RelativeLayout;
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 455
+    .line 459
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMark:Landroid/widget/LinearLayout;
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 456
+    .line 460
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setClickable(Z)V
 
-    .line 457
+    .line 461
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityInfo:Ljava/lang/String;
 
     if-nez p1, :cond_67
@@ -1255,19 +1255,19 @@
 
     if-eqz p1, :cond_67
 
-    .line 458
+    .line 462
     sget-object p1, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[whileGettingLocation]: failed to get location, close city watermark"
 
     invoke-static {p1, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 459
+    .line 463
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCitySwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {p1, v0}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 460
+    .line 464
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const-string v1, "off"
@@ -1280,7 +1280,7 @@
 
     invoke-virtual {p1, v3, v1, v2, v0}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 461
+    .line 465
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mToastInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p0}, Landroid/app/Fragment;->getContext()Landroid/content/Context;
@@ -1299,17 +1299,17 @@
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V
 
-    .line 462
+    .line 466
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     if-eqz p1, :cond_67
 
-    .line 463
+    .line 467
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mToastInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/IAppUI;->showToast(Lcom/transsion/camera/app/common/ui/HintInfo;)V
 
-    .line 466
+    .line 470
     :cond_67
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mIFragmentControl:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$IFragmentControl;
 
@@ -1321,7 +1321,7 @@
 .method private synthetic lambda$showCustomizeDialog$8(Landroid/content/DialogInterface;I)V
     .registers 7
 
-    .line 493
+    .line 497
     iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
 
     invoke-virtual {p2}, Lcom/transsion/widgetslib/dialog/InputDialog;->getmEditText()Landroid/widget/EditText;
@@ -1338,22 +1338,22 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkInfo:Ljava/lang/String;
 
-    .line 494
+    .line 498
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkSummary:Landroid/widget/TextView;
 
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 495
+    .line 499
     iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextTextView:Landroid/widget/TextView;
 
     if-eqz p2, :cond_1e
 
-    .line 496
+    .line 500
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkInfo:Ljava/lang/String;
 
     invoke-virtual {p2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 498
+    .line 502
     :cond_1e
     iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
@@ -1363,14 +1363,14 @@
 
     if-eqz p2, :cond_2d
 
-    .line 499
+    .line 503
     iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTextWaterMark:Landroid/widget/TextView;
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkInfo:Ljava/lang/String;
 
     invoke-virtual {p2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 501
+    .line 505
     :cond_2d
     iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -1386,22 +1386,22 @@
 
     invoke-virtual {p2, v2, v0, v1, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 502
+    .line 506
     iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
 
     invoke-virtual {p2, p1}, Lcom/transsion/widgetslib/dialog/InputDialog;->dismissOprate(Landroid/content/DialogInterface;)V
 
-    .line 503
+    .line 507
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSettingStatusListener:Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;
 
     if-eqz p1, :cond_49
 
-    .line 504
+    .line 508
     sget-object p2, Lcom/transsion/camera/app/common/IApp$State;->STATE_IDLE:Lcom/transsion/camera/app/common/IApp$State;
 
     invoke-interface {p1, p2}, Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;->onStatusChanged(Lcom/transsion/camera/app/common/IApp$State;)V
 
-    .line 506
+    .line 510
     :cond_49
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -1421,17 +1421,17 @@
 .method private synthetic lambda$showCustomizeDialog$9(Landroid/content/DialogInterface;I)V
     .registers 3
 
-    .line 509
+    .line 513
     iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
 
     invoke-virtual {p2, p1}, Lcom/transsion/widgetslib/dialog/InputDialog;->dismissOprate(Landroid/content/DialogInterface;)V
 
-    .line 510
+    .line 514
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSettingStatusListener:Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;
 
     if-eqz p0, :cond_e
 
-    .line 511
+    .line 515
     sget-object p1, Lcom/transsion/camera/app/common/IApp$State;->STATE_IDLE:Lcom/transsion/camera/app/common/IApp$State;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;->onStatusChanged(Lcom/transsion/camera/app/common/IApp$State;)V
@@ -1443,7 +1443,7 @@
 .method private removeTextView()V
     .registers 5
 
-    .line 582
+    .line 586
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
@@ -1457,7 +1457,7 @@
 
     if-le v0, v1, :cond_13
 
-    .line 583
+    .line 587
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->removeViewAt(I)V
@@ -1466,7 +1466,7 @@
 
     goto :goto_8
 
-    .line 585
+    .line 589
     :cond_13
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -1488,7 +1488,7 @@
 .method private setSortWaterMarkEnable()V
     .registers 4
 
-    .line 438
+    .line 442
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -1499,7 +1499,7 @@
 
     if-gt v0, v1, :cond_29
 
-    .line 439
+    .line 443
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMarkTitle:Landroid/widget/TextView;
 
     invoke-virtual {p0}, Landroid/app/Fragment;->getContext()Landroid/content/Context;
@@ -1518,12 +1518,12 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 440
+    .line 444
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMark:Landroid/widget/RelativeLayout;
 
     if-eqz p0, :cond_48
 
-    .line 441
+    .line 445
     new-instance v0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda0;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda0;-><init>()V
@@ -1532,7 +1532,7 @@
 
     return-void
 
-    .line 445
+    .line 449
     :cond_29
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMarkTitle:Landroid/widget/TextView;
 
@@ -1552,12 +1552,12 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 446
+    .line 450
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMark:Landroid/widget/RelativeLayout;
 
     if-eqz v0, :cond_48
 
-    .line 447
+    .line 451
     new-instance v1, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda1;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda1;-><init>(Lcom/transsion/camera/app/ui/EditWaterMarkFragment;)V
@@ -1571,12 +1571,12 @@
 .method private setSortWaterMarkUnEnable()V
     .registers 2
 
-    .line 473
+    .line 477
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMark:Landroid/widget/RelativeLayout;
 
     if-eqz p0, :cond_c
 
-    .line 474
+    .line 478
     new-instance v0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda9;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda9;-><init>()V
@@ -1590,7 +1590,7 @@
 .method private showCustomizeDialog()V
     .registers 7
 
-    .line 480
+    .line 484
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mPromptDialog:Lcom/transsion/widgetslib/dialog/PromptDialog;
 
     if-eqz v0, :cond_12
@@ -1601,7 +1601,7 @@
 
     if-eqz v0, :cond_12
 
-    .line 481
+    .line 485
     sget-object p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "showCustomizeDialog: dialog is showing return"
@@ -1610,13 +1610,13 @@
 
     return-void
 
-    .line 484
+    .line 488
     :cond_12
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     if-nez v0, :cond_1e
 
-    .line 485
+    .line 489
     sget-object p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "showCustomizeDialog: mDataStore is null return"
@@ -1625,7 +1625,7 @@
 
     return-void
 
-    .line 488
+    .line 492
     :cond_1e
     const-string v1, "DEFAULT_TEXT"
 
@@ -1645,7 +1645,7 @@
 
     move-result v0
 
-    .line 489
+    .line 493
     new-instance v1, Lcom/transsion/widgetslib/dialog/InputDialog;
 
     invoke-virtual {p0}, Landroid/app/Fragment;->getContext()Landroid/content/Context;
@@ -1662,7 +1662,7 @@
 
     if-eqz v0, :cond_57
 
-    .line 490
+    .line 494
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkInfo:Ljava/lang/String;
 
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -1690,7 +1690,7 @@
     :goto_57
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mHintInfo:Ljava/lang/String;
 
-    .line 491
+    .line 495
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -1703,7 +1703,7 @@
 
     const/4 v4, 0x0
 
-    .line 490
+    .line 494
     invoke-virtual {v1, v3, v0, v2, v4}, Lcom/transsion/widgetslib/dialog/InputDialog;->setInputNum(Ljava/lang/CharSequence;Ljava/lang/CharSequence;ILcom/transsion/widgetslib/dialog/InputDialog$OnInputNumListener;)Lcom/transsion/widgetslib/dialog/InputDialog;
 
     move-result-object v0
@@ -1714,7 +1714,7 @@
 
     invoke-direct {v2, p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda7;-><init>(Lcom/transsion/camera/app/ui/EditWaterMarkFragment;)V
 
-    .line 492
+    .line 496
     invoke-virtual {v0, v1, v2}, Lcom/transsion/widgetslib/dialog/InputDialog;->setPositiveButton(ILandroid/content/DialogInterface$OnClickListener;)Lcom/transsion/widgetslib/dialog/InputDialog;
 
     move-result-object v0
@@ -1725,14 +1725,14 @@
 
     invoke-direct {v2, p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda8;-><init>(Lcom/transsion/camera/app/ui/EditWaterMarkFragment;)V
 
-    .line 508
+    .line 512
     invoke-virtual {v0, v1, v2}, Lcom/transsion/widgetslib/dialog/InputDialog;->setNegativeButton(ILandroid/content/DialogInterface$OnClickListener;)Lcom/transsion/widgetslib/dialog/InputDialog;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
 
-    .line 514
+    .line 518
     invoke-virtual {p0}, Landroid/app/Fragment;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -1745,25 +1745,25 @@
 
     if-eqz v0, :cond_90
 
-    .line 515
+    .line 519
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
 
     invoke-virtual {v0, v1}, Lcom/transsion/widgetslib/dialog/InputDialog;->requireHungStatus(Z)Lcom/transsion/widgetslib/dialog/InputDialog;
 
-    .line 517
+    .line 521
     :cond_90
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
 
     invoke-virtual {v0, v1}, Lcom/transsion/widgetslib/dialog/InputDialog;->setCanceledOnTouchOutside(Z)Lcom/transsion/widgetslib/dialog/InputDialog;
 
-    .line 518
+    .line 522
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
 
     invoke-virtual {v0}, Lcom/transsion/widgetslib/dialog/InputDialog;->getmEditText()Landroid/widget/EditText;
 
     move-result-object v0
 
-    .line 519
+    .line 523
     new-instance v2, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$OSLengthFilter;
 
     iget-object v3, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
@@ -1788,10 +1788,10 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setFilters([Landroid/text/InputFilter;)V
 
-    .line 520
+    .line 524
     invoke-virtual {v0, v1}, Landroid/view/View;->setTextDirection(I)V
 
-    .line 521
+    .line 525
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object v1
@@ -1802,7 +1802,7 @@
 
     if-eqz v1, :cond_cc
 
-    .line 523
+    .line 527
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object v2
@@ -1813,7 +1813,7 @@
 
     invoke-static {v2, v1}, Landroid/text/Selection;->setSelection(Landroid/text/Spannable;I)V
 
-    .line 525
+    .line 529
     :cond_cc
     new-instance v1, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$1;
 
@@ -1821,7 +1821,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->addTextChangedListener(Landroid/text/TextWatcher;)V
 
-    .line 545
+    .line 549
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
 
     invoke-virtual {v0}, Lcom/transsion/widgetslib/dialog/InputDialog;->show()Lcom/transsion/widgetslib/dialog/PromptDialog;
@@ -1830,7 +1830,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mPromptDialog:Lcom/transsion/widgetslib/dialog/PromptDialog;
 
-    .line 546
+    .line 550
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1841,7 +1841,7 @@
 
     move-result-object v0
 
-    .line 547
+    .line 551
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
 
     const/4 v2, -0x1
@@ -1852,7 +1852,7 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
 
-    .line 548
+    .line 552
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
 
     const/4 v1, -0x2
@@ -1863,7 +1863,7 @@
 
     invoke-virtual {v0, v4}, Landroid/view/View;->setFocusable(Z)V
 
-    .line 549
+    .line 553
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
 
     invoke-virtual {p0}, Lcom/transsion/widgetslib/dialog/InputDialog;->getmEditText()Landroid/widget/EditText;
@@ -1878,14 +1878,14 @@
 .method private updateCityInfo(I)V
     .registers 7
 
-    .line 647
+    .line 651
     sget-object v0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string/jumbo v1, "updateCityInfo"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 648
+    .line 652
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkHandler;
 
     const-wide/16 v2, 0x7d0
@@ -1894,7 +1894,7 @@
 
     invoke-virtual {v1, v4, v2, v3}, Landroid/os/Handler;->sendEmptyMessageDelayed(IJ)Z
 
-    .line 649
+    .line 653
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityInfo:Ljava/lang/String;
 
     invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -1903,10 +1903,10 @@
 
     if-eqz v1, :cond_1b
 
-    .line 650
+    .line 654
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->setSortWaterMarkUnEnable()V
 
-    .line 652
+    .line 656
     :cond_1b
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationManager:Lcom/transsion/camera/app/common/location/LocationManager;
 
@@ -1918,12 +1918,12 @@
 
     if-eqz v1, :cond_29
 
-    .line 654
+    .line 658
     invoke-direct {p0, v1}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->updateCityInfoFromLocation(Landroid/location/Location;)V
 
     return-void
 
-    .line 656
+    .line 660
     :cond_29
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationManager:Lcom/transsion/camera/app/common/location/LocationManager;
 
@@ -1933,7 +1933,7 @@
 
     if-nez v1, :cond_93
 
-    .line 658
+    .line 662
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1952,12 +1952,12 @@
 
     if-lez p1, :cond_6d
 
-    .line 660
+    .line 664
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkHandler;
 
     invoke-virtual {v0, v4}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 661
+    .line 665
     invoke-virtual {p0}, Landroid/app/Fragment;->getActivity()Landroid/app/Activity;
 
     move-result-object v0
@@ -1968,22 +1968,22 @@
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 675
+    .line 679
     new-instance v0, Landroid/os/Message;
 
     invoke-direct {v0}, Landroid/os/Message;-><init>()V
 
     const/16 v1, 0x65
 
-    .line 676
+    .line 680
     iput v1, v0, Landroid/os/Message;->what:I
 
     add-int/lit8 p1, p1, -0x1
 
-    .line 677
+    .line 681
     iput p1, v0, Landroid/os/Message;->arg1:I
 
-    .line 678
+    .line 682
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkLocationHandler;
 
     const-wide/16 v1, 0x3e8
@@ -1992,7 +1992,7 @@
 
     return-void
 
-    .line 680
+    .line 684
     :cond_6d
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mToastInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
@@ -2008,7 +2008,7 @@
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V
 
-    .line 682
+    .line 686
     iget p1, p0, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->mScreenFormType:I
 
     const/4 v0, 0x4
@@ -2031,7 +2031,7 @@
     :cond_8a
     const/4 p1, 0x0
 
-    .line 687
+    .line 691
     :goto_8b
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
@@ -2041,7 +2041,7 @@
 
     return-void
 
-    .line 690
+    .line 694
     :cond_93
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -2059,7 +2059,7 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 691
+    .line 695
     invoke-direct {p0, v1}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->updateCityInfoFromLocation(Landroid/location/Location;)V
 
     return-void
@@ -2068,29 +2068,29 @@
 .method private updateCityInfoFromLocation(Landroid/location/Location;)V
     .registers 6
 
-    .line 697
+    .line 701
     invoke-static {p1}, Lcom/transsion/camera/utils/LocationUtil;->getLocation(Landroid/location/Location;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 698
+    .line 702
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
     if-nez v1, :cond_68
 
-    .line 699
+    .line 703
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityInfo:Ljava/lang/String;
 
-    .line 700
+    .line 704
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkHandler;
 
     const/4 v1, 0x2
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 701
+    .line 705
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkHandler;
 
     const-wide/16 v1, 0x1f4
@@ -2099,7 +2099,7 @@
 
     invoke-virtual {v0, v3, v1, v2}, Landroid/os/Handler;->sendEmptyMessageDelayed(IJ)Z
 
-    .line 705
+    .line 709
     invoke-virtual {p0}, Landroid/app/Fragment;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -2108,21 +2108,21 @@
 
     move-result-object p1
 
-    .line 706
+    .line 710
     invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
     if-eqz v0, :cond_46
 
-    .line 707
+    .line 711
     sget-object p1, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "Location getAddress = null"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 708
+    .line 712
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mToastInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
@@ -2137,7 +2137,7 @@
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V
 
-    .line 709
+    .line 713
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mToastInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
@@ -2146,7 +2146,7 @@
 
     return-void
 
-    .line 711
+    .line 715
     :cond_46
     sget-object v0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2166,15 +2166,15 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 712
+    .line 716
     iput-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityInfo:Ljava/lang/String;
 
-    .line 713
+    .line 717
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkHandler;
 
     invoke-virtual {p1, v3}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 714
+    .line 718
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkHandler;
 
     invoke-virtual {p0, v3}, Landroid/os/Handler;->sendEmptyMessage(I)Z
@@ -2186,12 +2186,12 @@
 .method private updateEditWaterMarkItem()V
     .registers 8
 
-    .line 589
+    .line 593
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 590
+    .line 594
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
@@ -2207,7 +2207,7 @@
 
     if-le v0, v2, :cond_18
 
-    .line 591
+    .line 595
     iget-object v2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v0}, Landroid/view/ViewGroup;->removeViewAt(I)V
@@ -2216,7 +2216,7 @@
 
     goto :goto_d
 
-    .line 593
+    .line 597
     :cond_18
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -2242,7 +2242,7 @@
 
     if-eqz v0, :cond_44
 
-    .line 594
+    .line 598
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTimeWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->getTimeInfo()Ljava/lang/String;
@@ -2251,19 +2251,19 @@
 
     invoke-virtual {v0, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 595
+    .line 599
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTimeWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 596
+    .line 600
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     iget-object v5, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeWaterMarkItem:Lcom/transsion/camera/app/ui/editwatermark/EditWaterMarkUIItem;
 
     invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 598
+    .line 602
     :cond_44
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -2283,7 +2283,7 @@
 
     if-eqz v0, :cond_72
 
-    .line 599
+    .line 603
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityInfo:Ljava/lang/String;
 
     const/4 v5, 0x0
@@ -2294,26 +2294,26 @@
 
     if-nez v0, :cond_72
 
-    .line 600
+    .line 604
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowCityWaterMark:Landroid/widget/TextView;
 
     iget-object v5, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityInfo:Ljava/lang/String;
 
     invoke-virtual {v0, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 601
+    .line 605
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowCityWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 602
+    .line 606
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     iget-object v5, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityWaterMarkItem:Lcom/transsion/camera/app/ui/editwatermark/EditWaterMarkUIItem;
 
     invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 605
+    .line 609
     :cond_72
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -2333,7 +2333,7 @@
 
     if-eqz v0, :cond_a2
 
-    .line 606
+    .line 610
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTextWaterMark:Landroid/widget/TextView;
 
     iget-object v5, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkInfo:Ljava/lang/String;
@@ -2354,19 +2354,19 @@
     :goto_93
     invoke-virtual {v0, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 607
+    .line 611
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTextWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 608
+    .line 612
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     iget-object v5, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkItem:Lcom/transsion/camera/app/ui/editwatermark/EditWaterMarkUIItem;
 
     invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 610
+    .line 614
     :cond_a2
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -2386,7 +2386,7 @@
 
     if-eqz v0, :cond_10e
 
-    .line 611
+    .line 615
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
@@ -2395,15 +2395,15 @@
 
     if-nez v0, :cond_102
 
-    .line 612
+    .line 616
     new-instance v0, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 613
+    .line 617
     iput-boolean v1, v0, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
-    .line 614
+    .line 618
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -2414,7 +2414,7 @@
 
     invoke-static {v1, v2, v0}, Landroid/graphics/BitmapFactory;->decodeResource(Landroid/content/res/Resources;ILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
-    .line 615
+    .line 619
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -2427,12 +2427,12 @@
 
     move-result-object v1
 
-    .line 616
+    .line 620
     iget-object v2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v2, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 617
+    .line 621
     iget v1, v0, Landroid/graphics/BitmapFactory$Options;->outWidth:I
 
     int-to-float v1, v1
@@ -2443,14 +2443,14 @@
 
     div-float/2addr v1, v0
 
-    .line 618
+    .line 622
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
 
-    .line 619
+    .line 623
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -2469,28 +2469,28 @@
 
     float-to-int v1, v2
 
-    .line 620
+    .line 624
     iput v1, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 621
+    .line 625
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 623
+    .line 627
     :cond_102
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 624
+    .line 628
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandWaterMarkItem:Lcom/transsion/camera/app/ui/editwatermark/EditWaterMarkUIItem;
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 626
+    .line 630
     :cond_10e
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->setSortWaterMarkEnable()V
 
@@ -2500,7 +2500,7 @@
 .method private updateEditWaterMarkRootLayout(II)V
     .registers 8
 
-    .line 968
+    .line 972
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkPreviewRoot:Landroid/widget/FrameLayout;
 
     if-eqz v0, :cond_c5
@@ -2511,7 +2511,7 @@
 
     goto/16 :goto_c5
 
-    .line 971
+    .line 975
     :cond_a
     invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
@@ -2521,10 +2521,10 @@
 
     const/4 v1, 0x0
 
-    .line 972
+    .line 976
     invoke-virtual {v0, v1, v1, v1, v1}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
-    .line 973
+    .line 977
     iget-object v2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkListRoot:Landroid/widget/FrameLayout;
 
     invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -2533,7 +2533,7 @@
 
     check-cast v2, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 975
+    .line 979
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v3
@@ -2544,7 +2544,7 @@
 
     move-result v3
 
-    .line 974
+    .line 978
     invoke-virtual {v2, v1, v1, v1, v3}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
     if-eqz p2, :cond_a4
@@ -2553,7 +2553,7 @@
 
     if-eq p2, v1, :cond_a4
 
-    .line 977
+    .line 981
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object p2
@@ -2574,7 +2574,7 @@
 
     if-eq p1, p2, :cond_73
 
-    .line 990
+    .line 994
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -2587,7 +2587,7 @@
 
     iput p1, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 991
+    .line 995
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -2600,7 +2600,7 @@
 
     iput p1, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 992
+    .line 996
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -2613,7 +2613,7 @@
 
     iput p1, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 993
+    .line 997
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -2628,7 +2628,7 @@
 
     goto :goto_bb
 
-    .line 981
+    .line 985
     :cond_73
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
@@ -2642,7 +2642,7 @@
 
     iput p1, v0, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 982
+    .line 986
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -2655,7 +2655,7 @@
 
     iput p1, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 983
+    .line 987
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -2668,7 +2668,7 @@
 
     iput p1, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 984
+    .line 988
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -2683,7 +2683,7 @@
 
     goto :goto_bb
 
-    .line 997
+    .line 1001
     :cond_a4
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
@@ -2695,7 +2695,7 @@
 
     move-result p1
 
-    .line 998
+    .line 1002
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object p2
@@ -2710,13 +2710,13 @@
 
     iput p1, v0, Landroid/widget/LinearLayout$LayoutParams;->height:I
 
-    .line 1000
+    .line 1004
     :goto_bb
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkPreviewRoot:Landroid/widget/FrameLayout;
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1001
+    .line 1005
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkListRoot:Landroid/widget/FrameLayout;
 
     invoke-virtual {p0, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
@@ -2729,7 +2729,7 @@
 .method private updateWaterMarkLayout()V
     .registers 13
 
-    .line 338
+    .line 342
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
@@ -2744,12 +2744,12 @@
 
     move-result-object v0
 
-    .line 339
+    .line 343
     const-string v1, "key_city_watermark_info"
 
     if-eqz v0, :cond_1b3
 
-    .line 340
+    .line 344
     iget-object v2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2}, Landroid/view/ViewGroup;->getChildCount()I
@@ -2765,7 +2765,7 @@
 
     if-le v2, v5, :cond_24
 
-    .line 341
+    .line 345
     iget-object v5, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v5, v2}, Landroid/view/ViewGroup;->removeViewAt(I)V
@@ -2774,7 +2774,7 @@
 
     goto :goto_19
 
-    .line 343
+    .line 347
     :cond_24
     iget-object v2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTimeWaterMark:Landroid/widget/TextView;
 
@@ -2782,42 +2782,42 @@
 
     invoke-virtual {v2, v6}, Landroid/view/View;->setVisibility(I)V
 
-    .line 344
+    .line 348
     iget-object v2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowCityWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v2, v6}, Landroid/view/View;->setVisibility(I)V
 
-    .line 345
+    .line 349
     iget-object v2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTextWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v2, v6}, Landroid/view/View;->setVisibility(I)V
 
-    .line 346
+    .line 350
     iget-object v2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v2, v6}, Landroid/view/View;->setVisibility(I)V
 
-    .line 348
+    .line 352
     iget-object v2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->clear()V
 
-    .line 349
+    .line 353
     const-string v2, "sans-serif-medium"
 
     const/4 v6, 0x0
 
-    .line 350
+    .line 354
     invoke-static {v2, v6}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object v2
 
-    .line 351
+    .line 355
     invoke-virtual {v0}, Ljava/lang/String;->toCharArray()[C
 
     move-result-object v0
 
-    .line 352
+    .line 356
     array-length v7, v0
 
     :goto_4b
@@ -2841,7 +2841,7 @@
 
     goto/16 :goto_1ab
 
-    .line 393
+    .line 397
     :cond_5d
     new-instance v8, Landroid/widget/TextView;
 
@@ -2853,34 +2853,34 @@
 
     iput-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandTextView:Landroid/widget/TextView;
 
-    .line 394
+    .line 398
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v9, v8}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
-    .line 395
+    .line 399
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandTextView:Landroid/widget/TextView;
 
     invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v8
 
-    .line 396
+    .line 400
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandTextView:Landroid/widget/TextView;
 
     const/16 v10, 0x10
 
     invoke-virtual {v9, v10}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 397
+    .line 401
     new-instance v9, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v9}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 398
+    .line 402
     iput-boolean v4, v9, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
-    .line 399
+    .line 403
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v10
@@ -2891,7 +2891,7 @@
 
     invoke-static {v10, v11, v9}, Landroid/graphics/BitmapFactory;->decodeResource(Landroid/content/res/Resources;ILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
-    .line 400
+    .line 404
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v10
@@ -2904,12 +2904,12 @@
 
     move-result-object v10
 
-    .line 401
+    .line 405
     iget-object v11, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandTextView:Landroid/widget/TextView;
 
     invoke-virtual {v11, v10}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 402
+    .line 406
     iget v10, v9, Landroid/graphics/BitmapFactory$Options;->outWidth:I
 
     int-to-float v10, v10
@@ -2920,7 +2920,7 @@
 
     div-float/2addr v10, v9
 
-    .line 403
+    .line 407
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v9
@@ -2939,15 +2939,15 @@
 
     float-to-int v9, v9
 
-    .line 404
+    .line 408
     iput v9, v8, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 405
+    .line 409
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandTextView:Landroid/widget/TextView;
 
     invoke-virtual {v9, v8}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 406
+    .line 410
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandWaterMarkItem:Lcom/transsion/camera/app/ui/editwatermark/EditWaterMarkUIItem;
@@ -2956,7 +2956,7 @@
 
     goto/16 :goto_1ab
 
-    .line 380
+    .line 384
     :cond_c3
     new-instance v8, Landroid/widget/TextView;
 
@@ -2968,19 +2968,19 @@
 
     iput-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextTextView:Landroid/widget/TextView;
 
-    .line 381
+    .line 385
     iget-object v10, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v10, v8}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
-    .line 382
+    .line 386
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextTextView:Landroid/widget/TextView;
 
     invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v8
 
-    .line 383
+    .line 387
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v10
@@ -2993,32 +2993,32 @@
 
     iput v10, v8, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 384
+    .line 388
     iput v9, v8, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 385
+    .line 389
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextTextView:Landroid/widget/TextView;
 
     invoke-virtual {v9, v8}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 386
+    .line 390
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextTextView:Landroid/widget/TextView;
 
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTextWaterMark:Landroid/widget/TextView;
 
     invoke-direct {p0, v8, v9}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->applyPreviewTextStyle(Landroid/widget/TextView;Landroid/widget/TextView;)V
 
-    .line 387
+    .line 391
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextTextView:Landroid/widget/TextView;
 
     invoke-virtual {v8, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 388
+    .line 392
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextTextView:Landroid/widget/TextView;
 
     invoke-virtual {v8, v4}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 389
+    .line 393
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextTextView:Landroid/widget/TextView;
 
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkInfo:Ljava/lang/String;
@@ -3039,7 +3039,7 @@
     :goto_10c
     invoke-virtual {v8, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 390
+    .line 394
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkItem:Lcom/transsion/camera/app/ui/editwatermark/EditWaterMarkUIItem;
@@ -3048,7 +3048,7 @@
 
     goto/16 :goto_1ab
 
-    .line 367
+    .line 371
     :cond_118
     new-instance v8, Landroid/widget/TextView;
 
@@ -3060,19 +3060,19 @@
 
     iput-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityTextView:Landroid/widget/TextView;
 
-    .line 368
+    .line 372
     iget-object v10, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v10, v8}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
-    .line 369
+    .line 373
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityTextView:Landroid/widget/TextView;
 
     invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v8
 
-    .line 370
+    .line 374
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v10
@@ -3085,27 +3085,27 @@
 
     iput v10, v8, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 371
+    .line 375
     iput v9, v8, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 372
+    .line 376
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityTextView:Landroid/widget/TextView;
 
     invoke-virtual {v9, v8}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 373
+    .line 377
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityTextView:Landroid/widget/TextView;
 
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowCityWaterMark:Landroid/widget/TextView;
 
     invoke-direct {p0, v8, v9}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->applyPreviewTextStyle(Landroid/widget/TextView;Landroid/widget/TextView;)V
 
-    .line 374
+    .line 378
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityTextView:Landroid/widget/TextView;
 
     invoke-virtual {v8, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 375
+    .line 379
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {v8}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
@@ -3118,12 +3118,12 @@
 
     iput-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityInfo:Ljava/lang/String;
 
-    .line 376
+    .line 380
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityTextView:Landroid/widget/TextView;
 
     invoke-virtual {v9, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 377
+    .line 381
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityWaterMarkItem:Lcom/transsion/camera/app/ui/editwatermark/EditWaterMarkUIItem;
@@ -3132,7 +3132,7 @@
 
     goto :goto_1ab
 
-    .line 355
+    .line 359
     :cond_166
     new-instance v8, Landroid/widget/TextView;
 
@@ -3144,19 +3144,19 @@
 
     iput-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeTextView:Landroid/widget/TextView;
 
-    .line 356
+    .line 360
     iget-object v10, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v10, v8}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
-    .line 357
+    .line 361
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeTextView:Landroid/widget/TextView;
 
     invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v8
 
-    .line 358
+    .line 362
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
 
     move-result-object v10
@@ -3169,27 +3169,27 @@
 
     iput v10, v8, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 359
+    .line 363
     iput v9, v8, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 360
+    .line 364
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeTextView:Landroid/widget/TextView;
 
     invoke-virtual {v9, v8}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 361
+    .line 365
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeTextView:Landroid/widget/TextView;
 
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTimeWaterMark:Landroid/widget/TextView;
 
     invoke-direct {p0, v8, v9}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->applyPreviewTextStyle(Landroid/widget/TextView;Landroid/widget/TextView;)V
 
-    .line 362
+    .line 366
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeTextView:Landroid/widget/TextView;
 
     invoke-virtual {v8, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 363
+    .line 367
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeTextView:Landroid/widget/TextView;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->getTimeInfo()Ljava/lang/String;
@@ -3198,7 +3198,7 @@
 
     invoke-virtual {v8, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 364
+    .line 368
     iget-object v8, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     iget-object v9, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeWaterMarkItem:Lcom/transsion/camera/app/ui/editwatermark/EditWaterMarkUIItem;
@@ -3210,13 +3210,13 @@
 
     goto/16 :goto_4b
 
-    .line 410
+    .line 414
     :cond_1af
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->setSortWaterMarkEnable()V
 
     return-void
 
-    .line 412
+    .line 416
     :cond_1b3
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -3230,7 +3230,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityInfo:Ljava/lang/String;
 
-    .line 413
+    .line 417
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->updateEditWaterMarkItem()V
 
     return-void
@@ -3262,7 +3262,7 @@
 .method public getEditWaterMarkUIItem()Ljava/util/List;
     .registers 1
 
-    .line 630
+    .line 634
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     return-object p0
@@ -3279,7 +3279,7 @@
 .method public getShowCityInfo()Ljava/lang/String;
     .registers 1
 
-    .line 723
+    .line 727
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityInfo:Ljava/lang/String;
 
     return-object p0
@@ -3288,7 +3288,7 @@
 .method public getShowTimeInfo()Ljava/lang/String;
     .registers 1
 
-    .line 719
+    .line 723
     iget-object p0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeInfo:Ljava/lang/String;
 
     return-object p0
@@ -3297,29 +3297,29 @@
 .method public getSystemTime()Ljava/lang/String;
     .registers 5
 
-    .line 639
+    .line 643
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 640
+    .line 644
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
     move-result-object p0
 
-    .line 641
+    .line 645
     new-instance v2, Ljava/text/SimpleDateFormat;
 
     const-string/jumbo v3, "yyyy/MM/dd HH:mm"
 
     invoke-direct {v2, v3, p0}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
 
-    .line 642
+    .line 646
     new-instance p0, Ljava/util/Date;
 
     invoke-direct {p0, v0, v1}, Ljava/util/Date;-><init>(J)V
 
-    .line 643
+    .line 647
     invoke-virtual {v2, p0}, Ljava/text/DateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
 
     move-result-object p0
@@ -3330,7 +3330,7 @@
 .method public getTextInfo()Ljava/lang/String;
     .registers 2
 
-    .line 727
+    .line 731
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkInfo:Ljava/lang/String;
 
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -3352,7 +3352,7 @@
 .method public getTimeInfo()Ljava/lang/String;
     .registers 2
 
-    .line 634
+    .line 638
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->getSystemTime()Ljava/lang/String;
 
     move-result-object v0
@@ -3365,7 +3365,7 @@
 .method protected getToolbar(Landroid/view/View;)Landroid/widget/Toolbar;
     .registers 2
 
-    .line 881
+    .line 885
     sget p0, Lcom/transsion/camera/R$id;->edit_watermark_fragment_toolbar:I
 
     invoke-virtual {p1, p0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -3374,12 +3374,12 @@
 
     check-cast p0, Landroid/widget/Toolbar;
 
-    .line 882
+    .line 886
     sget p1, Lcom/transsion/camera/R$string;->edit_watermark_top_bar:I
 
     invoke-virtual {p0, p1}, Landroid/widget/Toolbar;->setTitle(I)V
 
-    .line 883
+    .line 887
     invoke-virtual {p0}, Landroid/widget/Toolbar;->hideOverflowMenu()Z
 
     return-object p0
@@ -3388,7 +3388,7 @@
 .method protected initViews(Landroid/view/View;)V
     .registers 3
 
-    .line 862
+    .line 866
     sget v0, Lcom/transsion/camera/R$id;->edit_watermark_fragment_root:I
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -3399,10 +3399,10 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->mFragmentRoot:Landroid/widget/LinearLayout;
 
-    .line 863
+    .line 867
     invoke-super {p0, p1}, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->initViews(Landroid/view/View;)V
 
-    .line 864
+    .line 868
     sget v0, Lcom/transsion/camera/R$id;->edit_watermark_preview_root_layout:I
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -3413,7 +3413,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkPreviewRoot:Landroid/widget/FrameLayout;
 
-    .line 865
+    .line 869
     sget v0, Lcom/transsion/camera/R$id;->edit_watermark_list_root_layout:I
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -3424,7 +3424,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkListRoot:Landroid/widget/FrameLayout;
 
-    .line 866
+    .line 870
     iget p1, p0, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->mOrientation:I
 
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->mScreenFormType:I
@@ -3437,7 +3437,7 @@
 .method public linkAppUI(Lcom/transsion/camera/app/common/IAppUI;)V
     .registers 2
 
-    .line 857
+    .line 861
     iput-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     return-void
@@ -3446,10 +3446,10 @@
 .method public onConfigurationChanged(Landroid/content/res/Configuration;)V
     .registers 3
 
-    .line 904
+    .line 908
     invoke-super {p0, p1}, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->onConfigurationChanged(Landroid/content/res/Configuration;)V
 
-    .line 905
+    .line 909
     iget p1, p0, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->mOrientation:I
 
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->mScreenFormType:I
@@ -3500,7 +3500,7 @@
 .method public onDestroy()V
     .registers 4
 
-    .line 831
+    .line 835
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityInfo:Ljava/lang/String;
 
     if-nez v0, :cond_3a
@@ -3515,12 +3515,12 @@
 
     if-eqz v0, :cond_3a
 
-    .line 832
+    .line 836
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityWaterMark:Landroid/widget/RelativeLayout;
 
     invoke-virtual {v0}, Landroid/view/View;->callOnClick()Z
 
-    .line 833
+    .line 837
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mToastInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p0}, Landroid/app/Fragment;->getResources()Landroid/content/res/Resources;
@@ -3535,7 +3535,7 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V
 
-    .line 835
+    .line 839
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->mScreenFormType:I
 
     const/4 v1, 0x4
@@ -3558,18 +3558,18 @@
     :cond_30
     const/4 v0, 0x0
 
-    .line 840
+    .line 844
     :goto_31
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     if-eqz v1, :cond_3a
 
-    .line 841
+    .line 845
     iget-object v2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mToastInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-interface {v1, v2, v0}, Lcom/transsion/camera/app/common/IAppUI;->showToast(Lcom/transsion/camera/app/common/ui/HintInfo;I)V
 
-    .line 844
+    .line 848
     :cond_3a
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -3585,7 +3585,7 @@
 
     if-eqz v0, :cond_50
 
-    .line 845
+    .line 849
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     invoke-virtual {v0, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
@@ -3594,7 +3594,7 @@
 
     invoke-virtual {v0, v2, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 847
+    .line 851
     :cond_50
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDialog:Lcom/transsion/widgetslib/dialog/InputDialog;
 
@@ -3602,25 +3602,25 @@
 
     const/4 v2, -0x2
 
-    .line 848
+    .line 852
     invoke-virtual {v0, v2}, Lcom/transsion/widgetslib/dialog/InputDialog;->getButton(I)Landroid/widget/Button;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/view/View;->callOnClick()Z
 
-    .line 850
+    .line 854
     :cond_5c
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkHandler;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 851
+    .line 855
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkLocationHandler;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 852
+    .line 856
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkLocationHandler;
 
     invoke-virtual {v0}, Landroid/os/Handler;->getLooper()Landroid/os/Looper;
@@ -3629,7 +3629,7 @@
 
     invoke-virtual {v0}, Landroid/os/Looper;->quitSafely()V
 
-    .line 853
+    .line 857
     invoke-super {p0}, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->onDestroy()V
 
     return-void
@@ -3638,10 +3638,10 @@
 .method public onPause()V
     .registers 6
 
-    .line 815
+    .line 819
     invoke-super {p0}, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->onPause()V
 
-    .line 817
+    .line 821
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -3663,7 +3663,7 @@
 
     check-cast v2, Lcom/transsion/camera/app/ui/editwatermark/EditWaterMarkUIItem;
 
-    .line 818
+    .line 822
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -3682,7 +3682,7 @@
 
     goto :goto_b
 
-    .line 820
+    .line 824
     :cond_2b
     sget-object v0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -3704,12 +3704,12 @@
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 821
+    .line 825
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     if-eqz v0, :cond_7c
 
-    .line 822
+    .line 826
     const-string v2, "key_edit_watermark_item"
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
@@ -3720,7 +3720,7 @@
 
     invoke-virtual {v0, v2, v1, v3, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 823
+    .line 827
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityInfo:Ljava/lang/String;
@@ -3733,7 +3733,7 @@
 
     invoke-virtual {v0, v3, v1, v2, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 824
+    .line 828
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkInfo:Ljava/lang/String;
@@ -3746,7 +3746,7 @@
 
     invoke-virtual {v0, v3, v1, v2, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 825
+    .line 829
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->getLanguage()Ljava/lang/String;
@@ -3770,15 +3770,15 @@
 .method public onResume()V
     .registers 10
 
-    .line 760
+    .line 764
     invoke-super {p0}, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->onResume()V
 
-    .line 761
+    .line 765
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     if-nez v0, :cond_f
 
-    .line 762
+    .line 766
     sget-object p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "onResume returen, data unInit"
@@ -3787,16 +3787,16 @@
 
     return-void
 
-    .line 765
+    .line 769
     :cond_f
     const-string v1, "key_time_watermark"
 
-    .line 766
+    .line 770
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 765
+    .line 769
     const-string v3, "off"
 
     invoke-virtual {v0, v1, v3, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3809,15 +3809,15 @@
 
     move-result v0
 
-    .line 767
+    .line 771
     iget-object v2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
-    .line 768
+    .line 772
     invoke-virtual {v2}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 767
+    .line 771
     const-string v5, "key_city_watermark"
 
     invoke-virtual {v2, v5, v3, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3828,17 +3828,17 @@
 
     move-result v2
 
-    .line 769
+    .line 773
     iget-object v4, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const-string v6, "key_brand_watermark"
 
-    .line 770
+    .line 774
     invoke-virtual {v4}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
     move-result-object v7
 
-    .line 769
+    .line 773
     invoke-virtual {v4, v6, v3, v7}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
@@ -3847,17 +3847,17 @@
 
     move-result v4
 
-    .line 771
+    .line 775
     iget-object v6, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const-string v7, "key_text_watermark"
 
-    .line 772
+    .line 776
     invoke-virtual {v6}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
     move-result-object v8
 
-    .line 771
+    .line 775
     invoke-virtual {v6, v7, v3, v8}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
@@ -3866,22 +3866,22 @@
 
     move-result v6
 
-    .line 774
+    .line 778
     iget-object v7, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeSwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {v7, v0}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 775
+    .line 779
     iget-object v7, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCitySwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {v7, v2}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 776
+    .line 780
     iget-object v7, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandSwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {v7, v4}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 777
+    .line 781
     iget-object v7, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {v7, v6}, Landroid/widget/Switch;->setChecked(Z)V
@@ -3894,34 +3894,34 @@
 
     if-nez v4, :cond_88
 
-    .line 780
+    .line 784
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTimeWaterMark:Landroid/widget/TextView;
 
     const/16 v2, 0x8
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 781
+    .line 785
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowCityWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 782
+    .line 786
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTextWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 783
+    .line 787
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 784
+    .line 788
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mEditWaterMarkUIItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 792
+    .line 796
     :cond_88
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mPermissionRequest:Z
 
@@ -3929,7 +3929,7 @@
 
     if-eqz v0, :cond_de
 
-    .line 793
+    .line 797
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationPermission:Lcom/transsion/camera/app/common/permission/PermissionManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/permission/PermissionManager;->checkCameraLocationPermissions()Z
@@ -3938,12 +3938,12 @@
 
     if-nez v0, :cond_a4
 
-    .line 794
+    .line 798
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCitySwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {v0, v2}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 795
+    .line 799
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
@@ -3954,7 +3954,7 @@
 
     goto :goto_de
 
-    .line 797
+    .line 801
     :cond_a4
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCitySwitchButton:Landroid/widget/Switch;
 
@@ -3962,7 +3962,7 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/Switch;->setChecked(Z)V
 
-    .line 798
+    .line 802
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
@@ -3971,7 +3971,7 @@
 
     invoke-virtual {v0, v5, v1, v3, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 799
+    .line 803
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationManager:Lcom/transsion/camera/app/common/location/LocationManager;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCitySwitchButton:Landroid/widget/Switch;
@@ -3984,45 +3984,45 @@
 
     invoke-virtual {v0, v1, v3}, Lcom/transsion/camera/app/common/location/LocationManager;->recordLocation(ZLjava/lang/String;)V
 
-    .line 800
+    .line 804
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->removeTextView()V
 
-    .line 801
+    .line 805
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->updateEditWaterMarkItem()V
 
-    .line 802
+    .line 806
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkLocationHandler;
 
     const/16 v1, 0x65
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 803
+    .line 807
     new-instance v0, Landroid/os/Message;
 
     invoke-direct {v0}, Landroid/os/Message;-><init>()V
 
-    .line 804
+    .line 808
     iput v1, v0, Landroid/os/Message;->what:I
 
     const/4 v1, 0x5
 
-    .line 805
+    .line 809
     iput v1, v0, Landroid/os/Message;->arg1:I
 
-    .line 806
+    .line 810
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkLocationHandler;
 
     const-wide/16 v3, 0x3e8
 
     invoke-virtual {v1, v0, v3, v4}, Landroid/os/Handler;->sendMessageDelayed(Landroid/os/Message;J)Z
 
-    .line 809
+    .line 813
     :cond_de
     :goto_de
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mPermissionRequest:Z
 
-    .line 810
+    .line 814
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->setSortWaterMarkEnable()V
 
     return-void
@@ -4248,6 +4248,32 @@
 
     .line 207
     :cond_c9
+    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->shouldHideEditWatermarkCity()Z
+
+    move-result p2
+
+    const-string v1, "off"
+
+    if-eqz p2, :cond_e1
+
+    .line 208
+    iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    const-string v3, "key_city_watermark"
+
+    invoke-virtual {p2}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {p2, v3, v1, v4, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+
+    .line 209
+    iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityWaterMark:Landroid/widget/RelativeLayout;
+
+    invoke-virtual {p2, v0}, Landroid/view/View;->setVisibility(I)V
+
+    .line 211
+    :cond_e1
     sget p2, Lcom/transsion/camera/R$id;->brand_water_mark:I
 
     invoke-virtual {p1, p2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4258,33 +4284,31 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandWaterMark:Landroid/widget/RelativeLayout;
 
-    .line 208
+    .line 212
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->shouldHideDeviceInfo()Z
 
     move-result p2
 
-    if-eqz p2, :cond_eb
+    if-eqz p2, :cond_101
 
-    .line 210
+    .line 214
     iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
-    const-string v1, "off"
+    const-string v3, "key_brand_watermark"
 
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v4
 
-    const-string v4, "key_brand_watermark"
+    invoke-virtual {p2, v3, v1, v4, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    invoke-virtual {p2, v4, v1, v3, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    .line 211
+    .line 215
     iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandWaterMark:Landroid/widget/RelativeLayout;
 
     invoke-virtual {p2, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 213
-    :cond_eb
+    .line 217
+    :cond_101
     sget p2, Lcom/transsion/camera/R$id;->text_water_mark:I
 
     invoke-virtual {p1, p2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4295,7 +4319,7 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMark:Landroid/widget/LinearLayout;
 
-    .line 214
+    .line 218
     sget p2, Lcom/transsion/camera/R$id;->text_water_mark_summary:I
 
     invoke-virtual {p1, p2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4306,7 +4330,7 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkSummary:Landroid/widget/TextView;
 
-    .line 215
+    .line 219
     sget p2, Lcom/transsion/camera/R$id;->edit_watermark_scroll:I
 
     invoke-virtual {p1, p2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4315,18 +4339,18 @@
 
     check-cast p2, Landroid/widget/ScrollView;
 
-    .line 216
+    .line 220
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isSupportColumnOrBoth()Z
 
     move-result v0
 
-    if-nez v0, :cond_110
+    if-nez v0, :cond_126
 
-    .line 217
+    .line 221
     invoke-static {p2}, Lcom/transsion/effectengine/bounceeffect/OverScrollDecorHelper;->setUpOverScroll(Landroid/widget/ScrollView;)Lcom/transsion/effectengine/bounceeffect/IOverScrollDecor;
 
-    .line 219
-    :cond_110
+    .line 223
+    :cond_126
     invoke-virtual {p0}, Landroid/app/Fragment;->getContext()Landroid/content/Context;
 
     move-result-object p2
@@ -4339,7 +4363,7 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mHintInfo:Ljava/lang/String;
 
-    .line 220
+    .line 224
     iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const-string v0, ""
@@ -4356,26 +4380,26 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkInfo:Ljava/lang/String;
 
-    .line 221
+    .line 225
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkSummary:Landroid/widget/TextView;
 
     invoke-static {p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result p2
 
-    if-eqz p2, :cond_137
+    if-eqz p2, :cond_14d
 
     iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mHintInfo:Ljava/lang/String;
 
-    goto :goto_139
+    goto :goto_14f
 
-    :cond_137
+    :cond_14d
     iget-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkInfo:Ljava/lang/String;
 
-    :goto_139
+    :goto_14f
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 222
+    .line 226
     sget p2, Lcom/transsion/camera/R$id;->time_switch_widget:I
 
     invoke-virtual {p1, p2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4386,7 +4410,7 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeSwitchButton:Landroid/widget/Switch;
 
-    .line 223
+    .line 227
     sget p2, Lcom/transsion/camera/R$id;->city_switch_widget:I
 
     invoke-virtual {p1, p2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4397,7 +4421,7 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCitySwitchButton:Landroid/widget/Switch;
 
-    .line 224
+    .line 228
     sget p2, Lcom/transsion/camera/R$id;->brand_switch_widget:I
 
     invoke-virtual {p1, p2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4408,7 +4432,7 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandSwitchButton:Landroid/widget/Switch;
 
-    .line 225
+    .line 229
     sget p2, Lcom/transsion/camera/R$id;->text_switch_widget:I
 
     invoke-virtual {p1, p2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4419,7 +4443,7 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
-    .line 226
+    .line 230
     sget-object p2, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -4440,7 +4464,7 @@
 
     invoke-static {p2, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 227
+    .line 231
     sget v0, Lcom/transsion/camera/R$id;->edit_watermark_sort:I
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4451,7 +4475,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMark:Landroid/widget/RelativeLayout;
 
-    .line 228
+    .line 232
     sget v0, Lcom/transsion/camera/R$id;->edit_watermark_sort_title:I
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4462,7 +4486,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMarkTitle:Landroid/widget/TextView;
 
-    .line 229
+    .line 233
     new-instance v0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkHandler;
 
     invoke-virtual {p0}, Landroid/app/Fragment;->getContext()Landroid/content/Context;
@@ -4479,17 +4503,17 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkHandler;
 
-    .line 230
+    .line 234
     new-instance v0, Landroid/os/HandlerThread;
 
     const-string v1, "edit_watermark_fragment_location_thread"
 
     invoke-direct {v0, v1}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
 
-    .line 231
+    .line 235
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 232
+    .line 236
     new-instance v1, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkLocationHandler;
 
     invoke-virtual {v0}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
@@ -4500,7 +4524,7 @@
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationHandler:Lcom/transsion/camera/app/ui/EditWaterMarkFragment$EditWaterMarkLocationHandler;
 
-    .line 234
+    .line 238
     sget v0, Lcom/transsion/camera/R$id;->edit_watermark_layout:I
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -4511,10 +4535,10 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
-    .line 235
+    .line 239
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->updateWaterMarkLayout()V
 
-    .line 237
+    .line 241
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeWaterMark:Landroid/widget/RelativeLayout;
 
     new-instance v0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda2;
@@ -4523,7 +4547,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 255
+    .line 259
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityWaterMark:Landroid/widget/RelativeLayout;
 
     new-instance v0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda3;
@@ -4532,7 +4556,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 282
+    .line 286
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandWaterMark:Landroid/widget/RelativeLayout;
 
     new-instance v0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda4;
@@ -4541,22 +4565,22 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 308
+    .line 312
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
-    if-eqz p1, :cond_1ed
+    if-eqz p1, :cond_203
 
-    .line 309
+    .line 313
     new-instance p2, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda5;
 
     invoke-direct {p2, p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda5;-><init>(Lcom/transsion/camera/app/ui/EditWaterMarkFragment;)V
 
     invoke-virtual {p1, p2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    goto :goto_1f7
+    goto :goto_20d
 
-    .line 330
-    :cond_1ed
+    .line 334
+    :cond_203
     new-instance p1, Ljava/lang/Throwable;
 
     invoke-direct {p1}, Ljava/lang/Throwable;-><init>()V
@@ -4565,8 +4589,8 @@
 
     invoke-static {p2, v0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 334
-    :goto_1f7
+    .line 338
+    :goto_20d
     iget-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMark:Landroid/widget/LinearLayout;
 
     new-instance p2, Lcom/transsion/camera/app/ui/EditWaterMarkFragment$$ExternalSyntheticLambda6;
@@ -4614,7 +4638,7 @@
 .method public setSettingFragmentManager(Lcom/transsion/camera/app/ui/manager/SettingFragmentManager;)V
     .registers 2
 
-    .line 755
+    .line 759
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractSettingFragment;->mSettingFragmentManger:Lcom/transsion/camera/app/ui/manager/SettingFragmentManager;
 
     return-void
@@ -4623,7 +4647,7 @@
 .method public setSettingMonitor(Lcom/transsion/camera/app/common/setting/StatusMonitor;)V
     .registers 2
 
-    .line 746
+    .line 750
     iput-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     return-void
@@ -4632,7 +4656,7 @@
 .method public setSettingStatusListener(Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;)V
     .registers 2
 
-    .line 750
+    .line 754
     iput-object p1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSettingStatusListener:Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;
 
     return-void
@@ -4643,24 +4667,24 @@
 
     const/4 v0, 0x0
 
-    .line 1040
+    .line 1044
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
-    .line 1041
+    .line 1045
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
-    .line 1042
+    .line 1046
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandSwitchButton:Landroid/widget/Switch;
 
-    .line 1043
+    .line 1047
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeSwitchButton:Landroid/widget/Switch;
 
-    .line 1044
+    .line 1048
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
     if-eqz v1, :cond_32
 
-    .line 1045
+    .line 1049
     sget-object v1, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -4685,115 +4709,115 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1046
+    .line 1050
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {v1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1047
+    .line 1051
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
-    .line 1050
+    .line 1054
     :cond_32
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCitySwitchButton:Landroid/widget/Switch;
 
-    .line 1051
+    .line 1055
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandWaterMark:Landroid/widget/RelativeLayout;
 
     if-eqz v1, :cond_3d
-
-    .line 1052
-    invoke-virtual {v1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 1053
-    iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandWaterMark:Landroid/widget/RelativeLayout;
-
-    .line 1055
-    :cond_3d
-    iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityWaterMark:Landroid/widget/RelativeLayout;
-
-    if-eqz v1, :cond_46
 
     .line 1056
     invoke-virtual {v1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1057
-    iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityWaterMark:Landroid/widget/RelativeLayout;
+    iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandWaterMark:Landroid/widget/RelativeLayout;
 
     .line 1059
-    :cond_46
-    iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeWaterMark:Landroid/widget/RelativeLayout;
+    :cond_3d
+    iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityWaterMark:Landroid/widget/RelativeLayout;
 
-    if-eqz v1, :cond_4f
+    if-eqz v1, :cond_46
 
     .line 1060
     invoke-virtual {v1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1061
-    iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeWaterMark:Landroid/widget/RelativeLayout;
+    iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityWaterMark:Landroid/widget/RelativeLayout;
 
     .line 1063
-    :cond_4f
-    iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMark:Landroid/widget/RelativeLayout;
+    :cond_46
+    iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeWaterMark:Landroid/widget/RelativeLayout;
 
-    if-eqz v1, :cond_58
+    if-eqz v1, :cond_4f
 
     .line 1064
     invoke-virtual {v1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1065
-    iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMark:Landroid/widget/RelativeLayout;
+    iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeWaterMark:Landroid/widget/RelativeLayout;
 
     .line 1067
-    :cond_58
-    iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMark:Landroid/widget/LinearLayout;
+    :cond_4f
+    iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMark:Landroid/widget/RelativeLayout;
 
-    if-eqz v1, :cond_61
+    if-eqz v1, :cond_58
 
     .line 1068
     invoke-virtual {v1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1069
-    iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMark:Landroid/widget/LinearLayout;
+    iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMark:Landroid/widget/RelativeLayout;
+
+    .line 1071
+    :cond_58
+    iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMark:Landroid/widget/LinearLayout;
+
+    if-eqz v1, :cond_61
 
     .line 1072
+    invoke-virtual {v1, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 1073
+    iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMark:Landroid/widget/LinearLayout;
+
+    .line 1076
     :cond_61
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMarkSummary:Landroid/widget/TextView;
 
-    .line 1073
+    .line 1077
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTextWaterMark:Landroid/widget/TextView;
 
-    .line 1074
+    .line 1078
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMarkTitle:Landroid/widget/TextView;
 
-    .line 1075
+    .line 1079
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowBrandWaterMark:Landroid/widget/TextView;
 
-    .line 1076
+    .line 1080
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandTextView:Landroid/widget/TextView;
 
-    .line 1077
+    .line 1081
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowTimeWaterMark:Landroid/widget/TextView;
 
-    .line 1078
+    .line 1082
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextTextView:Landroid/widget/TextView;
 
-    .line 1079
+    .line 1083
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeTextView:Landroid/widget/TextView;
 
-    .line 1080
+    .line 1084
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
-    .line 1081
+    .line 1085
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowCityWaterMark:Landroid/widget/TextView;
 
-    .line 1082
+    .line 1086
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationManager:Lcom/transsion/camera/app/common/location/LocationManager;
 
-    .line 1083
+    .line 1087
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
-    .line 1084
+    .line 1088
     iput-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mLocationPermission:Lcom/transsion/camera/app/common/permission/PermissionManager;
 
     return-void
@@ -4808,39 +4832,39 @@
 .method public updateEditWaterMarkUIItemsSorted()V
     .registers 3
 
-    .line 731
+    .line 735
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mSortWaterMark:Landroid/widget/RelativeLayout;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 732
+    .line 736
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTimeWaterMark:Landroid/widget/RelativeLayout;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 733
+    .line 737
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mCityWaterMark:Landroid/widget/RelativeLayout;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 734
+    .line 738
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mBrandWaterMark:Landroid/widget/RelativeLayout;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 735
+    .line 739
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextWaterMark:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setEnabled(Z)V
 
-    .line 736
+    .line 740
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mTextSwitchButton:Landroid/widget/Switch;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setClickable(Z)V
 
-    .line 737
+    .line 741
     iget-object v0, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
@@ -4854,7 +4878,7 @@
 
     if-le v0, v1, :cond_31
 
-    .line 738
+    .line 742
     iget-object v1, p0, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->mShowWaterMarkLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->removeViewAt(I)V
@@ -4863,7 +4887,7 @@
 
     goto :goto_26
 
-    .line 740
+    .line 744
     :cond_31
     invoke-virtual {p0}, Landroid/app/Fragment;->isResumed()Z
 
@@ -4871,7 +4895,7 @@
 
     if-eqz v0, :cond_3a
 
-    .line 741
+    .line 745
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/EditWaterMarkFragment;->updateWaterMarkLayout()V
 
     :cond_3a

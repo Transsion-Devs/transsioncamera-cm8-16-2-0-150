@@ -48,14 +48,14 @@
 .method private isItemNeedChange(FFLandroid/view/View;)Z
     .registers 8
 
-    .line 290
+    .line 292
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 291
+    .line 293
     invoke-virtual {p3}, Landroid/view/View;->getLeft()I
 
     move-result v1
@@ -68,7 +68,7 @@
 
     add-int/2addr v1, v2
 
-    .line 292
+    .line 294
     invoke-virtual {p3}, Landroid/view/View;->getTop()I
 
     move-result v2
@@ -97,7 +97,7 @@
 
     sub-float/2addr p1, v0
 
-    .line 294
+    .line 296
     invoke-static {p1}, Ljava/lang/Math;->abs(F)F
 
     move-result p1
@@ -108,7 +108,7 @@
 
     sub-float/2addr p2, v0
 
-    .line 295
+    .line 297
     invoke-static {p2}, Ljava/lang/Math;->abs(F)F
 
     move-result p2
@@ -119,7 +119,7 @@
 
     const-wide/high16 v2, 0x4000000000000000L    # 2.0
 
-    .line 296
+    .line 298
     invoke-static {v0, v1, v2, v3}, Ljava/lang/Math;->pow(DD)D
 
     move-result-wide v0
@@ -138,7 +138,7 @@
 
     double-to-int p1, p1
 
-    .line 297
+    .line 299
     invoke-virtual {p3}, Landroid/view/View;->getWidth()I
 
     move-result p2
@@ -180,7 +180,7 @@
 
     goto :goto_2a
 
-    .line 280
+    .line 282
     :cond_b
     invoke-virtual {p1}, Landroid/view/View;->getTop()I
 
@@ -188,7 +188,7 @@
 
     int-to-float v0, v0
 
-    .line 281
+    .line 283
     invoke-virtual {p1}, Landroid/view/View;->getHeight()I
 
     move-result p1
@@ -235,21 +235,21 @@
 .method private updateFixedModeLayout(Z)V
     .registers 3
 
-    .line 301
+    .line 303
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object v0
 
     if-eqz v0, :cond_14
 
-    .line 302
+    .line 304
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object v0
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;->setEditMode(Z)V
 
-    .line 303
+    .line 305
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p0
@@ -515,7 +515,7 @@
 .method protected getBottomPaddingOffset()I
     .registers 1
 
-    .line 175
+    .line 170
     invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
 
     move-result p0
@@ -526,7 +526,7 @@
 .method public getSwapItemCenterPosition()Landroid/graphics/Point;
     .registers 1
 
-    .line 262
+    .line 264
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mSwapItemCenterPosition:Landroid/graphics/Point;
 
     return-object p0
@@ -572,12 +572,12 @@
 .method public onGridItemDragStart(Landroid/view/View;Ljava/lang/String;)V
     .registers 3
 
-    .line 131
+    .line 126
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mDragListener:Lcom/transsion/camera/app/ui/mode/more/IMoreDragListener;
 
     if-eqz p0, :cond_7
 
-    .line 132
+    .line 127
     invoke-interface {p0, p1, p2}, Lcom/transsion/camera/app/ui/mode/more/IMoreDragListener;->onItemDragStart(Landroid/view/View;Ljava/lang/String;)V
 
     :cond_7
@@ -587,7 +587,7 @@
 .method public removeItemForDragging(Lcom/transsion/camera/app/ui/mode/ModeUIItem;)V
     .registers 3
 
-    .line 137
+    .line 132
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object v0
@@ -604,7 +604,7 @@
 
     if-eqz v0, :cond_3e
 
-    .line 138
+    .line 133
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object v0
@@ -613,21 +613,21 @@
 
     move-result p1
 
-    .line 139
+    .line 134
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object v0
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;->removeItem(I)V
 
-    .line 140
+    .line 135
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object v0
 
     invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyItemRemoved(I)V
 
-    .line 141
+    .line 136
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p1
@@ -642,38 +642,26 @@
 
     if-eqz p1, :cond_37
 
-    .line 142
+    .line 137
     invoke-interface {p1}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$ListEmptyListener;->onListEmpty()V
 
-    .line 144
+    .line 139
     :cond_37
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mOnDataChangedListener:Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$OnGridViewDataChangedListener;
 
     if-eqz p0, :cond_3e
 
-    .line 145
+    .line 140
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$OnGridViewDataChangedListener;->onGridViewDataChanged()V
 
     :cond_3e
     return-void
 .end method
 
-.method public setAdapter(Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;)V
-    .registers 2
-
-    .line 125
-    invoke-super {p0, p1}, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V
-
-    .line 126
-    invoke-virtual {p1, p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;->setDragEnterListener(Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter$GridItemDragListener;)V
-
-    return-void
-.end method
-
 .method public setAddItemCallback(Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$IAddItemLastCallback;)V
     .registers 2
 
-    .line 258
+    .line 260
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mItemLastCallback:Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$IAddItemLastCallback;
 
     return-void
@@ -682,10 +670,10 @@
 .method public setListEmptyListener(Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$ListEmptyListener;)V
     .registers 2
 
-    .line 151
+    .line 146
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mListEmptyListener:Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$ListEmptyListener;
 
-    .line 152
+    .line 147
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p1
@@ -702,12 +690,12 @@
 
     if-nez p1, :cond_19
 
-    .line 153
+    .line 148
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mListEmptyListener:Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$ListEmptyListener;
 
     if-eqz p0, :cond_19
 
-    .line 154
+    .line 149
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$ListEmptyListener;->onListEmpty()V
 
     :cond_19
@@ -717,7 +705,7 @@
 .method public setOnDataChangedListener(Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$OnGridViewDataChangedListener;)V
     .registers 2
 
-    .line 160
+    .line 155
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mOnDataChangedListener:Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$OnGridViewDataChangedListener;
 
     return-void
@@ -735,12 +723,12 @@
 .method public setSwapItemCenterPosition(I)V
     .registers 6
 
-    .line 266
+    .line 268
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->findItemView(I)Landroid/view/View;
 
     move-result-object p1
 
-    .line 267
+    .line 269
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
@@ -751,7 +739,7 @@
 
     if-eqz v0, :cond_33
 
-    .line 269
+    .line 271
     invoke-virtual {p1}, Landroid/view/View;->getLeft()I
 
     move-result v1
@@ -764,7 +752,7 @@
 
     add-int/2addr v1, v2
 
-    .line 270
+    .line 272
     invoke-virtual {p1}, Landroid/view/View;->getTop()I
 
     move-result v2
@@ -789,7 +777,7 @@
 
     add-int/2addr v2, p1
 
-    .line 271
+    .line 273
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mSwapItemCenterPosition:Landroid/graphics/Point;
 
     invoke-virtual {p0, v1, v2}, Landroid/graphics/Point;->set(II)V
@@ -801,21 +789,21 @@
 .method public showDraggingItem(Lcom/transsion/camera/app/ui/mode/ModeUIItem;)V
     .registers 5
 
-    .line 179
+    .line 174
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object v0
 
-    if-eqz v0, :cond_6a
+    if-eqz v0, :cond_6e
 
-    .line 180
+    .line 175
     invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$LayoutManager;
 
     move-result-object v0
 
     check-cast v0, Landroidx/recyclerview/widget/GridLayoutManager;
 
-    .line 181
+    .line 176
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object v1
@@ -832,7 +820,7 @@
 
     if-nez v1, :cond_2b
 
-    .line 183
+    .line 178
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object v0
@@ -847,9 +835,9 @@
 
     invoke-virtual {v0, p1}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyItemChanged(I)V
 
-    goto :goto_49
+    goto :goto_4d
 
-    .line 185
+    .line 180
     :cond_2b
     invoke-virtual {v0}, Landroidx/recyclerview/widget/GridLayoutManager;->getSpanCount()I
 
@@ -857,9 +845,9 @@
 
     const/4 v0, 0x0
 
-    if-ne p1, v2, :cond_3e
+    if-ne p1, v2, :cond_40
 
-    .line 186
+    .line 181
     sget p1, Lcom/transsion/camera/R$id;->more_linear_main:I
 
     invoke-virtual {v1, p1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -868,13 +856,15 @@
 
     check-cast p1, Landroid/widget/RelativeLayout;
 
-    .line 187
+    if-eqz p1, :cond_4d
+
+    .line 183
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_49
+    goto :goto_4d
 
-    .line 189
-    :cond_3e
+    .line 186
+    :cond_40
     sget p1, Lcom/transsion/camera/R$id;->more_grid_main:I
 
     invoke-virtual {v1, p1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -883,11 +873,14 @@
 
     check-cast p1, Lcom/transsion/camera/app/ui/mode/more/gridlist/GridListItemView;
 
-    .line 190
+    if-eqz p1, :cond_4d
+
+    .line 188
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 193
-    :goto_49
+    .line 192
+    :cond_4d
+    :goto_4d
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p1
@@ -896,41 +889,41 @@
 
     move-result p1
 
-    if-ne p1, v2, :cond_63
+    if-ne p1, v2, :cond_67
 
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mListEmptyListener:Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$ListEmptyListener;
 
-    if-eqz p1, :cond_63
+    if-eqz p1, :cond_67
 
-    .line 194
+    .line 193
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p1
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;->resetFlag()V
 
-    .line 195
+    .line 194
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mListEmptyListener:Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$ListEmptyListener;
 
     invoke-interface {p1}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$ListEmptyListener;->onNotListEmpty()V
 
-    .line 197
-    :cond_63
+    .line 196
+    :cond_67
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mOnDataChangedListener:Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$OnGridViewDataChangedListener;
 
-    if-eqz p0, :cond_6a
+    if-eqz p0, :cond_6e
 
-    .line 198
+    .line 197
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$OnGridViewDataChangedListener;->onGridViewDataChanged()V
 
-    :cond_6a
+    :cond_6e
     return-void
 .end method
 
 .method public swapItemPositionIfNecessary(Lcom/transsion/camera/app/ui/mode/ModeUIItem;FFILandroid/view/View;IIF)I
     .registers 12
 
-    .line 205
+    .line 204
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object v0
@@ -946,19 +939,19 @@
 
     const/4 v2, 0x2
 
-    if-nez p4, :cond_5c
+    if-nez p4, :cond_5f
 
-    .line 209
+    .line 208
     invoke-direct {p0, p2, p3, p5}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->isItemNeedChange(FFLandroid/view/View;)Z
 
     move-result p2
 
-    if-eqz p2, :cond_b8
+    if-eqz p2, :cond_bb
 
-    .line 210
+    .line 209
     invoke-virtual {p0, v2}, Landroid/view/View;->setOverScrollMode(I)V
 
-    .line 211
+    .line 210
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p2
@@ -973,7 +966,12 @@
 
     move-result p2
 
-    .line 212
+    if-ne p2, v1, :cond_26
+
+    return v1
+
+    .line 214
+    :cond_26
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p3
@@ -982,9 +980,9 @@
 
     move-result p3
 
-    if-eqz p3, :cond_43
+    if-eqz p3, :cond_46
 
-    .line 213
+    .line 215
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p3
@@ -993,61 +991,61 @@
 
     move-result p3
 
-    .line 214
+    .line 216
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p4
 
     invoke-virtual {p4, p3}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;->removeItem(I)V
 
-    .line 215
+    .line 217
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p4
 
     invoke-virtual {p4, p3}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyItemRemoved(I)V
 
-    .line 217
-    :cond_43
+    .line 219
+    :cond_46
     invoke-virtual {p0, p2}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->setSwapItemCenterPosition(I)V
 
-    .line 218
+    .line 220
     iget-object p3, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mItemLastCallback:Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$IAddItemLastCallback;
 
-    if-eqz p3, :cond_4d
-
-    .line 219
-    invoke-interface {p3, v0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$IAddItemLastCallback;->updateAddItemLast(Z)V
+    if-eqz p3, :cond_50
 
     .line 221
-    :cond_4d
+    invoke-interface {p3, v0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$IAddItemLastCallback;->updateAddItemLast(Z)V
+
+    .line 223
+    :cond_50
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p3
 
     invoke-virtual {p3, p1, p2}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;->addItem(Lcom/transsion/camera/app/ui/mode/ModeUIItem;I)V
 
-    .line 222
+    .line 224
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p0
 
     invoke-virtual {p0, p2}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyItemInserted(I)V
 
-    goto :goto_b8
+    goto :goto_bb
 
-    .line 225
-    :cond_5c
+    .line 227
+    :cond_5f
     invoke-direct {p0, p5, p6, p7, p8}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->isItemNeedChange(Landroid/view/View;IIF)Z
 
     move-result p2
 
-    if-eqz p2, :cond_b8
+    if-eqz p2, :cond_bb
 
-    .line 226
+    .line 228
     invoke-virtual {p0, v2}, Landroid/view/View;->setOverScrollMode(I)V
 
-    .line 227
+    .line 229
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p2
@@ -1062,7 +1060,7 @@
 
     move-result p2
 
-    .line 228
+    .line 230
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p3
@@ -1071,7 +1069,7 @@
 
     move-result p3
 
-    .line 229
+    .line 231
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p4
@@ -1080,47 +1078,47 @@
 
     move-result p4
 
-    if-eqz p4, :cond_95
-
-    .line 230
-    invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
-
-    move-result-object p4
-
-    invoke-virtual {p4, p3}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;->removeItem(I)V
-
-    if-eqz p2, :cond_95
+    if-eqz p4, :cond_98
 
     .line 232
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p4
 
+    invoke-virtual {p4, p3}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;->removeItem(I)V
+
+    if-eqz p2, :cond_98
+
+    .line 234
+    invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
+
+    move-result-object p4
+
     invoke-virtual {p4, p3}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyItemRemoved(I)V
 
-    .line 235
-    :cond_95
+    .line 237
+    :cond_98
     invoke-virtual {p0, p2}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->setSwapItemCenterPosition(I)V
 
-    .line 236
+    .line 238
     iget-object p3, p0, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->mItemLastCallback:Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$IAddItemLastCallback;
 
-    if-eqz p3, :cond_9f
-
-    .line 237
-    invoke-interface {p3, v0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$IAddItemLastCallback;->updateAddItemLast(Z)V
+    if-eqz p3, :cond_a2
 
     .line 239
-    :cond_9f
+    invoke-interface {p3, v0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView$IAddItemLastCallback;->updateAddItemLast(Z)V
+
+    .line 241
+    :cond_a2
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p3
 
     invoke-virtual {p3, p1, p2}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;->addItem(Lcom/transsion/camera/app/ui/mode/ModeUIItem;I)V
 
-    if-eqz p2, :cond_b0
+    if-eqz p2, :cond_b3
 
-    .line 241
+    .line 243
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p0
@@ -1129,8 +1127,8 @@
 
     return p2
 
-    .line 243
-    :cond_b0
+    .line 245
+    :cond_b3
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;->getAdapter()Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
 
     move-result-object p0
@@ -1139,7 +1137,7 @@
 
     return p2
 
-    :cond_b8
-    :goto_b8
+    :cond_bb
+    :goto_bb
     return v1
 .end method

@@ -66,7 +66,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 50
+    .line 51
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "ThumbnailUIManager"
@@ -97,64 +97,64 @@
 
     move-object v7, p3
 
-    .line 91
+    .line 92
     invoke-direct/range {v0 .. v7}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;-><init>(Lcom/transsion/camera/app/common/manager/IScreenManager;Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;Lcom/transsion/camera/app/common/IAppUIControl$IAppUIRect;Lcom/transsion/camera/utils/sound/IActionSound;Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;)V
 
     const/4 p0, 0x0
 
-    .line 63
+    .line 64
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsBackPressed:Z
 
-    .line 64
+    .line 65
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsSecurityCamera:Z
 
     const/4 p0, 0x1
 
-    .line 65
+    .line 66
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mNeedShowRecommendPopUpTips:Z
 
-    .line 67
+    .line 68
     new-instance p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$1;
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$1;-><init>(Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;)V
 
     iput-object p0, v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mOnThumbnailUIEnableTask:Lcom/transsion/camera/app/common/taps/IThumbnailController;
 
-    .line 92
+    .line 93
     iput-object p1, v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mContentResolver:Landroid/content/ContentResolver;
 
-    .line 93
+    .line 94
     invoke-virtual {v0, p5}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->createThumbnailUI(Lcom/transsion/camera/app/common/storage/DataStore;)Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     move-result-object p1
 
     iput-object p1, v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
-    .line 94
+    .line 95
     new-instance p1, Lcom/transsion/camera/manager/ThumbnailLoader;
 
     invoke-direct {p1}, Lcom/transsion/camera/manager/ThumbnailLoader;-><init>()V
 
     iput-object p1, v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailLoader:Lcom/transsion/camera/manager/ThumbnailLoader;
 
-    .line 95
+    .line 96
     iput-boolean p4, v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsSecurityCamera:Z
 
-    .line 97
+    .line 98
     new-instance p1, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$2;
 
     invoke-direct {p1, v0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$2;-><init>(Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;)V
 
     iput-object p1, v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mTaskCallbackWithListener:Lcom/transsion/camera/manager/ThumbnailLoader$TaskCallback;
 
-    .line 121
+    .line 122
     new-instance p1, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$3;
 
     invoke-direct {p1, v0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$3;-><init>(Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;)V
 
     iput-object p1, v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mDefaultTaskCallback:Lcom/transsion/camera/manager/ThumbnailLoader$TaskCallback;
 
-    .line 139
+    .line 140
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManagerProxy;->getInstance()Lcom/transsion/camera/app/common/storage/BackgroundStorageManagerProxy;
 
     move-result-object p1
@@ -177,7 +177,7 @@
 
     move-object p5, p7
 
-    .line 145
+    .line 146
     invoke-direct/range {p0 .. p5}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;-><init>(Landroid/content/ContentResolver;Lcom/transsion/camera/app/common/manager/IScreenManager;Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;ZLcom/transsion/camera/app/common/storage/DataStore;)V
 
     return-void
@@ -186,12 +186,12 @@
 .method private hideRecommendPopupTips()V
     .registers 1
 
-    .line 193
+    .line 194
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     if-eqz p0, :cond_7
 
-    .line 194
+    .line 195
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IThumbnailUI;->hideRecommendPopupTips()V
 
     :cond_7
@@ -201,7 +201,7 @@
 .method private onThumbnailUIEnable()V
     .registers 3
 
-    .line 457
+    .line 462
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -210,12 +210,12 @@
 
     if-eqz v0, :cond_d
 
-    .line 458
+    .line 463
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/IThumbnailUI;->performPendingClick()V
 
-    .line 460
+    .line 465
     :cond_d
     sget-object v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -223,7 +223,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 461
+    .line 466
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object v0
@@ -236,7 +236,7 @@
 
     if-ge v0, v1, :cond_22
 
-    .line 462
+    .line 467
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->setEnable(Z)V
 
     :cond_22
@@ -246,18 +246,18 @@
 .method private showRecommendPopupTips()V
     .registers 7
 
-    .line 149
+    .line 150
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
 
-    .line 150
+    .line 151
     iget-boolean v1, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mAiFramePopTipsSupport:Z
 
-    .line 151
+    .line 152
     iget-boolean v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mUltraHdPopTipsSupport:Z
 
-    .line 153
+    .line 154
     iget-object v2, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     if-eqz v2, :cond_af
@@ -268,7 +268,7 @@
 
     goto/16 :goto_af
 
-    .line 157
+    .line 158
     :cond_12
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
@@ -286,7 +286,7 @@
 
     goto/16 :goto_af
 
-    .line 162
+    .line 163
     :cond_22
     iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
@@ -296,7 +296,7 @@
 
     move-result-object v0
 
-    .line 163
+    .line 164
     sget-object v1, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -315,7 +315,7 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 165
+    .line 166
     const-string v2, "on"
 
     invoke-static {v0, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -324,7 +324,7 @@
 
     if-eqz v0, :cond_4f
 
-    .line 166
+    .line 167
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     const/4 v0, 0x1
@@ -333,7 +333,7 @@
 
     return-void
 
-    .line 171
+    .line 172
     :cond_4f
     iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
@@ -343,7 +343,7 @@
 
     move-result-object v0
 
-    .line 172
+    .line 173
     iget-object v3, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v4, "key_camera_zoom"
@@ -352,7 +352,7 @@
 
     move-result-object v3
 
-    .line 173
+    .line 174
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -375,7 +375,7 @@
 
     invoke-static {v1, v4}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 175
+    .line 176
     invoke-static {v0, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -390,7 +390,7 @@
 
     goto :goto_af
 
-    .line 181
+    .line 182
     :cond_88
     :try_start_88
     invoke-static {v3}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -403,7 +403,7 @@
 
     if-lt v0, v1, :cond_af
 
-    .line 188
+    .line 189
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     const/4 v0, 0x0
@@ -415,7 +415,7 @@
     :catch_98
     move-exception p0
 
-    .line 183
+    .line 184
     sget-object v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -444,7 +444,7 @@
 .method protected createThumbnailUI(Lcom/transsion/camera/app/common/storage/DataStore;)Lcom/transsion/camera/app/ui/IThumbnailUI;
     .registers 2
 
-    .line 199
+    .line 200
     new-instance p0, Lcom/transsion/camera/app/ui/ThumbnailUI;
 
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/ui/ThumbnailUI;-><init>(Lcom/transsion/camera/app/common/storage/DataStore;)V
@@ -452,10 +452,61 @@
     return-object p0
 .end method
 
+.method public forceHide()V
+    .registers 4
+
+    .line 493
+    iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mRootView:Landroid/view/View;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x4
+
+    if-eqz v0, :cond_13
+
+    .line 494
+    invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+
+    .line 495
+    iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mRootView:Landroid/view/View;
+
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+
+    .line 496
+    iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mRootView:Landroid/view/View;
+
+    invoke-virtual {v0}, Landroid/view/View;->clearAnimation()V
+
+    .line 498
+    :cond_13
+    invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->getThumbnailView()Landroid/view/View;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_22
+
+    .line 500
+    invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+
+    .line 501
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+
+    .line 502
+    invoke-virtual {v0}, Landroid/view/View;->clearAnimation()V
+
+    :cond_22
+    const/4 v0, 0x0
+
+    .line 504
+    iput-boolean v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mIsShown:Z
+
+    return-void
+.end method
+
 .method public getThumbnail()Landroid/graphics/Bitmap;
     .registers 1
 
-    .line 281
+    .line 286
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IThumbnailUI;->getThumbnail()Landroid/graphics/Bitmap;
@@ -468,7 +519,7 @@
 .method public getThumbnailView()Landroid/view/View;
     .registers 1
 
-    .line 476
+    .line 512
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IThumbnailUI;->getThumbnailView()Landroid/view/View;
@@ -481,34 +532,51 @@
 .method public hide()V
     .registers 3
 
-    .line 216
+    .line 217
+    iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
+
+    if-eqz v0, :cond_e
+
+    invoke-interface {v0}, Lcom/transsion/camera/app/common/IAppUI;->isModePickerAndThumbnailForceHidden()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_e
+
+    .line 218
+    invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->forceHide()V
+
+    return-void
+
+    .line 221
+    :cond_e
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
 
     iget-boolean v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSupportUI4Animator:Z
 
-    if-eqz v0, :cond_26
+    if-eqz v0, :cond_34
 
-    .line 217
+    .line 222
     iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mRootView:Landroid/view/View;
 
-    if-nez v0, :cond_e
+    if-nez v0, :cond_1c
 
     const/4 v0, 0x0
 
-    goto :goto_12
+    goto :goto_20
 
-    :cond_e
+    :cond_1c
     invoke-virtual {v0}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 218
-    :goto_12
+    .line 223
+    :goto_20
     instance-of v1, v0, Landroid/animation/Animator;
 
-    if-eqz v1, :cond_26
+    if-eqz v1, :cond_34
 
     check-cast v0, Landroid/animation/Animator;
 
@@ -516,9 +584,9 @@
 
     move-result v0
 
-    if-eqz v0, :cond_26
+    if-eqz v0, :cond_34
 
-    .line 219
+    .line 224
     sget-object p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "hide: dismiss"
@@ -527,8 +595,8 @@
 
     return-void
 
-    .line 223
-    :cond_26
+    .line 228
+    :cond_34
     invoke-super {p0}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->hide()V
 
     return-void
@@ -537,7 +605,7 @@
 .method public isUpdateThumbnail()Z
     .registers 1
 
-    .line 472
+    .line 508
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IThumbnailUI;->isUpdateThumbnail()Z
@@ -550,7 +618,7 @@
 .method public loadLatestThumbnail(Ljava/util/ArrayList;)V
     .registers 4
 
-    .line 318
+    .line 323
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailLoader:Lcom/transsion/camera/manager/ThumbnailLoader;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mContentResolver:Landroid/content/ContentResolver;
@@ -565,7 +633,7 @@
 .method public loadThumbnailByUri(Ljava/util/ArrayList;Landroid/net/Uri;)V
     .registers 5
 
-    .line 322
+    .line 327
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailLoader:Lcom/transsion/camera/manager/ThumbnailLoader;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mContentResolver:Landroid/content/ContentResolver;
@@ -580,7 +648,7 @@
 .method public notifyCameraOperateActionToUI(I)V
     .registers 7
 
-    .line 331
+    .line 336
     sget-object v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -641,7 +709,7 @@
 
     const/16 v2, 0x57
 
-    .line 332
+    .line 337
     const-string v4, "ThumbnailUI enable, action:"
 
     if-eq p1, v2, :cond_120
@@ -702,57 +770,57 @@
 
     packed-switch p1, :pswitch_data_184
 
-    .line 441
+    .line 446
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->notifyCameraOperateActionToUI(I)V
 
     return-void
 
-    .line 421
+    .line 426
     :pswitch_7d
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mNeedShowRecommendPopUpTips:Z
 
-    .line 422
+    .line 427
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IThumbnailUI;->restoreRecommendPopupTips()V
 
     return-void
 
-    .line 434
+    .line 439
     :pswitch_85
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mNeedShowRecommendPopUpTips:Z
 
     return-void
 
-    .line 425
+    .line 430
     :pswitch_88
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mNeedShowRecommendPopUpTips:Z
 
-    .line 426
+    .line 431
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->hideRecommendPopupTips()V
 
     return-void
 
-    .line 378
+    .line 383
     :pswitch_8e
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsVideoRecording:Z
 
-    .line 379
+    .line 384
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->setEnable(Z)V
 
     goto :goto_af
 
-    .line 363
+    .line 368
     :pswitch_94
     invoke-virtual {p0, v3}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->setEnable(Z)V
 
     goto :goto_c1
 
-    .line 335
+    .line 340
     :pswitch_98
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsCapturing:Z
 
-    .line 336
+    .line 341
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsSecurityCamera:Z
 
     if-nez p1, :cond_13f
@@ -761,29 +829,29 @@
 
     if-eqz p1, :cond_13f
 
-    .line 337
+    .line 342
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->showRecommendPopupTips()V
 
     return-void
 
-    .line 341
+    .line 346
     :pswitch_a6
     invoke-virtual {p0, v3}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->setEnable(Z)V
 
-    .line 342
+    .line 347
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsCapturing:Z
 
-    .line 344
+    .line 349
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->hideRecommendPopupTips()V
 
     return-void
 
-    .line 382
+    .line 387
     :cond_af
     :goto_af
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsVideoRecording:Z
 
-    .line 383
+    .line 388
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p1
@@ -796,17 +864,17 @@
 
     if-eqz p0, :cond_13f
 
-    .line 384
+    .line 389
     invoke-interface {p0, v3, v2}, Lcom/transsion/camera/app/common/ui/anim/IRecordingAnimationManager;->startRecordingAnimation(ZLandroid/animation/Animator$AnimatorListener;)V
 
     return-void
 
-    .line 366
+    .line 371
     :cond_c1
     :goto_c1
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsVideoRecording:Z
 
-    .line 367
+    .line 372
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p1
@@ -819,29 +887,29 @@
 
     if-eqz p0, :cond_13f
 
-    .line 368
+    .line 373
     invoke-interface {p0, v1, v2}, Lcom/transsion/camera/app/common/ui/anim/IRecordingAnimationManager;->startRecordingAnimation(ZLandroid/animation/Animator$AnimatorListener;)V
 
     return-void
 
-    .line 347
+    .line 352
     :cond_d3
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsCapturing:Z
 
     if-nez p1, :cond_13f
 
-    .line 348
+    .line 353
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->setEnable(Z)V
 
     return-void
 
-    .line 388
+    .line 393
     :cond_db
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mOnThumbnailUIEnableTask:Lcom/transsion/camera/app/common/taps/IThumbnailController;
 
     if-eqz p1, :cond_13f
 
-    .line 389
+    .line 394
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManagerProxy;->getInstance()Lcom/transsion/camera/app/common/storage/BackgroundStorageManagerProxy;
 
     move-result-object p1
@@ -852,32 +920,32 @@
 
     return-void
 
-    .line 437
+    .line 442
     :cond_e9
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->setEnable(Z)V
 
-    .line 438
+    .line 443
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mNeedShowRecommendPopUpTips:Z
 
     return-void
 
-    .line 429
+    .line 434
     :cond_ef
     invoke-virtual {p0, v3}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->setEnable(Z)V
 
-    .line 430
+    .line 435
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mNeedShowRecommendPopUpTips:Z
 
-    .line 431
+    .line 436
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->hideRecommendPopupTips()V
 
     return-void
 
-    .line 372
+    .line 377
     :cond_f8
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsVideoRecording:Z
 
-    .line 373
+    .line 378
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p1
@@ -890,12 +958,12 @@
 
     if-eqz p0, :cond_13f
 
-    .line 374
+    .line 379
     invoke-interface {p0, v3, v2}, Lcom/transsion/camera/app/common/ui/anim/IRecordingAnimationManager;->startRecordingAnimation(ZLandroid/animation/Animator$AnimatorListener;)V
 
     return-void
 
-    .line 352
+    .line 357
     :cond_10a
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -911,12 +979,12 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 353
+    .line 358
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->onThumbnailUIEnable()V
 
     return-void
 
-    .line 357
+    .line 362
     :cond_120
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -932,7 +1000,7 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 358
+    .line 363
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object p1
@@ -943,20 +1011,20 @@
 
     if-ge p1, v1, :cond_13f
 
-    .line 359
+    .line 364
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->setEnable(Z)V
 
     :cond_13f
     return-void
 
-    .line 393
+    .line 398
     :cond_140
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsCapturing:Z
 
-    .line 394
+    .line 399
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsVideoRecording:Z
 
-    .line 395
+    .line 400
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -965,12 +1033,12 @@
 
     if-eqz v0, :cond_151
 
-    .line 396
+    .line 401
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/IThumbnailUI;->cancelPendingClick()V
 
-    .line 398
+    .line 403
     :cond_151
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -984,23 +1052,23 @@
 
     if-eqz v0, :cond_160
 
-    .line 399
+    .line 404
     invoke-interface {v0}, Lcom/transsion/camera/app/common/ui/anim/IRecordingAnimationManager;->resetRecordingUI()V
 
-    .line 401
+    .line 406
     :cond_160
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->notifyCameraOperateActionToUI(I)V
 
     goto :goto_17f
 
-    .line 414
+    .line 419
     :cond_164
     :pswitch_164
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     if-eqz v0, :cond_17b
 
-    .line 415
+    .line 420
     iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v1, "key_picture_size"
@@ -1009,7 +1077,7 @@
 
     move-result-object v0
 
-    .line 416
+    .line 421
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     iget-object v2, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1020,13 +1088,13 @@
 
     invoke-interface {v1, v2, v0}, Lcom/transsion/camera/app/ui/IThumbnailUI;->updateThumbnailDefaultView(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 418
+    .line 423
     :cond_17b
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->notifyCameraOperateActionToUI(I)V
 
     return-void
 
-    .line 407
+    .line 412
     :cond_17f
     :goto_17f
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->hideRecommendPopupTips()V
@@ -1051,7 +1119,7 @@
 .method protected notifyCameraOperateActionToUI(II)V
     .registers 6
 
-    .line 448
+    .line 453
     sget-object v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1080,7 +1148,7 @@
 
     if-ne p2, p1, :cond_28
 
-    .line 450
+    .line 455
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     const/4 p1, 0x0
@@ -1092,7 +1160,7 @@
     :cond_28
     if-nez p2, :cond_2f
 
-    .line 452
+    .line 457
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IThumbnailUI;->setClickable(Z)V
@@ -1106,7 +1174,7 @@
 
     const/4 v0, 0x1
 
-    .line 307
+    .line 312
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsBackPressed:Z
 
     const/4 p0, 0x0
@@ -1117,7 +1185,7 @@
 .method protected onInflateLayout(Landroid/view/LayoutInflater;)Landroid/view/View;
     .registers 4
 
-    .line 204
+    .line 205
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mParentLayout:Landroid/view/ViewGroup;
@@ -1134,10 +1202,10 @@
 .method public onOrientationChanged(IZ)V
     .registers 3
 
-    .line 233
+    .line 238
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onOrientationChanged(IZ)V
 
-    .line 234
+    .line 239
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {p0, p1, p2}, Lcom/transsion/camera/app/ui/IThumbnailUI;->onOrientationChanged(IZ)V
@@ -1148,7 +1216,7 @@
 .method protected onSetupViews()V
     .registers 1
 
-    .line 210
+    .line 211
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IThumbnailUI;->setupViews()V
@@ -1159,12 +1227,12 @@
 .method public performClick(Landroid/view/View;)V
     .registers 2
 
-    .line 275
+    .line 280
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailListener:Lcom/transsion/camera/app/common/IAppUIListener$IThumbnailListener;
 
     if-eqz p0, :cond_7
 
-    .line 276
+    .line 281
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/IAppUIListener$IThumbnailListener;->onThumbnailClicked(Landroid/view/View;)V
 
     :cond_7
@@ -1174,7 +1242,7 @@
 .method public playThumbLottieAnimation()V
     .registers 1
 
-    .line 326
+    .line 331
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IThumbnailUI;->playThumbLottieAnimation()V
@@ -1185,7 +1253,7 @@
 .method public setEnable(Z)V
     .registers 5
 
-    .line 239
+    .line 244
     sget-object v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1204,24 +1272,24 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 240
+    .line 245
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->setEnable(Z)V
 
     if-eqz p1, :cond_25
 
-    .line 241
+    .line 246
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsVideoRecording:Z
 
     if-eqz v1, :cond_25
 
-    .line 242
+    .line 247
     const-string p0, "[setEnable] return because video is recording."
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
-    .line 245
+    .line 250
     :cond_25
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
@@ -1233,7 +1301,7 @@
 .method public setThumbnail(Landroid/graphics/Bitmap;)V
     .registers 2
 
-    .line 285
+    .line 290
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IThumbnailUI;->setThumbnail(Landroid/graphics/Bitmap;)V
@@ -1244,7 +1312,7 @@
 .method public setThumbnailClickable(Z)V
     .registers 2
 
-    .line 271
+    .line 276
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IThumbnailUI;->setThumbnailClickable(Z)V
@@ -1255,17 +1323,17 @@
 .method public setThumbnailListener(Lcom/transsion/camera/app/common/IAppUIListener$IThumbnailListener;)V
     .registers 5
 
-    .line 249
+    .line 254
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailListener:Lcom/transsion/camera/app/common/IAppUIListener$IThumbnailListener;
 
     if-eqz p1, :cond_52
 
-    .line 251
+    .line 256
     invoke-static {}, Lcom/transsion/camera/app/common/provider/ProcessMediaManager;->getProcessingMedia()Ljava/util/List;
 
     move-result-object p1
 
-    .line 252
+    .line 257
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsSecurityCamera:Z
 
     if-nez v0, :cond_52
@@ -1276,7 +1344,7 @@
 
     if-nez v0, :cond_52
 
-    .line 253
+    .line 258
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v0
@@ -1289,7 +1357,7 @@
 
     check-cast p1, Lcom/transsion/camera/app/common/provider/ProcessMediaItem;
 
-    .line 254
+    .line 259
     sget-object v0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1322,21 +1390,21 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 255
+    .line 260
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/provider/ProcessMediaItem;->getUri()Landroid/net/Uri;
 
     move-result-object v0
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->updateProcessingThumbUri(Landroid/net/Uri;)V
 
-    .line 256
+    .line 261
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/provider/ProcessMediaItem;->getBitmap()Landroid/graphics/Bitmap;
 
     move-result-object p1
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->setThumbnail(Landroid/graphics/Bitmap;)V
 
-    .line 259
+    .line 264
     :cond_52
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
@@ -1350,18 +1418,79 @@
 .end method
 
 .method public show()V
-    .registers 1
+    .registers 3
 
-    .line 468
+    .line 473
+    iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
+
+    if-eqz v0, :cond_e
+
+    invoke-interface {v0}, Lcom/transsion/camera/app/common/IAppUI;->isModePickerAndThumbnailForceHidden()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_e
+
+    .line 474
+    invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->forceHide()V
+
+    return-void
+
+    .line 477
+    :cond_e
     invoke-super {p0}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->show()V
 
+    .line 478
+    iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
+
+    invoke-interface {v0}, Lcom/transsion/camera/app/ui/IThumbnailUI;->getCurrentMode()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/transsion/camera/utils/CameraUtil;->isInVideoMode(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1e
+
+    goto :goto_34
+
+    .line 482
+    :cond_1e
+    iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mRootView:Landroid/view/View;
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    if-eqz v0, :cond_27
+
+    .line 483
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+
+    .line 485
+    :cond_27
+    invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->getThumbnailView()Landroid/view/View;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_34
+
+    const/4 v0, 0x0
+
+    .line 487
+    invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
+
+    .line 488
+    invoke-virtual {p0, v1}, Landroid/view/View;->setAlpha(F)V
+
+    :cond_34
+    :goto_34
     return-void
 .end method
 
 .method public unInit()V
     .registers 1
 
-    .line 228
+    .line 233
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IThumbnailUI;->unInit()V
@@ -1372,12 +1501,12 @@
 .method public updateCurrentMode(Ljava/lang/String;)V
     .registers 2
 
-    .line 481
+    .line 517
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     if-eqz p0, :cond_7
 
-    .line 482
+    .line 518
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IThumbnailUI;->updateCurrentMode(Ljava/lang/String;)V
 
     :cond_7
@@ -1387,7 +1516,7 @@
 .method public updateProcessingThumbUri(Landroid/net/Uri;)V
     .registers 4
 
-    .line 312
+    .line 317
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailListener:Lcom/transsion/camera/app/common/IAppUIListener$IThumbnailListener;
 
     if-eqz p0, :cond_9
@@ -1396,7 +1525,7 @@
 
     const/4 v1, 0x1
 
-    .line 313
+    .line 318
     invoke-interface {p0, p1, v0, v1}, Lcom/transsion/camera/app/common/IAppUIListener$IThumbnailListener;->onThumbnailUriUpdated(Landroid/net/Uri;ZZ)V
 
     :cond_9
@@ -1406,7 +1535,7 @@
 .method public updateThumbnail(Landroid/graphics/Bitmap;Z)V
     .registers 3
 
-    .line 289
+    .line 294
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
 
     invoke-interface {p0, p1, p2}, Lcom/transsion/camera/app/ui/IThumbnailUI;->updateThumbnail(Landroid/graphics/Bitmap;Z)V
@@ -1417,7 +1546,7 @@
 .method public updateThumbnailUri(Landroid/net/Uri;ZZ)V
     .registers 7
 
-    .line 293
+    .line 298
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p3
@@ -1428,10 +1557,10 @@
 
     if-nez p3, :cond_c
 
-    .line 294
+    .line 299
     invoke-static {v0}, Lcom/transsion/camera/app/common/provider/ProcessMediaManager;->setProcessStatus(Z)V
 
-    .line 296
+    .line 301
     :cond_c
     sget-object p3, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1461,7 +1590,7 @@
 
     invoke-static {p3, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 297
+    .line 302
     iget-object p3, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailListener:Lcom/transsion/camera/app/common/IAppUIListener$IThumbnailListener;
 
     if-eqz p3, :cond_3a
@@ -1470,16 +1599,16 @@
 
     if-nez v1, :cond_3a
 
-    .line 298
+    .line 303
     invoke-interface {p3, p1, p2, v0}, Lcom/transsion/camera/app/common/IAppUIListener$IThumbnailListener;->onThumbnailUriUpdated(Landroid/net/Uri;ZZ)V
 
     return-void
 
-    .line 300
+    .line 305
     :cond_3a
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mIsBackPressed:Z
 
-    .line 301
+    .line 306
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object p0

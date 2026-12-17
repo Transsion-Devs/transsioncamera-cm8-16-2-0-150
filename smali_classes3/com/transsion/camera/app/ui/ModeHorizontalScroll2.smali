@@ -484,7 +484,7 @@
     .line 118
     sget-object v0, Lcom/transsion/camera/app/ui/ModeHorizontalScroll2;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopPulling"
+    const-string/jumbo v1, "stopPulling"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -493,7 +493,7 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_13
+    if-eqz v0, :cond_14
 
     .line 120
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeHorizontalScroll2;->mModeScroll:Lcom/transsion/camera/app/ui/ModeHorizontalScroll2$IModeScrollCallback;
@@ -504,7 +504,7 @@
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/ModeHorizontalScroll2;->mStartPull:Z
 
     .line 123
-    :cond_13
+    :cond_14
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/ModeHorizontalScroll2;->mMultiTouch:Z
 
     return v1

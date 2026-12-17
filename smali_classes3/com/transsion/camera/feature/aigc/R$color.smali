@@ -14,17 +14,17 @@
 
 
 # static fields
-.field public static aigc_effect_item_selected_color:I = 0x7f060033
+.field public static aigc_effect_item_selected_color:I = 0x7f06003d
 
-.field public static aigc_guide_description_text_color:I = 0x7f060034
+.field public static aigc_guide_description_text_color:I = 0x7f06003e
 
-.field public static aigc_guide_description_text_color_dark:I = 0x7f060035
+.field public static aigc_guide_description_text_color_dark:I = 0x7f06003f
 
-.field public static aigc_selected_color:I = 0x7f060036
+.field public static aigc_selected_color:I = 0x7f060040
 
-.field public static aigc_unselected_color:I = 0x7f060037
+.field public static aigc_unselected_color:I = 0x7f060041
 
-.field public static aigc_unselected_color_low_light:I = 0x7f060038
+.field public static aigc_unselected_color_low_light:I = 0x7f060042
 
 
 # direct methods

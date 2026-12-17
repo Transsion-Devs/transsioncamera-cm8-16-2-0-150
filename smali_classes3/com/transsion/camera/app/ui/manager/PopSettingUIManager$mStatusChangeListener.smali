@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;)V
     .registers 2
 
-    .line 1001
+    .line 1026
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$mStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
 .method public bridge synthetic onStatusChanged(Ljava/lang/String;Ljava/lang/Object;)V
     .registers 3
 
-    .line 1001
+    .line 1026
     check-cast p2, Ljava/lang/String;
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$mStatusChangeListener;->onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
@@ -58,7 +58,7 @@
 .method public onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    .line 1004
+    .line 1029
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$mStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->-$$Nest$fgetmPopSettingUI(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;)Lcom/transsion/camera/app/ui/PopSettingUI;
@@ -69,7 +69,7 @@
 
     goto :goto_40
 
-    .line 1007
+    .line 1032
     :cond_9
     const-string v0, "key_wide_camera_touch_event"
 
@@ -89,7 +89,7 @@
 
     goto :goto_2e
 
-    .line 1013
+    .line 1038
     :cond_1a
     const-string v0, "key_quick_video_action"
 
@@ -99,7 +99,7 @@
 
     if-eqz p1, :cond_40
 
-    .line 1014
+    .line 1039
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$mStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;
 
     const-string p1, "key_quick_video_start"
@@ -112,7 +112,7 @@
 
     return-void
 
-    .line 1008
+    .line 1033
     :cond_2e
     :goto_2e
     const-string/jumbo p1, "value_wide_camera_touch_up"
@@ -137,7 +137,7 @@
     :goto_40
     return-void
 
-    .line 1009
+    .line 1034
     :cond_41
     :goto_41
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$mStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;
@@ -150,7 +150,7 @@
 
     invoke-virtual {p1, p2}, Lcom/transsion/camera/app/ui/PopSettingUI;->isZoomStart(Z)V
 
-    .line 1010
+    .line 1035
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$mStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->-$$Nest$fgetmPopSettingUI(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;)Lcom/transsion/camera/app/ui/PopSettingUI;
@@ -161,7 +161,7 @@
 
     invoke-virtual {p1, p2}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
-    .line 1011
+    .line 1036
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$mStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;
 
     invoke-static {p0, p2}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->-$$Nest$fputmEnable(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;Z)V

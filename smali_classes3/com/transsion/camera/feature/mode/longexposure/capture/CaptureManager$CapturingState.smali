@@ -127,7 +127,7 @@
 
     move-result-object v0
 
-    const-string v1, "stellartrack"
+    const-string/jumbo v1, "stellartrack"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -135,13 +135,13 @@
 
     const/4 v1, 0x1
 
-    if-eqz v0, :cond_73
+    if-eqz v0, :cond_74
 
     const/4 v0, 0x4
 
     iget v2, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$CapturingState;->mStarSearchStatus:I
 
-    if-ne v0, v2, :cond_73
+    if-ne v0, v2, :cond_74
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$CapturingState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
 
@@ -166,7 +166,7 @@
 
     const/4 v2, -0x1
 
-    if-ne v2, v0, :cond_73
+    if-ne v2, v0, :cond_74
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$CapturingState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
 
@@ -179,7 +179,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_73
+    if-eqz v0, :cond_74
 
     .line 375
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$CapturingState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
@@ -189,7 +189,7 @@
     return v1
 
     .line 378
-    :cond_73
+    :cond_74
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object v0
@@ -215,7 +215,7 @@
 
     cmp-long v0, v2, v4
 
-    if-gtz v0, :cond_97
+    if-gtz v0, :cond_98
 
     .line 380
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$CapturingState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
@@ -226,13 +226,13 @@
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$BaseState;->entry()V
 
-    goto :goto_9a
+    goto :goto_9b
 
     .line 382
-    :cond_97
+    :cond_98
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$CapturingState;->stopCapture()V
 
-    :goto_9a
+    :goto_9b
     return v1
 .end method
 
@@ -475,7 +475,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_cc
+    if-eqz v0, :cond_cd
 
     .line 442
     invoke-virtual {v0}, Lcom/transsion/camera/feature/mode/longexposure/capture/data/Duration;->getDuration()J
@@ -488,7 +488,7 @@
 
     if-gtz v1, :cond_4f
 
-    goto/16 :goto_cc
+    goto/16 :goto_cd
 
     .line 448
     :cond_4f
@@ -563,13 +563,13 @@
 
     move-result-object v1
 
-    const-string v2, "stellartrack"
+    const-string/jumbo v2, "stellartrack"
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_a3
+    if-eqz v1, :cond_a4
 
     .line 459
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$CapturingState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
@@ -581,7 +581,7 @@
     invoke-virtual {v1, p0}, Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;->setStarSearchListener(Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor$IStarSearchListener;)V
 
     .line 462
-    :cond_a3
+    :cond_a4
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$CapturingState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
 
     sget-object v2, Lcom/transsion/camera/feature/mode/longexposure/capture/data/CaptureType;->NORMAL:Lcom/transsion/camera/feature/mode/longexposure/capture/data/CaptureType;
@@ -624,8 +624,8 @@
     return-void
 
     .line 443
-    :cond_cc
-    :goto_cc
+    :cond_cd
+    :goto_cd
     invoke-static {}, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -681,13 +681,13 @@
 
     move-result-object v0
 
-    const-string v2, "stellartrack"
+    const-string/jumbo v2, "stellartrack"
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2f
+    if-eqz v0, :cond_30
 
     .line 478
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$CapturingState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
@@ -698,7 +698,7 @@
 
     invoke-virtual {p0, v1}, Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;->setStarSearchListener(Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor$IStarSearchListener;)V
 
-    :cond_2f
+    :cond_30
     return-void
 .end method
 
@@ -929,7 +929,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stopCapture mScene: "
+    const-string/jumbo v2, "stopCapture mScene: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -994,7 +994,7 @@
 
     const/4 v1, -0x1
 
-    if-ne v1, v0, :cond_5e
+    if-ne v1, v0, :cond_5f
 
     .line 409
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$CapturingState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
@@ -1007,8 +1007,8 @@
 
     return-void
 
-    :cond_5e
-    if-nez v0, :cond_69
+    :cond_5f
+    if-nez v0, :cond_6a
 
     .line 411
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$CapturingState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
@@ -1019,6 +1019,6 @@
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$BaseState;->entry()V
 
-    :cond_69
+    :cond_6a
     return-void
 .end method

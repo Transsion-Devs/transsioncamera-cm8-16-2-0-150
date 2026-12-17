@@ -14,9 +14,9 @@
 
 
 # static fields
-.field public static street_photo_description:I = 0x7f130514
+.field public static street_photo_description:I = 0x7f130525
 
-.field public static street_photo_name:I = 0x7f130515
+.field public static street_photo_name:I = 0x7f130526
 
 
 # direct methods

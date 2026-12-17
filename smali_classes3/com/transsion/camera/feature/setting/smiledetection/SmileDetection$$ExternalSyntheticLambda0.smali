@@ -3,34 +3,34 @@
 .source "SourceFile"
 
 # interfaces
-.implements Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;
-
-
-# instance fields
-.field public final synthetic f$0:Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;
+.implements Lkotlin/jvm/functions/Function1;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;)V
-    .registers 2
+.method public synthetic constructor <init>()V
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$$ExternalSyntheticLambda0;->f$0:Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onPreviewFrame(Landroid/media/Image;III)V
-    .registers 5
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 2
 
     .line 0
-    iget-object p0, p0, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection$$ExternalSyntheticLambda0;->f$0:Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;
+    check-cast p1, Ljava/lang/Integer;
 
-    invoke-static {p0, p1, p2, p3, p4}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->$r8$lambda$yblkHMvmNBSHi-sB9ddQjIPvSxo(Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;Landroid/media/Image;III)V
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
 
-    return-void
+    move-result p0
+
+    invoke-static {p0}, Lcom/transsion/camera/feature/setting/smiledetection/SmileDetection;->$r8$lambda$mponAR3oIBmXA5HliNF86IEgAyc(I)[B
+
+    move-result-object p0
+
+    return-object p0
 .end method

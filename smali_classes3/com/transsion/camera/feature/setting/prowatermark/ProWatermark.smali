@@ -45,7 +45,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 43
+    .line 45
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "ProWatermark"
@@ -60,10 +60,10 @@
 .method public constructor <init>()V
     .registers 2
 
-    .line 42
+    .line 44
     invoke-direct {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;-><init>()V
 
-    .line 70
+    .line 76
     new-instance v0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark$$ExternalSyntheticLambda0;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;)V
@@ -76,7 +76,7 @@
 .method private getInitializeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 6
 
-    .line 153
+    .line 159
     const-string v0, "on"
 
     invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -87,7 +87,7 @@
 
     const-string v0, "off"
 
-    .line 154
+    .line 160
     invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -99,7 +99,7 @@
     :cond_11
     move-object p1, p2
 
-    .line 158
+    .line 164
     :cond_12
     :goto_12
     const-string p2, "0"
@@ -112,7 +112,7 @@
 
     if-eqz p2, :cond_33
 
-    .line 159
+    .line 165
     sget-object p2, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -133,7 +133,7 @@
 
     move-object p1, v0
 
-    .line 163
+    .line 169
     :cond_33
     const-string p2, "com.transsion.camera.feature.mode.aigc.AIGCModeEntry"
 
@@ -150,25 +150,25 @@
     :cond_3e
     move-object v0, p1
 
-    .line 168
+    .line 174
     :goto_3f
     iget-object p0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const/4 p1, 0x0
 
-    .line 169
+    .line 175
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 168
+    .line 174
     const-string v2, "key_pro_watermark_select_type"
 
     invoke-virtual {p0, v2, p1, v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 170
+    .line 176
     sget-object p1, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -193,7 +193,7 @@
 
     if-nez p2, :cond_72
 
-    .line 171
+    .line 177
     const-string p1, "1"
 
     invoke-static {p0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -211,7 +211,7 @@
 .method private synthetic lambda$new$0(Ljava/lang/String;Ljava/lang/Object;)V
     .registers 3
 
-    .line 71
+    .line 77
     check-cast p2, Ljava/lang/String;
 
     invoke-virtual {p0, p2}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->onValueChanged(Ljava/lang/String;)V
@@ -219,10 +219,238 @@
     return-void
 .end method
 
+.method private migrateWatermarkStateIfNeeded()V
+    .registers 17
+
+    move-object/from16 v0, p0
+
+    .line 317
+    iget-object v1, v0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    if-nez v1, :cond_8
+
+    goto/16 :goto_c6
+
+    .line 320
+    :cond_8
+    invoke-virtual {v0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 322
+    iget-object v2, v0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    const-string v3, "key_watermark"
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v2, v3, v4, v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_19
+
+    goto/16 :goto_c6
+
+    .line 326
+    :cond_19
+    iget-object v2, v0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    const-string v5, "key_gold_watermark"
+
+    invoke-virtual {v2, v5, v4, v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 327
+    iget-object v6, v0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    const-string v7, "key_gold_watermark_normal"
+
+    invoke-virtual {v6, v7, v4, v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    .line 328
+    iget-object v8, v0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    const-string v9, "key_edit_watermark"
+
+    invoke-virtual {v8, v9, v4, v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v8
+
+    .line 329
+    iget-object v9, v0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    const-string v10, "key_pro_watermark"
+
+    invoke-virtual {v9, v10, v4, v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 331
+    const-string v9, "on"
+
+    invoke-static {v9, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v10
+
+    const/4 v11, 0x1
+
+    if-eqz v10, :cond_4c
+
+    if-eqz v6, :cond_4a
+
+    .line 332
+    invoke-static {v9, v6}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_4c
+
+    :cond_4a
+    move v10, v11
+
+    goto :goto_4d
+
+    :cond_4c
+    const/4 v10, 0x0
+
+    .line 333
+    :goto_4d
+    const-string/jumbo v13, "value_edit_watermark_on"
+
+    invoke-static {v13, v8}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v13
+
+    if-eqz v13, :cond_60
+
+    const-string v13, "1"
+
+    .line 334
+    invoke-static {v13, v4}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v13
+
+    if-eqz v13, :cond_60
+
+    move v13, v11
+
+    goto :goto_61
+
+    :cond_60
+    const/4 v13, 0x0
+
+    :goto_61
+    if-nez v10, :cond_67
+
+    if-eqz v13, :cond_66
+
+    goto :goto_67
+
+    :cond_66
+    const/4 v11, 0x0
+
+    .line 337
+    :cond_67
+    :goto_67
+    sget-object v14, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v15, Ljava/lang/StringBuilder;
+
+    invoke-direct {v15}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v12, "migrateWatermarkStateIfNeeded gold="
+
+    invoke-virtual {v15, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v15, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, " normal="
+
+    invoke-virtual {v15, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v15, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, " edit="
+
+    invoke-virtual {v15, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v15, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, " pro="
+
+    invoke-virtual {v15, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v15, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, " goldOn="
+
+    invoke-virtual {v15, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v15, v10}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v2, " editOn="
+
+    invoke-virtual {v15, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v15, v13}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v2, " master="
+
+    invoke-virtual {v15, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v15, v11}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v15}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v14, v2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 341
+    iget-object v2, v0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    const-string v4, "off"
+
+    if-eqz v11, :cond_b5
+
+    :goto_b3
+    const/4 v6, 0x0
+
+    goto :goto_b7
+
+    :cond_b5
+    move-object v9, v4
+
+    goto :goto_b3
+
+    :goto_b7
+    invoke-virtual {v2, v3, v9, v1, v6}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+
+    if-nez v11, :cond_c6
+
+    .line 343
+    iget-object v2, v0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    invoke-virtual {v2, v5, v4, v1, v6}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+
+    .line 344
+    iget-object v0, v0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    invoke-virtual {v0, v7, v4, v1, v6}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+
+    :cond_c6
+    :goto_c6
+    return-void
+.end method
+
 .method private notifyWatermarkValueChanged(Ljava/lang/String;)V
     .registers 6
 
-    .line 110
+    .line 116
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
@@ -235,12 +463,12 @@
 
     invoke-virtual {v0, v2, p1, v1, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 111
+    .line 117
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-nez v0, :cond_18
 
-    .line 112
+    .line 118
     sget-object p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "notifyWatermarkValueChanged, mStatusMonitor is null return"
@@ -249,7 +477,7 @@
 
     return-void
 
-    .line 115
+    .line 121
     :cond_18
     const-string v1, "key_pro_edit_watermark_state"
 
@@ -259,7 +487,7 @@
 
     invoke-virtual {v0, v1, p1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 116
+    .line 122
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
@@ -270,7 +498,7 @@
 
     invoke-virtual {v0, v2, p1, v1, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 117
+    .line 123
     iget-object p0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
@@ -293,7 +521,7 @@
 .method public configParameters(Lcom/transsion/camera/adapter/CameraParameters;)I
     .registers 9
 
-    .line 280
+    .line 286
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mProWatermarkSupport:Z
 
     if-nez v0, :cond_6
@@ -302,7 +530,7 @@
 
     return p0
 
-    .line 284
+    .line 290
     :cond_6
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mAIArtMuseumMode:Z
 
@@ -312,7 +540,7 @@
 
     if-eqz v0, :cond_1e
 
-    .line 285
+    .line 291
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->isModeSupport()Z
 
     move-result v0
@@ -335,25 +563,25 @@
 
     return v2
 
-    .line 289
+    .line 295
     :cond_1e
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->getSettingValue()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 290
+    .line 296
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->getSelectWatermark()Ljava/lang/String;
 
     move-result-object v3
 
-    .line 291
+    .line 297
     iget-boolean v4, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mTreasureBoxSupport:Z
 
     if-eqz v4, :cond_3b
 
     const-string v4, "off"
 
-    .line 292
+    .line 298
     invoke-static {v4, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v4
@@ -371,7 +599,7 @@
     :cond_3a
     move-object v0, v3
 
-    .line 295
+    .line 301
     :cond_3b
     sget-object v4, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -397,7 +625,7 @@
 
     invoke-static {v4, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 296
+    .line 302
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->isModeSupport()Z
 
     move-result v3
@@ -440,7 +668,7 @@
 .method public getDefaultWatermark()Ljava/lang/String;
     .registers 2
 
-    .line 222
+    .line 228
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mProWatermarkConfigItems:[Ljava/lang/String;
 
     if-eqz p0, :cond_b
@@ -451,12 +679,12 @@
 
     const/4 v0, 0x0
 
-    .line 223
+    .line 229
     aget-object p0, p0, v0
 
     return-object p0
 
-    .line 225
+    .line 231
     :cond_b
     sget-object p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -464,7 +692,7 @@
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 226
+    .line 232
     const-string p0, ""
 
     return-object p0
@@ -473,7 +701,7 @@
 .method public getKey()Ljava/lang/String;
     .registers 1
 
-    .line 127
+    .line 133
     const-string p0, "key_pro_watermark"
 
     return-object p0
@@ -499,17 +727,17 @@
 .method public getSelectWatermark()Ljava/lang/String;
     .registers 5
 
-    .line 305
+    .line 311
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const-string v1, "2"
 
-    .line 306
+    .line 312
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 305
+    .line 311
     const-string v3, "key_pro_watermark"
 
     invoke-virtual {v0, v3, v1, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -524,7 +752,7 @@
 .method public getSettingType()Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;
     .registers 1
 
-    .line 94
+    .line 100
     sget-object p0, Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;->PHOTO_AND_VIDEO:Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;
 
     return-object p0
@@ -535,28 +763,28 @@
 
     monitor-enter p0
 
-    .line 185
+    .line 191
     :try_start_1
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mTreasureBoxSupport:Z
 
     if-eqz v0, :cond_26
 
-    .line 186
+    .line 192
     const-string v0, "on"
 
-    .line 187
+    .line 193
     iget-boolean v1, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mWatermarkDefaultValueOn:Z
 
     if-nez v1, :cond_18
 
-    .line 188
+    .line 194
     sget-object v0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string/jumbo v1, "updateGoldWaterMarkType: config gold watermark default value set OFF"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 189
+    .line 195
     const-string v0, "off"
 
     goto :goto_18
@@ -566,7 +794,7 @@
 
     goto :goto_2c
 
-    .line 191
+    .line 197
     :cond_18
     :goto_18
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
@@ -587,7 +815,7 @@
 
     return-object v0
 
-    .line 193
+    .line 199
     :cond_26
     :try_start_26
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getSettingValue()Ljava/lang/String;
@@ -620,7 +848,7 @@
         }
     .end annotation
 
-    .line 122
+    .line 128
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getEntryValues()Ljava/util/List;
 
     move-result-object p0
@@ -642,10 +870,10 @@
 .method public init(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/storage/DataStore;)V
     .registers 4
 
-    .line 57
+    .line 59
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->init(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/storage/DataStore;)V
 
-    .line 58
+    .line 60
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p1
@@ -654,7 +882,7 @@
 
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mProWatermarkSupport:Z
 
-    .line 59
+    .line 61
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p1
@@ -663,7 +891,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mProWatermarkConfigItems:[Ljava/lang/String;
 
-    .line 60
+    .line 62
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p1
@@ -688,14 +916,14 @@
     :goto_24
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mWatermarkDefaultValueOn:Z
 
-    .line 61
+    .line 63
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result p1
 
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mTreasureBoxSupport:Z
 
-    .line 62
+    .line 64
     sget-object p1, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p2, Ljava/lang/StringBuilder;
@@ -720,20 +948,29 @@
 
     invoke-static {p1, p2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 63
+    .line 66
+    iget-boolean p2, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mTreasureBoxSupport:Z
+
+    if-eqz p2, :cond_4f
+
+    .line 67
+    invoke-direct {p0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->migrateWatermarkStateIfNeeded()V
+
+    .line 69
+    :cond_4f
     iget-boolean p2, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mProWatermarkSupport:Z
 
-    if-nez p2, :cond_52
+    if-nez p2, :cond_59
 
-    .line 64
+    .line 70
     const-string p0, "init: not support"
 
     invoke-static {p1, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
-    .line 67
-    :cond_52
+    .line 73
+    :cond_59
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p2, "key_pro_watermark"
@@ -758,19 +995,19 @@
         }
     .end annotation
 
-    .line 132
+    .line 138
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setSupportedPlatformValues(Ljava/util/List;)V
 
-    .line 133
+    .line 139
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setSupportedEntryValues(Ljava/util/List;)V
 
-    .line 134
+    .line 140
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setEntryValues(Ljava/util/List;)V
 
-    .line 135
+    .line 141
     invoke-virtual {p0, p2}, Lcom/transsion/camera/app/common/setting/SettingBase;->setDefaultValue(Ljava/lang/String;)V
 
-    .line 136
+    .line 142
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->getKey()Ljava/lang/String;
@@ -785,7 +1022,7 @@
 
     move-result-object v0
 
-    .line 137
+    .line 143
     sget-object v1, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -816,17 +1053,17 @@
 
     invoke-static {v1, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 139
+    .line 145
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 140
+    .line 146
     invoke-direct {p0, p2, v0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->getInitializeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
-    .line 141
+    .line 147
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -849,10 +1086,10 @@
 
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 142
+    .line 148
     invoke-virtual {p0, p2}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->setValue(Ljava/lang/String;)V
 
-    .line 143
+    .line 149
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
@@ -867,7 +1104,7 @@
 
     if-eqz p1, :cond_7c
 
-    .line 145
+    .line 151
     invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
@@ -876,7 +1113,7 @@
 
     const/4 v3, 0x1
 
-    .line 146
+    .line 152
     :cond_7c
     iget-object p0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -884,12 +1121,12 @@
 
     if-nez v3, :cond_89
 
-    .line 147
+    .line 153
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     move-result-object p0
 
-    .line 148
+    .line 154
     invoke-virtual {p0, v2, p2}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     :cond_89
@@ -899,7 +1136,7 @@
 .method public isModeSupport()Z
     .registers 1
 
-    .line 89
+    .line 95
     iget-boolean p0, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mIsModeSupport:Z
 
     return p0
@@ -908,10 +1145,10 @@
 .method public onModeOpened(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;[Ljava/lang/String;)V
     .registers 5
 
-    .line 81
+    .line 87
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->onModeOpened(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;[Ljava/lang/String;)V
 
-    .line 82
+    .line 88
     const-string p2, "key_gold_watermark"
 
     invoke-static {p3, p2}, Lcom/transsion/camera/utils/ArrayUtils;->contains([Ljava/lang/Object;Ljava/lang/Object;)Z
@@ -920,7 +1157,7 @@
 
     iput-boolean p2, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mIsModeSupport:Z
 
-    .line 83
+    .line 89
     const-string p2, "com.transsion.camera.feature.mode.aiartmuseum.AIArtMuseumModeEntry"
 
     invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -929,7 +1166,7 @@
 
     iput-boolean p2, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mAIArtMuseumMode:Z
 
-    .line 84
+    .line 90
     sget-object p2, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p3, Ljava/lang/StringBuilder;
@@ -962,7 +1199,7 @@
 .method public onValueChanged(Ljava/lang/String;)V
     .registers 5
 
-    .line 99
+    .line 105
     sget-object v0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -981,14 +1218,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 100
+    .line 106
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mTreasureBoxSupport:Z
 
     if-eqz v0, :cond_31
 
     const-string v0, "off"
 
-    .line 101
+    .line 107
     invoke-static {v0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -1003,20 +1240,20 @@
 
     if-eqz v0, :cond_31
 
-    .line 102
+    .line 108
     :cond_2a
     invoke-direct {p0, p1}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->notifyWatermarkValueChanged(Ljava/lang/String;)V
 
-    .line 103
+    .line 109
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->getSelectWatermark()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 105
+    .line 111
     :cond_31
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setValueOnly(Ljava/lang/String;)V
 
-    .line 106
+    .line 112
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->getKey()Ljava/lang/String;
@@ -1046,7 +1283,7 @@
 .method public postRestrictionAfterInitialized()V
     .registers 1
 
-    .line 218
+    .line 224
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->postRestrictionAfterInitialized()V
 
     return-void
@@ -1055,10 +1292,10 @@
 .method public restoreToSupportedPlatformValue()V
     .registers 6
 
-    .line 198
+    .line 204
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->restoreToSupportedPlatformValue()V
 
-    .line 199
+    .line 205
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mTreasureBoxSupport:Z
 
     if-eqz v0, :cond_31
@@ -1067,28 +1304,28 @@
 
     if-eqz v0, :cond_31
 
-    .line 202
+    .line 208
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mWatermarkDefaultValueOn:Z
 
     if-nez v0, :cond_1a
 
-    .line 203
+    .line 209
     sget-object v0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string/jumbo v1, "updateGoldWaterMarkType: config gold watermark default value set OFF"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 204
+    .line 210
     const-string v0, "off"
 
     goto :goto_1c
 
-    .line 202
+    .line 208
     :cond_1a
     const-string v0, "on"
 
-    .line 206
+    .line 212
     :goto_1c
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -1102,7 +1339,7 @@
 
     invoke-virtual {v1, v4, v0, v2, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 207
+    .line 213
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->getKey()Ljava/lang/String;
@@ -1124,14 +1361,14 @@
 .method public setCameraCapabilities(Lcom/transsion/camera/adapter/ICameraCapabilities;)V
     .registers 7
 
-    .line 236
+    .line 242
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mProWatermarkSupport:Z
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 240
+    .line 246
     :cond_5
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->isGoldWaterMarkSupport()Z
 
@@ -1139,24 +1376,24 @@
 
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mGoldWaterMarkSupport:Z
 
-    .line 241
+    .line 247
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->isEditWaterMarkSupport()Z
 
     move-result p1
 
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mEditWaterMarkSupport:Z
 
-    .line 244
+    .line 250
     new-instance p1, Ljava/util/ArrayList;
 
     invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 245
+    .line 251
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->getDefaultWatermark()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 246
+    .line 252
     iget-boolean v1, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mGoldWaterMarkSupport:Z
 
     const-string v2, "0"
@@ -1180,7 +1417,7 @@
 
     goto :goto_47
 
-    .line 248
+    .line 254
     :cond_2e
     iget-boolean v1, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mEditWaterMarkSupport:Z
 
@@ -1199,7 +1436,7 @@
 
     goto :goto_47
 
-    .line 250
+    .line 256
     :cond_3c
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mGoldWaterMarkSupport:Z
 
@@ -1207,7 +1444,7 @@
 
     goto :goto_2c
 
-    .line 252
+    .line 258
     :cond_41
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mEditWaterMarkSupport:Z
 
@@ -1218,49 +1455,49 @@
     :cond_46
     move-object v0, v2
 
-    .line 258
+    .line 264
     :goto_47
     iget-boolean v1, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mGoldWaterMarkSupport:Z
 
     if-eqz v1, :cond_4e
 
-    .line 259
+    .line 265
     invoke-interface {p1, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 262
+    .line 268
     :cond_4e
     iget-boolean v1, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mEditWaterMarkSupport:Z
 
     if-eqz v1, :cond_55
 
-    .line 263
+    .line 269
     invoke-interface {p1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 266
+    .line 272
     :cond_55
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 269
+    .line 275
     const-string v1, "off"
 
     invoke-interface {p1, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 270
+    .line 276
     const-string v1, "on"
 
     invoke-interface {p1, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 271
+    .line 277
     iget-boolean v1, p0, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->mTreasureBoxSupport:Z
 
     if-eqz v1, :cond_6b
 
-    .line 272
+    .line 278
     const-string v1, "settings"
 
     invoke-interface {p1, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 275
+    .line 281
     :cond_6b
     invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/feature/setting/prowatermark/ProWatermark;->initValueAndSupport(Ljava/util/List;Ljava/lang/String;)V
 
@@ -1288,7 +1525,7 @@
 .method public setValue(Ljava/lang/String;)V
     .registers 2
 
-    .line 180
+    .line 186
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setValue(Ljava/lang/String;)V
 
     return-void
@@ -1297,7 +1534,7 @@
 .method public unInit()V
     .registers 3
 
-    .line 76
+    .line 82
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_pro_watermark"

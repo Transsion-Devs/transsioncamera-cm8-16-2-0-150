@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/ui/mode/more/MoreView;)V
     .registers 2
 
-    .line 1770
+    .line 1796
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
 .method public onSwitchMode(Ljava/lang/String;)V
     .registers 5
 
-    .line 1773
+    .line 1799
     invoke-static {}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -74,7 +74,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1774
+    .line 1800
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmIsEditMode(Lcom/transsion/camera/app/ui/mode/more/MoreView;)Z
@@ -101,7 +101,7 @@
 
     goto :goto_6a
 
-    .line 1777
+    .line 1803
     :cond_37
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
@@ -111,7 +111,7 @@
 
     if-eqz v0, :cond_48
 
-    .line 1778
+    .line 1804
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmClickModeIconListener(Lcom/transsion/camera/app/ui/mode/more/MoreView;)Lcom/transsion/camera/app/common/IAppUIListener$INotifyClickModeIconListener;
@@ -120,7 +120,7 @@
 
     invoke-interface {v0}, Lcom/transsion/camera/app/common/IAppUIListener$INotifyClickModeIconListener;->notifyClickModeIcon()V
 
-    .line 1780
+    .line 1806
     :cond_48
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
@@ -130,7 +130,7 @@
 
     if-eqz v0, :cond_6a
 
-    .line 1781
+    .line 1807
     const-string v0, "com.transsion.camera.feature.mode.gopro.GoProModeEntry"
 
     invoke-static {v0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -139,7 +139,7 @@
 
     if-eqz v0, :cond_61
 
-    .line 1782
+    .line 1808
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object v0
@@ -148,7 +148,7 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->recordEnterGoProModeOperation(Ljava/lang/String;)V
 
-    .line 1784
+    .line 1810
     :cond_61
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$ModeChangedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 

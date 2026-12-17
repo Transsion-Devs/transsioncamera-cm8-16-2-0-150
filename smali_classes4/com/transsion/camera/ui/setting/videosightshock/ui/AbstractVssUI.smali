@@ -13,6 +13,8 @@
 # instance fields
 .field private final PATH_INTERPOLATOR:Landroid/view/animation/PathInterpolator;
 
+.field private mAdapterInitialized:Z
+
 .field protected mBottomMarginH:I
 
 .field protected mBottomMarginV:I
@@ -64,7 +66,7 @@
 .method public static synthetic $r8$lambda$66cLijFlk2iOyU8yQuUEnnox0qA(Landroid/widget/FrameLayout$LayoutParams;Landroid/view/View;Landroid/animation/ValueAnimator;)V
     .registers 3
 
-    .line 239
+    .line 253
     invoke-virtual {p2}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
     move-result-object p2
@@ -77,7 +79,7 @@
 
     iput p2, p0, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
-    .line 240
+    .line 254
     invoke-virtual {p1, p0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     return-void
@@ -110,7 +112,7 @@
 .method public constructor <init>(Lcom/transsion/camera/ui/setting/videosightshock/listener/IVssListener;)V
     .registers 7
 
-    .line 79
+    .line 80
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     const/4 v0, 0x0
@@ -131,31 +133,34 @@
 
     iput-object v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->PATH_INTERPOLATOR:Landroid/view/animation/PathInterpolator;
 
-    .line 66
-    iput v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLastOffset:I
+    .line 64
+    iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mAdapterInitialized:Z
 
     .line 67
+    iput v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLastOffset:I
+
+    .line 68
     iput v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLastPosition:I
 
-    .line 69
+    .line 70
     iput v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mTopMarginV:I
 
-    .line 70
+    .line 71
     iput v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLeftMarginV:I
 
-    .line 71
+    .line 72
     iput v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mBottomMarginV:I
 
-    .line 72
+    .line 73
     iput v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mTopMarginH:I
 
-    .line 73
+    .line 74
     iput v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLeftMarginH:I
 
-    .line 74
+    .line 75
     iput v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mBottomMarginH:I
 
-    .line 80
+    .line 81
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVssItemStatusListener:Lcom/transsion/camera/ui/setting/videosightshock/listener/IVssListener;
 
     return-void
@@ -164,7 +169,7 @@
 .method private checkStatus(Ljava/lang/String;)V
     .registers 4
 
-    .line 377
+    .line 394
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVssItemStatusListener:Lcom/transsion/camera/ui/setting/videosightshock/listener/IVssListener;
 
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->getCurrentStyleOffValue()Ljava/lang/String;
@@ -188,10 +193,62 @@
     return-void
 .end method
 
+.method private ensureAdapterInitialized()V
+    .registers 5
+
+    .line 105
+    iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mAdapterInitialized:Z
+
+    if-eqz v0, :cond_5
+
+    goto :goto_1f
+
+    .line 107
+    :cond_5
+    iget-object v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+
+    if-eqz v0, :cond_1f
+
+    .line 108
+    iget-object v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVssItemAdapter:Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;
+
+    if-nez v1, :cond_e
+
+    goto :goto_1f
+
+    .line 110
+    :cond_e
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVssItemAdapter:Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;
+
+    const/4 v3, 0x1
+
+    if-ne v1, v2, :cond_1a
+
+    .line 111
+    iput-boolean v3, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mAdapterInitialized:Z
+
+    return-void
+
+    .line 114
+    :cond_1a
+    invoke-virtual {v0, v2}, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V
+
+    .line 115
+    iput-boolean v3, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mAdapterInitialized:Z
+
+    :cond_1f
+    :goto_1f
+    return-void
+.end method
+
 .method private getSkinColor()Ljava/lang/String;
     .registers 2
 
-    .line 317
+    .line 331
     const-string p0, "debug.vendor.sys.oobe.camera_skin"
 
     const-string v0, "white"
@@ -211,7 +268,7 @@
 .method public getRecyclerViewRoot()Landroid/widget/FrameLayout;
     .registers 1
 
-    .line 373
+    .line 390
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRootView:Landroid/widget/FrameLayout;
 
     return-object p0
@@ -220,7 +277,7 @@
 .method public getValue()Ljava/lang/String;
     .registers 1
 
-    .line 330
+    .line 344
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-eqz p0, :cond_9
@@ -243,7 +300,7 @@
 .method public getVssItemAdapter()Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;
     .registers 1
 
-    .line 368
+    .line 385
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVssItemAdapter:Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;
 
     return-object p0
@@ -252,7 +309,7 @@
 .method public initSelectRecyclerViewData()V
     .registers 6
 
-    .line 105
+    .line 120
     new-instance v0, Lcom/transsion/camera/ui/setting/videosightshock/manager/VidSigShockLinearLayoutManager;
 
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mParentRootView:Landroid/view/View;
@@ -265,23 +322,23 @@
 
     invoke-direct {v0, v1, v2, v2}, Lcom/transsion/camera/ui/setting/videosightshock/manager/VidSigShockLinearLayoutManager;-><init>(Landroid/content/Context;IZ)V
 
-    .line 108
+    .line 123
     iget v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLastPosition:I
 
     if-ltz v1, :cond_15
 
-    .line 109
+    .line 124
     iget v3, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLastOffset:I
 
     invoke-virtual {v0, v1, v3}, Landroidx/recyclerview/widget/LinearLayoutManager;->scrollToPositionWithOffset(II)V
 
-    .line 112
+    .line 127
     :cond_15
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v1, v0}, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V
 
-    .line 113
+    .line 128
     new-instance v0, Lcom/transsion/camera/ui/setting/videosightshock/adapter/VidSigShockItemDecoration;
 
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mParentRootView:Landroid/view/View;
@@ -294,19 +351,19 @@
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVidSigShockItemDecoration:Lcom/transsion/camera/ui/setting/videosightshock/adapter/VidSigShockItemDecoration;
 
-    .line 114
+    .line 129
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v1, v0}, Landroidx/recyclerview/widget/RecyclerView;->addItemDecoration(Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;)V
 
-    .line 115
+    .line 130
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->setItemAnimator(Landroidx/recyclerview/widget/RecyclerView$ItemAnimator;)V
 
-    .line 117
+    .line 132
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     new-instance v1, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI$1;
@@ -315,7 +372,7 @@
 
     invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->addOnScrollListener(Landroidx/recyclerview/widget/RecyclerView$OnScrollListener;)V
 
-    .line 129
+    .line 144
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->getValue()Ljava/lang/String;
 
     move-result-object v0
@@ -324,7 +381,7 @@
 
     goto :goto_7d
 
-    .line 133
+    .line 148
     :cond_43
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
@@ -340,7 +397,7 @@
 
     if-eqz v1, :cond_5a
 
-    .line 134
+    .line 149
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->getSkinColor()Ljava/lang/String;
 
     move-result-object v1
@@ -351,7 +408,7 @@
 
     goto :goto_7d
 
-    .line 135
+    .line 150
     :cond_5a
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
@@ -367,14 +424,14 @@
 
     if-eqz v1, :cond_6d
 
-    .line 136
+    .line 151
     invoke-static {v0}, Lcom/transsion/camera/ui/setting/videosightshock/VideoSightShockInfo;->getRealFrameIndex(Ljava/lang/String;)I
 
     move-result v2
 
     goto :goto_7d
 
-    .line 138
+    .line 153
     :cond_6d
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->getValue()Ljava/lang/String;
 
@@ -386,14 +443,14 @@
 
     if-eqz v1, :cond_7d
 
-    .line 140
+    .line 155
     iget-object v1, v1, Lcom/transsion/camera/app/common/setting/videofilter/VideoFilterItemInfo;->mIndex:Ljava/lang/String;
 
     invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v2
 
-    .line 146
+    .line 161
     :cond_7d
     :goto_7d
     sget-object v1, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -420,7 +477,7 @@
 
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 147
+    .line 162
     new-instance v0, Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;
 
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->getVideoItemList()Ljava/util/List;
@@ -433,21 +490,14 @@
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVssItemAdapter:Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;
 
-    .line 148
-    iget-object v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
-
-    invoke-virtual {v1, v0}, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V
-
-    .line 149
-    iget-object v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVssItemAdapter:Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;
-
+    .line 163
     new-instance v1, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI$$ExternalSyntheticLambda0;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;)V
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;->setOnItemSelectedListener(Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter$OnItemClickListener;)V
 
-    .line 150
+    .line 164
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVssItemAdapter:Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;
 
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mSetting:Lcom/transsion/camera/app/common/setting/ISetting;
@@ -483,7 +533,7 @@
 
     move-object v6, p6
 
-    .line 100
+    .line 101
     invoke-virtual/range {v0 .. v7}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->initView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Lcom/transsion/camera/app/common/setting/ISetting;Landroid/view/View;ILcom/transsion/camera/app/common/IAppUI;Landroid/view/ViewGroup;)V
 
     return-void
@@ -492,34 +542,34 @@
 .method public initView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Lcom/transsion/camera/app/common/setting/ISetting;Landroid/view/View;ILcom/transsion/camera/app/common/IAppUI;Landroid/view/ViewGroup;)V
     .registers 8
 
-    .line 85
+    .line 86
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLayoutInflater:Landroid/view/LayoutInflater;
 
-    .line 86
+    .line 87
     iput-object p2, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mParentView:Landroid/view/ViewGroup;
 
-    .line 87
+    .line 88
     iput-object p6, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
-    .line 88
+    .line 89
     iput-object p4, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mParentRootView:Landroid/view/View;
 
-    .line 89
+    .line 90
     iput-object p3, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
-    .line 90
+    .line 91
     iput-object p7, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mTopViewContainer:Landroid/view/ViewGroup;
 
-    .line 91
+    .line 92
     iput p5, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mOrientation:I
 
-    .line 92
+    .line 93
     invoke-virtual {p0, p6}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->initSubView(Lcom/transsion/camera/app/common/IAppUI;)V
 
-    .line 93
+    .line 94
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->initSelectRecyclerViewData()V
 
-    .line 94
+    .line 95
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->getValue()Ljava/lang/String;
 
     move-result-object p1
@@ -532,17 +582,17 @@
 .method public onItemSelected(Lcom/transsion/camera/ui/setting/videosightshock/bean/VidSigShockItemBean;)V
     .registers 4
 
-    .line 322
+    .line 336
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-eqz v0, :cond_e
 
-    .line 323
+    .line 337
     iget-object v1, p1, Lcom/transsion/camera/ui/setting/videosightshock/bean/VidSigShockItemBean;->mValue:Ljava/lang/String;
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/setting/ISetting;->onValueChanged(Ljava/lang/String;)V
 
-    .line 324
+    .line 338
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVssItemStatusListener:Lcom/transsion/camera/ui/setting/videosightshock/listener/IVssListener;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/ui/setting/videosightshock/listener/IVssListener;->onItemSelectStateChanged(Lcom/transsion/camera/ui/setting/videosightshock/bean/VidSigShockItemBean;)V
@@ -554,7 +604,7 @@
 .method public onOrientationChanged(I)V
     .registers 3
 
-    .line 154
+    .line 168
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result v0
@@ -565,7 +615,7 @@
 
     if-nez v0, :cond_f
 
-    .line 155
+    .line 169
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVssItemAdapter:Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;->onOrientationChanged(I)V
@@ -577,10 +627,10 @@
 .method public onScreenFormChanged(IZ)V
     .registers 3
 
-    .line 160
+    .line 174
     iput p1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mScreenFormType:I
 
-    .line 161
+    .line 175
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVssItemAdapter:Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;->onScreenFormChanged(IZ)V
@@ -591,7 +641,7 @@
 .method public recoverPanelToDefault(Z)V
     .registers 5
 
-    .line 351
+    .line 368
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     if-eqz v0, :cond_35
@@ -602,7 +652,7 @@
 
     goto :goto_35
 
-    .line 355
+    .line 372
     :cond_9
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->getCurrentStyleOffValue()Ljava/lang/String;
 
@@ -616,12 +666,12 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;->setCurrentPosition(IZ)V
 
-    .line 356
+    .line 373
     invoke-virtual {p0, v2}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->setEnable(Z)V
 
     if-eqz p1, :cond_35
 
-    .line 359
+    .line 376
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$LayoutManager;
@@ -632,7 +682,7 @@
 
     check-cast p1, Landroidx/recyclerview/widget/LinearLayoutManager;
 
-    .line 360
+    .line 377
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->getCurrentStyleOffValue()Ljava/lang/String;
 
     move-result-object v0
@@ -645,10 +695,10 @@
 
     invoke-virtual {p1, v0, v1}, Landroidx/recyclerview/widget/LinearLayoutManager;->scrollToPositionWithOffset(II)V
 
-    .line 361
+    .line 378
     iput v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLastOffset:I
 
-    .line 362
+    .line 379
     iput v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLastPosition:I
 
     :cond_35
@@ -659,12 +709,12 @@
 .method public setEnable(Z)V
     .registers 2
 
-    .line 344
+    .line 361
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVssItemAdapter:Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;
 
     if-eqz p0, :cond_7
 
-    .line 345
+    .line 362
     invoke-virtual {p0, p1}, Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;->setEnable(Z)V
 
     :cond_7
@@ -681,21 +731,21 @@
     :cond_3
     const/4 v0, 0x0
 
-    .line 308
+    .line 322
     invoke-virtual {p1, v0}, Landroidx/recyclerview/widget/RecyclerView$LayoutManager;->getChildAt(I)Landroid/view/View;
 
     move-result-object v0
 
     if-eqz v0, :cond_16
 
-    .line 311
+    .line 325
     invoke-virtual {v0}, Landroid/view/View;->getLeft()I
 
     move-result v1
 
     iput v1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLastOffset:I
 
-    .line 312
+    .line 326
     invoke-virtual {p1, v0}, Landroidx/recyclerview/widget/RecyclerView$LayoutManager;->getPosition(Landroid/view/View;)I
 
     move-result p1
@@ -708,12 +758,12 @@
 .end method
 
 .method public updateRecyclerViewScrollState(I)V
-    .registers 3
+    .registers 5
 
-    .line 335
+    .line 349
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
-    if-eqz v0, :cond_1b
+    if-eqz v0, :cond_21
 
     invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$LayoutManager;
 
@@ -721,39 +771,46 @@
 
     if-nez v0, :cond_b
 
-    goto :goto_1b
+    goto :goto_21
 
-    .line 339
+    .line 353
     :cond_b
-    iget-object p0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
+    iget-object v0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
-    invoke-virtual {p0}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$LayoutManager;
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$LayoutManager;
 
-    move-result-object p0
+    move-result-object v0
 
-    check-cast p0, Lcom/transsion/camera/ui/setting/videosightshock/manager/VidSigShockLinearLayoutManager;
+    check-cast v0, Lcom/transsion/camera/ui/setting/videosightshock/manager/VidSigShockLinearLayoutManager;
 
-    const/4 v0, 0x1
+    const/4 v1, 0x1
 
-    if-ne p1, v0, :cond_17
+    if-ne p1, v1, :cond_18
 
-    goto :goto_18
+    move v2, v1
 
-    :cond_17
-    const/4 v0, 0x0
+    goto :goto_19
 
-    :goto_18
-    invoke-virtual {p0, v0}, Lcom/transsion/camera/ui/setting/videosightshock/manager/VidSigShockLinearLayoutManager;->setScrollEnabled(Z)V
+    :cond_18
+    const/4 v2, 0x0
 
-    :cond_1b
-    :goto_1b
+    :goto_19
+    invoke-virtual {v0, v2}, Lcom/transsion/camera/ui/setting/videosightshock/manager/VidSigShockLinearLayoutManager;->setScrollEnabled(Z)V
+
+    if-ne p1, v1, :cond_21
+
+    .line 355
+    invoke-direct {p0}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->ensureAdapterInitialized()V
+
+    :cond_21
+    :goto_21
     return-void
 .end method
 
 .method public updateSettingUILayout(Landroid/view/View;Landroid/view/ViewGroup;IILcom/transsion/camera/app/common/IAppUIControl$IAppUIRect;ZIZ)V
     .registers 10
 
-    .line 166
+    .line 180
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -762,12 +819,12 @@
 
     if-eqz v0, :cond_c
 
-    .line 167
+    .line 181
     invoke-virtual/range {p0 .. p8}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->updateSettingUILayoutUI5(Landroid/view/View;Landroid/view/ViewGroup;IILcom/transsion/camera/app/common/IAppUIControl$IAppUIRect;ZIZ)V
 
     return-void
 
-    .line 170
+    .line 184
     :cond_c
     invoke-virtual/range {p0 .. p8}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->updateSettingUILayoutUI4(Landroid/view/View;Landroid/view/ViewGroup;IILcom/transsion/camera/app/common/IAppUIControl$IAppUIRect;ZIZ)V
 
@@ -785,29 +842,29 @@
 
     move/from16 v3, p4
 
-    .line 177
+    .line 191
     iget-object v4, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mHoverAnimator:Landroid/animation/ValueAnimator;
 
     invoke-static {v4}, Lcom/transsion/camera/utils/AnimationUtils;->stopAnimator(Landroid/animation/Animator;)V
 
-    .line 178
+    .line 192
     invoke-interface/range {p5 .. p5}, Lcom/transsion/camera/app/common/IAppUIControl$IAppUIRect;->getBottomBarHeight()I
 
     move-result v4
 
-    .line 179
+    .line 193
     invoke-interface/range {p5 .. p5}, Lcom/transsion/camera/app/common/IAppUIControl$IAppUIRect;->getModePlusBottomBarHeight()I
 
     move-result v5
 
-    .line 181
+    .line 195
     invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v6
 
     check-cast v6, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 182
+    .line 196
     iget-object v7, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerViewContainer:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {v7}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -816,7 +873,7 @@
 
     check-cast v7, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 183
+    .line 197
     iget-object v8, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -825,10 +882,10 @@
 
     const/4 v9, 0x0
 
-    .line 184
+    .line 198
     invoke-virtual {v7, v9, v9, v9, v9}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
-    .line 186
+    .line 200
     iget v10, v6, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
     const/16 v11, 0x55
@@ -843,7 +900,7 @@
 
     if-ne v2, v15, :cond_9f
 
-    .line 189
+    .line 203
     iget-object v4, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v4}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -877,88 +934,88 @@
     :cond_57
     const/16 v5, 0x35
 
-    .line 205
+    .line 219
     iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 206
+    .line 220
     iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mTopMarginH:I
 
     iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    .line 207
+    .line 221
     iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLeftMarginH:I
 
     iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 208
+    .line 222
     iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mBottomMarginH:I
 
     iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
-
-    goto :goto_94
-
-    .line 198
-    :cond_68
-    iput v11, v7, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
-
-    .line 199
-    iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mTopMarginV:I
-
-    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
-
-    .line 200
-    iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLeftMarginV:I
-
-    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
-
-    .line 201
-    iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mBottomMarginV:I
-
-    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
-
-    goto :goto_94
-
-    .line 192
-    :cond_77
-    iput v13, v7, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
-
-    .line 193
-    iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mTopMarginH:I
-
-    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
-
-    .line 194
-    iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLeftMarginH:I
-
-    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
-
-    .line 195
-    iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mBottomMarginH:I
-
-    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
     goto :goto_94
 
     .line 212
-    :cond_86
-    iput v13, v7, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+    :cond_68
+    iput v11, v7, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
     .line 213
     iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mTopMarginV:I
 
-    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
     .line 214
     iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLeftMarginV:I
 
-    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
     .line 215
     iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mBottomMarginV:I
 
+    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    goto :goto_94
+
+    .line 206
+    :cond_77
+    iput v13, v7, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    .line 207
+    iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mTopMarginH:I
+
+    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+
+    .line 208
+    iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLeftMarginH:I
+
     iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
-    .line 219
+    .line 209
+    iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mBottomMarginH:I
+
+    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+
+    goto :goto_94
+
+    .line 226
+    :cond_86
+    iput v13, v7, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
+
+    .line 227
+    iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mTopMarginV:I
+
+    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    .line 228
+    iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mLeftMarginV:I
+
+    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+
+    .line 229
+    iget v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mBottomMarginV:I
+
+    iput v5, v7, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
+
+    .line 233
     :goto_94
     iget-object v5, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerViewContainer:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -968,12 +1025,12 @@
 
     invoke-virtual {v5, v3, v9}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 220
+    .line 234
     iput v9, v6, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
     goto/16 :goto_1d3
 
-    .line 221
+    .line 235
     :cond_9f
     invoke-virtual {v1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -985,7 +1042,7 @@
 
     if-eqz v3, :cond_10a
 
-    .line 222
+    .line 236
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v3}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -1004,7 +1061,7 @@
 
     if-ne v2, v3, :cond_db
 
-    .line 225
+    .line 239
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v3
@@ -1015,7 +1072,7 @@
 
     if-eqz v3, :cond_cf
 
-    .line 226
+    .line 240
     invoke-virtual {v1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v3
@@ -1028,7 +1085,7 @@
 
     goto :goto_d9
 
-    .line 228
+    .line 242
     :cond_cf
     invoke-virtual {v1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -1051,7 +1108,7 @@
     :goto_dd
     if-eqz p6, :cond_106
 
-    .line 235
+    .line 249
     filled-new-array {v10, v4}, [I
 
     move-result-object v3
@@ -1064,17 +1121,17 @@
 
     const-wide/16 v4, 0x190
 
-    .line 236
+    .line 250
     invoke-virtual {v3, v4, v5}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 237
+    .line 251
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mHoverAnimator:Landroid/animation/ValueAnimator;
 
     iget-object v4, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->PATH_INTERPOLATOR:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {v3, v4}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 238
+    .line 252
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mHoverAnimator:Landroid/animation/ValueAnimator;
 
     new-instance v4, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI$$ExternalSyntheticLambda1;
@@ -1083,14 +1140,14 @@
 
     invoke-virtual {v3, v4}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 242
+    .line 256
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mHoverAnimator:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v3}, Landroid/animation/ValueAnimator;->start()V
 
     goto/16 :goto_1d3
 
-    .line 244
+    .line 258
     :cond_106
     iput v4, v6, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
@@ -1101,18 +1158,18 @@
 
     if-ne v2, v3, :cond_150
 
-    .line 247
+    .line 261
     iput v9, v6, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
-    .line 248
+    .line 262
     iput v11, v7, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 249
+    .line 263
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerViewContainer:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {v3, v12, v9}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 250
+    .line 264
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v3}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -1127,7 +1184,7 @@
 
     iput v3, v8, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 251
+    .line 265
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v3}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -1142,7 +1199,7 @@
 
     iput v3, v7, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
-    .line 252
+    .line 266
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v3}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -1157,7 +1214,7 @@
 
     iput v3, v7, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    .line 253
+    .line 267
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v3}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -1179,20 +1236,20 @@
 
     if-ne v2, v3, :cond_197
 
-    .line 255
+    .line 269
     iput v9, v6, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
     const/16 v3, 0x33
 
-    .line 256
+    .line 270
     iput v3, v7, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 257
+    .line 271
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerViewContainer:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {v3, v14, v9}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 258
+    .line 272
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v3}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -1207,7 +1264,7 @@
 
     iput v3, v8, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 259
+    .line 273
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v3}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -1222,7 +1279,7 @@
 
     iput v3, v7, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 260
+    .line 274
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v3}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -1237,7 +1294,7 @@
 
     iput v3, v7, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 261
+    .line 275
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v3}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -1254,11 +1311,11 @@
 
     goto :goto_1d3
 
-    .line 263
+    .line 277
     :cond_197
     iput v13, v7, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 264
+    .line 278
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v3}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -1273,12 +1330,12 @@
 
     iput v3, v7, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
-    .line 265
+    .line 279
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerViewContainer:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {v3, v9, v9}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 266
+    .line 280
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRootView:Landroid/widget/FrameLayout;
 
     if-eqz v3, :cond_1c1
@@ -1295,12 +1352,12 @@
 
     if-eqz p8, :cond_1c1
 
-    .line 268
+    .line 282
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v3, v15, v9, v9}, Lcom/transsion/camera/app/common/IAppUIControl$ISettingOptionControl;->sinkUI(ZIZ)V
 
-    .line 270
+    .line 284
     :cond_1c1
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
@@ -1318,28 +1375,28 @@
 
     sub-int v5, v5, p7
 
-    .line 271
+    .line 285
     iput v5, v6, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
-    .line 273
+    .line 287
     :goto_1d3
     iget-object v3, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVidSigShockItemDecoration:Lcom/transsion/camera/ui/setting/videosightshock/adapter/VidSigShockItemDecoration;
 
     if-eqz v3, :cond_1da
 
-    .line 274
+    .line 288
     invoke-virtual {v3, v2}, Lcom/transsion/camera/ui/setting/videosightshock/adapter/VidSigShockItemDecoration;->setScreenFormType(I)V
 
-    .line 276
+    .line 290
     :cond_1da
     invoke-virtual {v1, v6}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 277
+    .line 291
     iget-object v1, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v1, v8}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 278
+    .line 292
     iget-object v0, v0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerViewContainer:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {v0, v7}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
@@ -1350,12 +1407,12 @@
 .method public updateSettingUILayoutUI5(Landroid/view/View;Landroid/view/ViewGroup;IILcom/transsion/camera/app/common/IAppUIControl$IAppUIRect;ZIZ)V
     .registers 9
 
-    .line 283
+    .line 297
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mHoverAnimator:Landroid/animation/ValueAnimator;
 
     invoke-static {p1}, Lcom/transsion/camera/utils/AnimationUtils;->stopAnimator(Landroid/animation/Animator;)V
 
-    .line 285
+    .line 299
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerViewContainer:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -1364,7 +1421,7 @@
 
     check-cast p1, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 286
+    .line 300
     iget-object p4, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {p4}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -1373,20 +1430,20 @@
 
     const/4 p5, 0x0
 
-    .line 287
+    .line 301
     invoke-virtual {p1, p5, p5, p5, p5}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
     const/16 p6, 0x53
 
-    .line 289
+    .line 303
     iput p6, p1, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 290
+    .line 304
     iget-object p6, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerViewContainer:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {p6, p5, p5}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 291
+    .line 305
     iget-object p6, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRootView:Landroid/widget/FrameLayout;
 
     if-eqz p6, :cond_36
@@ -1403,29 +1460,29 @@
 
     if-eqz p8, :cond_36
 
-    .line 293
+    .line 307
     iget-object p2, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/4 p6, 0x1
 
     invoke-interface {p2, p6, p5, p5}, Lcom/transsion/camera/app/common/IAppUIControl$ISettingOptionControl;->sinkUI(ZIZ)V
 
-    .line 295
+    .line 309
     :cond_36
     iget-object p2, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mVidSigShockItemDecoration:Lcom/transsion/camera/ui/setting/videosightshock/adapter/VidSigShockItemDecoration;
 
     if-eqz p2, :cond_3d
 
-    .line 296
+    .line 310
     invoke-virtual {p2, p3}, Lcom/transsion/camera/ui/setting/videosightshock/adapter/VidSigShockItemDecoration;->setScreenFormType(I)V
 
-    .line 298
+    .line 312
     :cond_3d
     iget-object p2, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {p2, p4}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 299
+    .line 313
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->mRecyclerViewContainer:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V

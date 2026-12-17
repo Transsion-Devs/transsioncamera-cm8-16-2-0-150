@@ -28,22 +28,22 @@
 .method public constructor <init>(Lcom/transsion/camera/app/ui/widget/ProEditWatermark;Lcom/transsion/widgetslib/dialog/InputDialog;I)V
     .registers 4
 
-    .line 704
+    .line 709
     iput-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$OSLengthFilter;->this$0:Lcom/transsion/camera/app/ui/widget/ProEditWatermark;
 
-    .line 705
+    .line 710
     invoke-direct {p0, p3}, Landroid/text/InputFilter$LengthFilter;-><init>(I)V
 
     if-eqz p2, :cond_10
 
-    .line 707
+    .line 712
     new-instance p1, Ljava/lang/ref/WeakReference;
 
     invoke-direct {p1, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$OSLengthFilter;->mInputDialogWeakReference:Ljava/lang/ref/WeakReference;
 
-    .line 708
+    .line 713
     iput p3, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$OSLengthFilter;->mTextNum:I
 
     :cond_10
@@ -55,22 +55,22 @@
 .method public filter(Ljava/lang/CharSequence;IILandroid/text/Spanned;II)Ljava/lang/CharSequence;
     .registers 7
 
-    .line 713
+    .line 718
     invoke-super/range {p0 .. p6}, Landroid/text/InputFilter$LengthFilter;->filter(Ljava/lang/CharSequence;IILandroid/text/Spanned;II)Ljava/lang/CharSequence;
 
     move-result-object p2
 
-    .line 714
+    .line 719
     invoke-interface {p4}, Ljava/lang/CharSequence;->length()I
 
     move-result p3
 
-    .line 715
+    .line 720
     invoke-interface {p1}, Ljava/lang/CharSequence;->length()I
 
     move-result p1
 
-    .line 716
+    .line 721
     iget-object p4, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$OSLengthFilter;->mInputDialogWeakReference:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p4}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -83,7 +83,7 @@
 
     add-int/2addr p1, p3
 
-    .line 717
+    .line 722
     iget p4, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$OSLengthFilter;->mTextNum:I
 
     if-le p1, p4, :cond_37
@@ -92,12 +92,12 @@
 
     if-eqz p2, :cond_37
 
-    .line 718
+    .line 723
     iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$OSLengthFilter;->mToast:Landroid/widget/Toast;
 
     if-nez p1, :cond_32
 
-    .line 719
+    .line 724
     iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$OSLengthFilter;->this$0:Lcom/transsion/camera/app/ui/widget/ProEditWatermark;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->getContext()Landroid/content/Context;
@@ -114,7 +114,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$OSLengthFilter;->mToast:Landroid/widget/Toast;
 
-    .line 721
+    .line 726
     :cond_32
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$OSLengthFilter;->mToast:Landroid/widget/Toast;
 

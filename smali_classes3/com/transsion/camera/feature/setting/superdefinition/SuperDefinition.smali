@@ -1438,24 +1438,24 @@
     :cond_bc
     invoke-virtual {p1, v6}, Lcom/transsion/camera/adapter/CameraParameters;->setHighPixelMode(I)V
 
-    goto :goto_cb
+    goto :goto_cc
 
     .line 555
     :cond_c0
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setHighPixelMode(I)V
 
-    goto :goto_cb
+    goto :goto_cc
 
     .line 522
     :cond_c4
     :goto_c4
     sget-object p0, Lcom/transsion/camera/feature/setting/superdefinition/SuperDefinition;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p1, "super definition is not supported"
+    const-string/jumbo p1, "super definition is not supported"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :goto_cb
+    :goto_cc
     return v1
 .end method
 

@@ -118,6 +118,35 @@
     return-void
 .end method
 
+.method private changeBitRateFor4K60Fps(ILjava/lang/String;)I
+    .registers 3
+
+    .line 539
+    invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
+
+    move-result-object p0
+
+    iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsPlatformD8400:Z
+
+    if-eqz p0, :cond_14
+
+    const-string p0, "8_60"
+
+    .line 540
+    invoke-static {p2, p0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_14
+
+    const p0, 0x5f5e100
+
+    return p0
+
+    :cond_14
+    return p1
+.end method
+
 .method private hookDisturbStatus(I)V
     .registers 4
 
@@ -267,7 +296,7 @@
 .end method
 
 .method protected getVideoBitRate()I
-    .registers 10
+    .registers 11
 
     .line 493
     iget-object v0, p0, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -303,16 +332,16 @@
 
     if-eqz v2, :cond_2a
 
-    iget-object p0, p0, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->mProfile:Landroid/media/CamcorderProfile;
+    iget-object v2, p0, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->mProfile:Landroid/media/CamcorderProfile;
 
-    if-eqz p0, :cond_2a
+    if-eqz v2, :cond_2a
 
-    iget p0, p0, Landroid/media/CamcorderProfile;->quality:I
+    iget v2, v2, Landroid/media/CamcorderProfile;->quality:I
 
-    if-lez p0, :cond_2a
+    if-lez v2, :cond_2a
 
     .line 498
-    invoke-static {p0}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+    invoke-static {v2}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
 
     move-result-object v1
 
@@ -320,185 +349,195 @@
     :cond_2a
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
-    move-result-object p0
+    move-result-object v2
 
-    iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mReduceBitRateForD8400:Z
+    iget-boolean v2, v2, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsPlatformD8400:Z
 
-    if-eqz p0, :cond_36
+    if-eqz v2, :cond_36
 
-    const p0, 0xc3500
+    const v2, 0xc3500
 
     goto :goto_39
 
     :cond_36
-    const p0, 0xf4240
+    const v2, 0xf4240
 
     .line 503
     :goto_39
-    const-string v2, "H.265"
+    const-string v3, "H.265"
 
-    invoke-static {v0, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    invoke-static {v0, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
-    move-result v2
+    move-result v3
 
-    const-string v3, "5"
+    const-string v4, "5"
 
-    const-string v4, "8_60"
+    const-string v5, "8_60"
 
-    const-string v5, "8"
+    const-string v6, "8"
 
-    const-string v6, "11"
+    const-string v7, "11"
 
-    const-string v7, "6"
+    const-string v8, "6"
 
-    const-string v8, "6_60"
+    const-string v9, "6_60"
 
-    if-eqz v2, :cond_81
+    if-eqz v3, :cond_85
 
     .line 504
-    invoke-static {v1, v8}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    invoke-static {v1, v9}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
-    move-result v2
+    move-result v3
 
-    if-nez v2, :cond_7e
+    if-nez v3, :cond_82
 
     .line 505
-    invoke-static {v1, v7}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    invoke-static {v1, v8}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
-    move-result v2
+    move-result v3
 
-    if-eqz v2, :cond_5a
+    if-eqz v3, :cond_5a
 
-    goto :goto_7e
+    goto :goto_82
 
     .line 507
     :cond_5a
-    invoke-static {v1, v6}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    invoke-static {v1, v7}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
-    move-result v2
+    move-result v3
 
-    if-eqz v2, :cond_63
+    if-eqz v3, :cond_63
 
-    mul-int/lit8 p0, p0, 0x11
+    mul-int/lit8 v2, v2, 0x11
 
-    goto :goto_b2
+    goto :goto_ba
 
     .line 509
     :cond_63
-    invoke-static {v1, v5}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    invoke-static {v1, v6}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
-    move-result v2
+    move-result v3
 
-    if-eqz v2, :cond_6c
+    if-eqz v3, :cond_6c
 
-    mul-int/lit8 p0, p0, 0x19
+    mul-int/lit8 v2, v2, 0x19
 
-    goto :goto_b2
+    goto :goto_ba
 
     .line 511
     :cond_6c
-    invoke-static {v1, v4}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_75
-
-    mul-int/lit8 p0, p0, 0x1e
-
-    goto :goto_b2
-
-    .line 513
-    :cond_75
-    invoke-static {v1, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_ab
-
-    mul-int/lit8 p0, p0, 0x5
-
-    goto :goto_b2
-
-    :cond_7e
-    :goto_7e
-    mul-int/lit8 p0, p0, 0xa
-
-    goto :goto_b2
-
-    .line 517
-    :cond_81
-    invoke-static {v1, v8}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_b0
-
-    .line 518
-    invoke-static {v1, v7}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_8e
-
-    goto :goto_b0
-
-    .line 520
-    :cond_8e
-    invoke-static {v1, v6}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_97
-
-    mul-int/lit8 p0, p0, 0x22
-
-    goto :goto_b2
-
-    .line 522
-    :cond_97
     invoke-static {v1, v5}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
+    move-result v3
+
+    if-eqz v3, :cond_79
+
+    mul-int/lit8 v2, v2, 0x1e
+
+    .line 513
+    invoke-direct {p0, v2, v1}, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->changeBitRateFor4K60Fps(ILjava/lang/String;)I
+
     move-result v2
 
-    if-nez v2, :cond_ad
+    goto :goto_ba
 
-    .line 523
+    .line 514
+    :cond_79
     invoke-static {v1, v4}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
+    move-result p0
+
+    if-eqz p0, :cond_af
+
+    mul-int/lit8 v2, v2, 0x5
+
+    goto :goto_ba
+
+    :cond_82
+    :goto_82
+    mul-int/lit8 v2, v2, 0xa
+
+    goto :goto_ba
+
+    .line 518
+    :cond_85
+    invoke-static {v1, v9}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_b8
+
+    .line 519
+    invoke-static {v1, v8}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_92
+
+    goto :goto_b8
+
+    .line 521
+    :cond_92
+    invoke-static {v1, v7}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_9b
+
+    mul-int/lit8 v2, v2, 0x22
+
+    goto :goto_ba
+
+    .line 523
+    :cond_9b
+    invoke-static {v1, v6}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_b1
+
+    .line 524
+    invoke-static {v1, v5}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_a8
+
+    goto :goto_b1
+
+    .line 527
+    :cond_a8
+    invoke-static {v1, v4}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_af
+
+    goto :goto_82
+
+    :cond_af
+    const/4 v2, 0x0
+
+    goto :goto_ba
+
+    :cond_b1
+    :goto_b1
+    mul-int/lit8 v2, v2, 0x32
+
+    .line 526
+    invoke-direct {p0, v2, v1}, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->changeBitRateFor4K60Fps(ILjava/lang/String;)I
+
     move-result v2
 
-    if-eqz v2, :cond_a4
+    goto :goto_ba
 
-    goto :goto_ad
+    :cond_b8
+    :goto_b8
+    mul-int/lit8 v2, v2, 0x14
 
-    .line 525
-    :cond_a4
-    invoke-static {v1, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_ab
-
-    goto :goto_7e
-
-    :cond_ab
-    const/4 p0, 0x0
-
-    goto :goto_b2
-
-    :cond_ad
-    :goto_ad
-    mul-int/lit8 p0, p0, 0x32
-
-    goto :goto_b2
-
-    :cond_b0
-    :goto_b0
-    mul-int/lit8 p0, p0, 0x14
-
-    .line 530
-    :goto_b2
-    sget-object v2, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+    .line 532
+    :goto_ba
+    sget-object p0, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -520,15 +559,15 @@
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-static {v2, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    return p0
+    return v2
 .end method
 
 .method protected getVideoCodec()I
@@ -1343,15 +1382,15 @@
 
     const/4 v0, 0x2
 
-    if-eq p1, v0, :cond_3d
+    if-eq p1, v0, :cond_3e
 
     const/4 v0, 0x3
 
-    if-eq p1, v0, :cond_3d
+    if-eq p1, v0, :cond_3e
 
     const/4 v1, 0x4
 
-    if-eq p1, v1, :cond_2f
+    if-eq p1, v1, :cond_30
 
     .line 308
     sget-object p1, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1360,7 +1399,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startMediaRecorder in unSupported mVideoState:"
+    const-string/jumbo v2, "startMediaRecorder in unSupported mVideoState:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1380,12 +1419,12 @@
     return-void
 
     .line 295
-    :cond_2f
+    :cond_30
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->canStartRecording()Z
 
     move-result p1
 
-    if-eqz p1, :cond_39
+    if-eqz p1, :cond_3a
 
     .line 296
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->startRecording()V
@@ -1393,13 +1432,13 @@
     return-void
 
     .line 298
-    :cond_39
+    :cond_3a
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->abortStartRecording(I)V
 
     return-void
 
     .line 304
-    :cond_3d
+    :cond_3e
     sget-object p0, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "already stop or abort, ignore this!!!"
@@ -1470,26 +1509,26 @@
 
     iget-boolean v1, v1, Lcom/transsion/camera/app/common/CommonConfigUtil;->mAppDebugLogEnable:Z
 
-    if-eqz v1, :cond_36
+    if-eqz v1, :cond_37
 
     .line 329
     sget-object v1, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v2, "startMediaRecording error"
+    const-string/jumbo v2, "startMediaRecording error"
 
     invoke-static {v1, v2, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto :goto_50
+    goto :goto_52
 
     .line 331
-    :cond_36
+    :cond_37
     sget-object v1, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "startMediaRecording error: "
+    const-string/jumbo v3, "startMediaRecording error: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1505,7 +1544,7 @@
 
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :goto_50
+    :goto_52
     const/4 v0, 0x4
 
     .line 333
@@ -1527,7 +1566,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "startStop mVideoState: "
+    const-string/jumbo v1, "startStop mVideoState: "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1554,22 +1593,22 @@
 
     const/4 v1, 0x2
 
-    if-eq v0, v1, :cond_52
+    if-eq v0, v1, :cond_54
 
     const/4 v1, 0x5
 
-    if-eq v0, v1, :cond_42
+    if-eq v0, v1, :cond_44
 
     const/4 v1, 0x6
 
-    if-eq v0, v1, :cond_42
+    if-eq v0, v1, :cond_44
 
     .line 158
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "startStop in unSupported mVideoState:"
+    const-string/jumbo v1, "startStop in unSupported mVideoState:"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1585,7 +1624,7 @@
 
     return-void
 
-    :cond_42
+    :cond_44
     const/4 v0, 0x0
 
     .line 148
@@ -1596,18 +1635,18 @@
 
     move-result p0
 
-    if-eqz p0, :cond_51
+    if-eqz p0, :cond_53
 
     .line 153
     const-string p0, "remove StartStop messages"
 
     invoke-static {p1, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :cond_51
+    :cond_53
     return-void
 
     .line 143
-    :cond_52
+    :cond_54
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->startCameraRecording()V
 
     return-void
@@ -1631,15 +1670,15 @@
 
     const/4 v2, 0x0
 
-    if-eq v0, v1, :cond_31
+    if-eq v0, v1, :cond_32
 
     const/4 p1, 0x5
 
-    if-eq v0, p1, :cond_2d
+    if-eq v0, p1, :cond_2e
 
     const/4 p1, 0x6
 
-    if-eq v0, p1, :cond_2d
+    if-eq v0, p1, :cond_2e
 
     .line 276
     sget-object p1, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1648,7 +1687,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "stop in unSupported mVideoState:"
+    const-string/jumbo v1, "stop in unSupported mVideoState:"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1665,22 +1704,22 @@
     return-void
 
     .line 268
-    :cond_2d
+    :cond_2e
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->stopCameraRecording(I)V
 
     return-void
 
     .line 272
-    :cond_31
+    :cond_32
     iget p1, p1, Landroid/os/Message;->arg1:I
 
     const/4 v0, 0x1
 
-    if-ne p1, v0, :cond_37
+    if-ne p1, v0, :cond_38
 
     move v2, v0
 
-    :cond_37
+    :cond_38
     const/4 p1, 0x3
 
     invoke-virtual {p0, p1, v2}, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->abortStartRecording(IZ)V
@@ -1873,15 +1912,15 @@
 
     const/4 v0, 0x4
 
-    if-eq p1, v0, :cond_31
+    if-eq p1, v0, :cond_32
 
     const/4 v0, 0x5
 
-    if-eq p1, v0, :cond_2c
+    if-eq p1, v0, :cond_2d
 
     const/4 v0, 0x6
 
-    if-eq p1, v0, :cond_2c
+    if-eq p1, v0, :cond_2d
 
     .line 373
     sget-object p1, Lcom/transsion/camera/app/common/recorder/AbstractAsyncStateRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1890,7 +1929,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "storageUnmounted do nothing in mVideoState:"
+    const-string/jumbo v1, "storageUnmounted do nothing in mVideoState:"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1906,7 +1945,7 @@
 
     return-void
 
-    :cond_2c
+    :cond_2d
     const/4 p1, 0x0
 
     .line 365
@@ -1914,7 +1953,7 @@
 
     return-void
 
-    :cond_31
+    :cond_32
     const/4 p1, 0x3
 
     .line 369

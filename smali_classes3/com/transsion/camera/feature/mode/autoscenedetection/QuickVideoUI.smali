@@ -201,7 +201,7 @@
     .line 110
     iput-wide v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingStartTime:J
 
-    .line 212
+    .line 215
     iput-wide v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTotalDuration:J
 
     .line 58
@@ -247,7 +247,7 @@
 .method private calculateRecordDuration()V
     .registers 5
 
-    .line 227
+    .line 230
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
@@ -264,12 +264,12 @@
 .method private ringScreenLightUpdateUI()V
     .registers 2
 
-    .line 207
+    .line 210
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
     if-eqz v0, :cond_f
 
-    .line 208
+    .line 211
     iget-boolean p0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mLowLight:Z
 
     if-eqz p0, :cond_b
@@ -291,7 +291,7 @@
 .method private showTime(JZ)V
     .registers 8
 
-    .line 234
+    .line 237
     iget-wide v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTotalDuration:J
 
     const-wide/16 v2, 0x0
@@ -308,18 +308,18 @@
 
     sub-long/2addr p1, v0
 
-    .line 237
+    .line 240
     :cond_f
     invoke-static {p1, p2, p3}, Lcom/transsion/camera/utils/UIUtils;->formatTime(JZ)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 238
+    .line 241
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
     if-eqz p0, :cond_1a
 
-    .line 239
+    .line 242
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     :cond_1a
@@ -329,33 +329,33 @@
 .method private updateRecordingTime()V
     .registers 5
 
-    .line 215
+    .line 218
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mIsRecording:Z
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 218
+    .line 221
     :cond_5
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->calculateRecordDuration()V
 
-    .line 219
+    .line 222
     iget-wide v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTotalDuration:J
 
     const/4 v2, 0x0
 
     invoke-direct {p0, v0, v1, v2}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->showTime(JZ)V
 
-    .line 220
+    .line 223
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     if-eqz v0, :cond_15
 
-    .line 221
+    .line 224
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 223
+    .line 226
     :cond_15
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mMainHandler:Landroid/os/Handler;
 
@@ -373,21 +373,21 @@
 .method private updateRecordingTimeBarLayout()V
     .registers 14
 
-    .line 250
+    .line 253
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 253
+    .line 256
     :cond_5
     iget v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mOrientation:I
 
-    .line 254
+    .line 257
     iget v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mScreenFormType:I
 
-    .line 255
+    .line 258
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v2}, Lcom/transsion/camera/app/common/IAppUI;->getShutterProcessingOrientation()I
@@ -398,7 +398,7 @@
 
     if-ne v1, v3, :cond_1a
 
-    .line 257
+    .line 260
     iget v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingOrientation:I
 
     const/4 v4, -0x1
@@ -409,7 +409,7 @@
 
     move v0, v2
 
-    .line 264
+    .line 267
     :cond_1a
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -419,14 +419,14 @@
 
     check-cast v2, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 265
+    .line 268
     iget v4, v2, Landroid/widget/FrameLayout$LayoutParams;->height:I
 
     const/4 v5, -0x2
 
     if-ne v4, v5, :cond_2f
 
-    .line 267
+    .line 270
     iget-object v4, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v5, Lcom/transsion/camera/R$dimen;->video_recordingtime_origin_height:I
@@ -435,7 +435,7 @@
 
     move-result v4
 
-    .line 269
+    .line 272
     :cond_2f
     iget-object v5, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mResources:Landroid/content/res/Resources;
 
@@ -447,7 +447,7 @@
 
     const/4 v6, 0x0
 
-    .line 271
+    .line 274
     invoke-virtual {v2, v6, v6, v6, v6}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
     const/16 v7, 0x13
@@ -470,10 +470,10 @@
 
     if-eq v0, v1, :cond_5c
 
-    .line 289
+    .line 292
     iput v9, v2, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 290
+    .line 293
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_expand_margin:I
@@ -486,11 +486,11 @@
 
     goto :goto_84
 
-    .line 283
+    .line 286
     :cond_5c
     iput v8, v2, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 284
+    .line 287
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_expand_90_margin:I
@@ -506,10 +506,10 @@
     :cond_69
     const/16 v1, 0x51
 
-    .line 279
+    .line 282
     iput v1, v2, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 280
+    .line 283
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_expand_margin:I
@@ -522,11 +522,11 @@
 
     goto :goto_84
 
-    .line 275
+    .line 278
     :cond_78
     iput v7, v2, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 276
+    .line 279
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_expand_90_margin:I
@@ -537,7 +537,7 @@
 
     iput v1, v2, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 293
+    .line 296
     :goto_84
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -548,7 +548,7 @@
     :cond_8b
     const/4 v3, 0x3
 
-    .line 294
+    .line 297
     const-string v11, "on"
 
     const/4 v12, 0x2
@@ -566,10 +566,10 @@
 
     if-ne v1, v3, :cond_bd
 
-    .line 317
+    .line 320
     iput v7, v2, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 318
+    .line 321
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_lr_hover_margin:I
@@ -580,7 +580,7 @@
 
     iput v1, v2, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 319
+    .line 322
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     invoke-static {v11, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -589,7 +589,7 @@
 
     if-eqz v1, :cond_b7
 
-    .line 320
+    .line 323
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_lr_hover_preview_on_margin:I
@@ -600,7 +600,7 @@
 
     iput v1, v2, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 322
+    .line 325
     :cond_b7
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -613,10 +613,10 @@
 
     if-ne v1, v3, :cond_125
 
-    .line 324
+    .line 327
     iput v8, v2, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 325
+    .line 328
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_lr_hover_margin:I
@@ -627,7 +627,7 @@
 
     iput v1, v2, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    .line 326
+    .line 329
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     invoke-static {v11, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -636,7 +636,7 @@
 
     if-eqz v1, :cond_de
 
-    .line 327
+    .line 330
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_lr_hover_preview_on_margin:I
@@ -647,7 +647,7 @@
 
     iput v1, v2, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    .line 329
+    .line 332
     :cond_de
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -655,14 +655,14 @@
 
     goto :goto_125
 
-    .line 297
+    .line 300
     :cond_e4
     :goto_e4
     iput v9, v2, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
     if-eq v1, v3, :cond_fc
 
-    .line 299
+    .line 302
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v1}, Lcom/transsion/camera/app/common/IAppUIControl$IAppUIRect;->getToolBarOriginPaddingHeight()I
@@ -673,7 +673,7 @@
 
     sub-int/2addr v5, v4
 
-    .line 301
+    .line 304
     div-int/2addr v5, v12
 
     add-int/2addr v1, v5
@@ -685,7 +685,7 @@
     :cond_f6
     sub-int/2addr v4, v5
 
-    .line 303
+    .line 306
     div-int/2addr v4, v12
 
     sub-int/2addr v1, v4
@@ -694,7 +694,7 @@
 
     goto :goto_118
 
-    .line 306
+    .line 309
     :cond_fc
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mResources:Landroid/content/res/Resources;
 
@@ -706,7 +706,7 @@
 
     iput v1, v2, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 307
+    .line 310
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     invoke-static {v11, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -715,7 +715,7 @@
 
     if-eqz v1, :cond_118
 
-    .line 308
+    .line 311
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->video_recordingtime_margin_preview_on_top_hover:I
@@ -730,20 +730,20 @@
     :goto_118
     if-ne v0, v10, :cond_120
 
-    .line 312
+    .line 315
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {v0, v10, v6}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
     goto :goto_125
 
-    .line 314
+    .line 317
     :cond_120
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {v0, v6, v6}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 331
+    .line 334
     :cond_125
     :goto_125
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
@@ -761,17 +761,38 @@
     .line 113
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
-    if-eqz v0, :cond_9
+    if-eqz v0, :cond_1c
+
+    const/4 v0, 0x0
+
+    .line 114
+    iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mIsRecording:Z
+
+    .line 115
+    iget-object v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mMainHandler:Landroid/os/Handler;
+
+    const/16 v1, 0x64
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
+
+    .line 116
+    sget-object v0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    const-string v1, "handler msg: hideRecordingUIImmediately"
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 117
+    iget-object v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     const/16 v1, 0x8
 
-    .line 114
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    :cond_9
+    :cond_1c
     const/4 v0, -0x1
 
-    .line 116
+    .line 119
     iput v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingOrientation:I
 
     return-void
@@ -907,15 +928,15 @@
 .method public onScreenFormChanged(IZ)V
     .registers 3
 
-    .line 121
+    .line 124
     iput p1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mScreenFormType:I
 
-    .line 122
+    .line 125
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     if-eqz p1, :cond_12
 
-    .line 123
+    .line 126
     invoke-interface {p1}, Lcom/transsion/camera/app/common/IAppUI;->getMainHandler()Landroid/os/Handler;
 
     move-result-object p1
@@ -968,14 +989,14 @@
 .method public setRecordingOrientation(I)V
     .registers 4
 
-    .line 132
+    .line 135
     iget v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingOrientation:I
 
     const/4 v1, -0x1
 
     if-ne v0, v1, :cond_7
 
-    .line 133
+    .line 136
     iput p1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingOrientation:I
 
     :cond_7
@@ -985,10 +1006,10 @@
 .method public setScreenFormType(II)V
     .registers 3
 
-    .line 138
+    .line 141
     iput p1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mScreenFormType:I
 
-    .line 139
+    .line 142
     iput p2, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mOrientation:I
 
     return-void
@@ -1015,10 +1036,10 @@
 .method public updateLowLight(Z)V
     .registers 3
 
-    .line 202
+    .line 205
     iput-boolean p1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mLowLight:Z
 
-    .line 203
+    .line 206
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mMainHandler:Landroid/os/Handler;
 
     new-instance v0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI$$ExternalSyntheticLambda0;
@@ -1033,21 +1054,21 @@
 .method public updateRecordingTimeUI()V
     .registers 5
 
-    .line 143
+    .line 146
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingStartTime:J
 
-    .line 144
+    .line 147
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mMainHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_13
 
     const/16 v1, 0x64
 
-    .line 145
+    .line 148
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->updateTimeInterval()J
 
     move-result-wide v2
@@ -1061,7 +1082,7 @@
 .method public updateSwitchPreviewValue(Ljava/lang/String;)V
     .registers 2
 
-    .line 128
+    .line 131
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     return-void
@@ -1070,7 +1091,7 @@
 .method protected updateTimeInterval()J
     .registers 5
 
-    .line 245
+    .line 248
     iget-wide v0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->mRecordingTotalDuration:J
 
     const-wide/16 v2, 0x3e8

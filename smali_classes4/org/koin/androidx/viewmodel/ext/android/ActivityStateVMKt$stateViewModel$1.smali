@@ -110,9 +110,9 @@
 
     move-result-object p0
 
-    if-nez p0, :cond_24
+    if-nez p0, :cond_21
 
-    invoke-virtual {v0}, Landroidx/activity/ComponentActivity;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
+    invoke-interface {v0}, Landroidx/lifecycle/HasDefaultViewModelProviderFactory;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
 
     move-result-object p0
 
@@ -120,11 +120,7 @@
 
     invoke-static {p0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    move-object v1, p0
-
-    check-cast v1, Landroidx/lifecycle/viewmodel/CreationExtras;
-
-    :cond_24
+    :cond_21
     move-object v4, p0
 
     .line 60

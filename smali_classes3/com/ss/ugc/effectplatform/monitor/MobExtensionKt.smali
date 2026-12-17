@@ -11,36 +11,36 @@
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
-    const-string v0, "stackTrackString"
+    const-string/jumbo v0, "stackTrackString"
 
     invoke-static {p3, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 151
     const-string v0, ""
 
-    if-eqz p1, :cond_f
+    if-eqz p1, :cond_10
 
-    goto :goto_10
+    goto :goto_11
 
-    :cond_f
+    :cond_10
     move-object p1, v0
 
-    :goto_10
+    :goto_11
     const-string v1, "content"
 
     invoke-static {v1, p1}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
 
     move-result-object v2
 
-    if-eqz p2, :cond_19
+    if-eqz p2, :cond_1a
 
-    goto :goto_1a
+    goto :goto_1b
 
-    :cond_19
+    :cond_1a
     move-object p2, v0
 
     .line 152
-    :goto_1a
+    :goto_1b
     const-string p1, "error_msg"
 
     invoke-static {p1, p2}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
@@ -48,7 +48,7 @@
     move-result-object v3
 
     .line 153
-    const-string p1, "stack_trace"
+    const-string/jumbo p1, "stack_trace"
 
     invoke-static {p1, p3}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
 
@@ -65,15 +65,15 @@
 
     move-result-object v5
 
-    if-eqz p5, :cond_33
+    if-eqz p5, :cond_35
 
-    goto :goto_34
+    goto :goto_36
 
-    :cond_33
+    :cond_35
     move-object p5, v0
 
     .line 155
-    :goto_34
+    :goto_36
     const-string p1, "platform_sdk_version"
 
     invoke-static {p1, p5}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;

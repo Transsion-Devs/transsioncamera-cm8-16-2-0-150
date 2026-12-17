@@ -213,11 +213,11 @@
 
 
 # virtual methods
-.method public bridge synthetic addDevicePreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;)V
+.method public bridge synthetic addDeviceNV21PreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
     .registers 2
 
     .line 29
-    invoke-super {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->addDevicePreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;)V
+    invoke-super {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->addDeviceNV21PreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 .end method
@@ -826,11 +826,11 @@
     return-void
 .end method
 
-.method public bridge synthetic registerSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+.method public bridge synthetic registerSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
     .registers 2
 
     .line 29
-    invoke-super {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->registerSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+    invoke-super {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->registerSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 .end method
@@ -1235,7 +1235,7 @@
     .line 115
     sget-object v0, Lcom/transsion/camera/adapter/DXOCameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "takePicture: "
+    const-string/jumbo v1, "takePicture: "
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1247,7 +1247,7 @@
     .line 117
     instance-of v1, v0, Lcom/transsion/camera/adapter/DXOCameraParameters2Impl;
 
-    if-eqz v1, :cond_16
+    if-eqz v1, :cond_17
 
     .line 118
     check-cast v0, Lcom/transsion/camera/adapter/DXOCameraParameters2Impl;
@@ -1257,7 +1257,7 @@
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/DXOCameraParameters2Impl;->updateFaceRectangles([Landroid/graphics/Rect;)V
 
     .line 120
-    :cond_16
+    :cond_17
     invoke-super {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->takePicture(Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;)V
 
     return-void
@@ -1281,11 +1281,11 @@
     return-void
 .end method
 
-.method public bridge synthetic unRegisterSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+.method public bridge synthetic unRegisterSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
     .registers 2
 
     .line 29
-    invoke-super {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->unRegisterSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+    invoke-super {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->unRegisterSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 .end method
@@ -1340,6 +1340,15 @@
 
     .line 29
     invoke-super {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->updateBackgroundSurfaceStatus(Z)V
+
+    return-void
+.end method
+
+.method public bridge synthetic updateBadgeSurfaceModeSupport(Z)V
+    .registers 2
+
+    .line 29
+    invoke-super {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->updateBadgeSurfaceModeSupport(Z)V
 
     return-void
 .end method

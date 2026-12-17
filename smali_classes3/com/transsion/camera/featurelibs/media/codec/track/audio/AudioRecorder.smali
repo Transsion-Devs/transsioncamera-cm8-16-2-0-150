@@ -630,7 +630,7 @@
     :catchall_17
     move-exception v0
 
-    goto :goto_3d
+    goto :goto_3e
 
     .line 81
     :cond_19
@@ -642,7 +642,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "start failed, mAudioRecord: "
+    const-string/jumbo v2, "start failed, mAudioRecord: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -663,19 +663,19 @@
     move-result-object v1
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_3b
-    .catchall {:try_start_19 .. :try_end_3b} :catchall_17
+    :try_end_3c
+    .catchall {:try_start_19 .. :try_end_3c} :catchall_17
 
     .line 82
     monitor-exit p0
 
     return-void
 
-    :goto_3d
-    :try_start_3d
+    :goto_3e
+    :try_start_3e
     monitor-exit p0
-    :try_end_3e
-    .catchall {:try_start_3d .. :try_end_3e} :catchall_17
+    :try_end_3f
+    .catchall {:try_start_3e .. :try_end_3f} :catchall_17
 
     throw v0
 .end method
@@ -692,7 +692,7 @@
     .line 91
     iget-object v0, p0, Lcom/transsion/camera/featurelibs/media/codec/track/audio/AudioRecorder;->mAudioRecord:Landroid/media/AudioRecord;
 
-    if-eqz v0, :cond_35
+    if-eqz v0, :cond_36
 
     iget-object v0, p0, Lcom/transsion/camera/featurelibs/media/codec/track/BaseTrackRecorder;->mMediaEncoder:Lcom/transsion/camera/featurelibs/media/codec/encoder/MediaEncoder;
     :try_end_a
@@ -700,7 +700,7 @@
 
     if-nez v0, :cond_d
 
-    goto :goto_35
+    goto :goto_36
 
     .line 96
     :cond_d
@@ -715,12 +715,12 @@
     .catch Ljava/lang/IllegalStateException; {:try_start_d .. :try_end_15} :catch_18
     .catchall {:try_start_d .. :try_end_15} :catchall_16
 
-    goto :goto_33
+    goto :goto_34
 
     :catchall_16
     move-exception v0
 
-    goto :goto_59
+    goto :goto_5b
 
     :catch_18
     move-exception v0
@@ -733,7 +733,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "stop "
+    const-string/jumbo v3, "stop "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -748,26 +748,26 @@
     move-result-object v0
 
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_33
-    .catchall {:try_start_19 .. :try_end_33} :catchall_16
+    :try_end_34
+    .catchall {:try_start_19 .. :try_end_34} :catchall_16
 
     .line 101
-    :goto_33
+    :goto_34
     monitor-exit p0
 
     return-void
 
     .line 92
-    :cond_35
-    :goto_35
-    :try_start_35
+    :cond_36
+    :goto_36
+    :try_start_36
     sget-object v0, Lcom/transsion/camera/featurelibs/media/codec/track/audio/AudioRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stop failed, mAudioRecord: "
+    const-string/jumbo v2, "stop failed, mAudioRecord: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -788,19 +788,19 @@
     move-result-object v1
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_57
-    .catchall {:try_start_35 .. :try_end_57} :catchall_16
+    :try_end_59
+    .catchall {:try_start_36 .. :try_end_59} :catchall_16
 
     .line 93
     monitor-exit p0
 
     return-void
 
-    :goto_59
-    :try_start_59
+    :goto_5b
+    :try_start_5b
     monitor-exit p0
-    :try_end_5a
-    .catchall {:try_start_59 .. :try_end_5a} :catchall_16
+    :try_end_5c
+    .catchall {:try_start_5b .. :try_end_5c} :catchall_16
 
     throw v0
 .end method

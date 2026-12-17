@@ -1212,6 +1212,15 @@
     return-void
 .end method
 
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
+
+    return-void
+.end method
+
 .method public bridge synthetic queryState(Ljava/lang/String;)Lcom/transsion/camera/app/common/IAppUI$UIState;
     .registers 2
 
@@ -1277,7 +1286,7 @@
     .line 271
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/VlogMode;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startToCompose for cut same"
+    const-string/jumbo v1, "startToCompose for cut same"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1369,7 +1378,7 @@
     .line 288
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/VlogMode;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startToCompose for free shot"
+    const-string/jumbo v1, "startToCompose for free shot"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

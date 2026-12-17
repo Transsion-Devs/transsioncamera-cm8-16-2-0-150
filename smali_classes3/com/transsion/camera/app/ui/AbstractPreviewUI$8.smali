@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
     .registers 2
 
-    .line 1522
+    .line 1552
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$8;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -50,7 +50,7 @@
 .method public onAnimationStart(Landroid/view/animation/Animation;)V
     .registers 2
 
-    .line 1525
+    .line 1555
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$8;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmAuxExpandView(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Landroid/view/View;

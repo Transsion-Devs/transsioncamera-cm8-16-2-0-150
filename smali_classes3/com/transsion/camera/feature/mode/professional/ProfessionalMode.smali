@@ -173,14 +173,14 @@
 
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mPreviewRectListener:Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;
 
-    .line 838
+    .line 839
     new-instance p1, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode$2;
 
     invoke-direct {p1, p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode$2;-><init>(Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;)V
 
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mCaptureStopListener:Landroid/view/View$OnClickListener;
 
-    .line 847
+    .line 848
     new-instance p1, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode$$ExternalSyntheticLambda0;
 
     invoke-direct {p1, p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;)V
@@ -211,7 +211,7 @@
 .method private cancelCapture()Z
     .registers 6
 
-    .line 810
+    .line 811
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -232,7 +232,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 811
+    .line 812
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->isNeedCancelCaptureFun()Z
 
     move-result v0
@@ -245,18 +245,18 @@
 
     if-eqz v0, :cond_83
 
-    .line 812
+    .line 813
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mCaptureProcessing:Z
 
-    .line 813
+    .line 814
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz v0, :cond_2c
 
-    .line 814
+    .line 815
     invoke-virtual {v0}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->resetCapturingUI()V
 
-    .line 816
+    .line 817
     :cond_2c
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mContext:Landroid/content/Context;
 
@@ -272,41 +272,41 @@
 
     if-eqz v0, :cond_40
 
-    .line 819
+    .line 820
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->reConfigureSession()V
 
     goto :goto_4c
 
-    .line 821
+    .line 822
     :cond_40
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->cancelTakePicture()V
 
-    .line 822
+    .line 823
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 v2, 0xe
 
     invoke-interface {v0, v2}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 824
+    .line 825
     :goto_4c
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->resetCaptureData()V
 
-    .line 825
+    .line 826
     invoke-direct {p0, v1}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->refreshShutterUI(Z)V
 
-    .line 826
+    .line 827
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 v2, 0x5b
 
     invoke-interface {v0, v2}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 827
+    .line 828
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     const-string v2, "capture_state"
@@ -315,28 +315,28 @@
 
     invoke-virtual {v0, v2, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 828
+    .line 829
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object v0
 
     invoke-virtual {v0}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->resetShot2ShotCount()V
 
-    .line 829
+    .line 830
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mModeStatusListener:Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;
 
     sget-object v2, Lcom/transsion/camera/app/common/IApp$State;->STATE_IDLE:Lcom/transsion/camera/app/common/IApp$State;
 
     invoke-interface {v0, v2}, Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;->onStatusChanged(Lcom/transsion/camera/app/common/IApp$State;)V
 
-    .line 830
+    .line 831
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 v2, 0x21
 
     invoke-interface {v0, v2}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 831
+    .line 832
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/4 v2, -0x1
@@ -347,7 +347,7 @@
 
     invoke-interface {v0, v4, v2, v3}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->updateUIState(IILjava/lang/String;)V
 
-    .line 832
+    .line 833
     invoke-direct {p0, v1, v4}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->notifyToProfessionUI(IZ)V
 
     return v4
@@ -359,12 +359,12 @@
 .method private confirmCapture(II)Z
     .registers 7
 
-    .line 791
+    .line 792
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->onShutterClick(II)Z
 
     move-result p1
 
-    .line 792
+    .line 793
     iget-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -387,7 +387,7 @@
 
     if-eqz p1, :cond_55
 
-    .line 793
+    .line 794
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->isNeedCancelCaptureFun()Z
 
     move-result p2
@@ -400,20 +400,20 @@
 
     const/4 p2, 0x1
 
-    .line 794
+    .line 795
     iput-boolean p2, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mCaptureProcessing:Z
 
-    .line 795
+    .line 796
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 v1, 0x5a
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 796
+    .line 797
     invoke-direct {p0, p2}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->refreshShutterUI(Z)V
 
-    .line 797
+    .line 798
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mModeStatusListener:Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;
 
     sget-object v1, Lcom/transsion/camera/app/common/IApp$State;->STATE_RUNNING:Lcom/transsion/camera/app/common/IApp$State;
@@ -422,10 +422,10 @@
 
     const/4 v0, 0x0
 
-    .line 798
+    .line 799
     invoke-direct {p0, p2, v0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->notifyToProfessionUI(IZ)V
 
-    .line 799
+    .line 800
     iget-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/4 v0, -0x1
@@ -436,19 +436,19 @@
 
     invoke-interface {p2, v2, v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->updateUIState(IILjava/lang/String;)V
 
-    .line 801
+    .line 802
     iget-wide v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mExposureTimeValue:J
 
     const-wide/32 v2, 0xf4240
 
     div-long/2addr v0, v2
 
-    .line 802
+    .line 803
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz p0, :cond_55
 
-    .line 803
+    .line 804
     invoke-virtual {p0, v0, v1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->startCapturingBeginAnim(J)V
 
     :cond_55
@@ -458,7 +458,7 @@
 .method private getFlashKey()Ljava/lang/String;
     .registers 2
 
-    .line 638
+    .line 639
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v0, "key_flash_facade"
@@ -475,7 +475,7 @@
 
     return-object v0
 
-    .line 641
+    .line 642
     :cond_f
     const-string p0, "key_flash"
 
@@ -485,7 +485,7 @@
 .method private getFlashRestrictionValue()Ljava/lang/String;
     .registers 9
 
-    .line 645
+    .line 646
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->getFlashKey()Ljava/lang/String;
@@ -528,7 +528,7 @@
 
     move-result-object v0
 
-    .line 646
+    .line 647
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v2, "key_exposure_time"
@@ -537,7 +537,7 @@
 
     move-result-object v1
 
-    .line 647
+    .line 648
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v4, "key_iso"
@@ -546,7 +546,7 @@
 
     move-result-object v2
 
-    .line 648
+    .line 649
     iget-object v4, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v5, "Battery"
@@ -557,7 +557,7 @@
 
     const-wide/16 v5, -0x1
 
-    .line 650
+    .line 651
     invoke-static {v5, v6}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
 
     move-result-object v7
@@ -568,7 +568,7 @@
 
     if-eqz v1, :cond_5e
 
-    .line 651
+    .line 652
     invoke-static {v5, v6}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
 
     move-result-object v1
@@ -590,7 +590,7 @@
     :goto_5e
     const/4 v1, 0x1
 
-    .line 652
+    .line 653
     :goto_5f
     invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -624,7 +624,7 @@
 
     goto :goto_69
 
-    .line 668
+    .line 669
     :cond_74
     :goto_74
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -653,15 +653,15 @@
 
     const/4 v0, 0x0
 
-    .line 764
+    .line 765
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsPopSettingShow:Z
 
-    .line 765
+    .line 766
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     invoke-virtual {v1, v0}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->setPopSettingShow(Z)V
 
-    .line 766
+    .line 767
     iget-boolean v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mCaptureProcessing:Z
 
     const/4 v2, 0x1
@@ -678,12 +678,12 @@
 
     if-eq v1, v3, :cond_1b
 
-    .line 767
+    .line 768
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     invoke-virtual {v1, v0, v2}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->updateUIState(IZ)V
 
-    .line 769
+    .line 770
     :cond_1b
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
@@ -697,29 +697,29 @@
 
     const/4 v0, 0x1
 
-    .line 773
+    .line 774
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsPopSettingShow:Z
 
-    .line 774
+    .line 775
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     invoke-virtual {v1, v0}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->setPopSettingShow(Z)V
 
-    .line 775
+    .line 776
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->setSettingBarVisible(I)V
 
-    .line 776
+    .line 777
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->hideSeekBarIfNeed(Z)V
 
-    .line 777
+    .line 778
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     invoke-virtual {p0, v1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->hide(Z)V
@@ -752,7 +752,7 @@
 .method private isNeedCancelCaptureFun()Z
     .registers 5
 
-    .line 625
+    .line 626
     iget-wide v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mExposureTimeValue:J
 
     const-wide/32 v2, 0x3b9aca00
@@ -774,14 +774,14 @@
 .method private synthetic lambda$new$0(Landroid/hardware/camera2/CaptureResult;Landroid/util/Size;Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;)V
     .registers 8
 
-    .line 849
+    .line 850
     iget p2, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mISOValue:I
 
     const/4 p3, -0x1
 
     if-ne p2, p3, :cond_11
 
-    .line 850
+    .line 851
     sget-object p2, Landroid/hardware/camera2/CaptureResult;->SENSOR_SENSITIVITY:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {p1, p2}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -794,7 +794,7 @@
 
     move-result p2
 
-    .line 856
+    .line 857
     :cond_11
     iget-wide v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mExposureTimeValue:J
 
@@ -804,7 +804,7 @@
 
     if-nez p3, :cond_25
 
-    .line 857
+    .line 858
     sget-object p3, Landroid/hardware/camera2/CaptureResult;->SENSOR_EXPOSURE_TIME:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {p1, p3}, Landroid/hardware/camera2/CaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -817,7 +817,7 @@
 
     move-result-wide v0
 
-    .line 861
+    .line 862
     :cond_25
     iget-boolean p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mISOLimit:Z
 
@@ -841,21 +841,21 @@
     :cond_36
     const/4 p1, 0x0
 
-    .line 862
+    .line 863
     :goto_37
     iget-boolean p2, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mNeedSmartDenoise:Z
 
     if-eq p1, p2, :cond_77
 
-    .line 863
+    .line 864
     iput-boolean p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mNeedSmartDenoise:Z
 
-    .line 864
+    .line 865
     iget-boolean p2, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsCapturing:Z
 
     xor-int/lit8 p3, p2, 0x1
 
-    .line 865
+    .line 866
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -882,7 +882,7 @@
 
     if-nez p2, :cond_77
 
-    .line 868
+    .line 869
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     iget-boolean p2, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mNeedSmartDenoise:Z
@@ -893,7 +893,7 @@
 
     invoke-interface {p1, p2}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->postRestriction(Lcom/transsion/camera/app/common/relation/Relation;)V
 
-    .line 869
+    .line 870
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     const-string p1, "key_setting_smart_denoise"
@@ -911,7 +911,7 @@
 .method private notifyToProfessionUI(IZ)V
     .registers 4
 
-    .line 632
+    .line 633
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz v0, :cond_b
@@ -920,7 +920,7 @@
 
     if-nez p0, :cond_b
 
-    .line 633
+    .line 634
     invoke-virtual {v0, p1, p2}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->updateUIState(IZ)V
 
     :cond_b
@@ -932,7 +932,7 @@
 
     monitor-enter p0
 
-    .line 880
+    .line 881
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -962,22 +962,22 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 881
+    .line 882
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsCapturing:Z
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_55
 
-    .line 882
+    .line 883
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsCapturing:Z
 
-    .line 883
+    .line 884
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->setCaptureState(Z)V
 
-    .line 884
+    .line 885
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     iget-boolean v2, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mNeedSmartDenoise:Z
@@ -988,12 +988,12 @@
 
     invoke-interface {v0, v2}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->postRestriction(Lcom/transsion/camera/app/common/relation/Relation;)V
 
-    .line 885
+    .line 886
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     if-eqz v0, :cond_4a
 
-    .line 886
+    .line 887
     const-string v2, "key_setting_smart_denoise"
 
     filled-new-array {v2}, [Ljava/lang/String;
@@ -1009,35 +1009,35 @@
 
     goto :goto_61
 
-    .line 888
+    .line 889
     :cond_4a
     :goto_4a
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mCaptureProcessing:Z
 
     if-eqz v0, :cond_55
 
-    .line 889
+    .line 890
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mModeStatusListener:Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;
 
     sget-object v2, Lcom/transsion/camera/app/common/IApp$State;->STATE_IDLE:Lcom/transsion/camera/app/common/IApp$State;
 
     invoke-interface {v0, v2}, Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;->onStatusChanged(Lcom/transsion/camera/app/common/IApp$State;)V
 
-    .line 892
+    .line 893
     :cond_55
     invoke-direct {p0, v1}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->refreshShutterUI(Z)V
 
-    .line 893
+    .line 894
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz v0, :cond_5f
 
-    .line 894
+    .line 895
     invoke-virtual {v0}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->resetCapturingUI()V
     :try_end_5f
     .catchall {:try_start_1 .. :try_end_5f} :catchall_48
 
-    .line 896
+    .line 897
     :cond_5f
     monitor-exit p0
 
@@ -1059,18 +1059,18 @@
 
     const/4 v0, 0x1
 
-    .line 875
+    .line 876
     :try_start_2
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsCapturing:Z
 
-    .line 876
+    .line 877
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     invoke-virtual {v1, v0}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->setCaptureState(Z)V
     :try_end_9
     .catchall {:try_start_2 .. :try_end_9} :catchall_b
 
-    .line 877
+    .line 878
     monitor-exit p0
 
     return-void
@@ -1089,7 +1089,7 @@
 .method private refreshShutterUI(Z)V
     .registers 6
 
-    .line 610
+    .line 611
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v1, "key_self_timer"
@@ -1098,21 +1098,21 @@
 
     move-result-object v0
 
-    .line 611
+    .line 612
     const-string v1, "off"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
     move-result v0
 
-    .line 613
+    .line 614
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->getShutterTypeSelftimerOn()I
 
     move-result v1
 
     if-eqz p1, :cond_1e
 
-    .line 615
+    .line 616
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->isNeedCancelCaptureFun()Z
 
     move-result v2
@@ -1128,18 +1128,18 @@
     :cond_1e
     const/16 v2, 0xc
 
-    .line 619
+    .line 620
     :goto_20
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v3, v1}, Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;->setShutterTypeSelftimerOn(I)V
 
-    .line 620
+    .line 621
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v3, v2}, Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;->setShutterTypeSelftimerOff(I)V
 
-    .line 621
+    .line 622
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     if-nez v0, :cond_2f
@@ -1162,7 +1162,7 @@
 .method public buildCaptureInfo()Lcom/transsion/camera/app/common/mode/CaptureInfo;
     .registers 4
 
-    .line 569
+    .line 570
     new-instance v0, Lcom/transsion/camera/app/common/mode/CaptureInfo;
 
     iget v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->mCaptureOrientation:I
@@ -1194,7 +1194,7 @@
 .method public createImageProcessor()Lcom/transsion/camera/app/common/mode/ProfessionImageProcessor;
     .registers 2
 
-    .line 574
+    .line 575
     new-instance v0, Lcom/transsion/camera/app/common/mode/ProfessionImageProcessor;
 
     invoke-direct {v0, p0, p0}, Lcom/transsion/camera/app/common/mode/ProfessionImageProcessor;-><init>(Lcom/transsion/camera/app/common/ICameraControl$IPictureCallback;Lcom/transsion/camera/app/common/ICameraControl$IContinuousShotCallback;)V
@@ -1205,7 +1205,7 @@
 .method public doOnFileSaved(Landroid/net/Uri;ZZ)V
     .registers 4
 
-    .line 596
+    .line 597
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->doOnFileSaved(Landroid/net/Uri;ZZ)V
 
     return-void
@@ -1214,7 +1214,7 @@
 .method protected getBackMaxZoomRatio()I
     .registers 1
 
-    .line 916
+    .line 917
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p0
@@ -1223,7 +1223,7 @@
 
     if-eqz p0, :cond_f
 
-    .line 917
+    .line 918
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p0
@@ -1232,7 +1232,7 @@
 
     return p0
 
-    .line 919
+    .line 920
     :cond_f
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -1246,12 +1246,12 @@
 .method protected getBackZoomConfig()Lcom/transsion/camera/app/common/ZoomConfig;
     .registers 8
 
-    .line 900
+    .line 901
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CameraMode;->getBackZoomConfig()Lcom/transsion/camera/app/common/ZoomConfig;
 
     move-result-object v0
 
-    .line 901
+    .line 902
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mInstantZoomRatios:[Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/ZoomConfig;->setInstantZoomRatios([Ljava/lang/String;)Lcom/transsion/camera/app/common/ZoomConfig;
@@ -1272,10 +1272,10 @@
 
     move-result-object v2
 
-    .line 902
+    .line 903
     invoke-virtual {v1, v2}, Lcom/transsion/camera/app/common/ZoomConfig;->setSupportedZoomTypes([I)Lcom/transsion/camera/app/common/ZoomConfig;
 
-    .line 906
+    .line 907
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CameraMode;->getModeSettingUISpec()Lcom/transsion/camera/app/common/ModeSettingUISpec;
 
     move-result-object v1
@@ -1284,10 +1284,10 @@
 
     move-result v1
 
-    .line 905
+    .line 906
     invoke-virtual {v0, v4, v1}, Lcom/transsion/camera/app/common/ZoomConfig;->setMarginOffset(II)Lcom/transsion/camera/app/common/ZoomConfig;
 
-    .line 908
+    .line 909
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mPreviewRect:Landroid/graphics/Rect;
 
     invoke-virtual {v1}, Landroid/graphics/Rect;->width()I
@@ -1302,7 +1302,7 @@
 
     if-ne v1, v2, :cond_35
 
-    .line 909
+    .line 910
     iget p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mProZoomTickRingMarginOffset1_1:I
 
     goto :goto_37
@@ -1310,7 +1310,7 @@
     :cond_35
     iget p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mProZoomTickRingMarginOffset:I
 
-    .line 907
+    .line 908
     :goto_37
     invoke-virtual {v0, v5, p0}, Lcom/transsion/camera/app/common/ZoomConfig;->setMarginOffset(II)Lcom/transsion/camera/app/common/ZoomConfig;
 
@@ -1320,7 +1320,7 @@
 .method public getDataFlowType()I
     .registers 4
 
-    .line 315
+    .line 317
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -1333,7 +1333,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 316
+    .line 318
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isForceCloseOfflineJNISupport()Z
 
     move-result v0
@@ -1348,7 +1348,7 @@
     :cond_13
     const/16 v0, 0x8
 
-    .line 324
+    .line 326
     :goto_15
     invoke-static {}, Lcom/transsion/camera/app/common/algorithm/smiledetection/SmileAlgorithm;->getInstance()Lcom/transsion/camera/app/common/algorithm/smiledetection/SmileAlgorithm;
 
@@ -1364,7 +1364,7 @@
 
     if-nez p0, :cond_37
 
-    .line 325
+    .line 327
     :cond_23
     invoke-static {}, Lcom/transsion/camera/app/common/algorithm/gesturedetection/GestureAlgorithm;->getInstance()Lcom/transsion/camera/app/common/algorithm/gesturedetection/GestureAlgorithm;
 
@@ -1376,7 +1376,7 @@
 
     if-nez p0, :cond_37
 
-    .line 326
+    .line 328
     invoke-static {}, Lcom/transsion/camera/app/common/algorithm/taintdetection/TaintAlgorithm;->getInstance()Lcom/transsion/camera/app/common/algorithm/taintdetection/TaintAlgorithm;
 
     move-result-object p0
@@ -1390,7 +1390,7 @@
     :cond_37
     const/4 v1, 0x4
 
-    .line 330
+    .line 332
     :cond_38
     invoke-static {v0, v1}, Lcom/transsion/camera/adapter/DataFlowSpec;->makeDataFlowSpec(II)I
 
@@ -1402,108 +1402,108 @@
 .method public getModeFeatures(Landroid/content/Context;)[Ljava/lang/String;
     .registers 3
 
-    .line 532
+    .line 533
     new-instance p1, Ljava/util/ArrayList;
 
     invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 533
+    .line 534
     const-string v0, "key_mood_light"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 534
+    .line 535
     const-string v0, "key_professional"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 535
+    .line 536
     const-string v0, "key_shutter_sound_optional"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 536
+    .line 537
     const-string v0, "key_tran_plugin"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 537
+    .line 538
     const-string v0, "key_distortion_correction"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 538
+    .line 539
     const-string v0, "key_setting_smart_denoise"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 539
+    .line 540
     const-string v0, "key_edit_watermark"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 540
+    .line 541
     const-string v0, "key_gold_watermark"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 541
+    .line 542
     const-string v0, "key_pro_watermark"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 542
+    .line 543
     const-string v0, "key_lens_correction"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 543
+    .line 544
     const-string v0, "key_night_3dnr"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 544
+    .line 545
     const-string v0, "key_fingerprint_capture"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 545
+    .line 546
     const-string v0, "key_taint_detection"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 546
+    .line 547
     const-string v0, "key_secondary_screen"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 547
+    .line 548
     const-string v0, "key_voice_detection"
 
     invoke-virtual {p1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 548
+    .line 549
     iget-boolean p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsSupportSmileDetection:Z
 
     if-eqz p0, :cond_59
 
-    .line 549
+    .line 550
     const-string p0, "key_smile_detection"
 
     invoke-virtual {p1, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 551
+    .line 552
     :cond_59
     const-string p0, "key_zoom_eis"
 
     invoke-virtual {p1, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 553
+    .line 554
     invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
 
     move-result p0
 
-    .line 554
+    .line 555
     new-array p0, p0, [Ljava/lang/String;
 
     invoke-virtual {p1, p0}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
@@ -1518,7 +1518,7 @@
 .method public getModeRelation()Lcom/transsion/camera/app/common/relation/Relation;
     .registers 5
 
-    .line 512
+    .line 513
     invoke-static {}, Lcom/transsion/camera/feature/mode/professional/ProfessionalRestriction;->getRestriction()Lcom/transsion/camera/app/common/relation/RelationGroup;
 
     move-result-object v0
@@ -1531,12 +1531,12 @@
 
     move-result-object v0
 
-    .line 513
+    .line 514
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->getFlashRestrictionValue()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 514
+    .line 515
     const-string v3, "mutual_off"
 
     invoke-static {v1, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -1545,31 +1545,31 @@
 
     if-eqz v3, :cond_22
 
-    .line 515
+    .line 516
     invoke-static {}, Lcom/transsion/camera/feature/mode/professional/ProfessionalRestriction;->getProParameterRestriction()Lcom/transsion/camera/app/common/relation/RelationGroup;
 
     move-result-object v3
 
-    .line 516
+    .line 517
     invoke-virtual {v3, v1, v2}, Lcom/transsion/camera/app/common/relation/RelationGroup;->getRelation(Ljava/lang/String;Z)Lcom/transsion/camera/app/common/relation/Relation;
 
     move-result-object v1
 
-    .line 515
+    .line 516
     invoke-static {v0, v1}, Lcom/transsion/camera/app/common/mode/CameraMode;->mergeRelation(Lcom/transsion/camera/app/common/relation/Relation;Lcom/transsion/camera/app/common/relation/Relation;)V
 
-    .line 518
+    .line 519
     :cond_22
     iget-boolean p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mSupportFastLaunch:Z
 
     if-eqz p0, :cond_2b
 
-    .line 519
+    .line 520
     const-string p0, "key_setting_quick_preview"
 
     invoke-virtual {v0, p0}, Lcom/transsion/camera/app/common/relation/Relation;->removeBody(Ljava/lang/String;)V
 
-    .line 521
+    .line 522
     :cond_2b
     invoke-static {}, Lcom/transsion/camera/feature/mode/professional/ProfessionalRestriction;->getCamModeRelation()Lcom/transsion/camera/app/common/relation/Relation;
 
@@ -1583,7 +1583,7 @@
 .method public getSettingGroup()J
     .registers 5
 
-    .line 527
+    .line 528
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->getSettingGroup()J
 
     move-result-wide v0
@@ -1880,7 +1880,7 @@
 .method protected isExposureTimeAuto()Z
     .registers 5
 
-    .line 606
+    .line 607
     iget-wide v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mExposureTimeValue:J
 
     const-wide/16 v2, 0x0
@@ -1972,7 +1972,7 @@
 
     goto/16 :goto_dc
 
-    .line 749
+    .line 750
     :pswitch_35
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
@@ -1984,12 +1984,12 @@
 
     if-nez p1, :cond_dc
 
-    .line 750
+    .line 751
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->handleHideAction()V
 
     return-void
 
-    .line 741
+    .line 742
     :pswitch_43
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
@@ -1997,71 +1997,71 @@
 
     if-eqz p1, :cond_dc
 
-    .line 742
+    .line 743
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->handleShowAction()V
 
     return-void
 
-    .line 676
+    .line 677
     :pswitch_4d
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz p1, :cond_dc
 
-    .line 677
+    .line 678
     iget-boolean p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsPopSettingShow:Z
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->onScaleEnd(Z)V
 
     return-void
 
-    .line 688
+    .line 689
     :pswitch_57
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz p1, :cond_60
 
-    .line 689
+    .line 690
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsPopSettingShow:Z
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->onScaleEnd(Z)V
 
-    .line 692
+    .line 693
     :cond_60
     :pswitch_60
     iput-boolean v2, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsZoomScaling:Z
 
     return-void
 
-    .line 681
+    .line 682
     :pswitch_63
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz p1, :cond_6a
 
-    .line 682
+    .line 683
     invoke-virtual {p1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->onScaleBegin()V
 
-    .line 685
+    .line 686
     :cond_6a
     :pswitch_6a
     iput-boolean v3, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsZoomScaling:Z
 
     return-void
 
-    .line 746
+    .line 747
     :cond_6d
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->handleHideAction()V
 
     return-void
 
-    .line 738
+    .line 739
     :cond_71
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->handleShowAction()V
 
     return-void
 
-    .line 721
+    .line 722
     :cond_75
     iget-boolean p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsPopSettingShow:Z
 
@@ -2079,7 +2079,7 @@
 
     goto :goto_dc
 
-    .line 724
+    .line 725
     :cond_84
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
@@ -2087,7 +2087,7 @@
 
     return-void
 
-    .line 713
+    .line 714
     :cond_8a
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
@@ -2103,78 +2103,78 @@
 
     if-eq p1, v0, :cond_dc
 
-    .line 716
+    .line 717
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {p0, v2, v3}, Lcom/transsion/camera/app/common/IAppUI;->showOrHideModePickerRootUI(ZZ)V
 
     return-void
 
-    .line 707
+    .line 708
     :cond_9d
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {p1, v3, v2}, Lcom/transsion/camera/app/common/IAppUI;->showOrHideModePickerRootUI(ZZ)V
 
-    .line 708
+    .line 709
     invoke-direct {p0, v2, v3}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->notifyToProfessionUI(IZ)V
 
-    .line 709
+    .line 710
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->hideSeekBar()V
 
     return-void
 
-    .line 703
+    .line 704
     :cond_a9
     invoke-direct {p0, v3, v2}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->notifyToProfessionUI(IZ)V
 
     return-void
 
-    .line 695
+    .line 696
     :cond_ad
     iput-boolean v3, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsZoomScaling:Z
 
-    .line 696
+    .line 697
     invoke-direct {p0, v3, v2}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->notifyToProfessionUI(IZ)V
 
     return-void
 
-    .line 699
+    .line 700
     :cond_b3
     iput-boolean v2, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsZoomScaling:Z
 
-    .line 700
+    .line 701
     invoke-direct {p0, v2, v3}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->notifyToProfessionUI(IZ)V
 
     return-void
 
-    .line 734
+    .line 735
     :cond_b9
     iput-boolean v2, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsZoomScaling:Z
 
-    .line 735
+    .line 736
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->hideSeekBar()V
 
     return-void
 
-    .line 728
+    .line 729
     :cond_bf
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz p0, :cond_dc
 
-    .line 729
+    .line 730
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->dismissPopup()Z
 
     return-void
 
-    .line 754
+    .line 755
     :cond_c7
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz p1, :cond_dc
 
-    .line 755
+    .line 756
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v0, "key_picture_size"
@@ -2183,12 +2183,12 @@
 
     move-result-object p1
 
-    .line 756
+    .line 757
     invoke-static {p1}, Lcom/transsion/camera/utils/PictureSizeHelper;->getStandardAspectRatioOfString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 757
+    .line 758
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->notifyPictureChange(Ljava/lang/String;)V
@@ -2218,32 +2218,32 @@
 .method public notifyPictureTaken([BZIJ)I
     .registers 6
 
-    .line 579
+    .line 580
     invoke-super/range {p0 .. p5}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->notifyPictureTaken([BZIJ)I
 
-    .line 581
+    .line 582
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->onCaptureDone()V
 
     const/4 p1, 0x0
 
-    .line 583
+    .line 584
     iput-boolean p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mCaptureProcessing:Z
 
-    .line 584
+    .line 585
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->isNeedCancelCaptureFun()Z
 
     move-result p2
 
     if-eqz p2, :cond_16
 
-    .line 585
+    .line 586
     iget-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 p3, 0x5b
 
     invoke-interface {p2, p3}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 587
+    .line 588
     :cond_16
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CameraMode;->isValid()Z
 
@@ -2255,7 +2255,7 @@
 
     if-nez p2, :cond_2b
 
-    .line 588
+    .line 589
     iget-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/4 p3, -0x1
@@ -2266,7 +2266,7 @@
 
     invoke-interface {p2, p5, p3, p4}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->updateUIState(IILjava/lang/String;)V
 
-    .line 589
+    .line 590
     invoke-direct {p0, p1, p5}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->notifyToProfessionUI(IZ)V
 
     :cond_2b
@@ -2276,7 +2276,7 @@
 .method public onBackPressed()Z
     .registers 3
 
-    .line 471
+    .line 473
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     const/4 v1, 0x1
@@ -2291,7 +2291,7 @@
 
     return v1
 
-    .line 475
+    .line 477
     :cond_c
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
@@ -2303,14 +2303,14 @@
 
     if-eqz v0, :cond_1c
 
-    .line 476
+    .line 478
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     invoke-virtual {p0, v1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->hideSeekBarIfNeed(Z)V
 
     return v1
 
-    .line 480
+    .line 482
     :cond_1c
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
@@ -2341,7 +2341,7 @@
 .method public onBackPressedForUI()Z
     .registers 3
 
-    .line 458
+    .line 460
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     const/4 v1, 0x1
@@ -2356,7 +2356,7 @@
 
     return v1
 
-    .line 462
+    .line 464
     :cond_c
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
@@ -2368,7 +2368,7 @@
 
     if-eqz v0, :cond_1c
 
-    .line 463
+    .line 465
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     invoke-virtual {p0, v1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->hideSeekBarIfNeed(Z)V
@@ -2384,21 +2384,21 @@
 .method public onCameraStateChanged(I)V
     .registers 3
 
-    .line 488
+    .line 490
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->onCameraStateChanged(I)V
 
     const/4 v0, 0x5
 
     if-ne p1, v0, :cond_12
 
-    .line 490
+    .line 492
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mHandler:Landroid/os/Handler;
 
     const/16 v0, 0x3e8
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 491
+    .line 493
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p0, v0}, Landroid/os/Handler;->sendEmptyMessage(I)Z
@@ -2410,7 +2410,7 @@
 .method public onConfigurationChanged(Z)V
     .registers 5
 
-    .line 425
+    .line 427
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -2419,7 +2419,7 @@
 
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mNeedSmartDenoise:Z
 
-    .line 426
+    .line 428
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2516,32 +2516,32 @@
 .method public onModeCaptureFailed(Z[J)V
     .registers 6
 
-    .line 384
+    .line 386
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->onModeCaptureFailed(Z[J)V
 
-    .line 385
+    .line 387
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->onCaptureDone()V
 
     const/4 p1, 0x0
 
-    .line 386
+    .line 388
     iput-boolean p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mCaptureProcessing:Z
 
-    .line 387
+    .line 389
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->isNeedCancelCaptureFun()Z
 
     move-result p2
 
     if-eqz p2, :cond_16
 
-    .line 388
+    .line 390
     iget-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 v0, 0x5b
 
     invoke-interface {p2, v0}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 390
+    .line 392
     :cond_16
     iget-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
@@ -2553,7 +2553,7 @@
 
     invoke-interface {p2, v2, v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->updateUIState(IILjava/lang/String;)V
 
-    .line 391
+    .line 393
     invoke-direct {p0, p1, v2}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->notifyToProfessionUI(IZ)V
 
     return-void
@@ -2562,15 +2562,15 @@
 .method public onOrientationChanged(I)V
     .registers 2
 
-    .line 396
+    .line 398
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraMode;->onOrientationChanged(I)V
 
-    .line 397
+    .line 399
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz p0, :cond_a
 
-    .line 398
+    .line 400
     invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->onOrientationChanged(I)V
 
     :cond_a
@@ -2580,29 +2580,29 @@
 .method public onProgressEnd()V
     .registers 3
 
-    .line 782
+    .line 783
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "capturing animator end."
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 783
+    .line 784
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz v0, :cond_19
 
-    .line 784
+    .line 785
     invoke-virtual {v0}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->stopCapturingBeginAnim()V
 
-    .line 785
+    .line 786
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->setCaptureButtonEnable(Z)V
 
-    .line 786
+    .line 787
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->startCapturingEndAnim()V
@@ -2647,18 +2647,18 @@
 .method public onScreenFormChanged(IZ)V
     .registers 5
 
-    .line 404
+    .line 406
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/CameraMode;->onScreenFormChanged(IZ)V
 
-    .line 405
+    .line 407
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz v0, :cond_a
 
-    .line 406
+    .line 408
     invoke-virtual {v0, p1, p2}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->onScreenFormChanged(IZ)V
 
-    .line 409
+    .line 411
     :cond_a
     iget p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mScreenFormType:I
 
@@ -2681,14 +2681,14 @@
 
     if-ne p1, p2, :cond_32
 
-    .line 414
+    .line 416
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result p1
 
     if-nez p1, :cond_2d
 
-    .line 415
+    .line 417
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz p1, :cond_28
@@ -2707,7 +2707,7 @@
     :cond_2c
     move v0, v1
 
-    .line 419
+    .line 421
     :cond_2d
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
@@ -2716,7 +2716,7 @@
     :cond_32
     return-void
 
-    .line 411
+    .line 413
     :cond_33
     :goto_33
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -2812,7 +2812,7 @@
 
     const/4 v7, 0x0
 
-    if-eqz v1, :cond_7e
+    if-eqz v1, :cond_83
 
     .line 222
     invoke-static {p2}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
@@ -2838,7 +2838,7 @@
     .line 226
     iget-boolean v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
 
-    if-nez v1, :cond_7e
+    if-nez v1, :cond_83
 
     .line 227
     iput-boolean v4, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
@@ -2853,7 +2853,7 @@
 
     invoke-interface {v1}, Lcom/transsion/camera/app/common/IAppUI;->updatePopSettingUI()V
 
-    goto :goto_7e
+    goto :goto_83
 
     .line 232
     :cond_60
@@ -2872,12 +2872,12 @@
 
     move-result v1
 
-    if-eqz v1, :cond_7e
+    if-eqz v1, :cond_83
 
     .line 234
     iget-boolean v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
 
-    if-eqz v1, :cond_7e
+    if-eqz v1, :cond_83
 
     .line 235
     iput-boolean v7, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
@@ -2888,25 +2888,30 @@
     .line 237
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
+    invoke-interface {v1}, Lcom/transsion/camera/app/common/IAppUI;->updateTopBarUI()V
+
+    .line 238
+    iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
+
     invoke-interface {v1}, Lcom/transsion/camera/app/common/IAppUI;->updatePopSettingUI()V
 
-    .line 243
-    :cond_7e
-    :goto_7e
+    .line 244
+    :cond_83
+    :goto_83
     invoke-static {p1, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_c3
+    if-eqz p1, :cond_cd
 
-    .line 244
+    .line 245
     invoke-static {p2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result p1
 
     iput p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mISOValue:I
 
-    .line 245
+    .line 246
     invoke-static {v2}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
 
     move-result-object p1
@@ -2915,37 +2920,37 @@
 
     move-result p1
 
-    if-nez p1, :cond_a5
-
-    .line 246
-    iget-boolean p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
-
-    if-nez p1, :cond_c3
+    if-nez p1, :cond_aa
 
     .line 247
-    iput-boolean v4, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
+    iget-boolean p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
+
+    if-nez p1, :cond_cd
 
     .line 248
+    iput-boolean v4, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
+
+    .line 249
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {p1}, Lcom/transsion/camera/app/common/IAppUI;->updateTopBarUI()V
 
-    .line 249
+    .line 250
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/common/IAppUI;->updatePopSettingUI()V
 
     return-void
 
-    .line 252
-    :cond_a5
+    .line 253
+    :cond_aa
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->queryValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 253
+    .line 254
     invoke-static {v5, v6}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
 
     move-result-object p2
@@ -2954,45 +2959,50 @@
 
     move-result p1
 
-    if-eqz p1, :cond_c3
-
-    .line 254
-    iget-boolean p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
-
-    if-eqz p1, :cond_c3
+    if-eqz p1, :cond_cd
 
     .line 255
-    iput-boolean v7, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
+    iget-boolean p1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
+
+    if-eqz p1, :cond_cd
 
     .line 256
-    invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->sendProParameterPostRestriction()V
+    iput-boolean v7, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
 
     .line 257
+    invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->sendProParameterPostRestriction()V
+
+    .line 258
+    iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
+
+    invoke-interface {p1}, Lcom/transsion/camera/app/common/IAppUI;->updateTopBarUI()V
+
+    .line 259
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/common/IAppUI;->updatePopSettingUI()V
 
-    :cond_c3
+    :cond_cd
     return-void
 .end method
 
 .method public onSettingReady()V
     .registers 5
 
-    .line 431
+    .line 433
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->onSettingReady()V
 
     const/4 v0, 0x0
 
-    .line 432
+    .line 434
     invoke-direct {p0, v0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->refreshShutterUI(Z)V
 
-    .line 434
+    .line 436
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mSettingUIProvider:Lcom/transsion/camera/app/common/provider/SettingUIProvider;
 
     if-eqz v0, :cond_42
 
-    .line 435
+    .line 437
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mContext:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -3005,19 +3015,19 @@
 
     move-result-object v0
 
-    .line 436
+    .line 438
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 437
+    .line 439
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mSettingUIProvider:Lcom/transsion/camera/app/common/provider/SettingUIProvider;
 
     invoke-virtual {v2, v0}, Lcom/transsion/camera/app/common/provider/SettingUIProvider;->createSettingUISpecList([Ljava/lang/String;)Ljava/util/List;
 
     move-result-object v0
 
-    .line 438
+    .line 440
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
@@ -3035,26 +3045,26 @@
 
     check-cast v2, Lcom/transsion/camera/app/common/ui/setting/SettingUISpec;
 
-    .line 439
+    .line 441
     new-instance v3, Lcom/transsion/camera/feature/mode/professional/ui/SettingItemUI;
 
     invoke-direct {v3, v2}, Lcom/transsion/camera/feature/mode/professional/ui/SettingItemUI;-><init>(Lcom/transsion/camera/app/common/ui/setting/SettingUISpec;)V
 
-    .line 440
+    .line 442
     invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_26
 
-    .line 442
+    .line 444
     :cond_3b
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz v0, :cond_42
 
-    .line 443
+    .line 445
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->updateSettingItemList(Ljava/util/List;)V
 
-    .line 447
+    .line 449
     :cond_42
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
@@ -3062,10 +3072,10 @@
 
     const/4 v1, 0x1
 
-    .line 448
+    .line 450
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->setEnable(Z)V
 
-    .line 451
+    .line 453
     :cond_4a
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isSprdPlatform()Z
 
@@ -3077,7 +3087,7 @@
 
     if-eqz v0, :cond_59
 
-    .line 452
+    .line 454
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mFrameResultCallback:Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;
 
     invoke-virtual {v0, p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->registerFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
@@ -3089,7 +3099,7 @@
 .method public onShutterClick(II)Z
     .registers 3
 
-    .line 286
+    .line 288
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->confirmCapture(II)Z
 
     move-result p0
@@ -3100,7 +3110,7 @@
 .method protected onShutterClickBefore(I)Z
     .registers 3
 
-    .line 559
+    .line 560
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->onShutterClickBefore(I)Z
 
     move-result p1
@@ -3111,10 +3121,10 @@
 
     const/4 v0, 0x1
 
-    .line 560
+    .line 561
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->notifyToProfessionUI(IZ)V
 
-    .line 561
+    .line 562
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->onCaptureStart()V
 
     return v0
@@ -3161,27 +3171,27 @@
 .method public pause()V
     .registers 7
 
-    .line 348
+    .line 350
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mHandler:Landroid/os/Handler;
 
     const/16 v1, 0x3e8
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 349
+    .line 351
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_12
 
-    .line 350
+    .line 352
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->setEnable(Z)V
 
-    .line 351
+    .line 353
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->hideSeekBar()V
 
-    .line 353
+    .line 355
     :cond_12
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
@@ -3191,25 +3201,25 @@
 
     if-eqz v0, :cond_23
 
-    .line 354
+    .line 356
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsZoomScaling:Z
 
     if-nez v0, :cond_28
 
-    .line 355
+    .line 357
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v0, v2, v1}, Lcom/transsion/camera/app/common/IAppUI;->showOrHideModePickerRootUI(ZZ)V
 
     goto :goto_28
 
-    .line 358
+    .line 360
     :cond_23
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v0, v2, v1}, Lcom/transsion/camera/app/common/IAppUI;->showOrHideModePickerRootUI(ZZ)V
 
-    .line 360
+    .line 362
     :cond_28
     :goto_28
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -3220,7 +3230,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
-    .line 361
+    .line 363
     invoke-interface {v3}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getDataStore()Lcom/transsion/camera/app/common/storage/DataStore;
 
     move-result-object v3
@@ -3229,17 +3239,17 @@
 
     move-result-object v3
 
-    .line 360
+    .line 362
     const-string v4, "key_exposure_private"
 
     const-string v5, "off"
 
     invoke-virtual {v0, v4, v5, v3, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 362
+    .line 364
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->pause()V
 
-    .line 363
+    .line 365
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isSprdPlatform()Z
 
     move-result v0
@@ -3250,36 +3260,36 @@
 
     if-eqz v0, :cond_51
 
-    .line 364
+    .line 366
     iget-object v3, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mFrameResultCallback:Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;
 
     invoke-virtual {v0, v3}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->unRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
 
-    .line 366
+    .line 368
     :cond_51
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mNeedSmartDenoise:Z
 
-    .line 367
+    .line 369
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->onCaptureDone()V
 
-    .line 368
+    .line 370
     iput-boolean v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mCaptureProcessing:Z
 
-    .line 369
+    .line 371
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->isNeedCancelCaptureFun()Z
 
     move-result v0
 
     if-eqz v0, :cond_65
 
-    .line 370
+    .line 372
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 v3, 0x5b
 
     invoke-interface {v0, v3}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 372
+    .line 374
     :cond_65
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
@@ -3291,28 +3301,37 @@
 
     if-eqz v0, :cond_77
 
-    .line 373
+    .line 375
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mIsZoomScaling:Z
 
     if-nez v0, :cond_7c
 
-    .line 374
+    .line 376
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v0, v2, v4, v3}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->updateUIState(IILjava/lang/String;)V
 
     goto :goto_7c
 
-    .line 377
+    .line 379
     :cond_77
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v0, v2, v4, v3}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->updateUIState(IILjava/lang/String;)V
 
-    .line 379
+    .line 381
     :cond_7c
     :goto_7c
     invoke-direct {p0, v1, v2}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->notifyToProfessionUI(IZ)V
+
+    return-void
+.end method
+
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
 
     return-void
 .end method
@@ -3331,10 +3350,10 @@
 .method public resume()V
     .registers 6
 
-    .line 335
+    .line 337
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->resume()V
 
-    .line 336
+    .line 338
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getDataStore()Lcom/transsion/camera/app/common/storage/DataStore;
@@ -3343,7 +3362,7 @@
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
-    .line 337
+    .line 339
     invoke-interface {v1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getDataStore()Lcom/transsion/camera/app/common/storage/DataStore;
 
     move-result-object v1
@@ -3354,7 +3373,7 @@
 
     const/4 v2, 0x1
 
-    .line 336
+    .line 338
     const-string v3, "key_exposure_private"
 
     const-string v4, "on"
@@ -3363,22 +3382,22 @@
 
     const/4 v0, 0x0
 
-    .line 338
+    .line 340
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
 
-    .line 339
+    .line 341
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     if-eqz v0, :cond_29
 
-    .line 340
+    .line 342
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CameraMode;->getOrientation()I
 
     move-result v1
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->inflateViewIfNeed(I)V
 
-    .line 342
+    .line 344
     :cond_29
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -3388,7 +3407,7 @@
 
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mNeedSmartDenoise:Z
 
-    .line 343
+    .line 345
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3415,12 +3434,12 @@
 .method public sendProParameterPostRestriction()V
     .registers 4
 
-    .line 496
+    .line 498
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->getFlashRestrictionValue()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 497
+    .line 499
     const-string v1, "mutual_off"
 
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -3431,45 +3450,40 @@
 
     if-eqz v1, :cond_f
 
-    .line 498
+    .line 500
     iput-boolean v2, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mUpdateTopbarAndPopSetting:Z
 
-    .line 501
+    .line 503
     :cond_f
     invoke-static {}, Lcom/transsion/camera/feature/mode/professional/ProfessionalRestriction;->getProParameterRestriction()Lcom/transsion/camera/app/common/relation/RelationGroup;
 
     move-result-object v1
 
-    .line 502
+    .line 504
     invoke-virtual {v1, v0, v2}, Lcom/transsion/camera/app/common/relation/RelationGroup;->getRelation(Ljava/lang/String;Z)Lcom/transsion/camera/app/common/relation/Relation;
 
     move-result-object v0
 
     if-eqz v0, :cond_1e
 
-    .line 504
+    .line 506
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     invoke-interface {v1, v0}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->postRestriction(Lcom/transsion/camera/app/common/relation/Relation;)V
 
-    .line 506
+    .line 508
     :cond_1e
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->getFlashKey()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object p0
 
-    filled-new-array {v1}, [Ljava/lang/String;
+    filled-new-array {p0}, [Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object p0
 
-    invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->requestChangeSettingValueJustSelf([Ljava/lang/String;)V
-
-    .line 507
-    iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
-
-    invoke-interface {p0}, Lcom/transsion/camera/app/common/IAppUI;->updateTopBarUI()V
+    invoke-virtual {v0, p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->requestChangeSettingValueJustSelf([Ljava/lang/String;)V
 
     return-void
 .end method
@@ -3477,51 +3491,51 @@
 .method public unInit()V
     .registers 4
 
-    .line 271
+    .line 273
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->unInit()V
 
-    .line 272
+    .line 274
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_d
 
-    .line 273
+    .line 275
     invoke-virtual {v0}, Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;->unInit()V
 
-    .line 274
+    .line 276
     iput-object v1, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mModeUIManager:Lcom/transsion/camera/feature/mode/professional/ui/ProfessionalUIManager;
 
-    .line 276
+    .line 278
     :cond_d
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v0, p0}, Lcom/transsion/camera/app/common/IAppUI;->unregisterPreviewGestureListener(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewGestureListener;)V
 
-    .line 277
+    .line 279
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/professional/ProfessionalMode;->mPreviewRectListener:Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;
 
     invoke-interface {v0, v2}, Lcom/transsion/camera/app/common/IAppUI;->unregisterPreviewRectListener(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;)V
 
-    .line 278
+    .line 280
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUI;->setModeNotifyCameraOperateActionCallBack(Lcom/transsion/camera/app/common/mode/IModeNotifyCameraOperateActionCallback;)V
 
-    .line 279
+    .line 281
     const-string v0, "key_exposure_time"
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/mode/CameraMode;->unRegisterKeyToMonitor(Ljava/lang/String;)V
 
-    .line 280
+    .line 282
     const-string v0, "key_iso"
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/mode/CameraMode;->unRegisterKeyToMonitor(Ljava/lang/String;)V
 
-    .line 281
+    .line 283
     const-string v0, "key_picture_size"
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/mode/CameraMode;->unRegisterKeyToMonitor(Ljava/lang/String;)V
@@ -3541,10 +3555,10 @@
     :cond_4
     const/4 v0, 0x1
 
-    .line 304
+    .line 306
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->mIsSupportPostView:Z
 
-    .line 305
+    .line 307
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mImageProcessor:Lcom/transsion/camera/app/common/mode/IImageProcessor;
 
     check-cast p0, Lcom/transsion/camera/app/common/mode/CommonPhotoImageProcessor;

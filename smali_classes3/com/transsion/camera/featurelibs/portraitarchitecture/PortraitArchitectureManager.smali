@@ -591,7 +591,7 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "systemBooted1   isFirst = "
+    const-string/jumbo v6, "systemBooted1   isFirst = "
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -603,7 +603,7 @@
 
     invoke-static {v4, v5}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-eqz v0, :cond_56
+    if-eqz v0, :cond_57
 
     .line 223
     new-instance v0, Lcom/transsion/camera/featurelibs/portraitarchitecture/PortraitArchitectureManager$ValueObserver;
@@ -648,7 +648,7 @@
 
     return v3
 
-    :cond_56
+    :cond_57
     return v2
 .end method
 

@@ -80,12 +80,12 @@
 .method public static toJson(Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;)Ljava/lang/String;
     .registers 2
 
-    .line 38
+    .line 42
     new-instance v0, Lcom/google/gson/Gson;
 
     invoke-direct {v0}, Lcom/google/gson/Gson;-><init>()V
 
-    .line 39
+    .line 43
     invoke-virtual {v0, p0}, Lcom/google/gson/Gson;->toJson(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
@@ -96,7 +96,7 @@
 .method public static toObject(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;
     .registers 6
 
-    .line 43
+    .line 47
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -107,13 +107,13 @@
 
     return-object v1
 
-    .line 46
+    .line 50
     :cond_8
     new-instance v0, Lcom/google/gson/Gson;
 
     invoke-direct {v0}, Lcom/google/gson/Gson;-><init>()V
 
-    .line 48
+    .line 52
     :try_start_d
     const-class v2, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;
 
@@ -130,7 +130,7 @@
     :catch_16
     move-exception v0
 
-    .line 50
+    .line 54
     sget-object v2, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -164,17 +164,44 @@
 
 
 # virtual methods
+.method public copyWithPath(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;
+    .registers 11
+
+    .line 38
+    new-instance v0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;
+
+    iget-boolean v1, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->isContrast:Z
+
+    iget v2, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->styleNumber:I
+
+    iget-object v3, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->feature:Ljava/lang/String;
+
+    iget-object v5, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->style:Ljava/lang/String;
+
+    iget-object v6, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->keyArray:[Ljava/lang/String;
+
+    iget-object v7, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->tag:Ljava/lang/String;
+
+    iget-object v8, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->intensityArray:[F
+
+    move-object v4, p1
+
+    invoke-direct/range {v0 .. v8}, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;-><init>(ZILjava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;[F)V
+
+    return-object v0
+.end method
+
 .method public toString()Ljava/lang/String;
     .registers 3
 
-    .line 57
+    .line 61
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "MakeUpItemInfo:"
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    .line 58
+    .line 62
     const-string v1, "\n styleNumber = "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -185,7 +212,7 @@
 
     const-string v1, "\n feature = "
 
-    .line 59
+    .line 63
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->feature:Ljava/lang/String;
@@ -194,7 +221,7 @@
 
     const-string v1, "\n path = "
 
-    .line 60
+    .line 64
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->path:Ljava/lang/String;
@@ -203,7 +230,7 @@
 
     const-string v1, "\n style = "
 
-    .line 61
+    .line 65
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->style:Ljava/lang/String;
@@ -212,7 +239,7 @@
 
     const-string v1, "\n tag = "
 
-    .line 62
+    .line 66
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->tag:Ljava/lang/String;
@@ -221,7 +248,7 @@
 
     const-string v1, "\n intensityArray = "
 
-    .line 63
+    .line 67
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->intensityArray:[F
@@ -244,7 +271,7 @@
     :goto_4d
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    .line 64
+    .line 68
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0

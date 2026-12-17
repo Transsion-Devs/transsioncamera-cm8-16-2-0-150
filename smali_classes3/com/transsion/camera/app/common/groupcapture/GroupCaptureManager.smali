@@ -1930,13 +1930,13 @@
     .line 136
     iget-boolean v1, p0, Lcom/transsion/camera/app/common/groupcapture/GroupCaptureManager;->mNeedWaitingPreJpeg:Z
 
-    if-eqz v1, :cond_5a
+    if-eqz v1, :cond_5b
 
     invoke-direct {p0}, Lcom/transsion/camera/app/common/groupcapture/GroupCaptureManager;->isFaceBeautyOn()Z
 
     move-result v1
 
-    if-eqz v1, :cond_5a
+    if-eqz v1, :cond_5b
 
     .line 137
     iget-object v1, p0, Lcom/transsion/camera/app/common/groupcapture/GroupCaptureManager;->mTimeConsumingCaptureInfo:Ljava/util/concurrent/ConcurrentHashMap;
@@ -1956,7 +1956,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "takePicture, faceBeauty captureTag: "
+    const-string/jumbo v3, "takePicture, faceBeauty captureTag: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1971,7 +1971,7 @@
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 140
-    :cond_5a
+    :cond_5b
     invoke-direct {p0}, Lcom/transsion/camera/app/common/groupcapture/GroupCaptureManager;->setZSLTimestamps()V
 
     .line 141
@@ -1981,7 +1981,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "takePicture: captureTag: "
+    const-string/jumbo v3, "takePicture: captureTag: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

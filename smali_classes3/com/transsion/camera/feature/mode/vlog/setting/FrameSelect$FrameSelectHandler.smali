@@ -22,10 +22,10 @@
 .method private constructor <init>(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;Landroid/os/Looper;)V
     .registers 3
 
-    .line 230
+    .line 242
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$FrameSelectHandler;->this$0:Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;
 
-    .line 231
+    .line 243
     invoke-direct {p0, p2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
     return-void
@@ -49,7 +49,7 @@
 
     move-object/from16 v1, p1
 
-    .line 236
+    .line 248
     invoke-static {}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v2
@@ -76,7 +76,7 @@
 
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 237
+    .line 249
     iget v2, v1, Landroid/os/Message;->what:I
 
     const/4 v3, 0x0
@@ -93,7 +93,7 @@
 
     goto/16 :goto_199
 
-    .line 253
+    .line 265
     :cond_30
     invoke-static {}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -121,7 +121,7 @@
 
     invoke-static {v2, v5}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 254
+    .line 266
     iget-object v2, v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$FrameSelectHandler;->this$0:Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;
 
     invoke-static {v2}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$fgetmInitialed(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;)Z
@@ -130,17 +130,17 @@
 
     if-eqz v2, :cond_61
 
-    .line 255
+    .line 267
     sget-object v2, Lcom/volcengine/ck/highlight/HLSDK;->INSTANCE:Lcom/volcengine/ck/highlight/HLSDK;
 
     invoke-virtual {v2}, Lcom/volcengine/ck/highlight/HLSDK;->release()V
 
-    .line 256
+    .line 268
     iget-object v0, v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$FrameSelectHandler;->this$0:Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;
 
     invoke-static {v0, v3}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$fputmInitialed(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;Z)V
 
-    .line 258
+    .line 270
     :cond_61
     invoke-static {}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -152,7 +152,7 @@
 
     goto/16 :goto_199
 
-    .line 239
+    .line 251
     :cond_6d
     invoke-static {}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -180,7 +180,7 @@
 
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 241
+    .line 253
     new-instance v2, Lcom/volcengine/ck/highlight/config/HLSDKConfig$Builder;
 
     invoke-direct {v2}, Lcom/volcengine/ck/highlight/config/HLSDKConfig$Builder;-><init>()V
@@ -189,7 +189,7 @@
 
     invoke-direct {v3}, Lcom/transsion/camera/feature/mode/vlog/engine/HLMTemplateProvider;-><init>()V
 
-    .line 242
+    .line 254
     invoke-virtual {v2, v3}, Lcom/volcengine/ck/highlight/config/HLSDKConfig$Builder;->setTemplateProvider(Lcom/volcengine/ck/highlight/api/ITemplateProvider;)Lcom/volcengine/ck/highlight/config/HLSDKConfig$Builder;
 
     move-result-object v2
@@ -198,7 +198,7 @@
 
     invoke-direct {v3}, Lcom/transsion/camera/feature/mode/vlog/engine/HLResourceFinder;-><init>()V
 
-    .line 243
+    .line 255
     invoke-virtual {v2, v3}, Lcom/volcengine/ck/highlight/config/HLSDKConfig$Builder;->setResourceFinder(Lcom/volcengine/ck/highlight/api/IHLResourceFinder;)Lcom/volcengine/ck/highlight/config/HLSDKConfig$Builder;
 
     move-result-object v2
@@ -207,22 +207,22 @@
 
     invoke-direct {v3}, Lcom/transsion/camera/feature/mode/vlog/engine/HLTemplateFinder;-><init>()V
 
-    .line 244
+    .line 256
     invoke-virtual {v2, v3}, Lcom/volcengine/ck/highlight/config/HLSDKConfig$Builder;->setTemplateFinder(Lcom/volcengine/ck/highlight/api/ITemplateFinder;)Lcom/volcengine/ck/highlight/config/HLSDKConfig$Builder;
 
     move-result-object v2
 
-    .line 245
+    .line 257
     invoke-virtual {v2, v6}, Lcom/volcengine/ck/highlight/config/HLSDKConfig$Builder;->setMinRequireDockerSize(I)Lcom/volcengine/ck/highlight/config/HLSDKConfig$Builder;
 
     move-result-object v2
 
-    .line 246
+    .line 258
     invoke-virtual {v2}, Lcom/volcengine/ck/highlight/config/HLSDKConfig$Builder;->build()Lcom/volcengine/ck/highlight/config/HLSDKConfig;
 
     move-result-object v2
 
-    .line 247
+    .line 259
     sget-object v3, Lcom/volcengine/ck/highlight/HLSDK;->INSTANCE:Lcom/volcengine/ck/highlight/HLSDK;
 
     invoke-static {}, Lcom/transsion/camera/app_info/AppInfo;->getContext()Landroid/content/Context;
@@ -233,7 +233,7 @@
 
     invoke-virtual {v3, v6, v2}, Lcom/volcengine/ck/highlight/HLSDK;->init(Landroid/app/Application;Lcom/volcengine/ck/highlight/config/HLSDKConfig;)V
 
-    .line 249
+    .line 261
     invoke-static {}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v2
@@ -242,40 +242,40 @@
 
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 250
+    .line 262
     iget-object v0, v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$FrameSelectHandler;->this$0:Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;
 
     invoke-static {v0, v5}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$fputmInitialed(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;Z)V
 
     goto/16 :goto_199
 
-    .line 261
+    .line 273
     :cond_ce
     iget-object v2, v1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
     check-cast v2, Lcom/transsion/camera/feature/mode/vlog/bean/FrameSelectInfo;
 
-    .line 262
+    .line 274
     invoke-virtual {v2}, Lcom/transsion/camera/feature/mode/vlog/bean/FrameSelectInfo;->getWidth()I
 
     move-result v9
 
-    .line 263
+    .line 275
     invoke-virtual {v2}, Lcom/transsion/camera/feature/mode/vlog/bean/FrameSelectInfo;->getHeight()I
 
     move-result v10
 
-    .line 264
+    .line 276
     invoke-virtual {v2}, Lcom/transsion/camera/feature/mode/vlog/bean/FrameSelectInfo;->getPtsMs()J
 
     move-result-wide v6
 
-    .line 265
+    .line 277
     invoke-virtual {v2}, Lcom/transsion/camera/feature/mode/vlog/bean/FrameSelectInfo;->getYuvBytes()[B
 
     move-result-object v2
 
-    .line 266
+    .line 278
     invoke-static {}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v8
@@ -284,7 +284,7 @@
 
     invoke-static {v8, v11}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 268
+    .line 280
     iget-object v8, v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$FrameSelectHandler;->this$0:Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;
 
     invoke-virtual {v8}, Lcom/transsion/camera/app/common/setting/SettingBase;->getCameraFacing()Ljava/lang/String;
@@ -307,7 +307,7 @@
     :goto_fa
     const v3, 0x7e9000
 
-    .line 269
+    .line 281
     invoke-static {v3}, Ljava/nio/ByteBuffer;->allocateDirect(I)Ljava/nio/ByteBuffer;
 
     move-result-object v3
@@ -322,7 +322,7 @@
 
     move-wide v5, v6
 
-    .line 270
+    .line 282
     invoke-virtual {v3}, Ljava/nio/ByteBuffer;->array()[B
 
     move-result-object v7
@@ -333,7 +333,7 @@
 
     move-result v11
 
-    .line 271
+    .line 283
     invoke-static {v8, v11, v14}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$mgetTransformOrientation(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;IZ)I
 
     move-result v13
@@ -352,10 +352,10 @@
 
     move-wide/from16 v2, v16
 
-    .line 270
+    .line 282
     invoke-static/range {v6 .. v14}, Lcom/effectsar/labcv/effectsdk/YUVUtils;->YUV2RGBA([B[BIIIIIIZ)V
 
-    .line 273
+    .line 285
     iget-object v5, v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$FrameSelectHandler;->this$0:Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;
 
     invoke-static {v5}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$fgetmVideoHintOrientation(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;)I
@@ -377,7 +377,7 @@
     :cond_136
     move v5, v6
 
-    .line 274
+    .line 286
     :goto_137
     iget-object v8, v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$FrameSelectHandler;->this$0:Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;
 
@@ -394,16 +394,16 @@
     :cond_142
     move v6, v7
 
-    .line 275
+    .line 287
     :goto_143
     invoke-virtual {v15}, Ljava/nio/ByteBuffer;->rewind()Ljava/nio/Buffer;
 
-    .line 277
+    .line 289
     invoke-virtual {v15}, Ljava/nio/ByteBuffer;->array()[B
 
     move-result-object v7
 
-    .line 285
+    .line 297
     iget-object v8, v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$FrameSelectHandler;->this$0:Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;
 
     invoke-static {v8}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$fgetmInitialed(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;)Z
@@ -412,7 +412,7 @@
 
     if-eqz v8, :cond_18d
 
-    .line 286
+    .line 298
     sget-object v8, Lcom/volcengine/ck/highlight/HLSDK;->INSTANCE:Lcom/volcengine/ck/highlight/HLSDK;
 
     long-to-int v2, v2
@@ -421,7 +421,7 @@
 
     move-result-object v2
 
-    .line 287
+    .line 299
     iget-object v3, v0, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect$FrameSelectHandler;->this$0:Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;
 
     invoke-static {v3}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$fgetmHLResults(Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;)Ljava/util/List;
@@ -430,7 +430,7 @@
 
     invoke-interface {v3, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 288
+    .line 300
     invoke-static {}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v3
@@ -469,7 +469,7 @@
 
     goto :goto_196
 
-    .line 290
+    .line 302
     :cond_18d
     invoke-static {}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -479,11 +479,11 @@
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 293
+    .line 305
     :goto_196
     invoke-virtual {v15}, Ljava/nio/ByteBuffer;->clear()Ljava/nio/Buffer;
 
-    .line 301
+    .line 313
     :goto_199
     invoke-static {}, Lcom/transsion/camera/feature/mode/vlog/setting/FrameSelect;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 

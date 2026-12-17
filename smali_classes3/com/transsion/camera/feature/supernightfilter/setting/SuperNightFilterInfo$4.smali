@@ -34,7 +34,7 @@
 
     move-result-object v0
 
-    const-string v1, "supernight_filter_off"
+    const-string/jumbo v1, "supernight_filter_off"
 
     invoke-virtual {p0, v1, v0}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -78,7 +78,7 @@
 
     move-result-object v0
 
-    const-string v1, "sunset"
+    const-string/jumbo v1, "sunset"
 
     invoke-virtual {p0, v1, v0}, Landroidx/collection/SimpleArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 

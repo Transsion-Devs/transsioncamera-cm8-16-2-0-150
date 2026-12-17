@@ -251,21 +251,12 @@
     .registers 1
 
     .line 100
-    invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CommonVideoMode;->pauseResumeRecording()V
-
-    return-void
-.end method
-
-.method static synthetic access$200(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)V
-    .registers 1
-
-    .line 100
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CommonVideoMode;->videoSnapShot()V
 
     return-void
 .end method
 
-.method static synthetic access$300(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/utils/debug/Log$Tag;
+.method static synthetic access$200(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/utils/debug/Log$Tag;
     .registers 1
 
     .line 100
@@ -274,7 +265,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$400(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
+.method static synthetic access$300(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
     .registers 1
 
     .line 100
@@ -283,7 +274,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$500(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/app/common/IAppUI;
+.method static synthetic access$400(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/app/common/IAppUI;
     .registers 1
 
     .line 100
@@ -292,7 +283,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$600(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
+.method static synthetic access$500(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
     .registers 1
 
     .line 100
@@ -301,7 +292,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$700(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
+.method static synthetic access$600(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
     .registers 1
 
     .line 100
@@ -675,7 +666,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "switchUnderwaterCamera after playDrainageSound success = "
+    const-string/jumbo v2, "switchUnderwaterCamera after playDrainageSound success = "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -706,7 +697,7 @@
     .line 430
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->mStopByLongPressedPower:Z
 
-    if-eqz p1, :cond_6b
+    if-eqz p1, :cond_6c
 
     .line 431
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -715,7 +706,7 @@
 
     move-result p1
 
-    if-nez p1, :cond_6b
+    if-nez p1, :cond_6c
 
     .line 432
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -739,7 +730,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_59
+    if-eqz p1, :cond_5a
 
     .line 436
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -761,7 +752,7 @@
     return-void
 
     .line 438
-    :cond_59
+    :cond_5a
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mContext:Landroid/content/Context;
@@ -781,7 +772,7 @@
     return-void
 
     .line 441
-    :cond_6b
+    :cond_6c
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -1529,11 +1520,11 @@
 
     const/4 v1, 0x0
 
-    if-eq p1, v0, :cond_68
+    if-eq p1, v0, :cond_69
 
     const/16 v0, 0xa
 
-    if-eq p1, v0, :cond_56
+    if-eq p1, v0, :cond_57
 
     const/16 v0, 0x1c
 
@@ -1549,7 +1540,7 @@
 
     if-eq p1, v0, :cond_34
 
-    goto :goto_67
+    goto :goto_68
 
     .line 693
     :cond_34
@@ -1571,7 +1562,7 @@
     :cond_40
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "stopDrainageSound & switchUnderwaterCamera after ACTION_ACTIVITY_PAUSE"
+    const-string/jumbo v0, "stopDrainageSound & switchUnderwaterCamera after ACTION_ACTIVITY_PAUSE"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1593,10 +1584,10 @@
     return-void
 
     .line 680
-    :cond_56
+    :cond_57
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->mUnderwaterUI:Lcom/transsion/camera/app/ui/mode/underwater/UnderwaterUI;
 
-    if-eqz p1, :cond_67
+    if-eqz p1, :cond_68
 
     .line 681
     invoke-virtual {p1}, Lcom/transsion/camera/app/ui/mode/underwater/CommonUnderwaterUI;->getVideoUISpec()Lcom/transsion/camera/app/common/ui/VideoUISpec;
@@ -1611,11 +1602,11 @@
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/app/common/ui/VideoUISpec;->setSupportedVss(Z)V
 
-    :cond_67
-    :goto_67
+    :cond_68
+    :goto_68
     return-void
 
-    :cond_68
+    :cond_69
     const/16 p1, 0x19
 
     .line 685
@@ -1768,20 +1759,20 @@
 
     move-result-object v0
 
-    const-string v1, "super"
+    const-string/jumbo v1, "super"
 
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_18
+    if-eqz v0, :cond_19
 
     .line 192
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->mUnderwaterUI:Lcom/transsion/camera/app/ui/mode/underwater/UnderwaterUI;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/underwater/CommonUnderwaterUI;->updateRecordingStatus()V
 
-    :cond_18
+    :cond_19
     return-void
 .end method
 
@@ -2291,12 +2282,12 @@
     .line 260
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->mUnderwaterUI:Lcom/transsion/camera/app/ui/mode/underwater/UnderwaterUI;
 
-    if-eqz v0, :cond_51
+    if-eqz v0, :cond_52
 
     .line 261
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopDrainageSound after pause"
+    const-string/jumbo v1, "stopDrainageSound after pause"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -2329,7 +2320,7 @@
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/underwater/CommonUnderwaterUI;->hideInfo()V
 
-    :cond_51
+    :cond_52
     return-void
 .end method
 

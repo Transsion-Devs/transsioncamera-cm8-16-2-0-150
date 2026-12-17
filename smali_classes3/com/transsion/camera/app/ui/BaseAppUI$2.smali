@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/BaseAppUI;)V
     .registers 2
 
-    .line 478
+    .line 487
     iput-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public scrollStarted()V
     .registers 4
 
-    .line 481
+    .line 490
     invoke-static {}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -47,17 +47,17 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 482
+    .line 491
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object v0, v0, Lcom/transsion/camera/app/ui/BaseAppUI;->mHintUIManager:Lcom/transsion/camera/app/ui/manager/HintUIManager;
 
     if-eqz v0, :cond_12
 
-    .line 483
+    .line 492
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->hide()V
 
-    .line 485
+    .line 494
     :cond_12
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
@@ -67,7 +67,7 @@
 
     if-eqz v1, :cond_28
 
-    .line 486
+    .line 495
     iget-object v0, v0, Lcom/transsion/camera/app/ui/BaseAppUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
@@ -76,14 +76,14 @@
 
     if-eq v2, v0, :cond_28
 
-    .line 487
+    .line 496
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object v0, v0, Lcom/transsion/camera/app/ui/BaseAppUI;->mWideCameraUIManager:Lcom/transsion/camera/app/ui/manager/WideCameraUIManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/manager/WideCameraUIManager;->hide()V
 
-    .line 490
+    .line 499
     :cond_28
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
@@ -91,10 +91,10 @@
 
     if-eqz v0, :cond_42
 
-    .line 491
+    .line 500
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;->restoreInteractiveView()V
 
-    .line 492
+    .line 501
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object v0, v0, Lcom/transsion/camera/app/ui/BaseAppUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
@@ -105,14 +105,14 @@
 
     if-eq v2, v0, :cond_42
 
-    .line 493
+    .line 502
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object v0, v0, Lcom/transsion/camera/app/ui/BaseAppUI;->mInteractiveUIManager:Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;->hide()V
 
-    .line 496
+    .line 505
     :cond_42
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
@@ -120,10 +120,10 @@
 
     if-eqz v0, :cond_4b
 
-    .line 497
+    .line 506
     invoke-interface {v0}, Lcom/transsion/camera/app/common/IAppUIControl$IModeUIControl;->hideModeUI()V
 
-    .line 499
+    .line 508
     :cond_4b
     iget-object p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
@@ -137,7 +137,7 @@
 .method public scrollStopped(I)V
     .registers 5
 
-    .line 510
+    .line 519
     invoke-static {}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -168,14 +168,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 511
+    .line 520
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     const/16 v1, 0x36
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/ui/BaseAppUI;->notifyRawActionToAppUI(I)V
 
-    .line 512
+    .line 521
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object v0, v0, Lcom/transsion/camera/app/ui/BaseAppUI;->mCurrentModeName:Ljava/lang/String;
@@ -188,22 +188,22 @@
 
     if-nez v0, :cond_5f
 
-    .line 513
+    .line 522
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget v1, v0, Lcom/transsion/camera/app/ui/BaseAppUI;->mScrollModeIndex:I
 
     if-ne v1, p1, :cond_56
 
-    .line 514
+    .line 523
     iget-object p1, v0, Lcom/transsion/camera/app/ui/BaseAppUI;->mHintUIManager:Lcom/transsion/camera/app/ui/manager/HintUIManager;
 
     if-eqz p1, :cond_44
 
-    .line 515
+    .line 524
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->show()V
 
-    .line 517
+    .line 526
     :cond_44
     iget-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
@@ -211,10 +211,10 @@
 
     if-eqz p1, :cond_4d
 
-    .line 518
+    .line 527
     invoke-virtual {p1}, Lcom/transsion/camera/app/ui/manager/WideCameraUIManager;->show()V
 
-    .line 520
+    .line 529
     :cond_4d
     iget-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
@@ -222,10 +222,10 @@
 
     if-eqz p1, :cond_56
 
-    .line 521
+    .line 530
     invoke-interface {p1}, Lcom/transsion/camera/app/common/IAppUIControl$IModeUIControl;->showModeUI()V
 
-    .line 524
+    .line 533
     :cond_56
     iget-object p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
@@ -233,7 +233,7 @@
 
     if-eqz p0, :cond_5f
 
-    .line 525
+    .line 534
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;->show()V
 
     :cond_5f
@@ -243,7 +243,7 @@
 .method public updateScrollIndex(I)V
     .registers 5
 
-    .line 504
+    .line 513
     invoke-static {}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -264,7 +264,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 505
+    .line 514
     iget-object p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$2;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iput p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI;->mScrollModeIndex:I

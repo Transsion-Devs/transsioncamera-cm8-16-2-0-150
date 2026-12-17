@@ -422,26 +422,26 @@
     .line 164
     iget-object v0, p0, Lcom/transsion/camera/feature/isphidl/TranPostAlgo;->mService:Lcom/transsion/campostalgo/ICamPostAlgoService;
 
-    if-eqz v0, :cond_3d
+    if-eqz v0, :cond_3e
 
     .line 166
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x24
 
-    if-lt v0, v1, :cond_d
+    if-lt v0, v1, :cond_e
 
     .line 167
-    const-string v0, "taps_isphidl"
+    const-string/jumbo v0, "taps_isphidl"
 
-    goto :goto_f
+    goto :goto_10
 
     .line 166
-    :cond_d
+    :cond_e
     const-string v0, "camerapostalgo"
 
     .line 169
-    :goto_f
+    :goto_10
     sget-object v1, Lcom/transsion/camera/feature/isphidl/TranPostAlgo;->SERVICE_STATUS_RUNNING:Ljava/lang/String;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -470,7 +470,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_3a
+    if-eqz v1, :cond_3b
 
     .line 172
     sget-object v1, Lcom/transsion/camera/feature/isphidl/TranPostAlgo;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -484,13 +484,13 @@
 
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
 
-    :cond_3a
+    :cond_3b
     const/4 v0, 0x0
 
     .line 176
     iput-object v0, p0, Lcom/transsion/camera/feature/isphidl/TranPostAlgo;->mService:Lcom/transsion/campostalgo/ICamPostAlgoService;
 
-    :cond_3d
+    :cond_3e
     return-void
 .end method
 

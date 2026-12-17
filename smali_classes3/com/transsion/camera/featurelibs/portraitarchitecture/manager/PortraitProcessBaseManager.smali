@@ -634,7 +634,7 @@
     .line 181
     iget-object v0, v1, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitProcessBaseManager;->mProcessConfigCallback:Lcom/transsion/camera/featurelibs/portraitarchitecture/callback/IProcessConfigCallback;
 
-    if-eqz v0, :cond_26c
+    if-eqz v0, :cond_26d
 
     .line 182
     const-string v3, "json is null !!!"
@@ -687,7 +687,7 @@
     :cond_85
     move-object v7, v1
 
-    goto/16 :goto_255
+    goto/16 :goto_256
 
     .line 200
     :cond_88
@@ -739,9 +739,9 @@
 
     move-result v7
     :try_end_b8
-    .catch Lorg/json/JSONException; {:try_start_90 .. :try_end_b8} :catch_250
-    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_90 .. :try_end_b8} :catch_250
-    .catch Ljava/io/IOException; {:try_start_90 .. :try_end_b8} :catch_250
+    .catch Lorg/json/JSONException; {:try_start_90 .. :try_end_b8} :catch_251
+    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_90 .. :try_end_b8} :catch_251
+    .catch Ljava/io/IOException; {:try_start_90 .. :try_end_b8} :catch_251
 
     if-eqz v7, :cond_106
 
@@ -825,13 +825,13 @@
     :goto_103
     move-object v6, v13
 
-    goto/16 :goto_26d
+    goto/16 :goto_26e
 
     :cond_106
-    if-eqz p5, :cond_153
+    if-eqz p5, :cond_154
 
     .line 215
-    const-string v0, "suggest_interval"
+    const-string/jumbo v0, "suggest_interval"
 
     invoke-virtual {v14, v0}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
 
@@ -901,21 +901,21 @@
     const/4 v7, 0x0
 
     invoke-virtual {v2, v4, v0, v5, v7}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
-    :try_end_153
-    .catch Lorg/json/JSONException; {:try_start_ba .. :try_end_153} :catch_101
-    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_ba .. :try_end_153} :catch_101
-    .catch Ljava/io/IOException; {:try_start_ba .. :try_end_153} :catch_101
+    :try_end_154
+    .catch Lorg/json/JSONException; {:try_start_ba .. :try_end_154} :catch_101
+    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_ba .. :try_end_154} :catch_101
+    .catch Ljava/io/IOException; {:try_start_ba .. :try_end_154} :catch_101
 
-    :cond_153
+    :cond_154
     const/16 v0, 0xc8
 
-    if-eq v8, v0, :cond_182
+    if-eq v8, v0, :cond_183
 
     .line 222
-    :try_start_157
+    :try_start_158
     iget-object v2, v1, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitProcessBaseManager;->mProcessConfigCallback:Lcom/transsion/camera/featurelibs/portraitarchitecture/callback/IProcessConfigCallback;
 
-    if-eqz v2, :cond_26c
+    if-eqz v2, :cond_26d
 
     .line 223
     new-instance v0, Ljava/lang/StringBuilder;
@@ -931,10 +931,10 @@
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v5
-    :try_end_16c
-    .catch Lorg/json/JSONException; {:try_start_157 .. :try_end_16c} :catch_17d
-    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_157 .. :try_end_16c} :catch_17d
-    .catch Ljava/io/IOException; {:try_start_157 .. :try_end_16c} :catch_17d
+    :try_end_16d
+    .catch Lorg/json/JSONException; {:try_start_158 .. :try_end_16d} :catch_17e
+    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_158 .. :try_end_16d} :catch_17e
+    .catch Ljava/io/IOException; {:try_start_158 .. :try_end_16d} :catch_17e
 
     const/4 v3, 0x0
 
@@ -946,44 +946,44 @@
 
     move-object v8, v13
 
-    :try_start_173
+    :try_start_174
     invoke-interface/range {v2 .. v8}, Lcom/transsion/camera/featurelibs/portraitarchitecture/callback/IProcessConfigCallback;->processEnd(ZILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_176
-    .catch Lorg/json/JSONException; {:try_start_173 .. :try_end_176} :catch_177
-    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_173 .. :try_end_176} :catch_177
-    .catch Ljava/io/IOException; {:try_start_173 .. :try_end_176} :catch_177
+    :try_end_177
+    .catch Lorg/json/JSONException; {:try_start_174 .. :try_end_177} :catch_178
+    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_174 .. :try_end_177} :catch_178
+    .catch Ljava/io/IOException; {:try_start_174 .. :try_end_177} :catch_178
 
     return-void
 
-    :catch_177
+    :catch_178
     move-exception v0
 
     move-object v5, v7
 
-    :goto_179
+    :goto_17a
     move-object v7, v1
 
-    :goto_17a
+    :goto_17b
     move-object v6, v8
 
-    goto/16 :goto_26d
+    goto/16 :goto_26e
 
-    :catch_17d
+    :catch_17e
     move-exception v0
 
     move-object/from16 v5, p3
 
     move-object v8, v13
 
-    goto :goto_179
+    goto :goto_17a
 
-    :cond_182
+    :cond_183
     move-object/from16 v5, p3
 
     move-object v8, v13
 
     .line 228
-    :try_start_185
+    :try_start_186
     invoke-virtual {v14, v9}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -993,7 +993,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1b1
+    if-eqz v2, :cond_1b2
 
     .line 230
     invoke-static {v0}, Lcom/asa/wbcryptodecwrappercameraservice/WbcryptoDecWrapperCameraService;->ASA_Wbcrypto_Decrypt_String_Wrapper(Ljava/lang/String;)Ljava/lang/String;
@@ -1022,28 +1022,28 @@
 
     move-result v2
 
-    if-nez v2, :cond_1b5
+    if-nez v2, :cond_1b6
 
     .line 233
     invoke-static {v0}, Lcom/transsion/camera/featurelibs/portraitarchitecture/utils/PortraitFileUtils;->gzipUncompress(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    :cond_1b1
+    :cond_1b2
     move-object v2, v0
 
-    goto :goto_1c7
+    goto :goto_1c8
 
-    :catch_1b3
+    :catch_1b4
     move-exception v0
 
-    goto :goto_179
+    goto :goto_17a
 
     .line 235
-    :cond_1b5
+    :cond_1b6
     iget-object v2, v1, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitProcessBaseManager;->mProcessConfigCallback:Lcom/transsion/camera/featurelibs/portraitarchitecture/callback/IProcessConfigCallback;
 
-    if-eqz v2, :cond_26c
+    if-eqz v2, :cond_26d
 
     .line 236
     const-string v5, ""
@@ -1061,7 +1061,7 @@
     return-void
 
     .line 241
-    :goto_1c7
+    :goto_1c8
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1086,20 +1086,20 @@
     move-object/from16 v4, p3
 
     invoke-virtual/range {v1 .. v6}, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitProcessBaseManager;->processData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/transsion/camera/featurelibs/portraitarchitecture/callback/IProcessConfigCallback;Z)V
-    :try_end_1e4
-    .catch Lorg/json/JSONException; {:try_start_185 .. :try_end_1e4} :catch_1b3
-    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_185 .. :try_end_1e4} :catch_1b3
-    .catch Ljava/io/IOException; {:try_start_185 .. :try_end_1e4} :catch_1b3
+    :try_end_1e5
+    .catch Lorg/json/JSONException; {:try_start_186 .. :try_end_1e5} :catch_1b4
+    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_186 .. :try_end_1e5} :catch_1b4
+    .catch Ljava/io/IOException; {:try_start_186 .. :try_end_1e5} :catch_1b4
 
     move-object v7, v1
 
     move-object v4, v3
 
     .line 243
-    :try_start_1e6
+    :try_start_1e7
     invoke-virtual {v14, v9, v2}, Lorg/json/JSONObject;->putOpt(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    if-eqz p5, :cond_21f
+    if-eqz p5, :cond_220
 
     .line 245
     invoke-virtual {v14}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
@@ -1149,16 +1149,16 @@
 
     invoke-static {v1, v0, v4}, Lcom/transsion/camera/featurelibs/portraitarchitecture/utils/PortraitFileUtils;->writeDataByRandomAccessFile(Landroid/content/Context;[BLjava/lang/String;)V
 
-    goto :goto_21f
+    goto :goto_220
 
-    :catch_21c
+    :catch_21d
     move-exception v0
 
-    goto/16 :goto_17a
+    goto/16 :goto_17b
 
-    :cond_21f
-    :goto_21f
-    if-eqz p4, :cond_23c
+    :cond_220
+    :goto_220
+    if-eqz p4, :cond_23d
 
     .line 251
     iput-object v8, v7, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitProcessBaseManager;->mConfigVersion:Ljava/lang/String;
@@ -1186,19 +1186,19 @@
     invoke-static {v10, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 255
-    :cond_23c
+    :cond_23d
     iget-object v0, v7, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitProcessBaseManager;->mProcessConfigCallback:Lcom/transsion/camera/featurelibs/portraitarchitecture/callback/IProcessConfigCallback;
 
-    if-eqz v0, :cond_297
+    if-eqz v0, :cond_298
 
-    if-eqz p4, :cond_297
+    if-eqz p4, :cond_298
 
     .line 256
     const-string v3, ""
-    :try_end_244
-    .catch Lorg/json/JSONException; {:try_start_1e6 .. :try_end_244} :catch_21c
-    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_1e6 .. :try_end_244} :catch_21c
-    .catch Ljava/io/IOException; {:try_start_1e6 .. :try_end_244} :catch_21c
+    :try_end_245
+    .catch Lorg/json/JSONException; {:try_start_1e7 .. :try_end_245} :catch_21d
+    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_1e7 .. :try_end_245} :catch_21d
+    .catch Ljava/io/IOException; {:try_start_1e7 .. :try_end_245} :catch_21d
 
     const/4 v1, 0x1
 
@@ -1208,37 +1208,37 @@
 
     move-object v6, v8
 
-    :try_start_249
+    :try_start_24a
     invoke-interface/range {v0 .. v6}, Lcom/transsion/camera/featurelibs/portraitarchitecture/callback/IProcessConfigCallback;->processEnd(ZILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_24c
-    .catch Lorg/json/JSONException; {:try_start_249 .. :try_end_24c} :catch_24d
-    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_249 .. :try_end_24c} :catch_24d
-    .catch Ljava/io/IOException; {:try_start_249 .. :try_end_24c} :catch_24d
+    :try_end_24d
+    .catch Lorg/json/JSONException; {:try_start_24a .. :try_end_24d} :catch_24e
+    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_24a .. :try_end_24d} :catch_24e
+    .catch Ljava/io/IOException; {:try_start_24a .. :try_end_24d} :catch_24e
 
-    goto :goto_297
+    goto :goto_298
 
-    :catch_24d
+    :catch_24e
     move-exception v0
 
     move-object v8, v6
 
-    goto :goto_26d
+    goto :goto_26e
 
-    :catch_250
+    :catch_251
     move-exception v0
 
     move-object v7, v1
 
     move-object v8, v13
 
-    goto/16 :goto_17a
+    goto/16 :goto_17b
 
     .line 194
-    :goto_255
-    :try_start_255
+    :goto_256
+    :try_start_256
     iget-object v0, v7, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitProcessBaseManager;->mProcessConfigCallback:Lcom/transsion/camera/featurelibs/portraitarchitecture/callback/IProcessConfigCallback;
 
-    if-eqz v0, :cond_26c
+    if-eqz v0, :cond_26d
 
     .line 195
     const-string v3, ""
@@ -1254,23 +1254,23 @@
     move-object/from16 v5, p3
 
     invoke-interface/range {v0 .. v6}, Lcom/transsion/camera/featurelibs/portraitarchitecture/callback/IProcessConfigCallback;->processEnd(ZILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_268
-    .catch Lorg/json/JSONException; {:try_start_255 .. :try_end_268} :catch_269
-    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_255 .. :try_end_268} :catch_269
-    .catch Ljava/io/IOException; {:try_start_255 .. :try_end_268} :catch_269
+    :try_end_269
+    .catch Lorg/json/JSONException; {:try_start_256 .. :try_end_269} :catch_26a
+    .catch Lcom/google/gson/JsonSyntaxException; {:try_start_256 .. :try_end_269} :catch_26a
+    .catch Ljava/io/IOException; {:try_start_256 .. :try_end_269} :catch_26a
 
     return-void
 
-    :catch_269
+    :catch_26a
     move-exception v0
 
     goto/16 :goto_103
 
-    :cond_26c
+    :cond_26d
     return-void
 
     .line 259
-    :goto_26d
+    :goto_26e
     sget-object v1, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitProcessBaseManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1292,7 +1292,7 @@
     .line 260
     iget-object v1, v7, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitProcessBaseManager;->mProcessConfigCallback:Lcom/transsion/camera/featurelibs/portraitarchitecture/callback/IProcessConfigCallback;
 
-    if-eqz v1, :cond_297
+    if-eqz v1, :cond_298
 
     const v2, 0xc355
 
@@ -1312,8 +1312,8 @@
     invoke-interface/range {v0 .. v6}, Lcom/transsion/camera/featurelibs/portraitarchitecture/callback/IProcessConfigCallback;->processEnd(ZILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 264
-    :cond_297
-    :goto_297
+    :cond_298
+    :goto_298
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0

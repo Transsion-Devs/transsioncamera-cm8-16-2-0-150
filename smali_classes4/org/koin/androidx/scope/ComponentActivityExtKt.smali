@@ -68,7 +68,7 @@
     .line 84
     instance-of v0, p0, Lorg/koin/android/scope/AndroidScopeComponent;
 
-    if-eqz v0, :cond_50
+    if-eqz v0, :cond_4e
 
     .line 101
     new-instance v0, Lorg/koin/androidx/scope/ComponentActivityExtKt$createActivityRetainedScope$$inlined$viewModels$default$1;
@@ -99,8 +99,6 @@
     .line 105
     invoke-direct {v1, v2, v3, v0, v4}, Landroidx/lifecycle/ViewModelLazy;-><init>(Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V
 
-    check-cast v1, Lkotlin/Lazy;
-
     .line 90
     invoke-interface {v1}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
 
@@ -113,7 +111,7 @@
 
     move-result-object v1
 
-    if-nez v1, :cond_48
+    if-nez v1, :cond_46
 
     .line 92
     invoke-static {p0}, Lorg/koin/android/ext/android/ComponentCallbackExtKt;->getKoin(Landroid/content/ComponentCallbacks;)Lorg/koin/core/Koin;
@@ -142,7 +140,7 @@
     invoke-virtual {v0, p0}, Lorg/koin/androidx/scope/ScopeHandlerViewModel;->setScope(Lorg/koin/core/scope/Scope;)V
 
     .line 95
-    :cond_48
+    :cond_46
     invoke-virtual {v0}, Lorg/koin/androidx/scope/ScopeHandlerViewModel;->getScope()Lorg/koin/core/scope/Scope;
 
     move-result-object p0
@@ -152,7 +150,7 @@
     return-object p0
 
     .line 84
-    :cond_50
+    :cond_4e
     new-instance p0, Ljava/lang/IllegalStateException;
 
     .line 85

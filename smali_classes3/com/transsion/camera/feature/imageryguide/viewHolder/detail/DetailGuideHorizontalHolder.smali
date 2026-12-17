@@ -432,9 +432,9 @@
 
     move-result-object p1
 
-    const-string p2, "string"
+    const-string/jumbo p2, "string"
 
-    if-eqz p1, :cond_62
+    if-eqz p1, :cond_63
 
     .line 86
     iget-object p1, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideHorizontalHolder;->mContext:Landroid/content/Context;
@@ -466,7 +466,7 @@
 
     move-result-object v1
 
-    if-eqz p1, :cond_47
+    if-eqz p1, :cond_48
 
     .line 89
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideHorizontalHolder;->mContext:Landroid/content/Context;
@@ -480,7 +480,7 @@
     move-result-object v1
 
     .line 91
-    :cond_47
+    :cond_48
     iget-object p1, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideHorizontalHolder;->mTitleTextView:Landroid/widget/TextView;
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -496,7 +496,7 @@
 
     const/4 v1, 0x1
 
-    if-ne p1, v1, :cond_62
+    if-ne p1, v1, :cond_63
 
     .line 93
     iget-object p1, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideHorizontalHolder;->mTitleTextView:Landroid/widget/TextView;
@@ -511,7 +511,7 @@
     invoke-virtual {p1, v1}, Landroid/view/View;->setTextDirection(I)V
 
     .line 98
-    :cond_62
+    :cond_63
     iget-object p1, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideHorizontalHolder;->mContext:Landroid/content/Context;
 
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideHorizontalHolder;->mDetailBean:Lcom/transsion/camera/feature/imageryguide/bean/DetailBean;
@@ -531,7 +531,7 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_ac
+    if-eqz v1, :cond_ad
 
     .line 100
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideHorizontalHolder;->mContext:Landroid/content/Context;
@@ -563,7 +563,7 @@
 
     move-result-object v1
 
-    if-eqz p2, :cond_9e
+    if-eqz p2, :cond_9f
 
     .line 103
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideHorizontalHolder;->mContext:Landroid/content/Context;
@@ -577,12 +577,12 @@
     move-result-object v1
 
     .line 105
-    :cond_9e
+    :cond_9f
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideHorizontalHolder;->mIntroduceTextView:Landroid/widget/TextView;
 
     invoke-virtual {p2, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    if-eq p1, v0, :cond_ac
+    if-eq p1, v0, :cond_ad
 
     .line 107
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideHorizontalHolder;->mContext:Landroid/content/Context;
@@ -592,7 +592,7 @@
     invoke-static {p2, v0, p1}, Lcom/transsion/camera/utils/UIUtils;->replaceTextViewWithIcon(Landroid/content/Context;Landroid/widget/TextView;I)V
 
     .line 111
-    :cond_ac
+    :cond_ad
     invoke-direct {p0}, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideHorizontalHolder;->initViewPager()V
 
     .line 112

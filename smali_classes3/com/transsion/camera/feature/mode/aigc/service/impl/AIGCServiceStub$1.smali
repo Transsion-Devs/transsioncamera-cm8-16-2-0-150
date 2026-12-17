@@ -63,14 +63,14 @@
 
     check-cast v0, Lcom/transsion/camera/feature/mode/aigc/service/impl/CallBackWrapper;
 
-    if-eqz v0, :cond_2b
+    if-eqz v0, :cond_2c
 
     .line 63
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceStub$1;->val$request:Lcom/transsion/camera/app/common/ai/AIRequest;
 
     new-instance v1, Lcom/transsion/camera/app/common/ai/AIResponse;
 
-    const-string v2, "success"
+    const-string/jumbo v2, "success"
 
     .line 64
     invoke-static {p0}, Lcom/transsion/camera/featurelibs/aicommon/helper/RequestCacheHelper;->getRequestJpeg(Lcom/transsion/camera/app/common/ai/AIRequest;)[B
@@ -87,7 +87,7 @@
     return-void
 
     .line 68
-    :cond_2b
+    :cond_2c
     invoke-static {}, Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceStub;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0

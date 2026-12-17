@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/mode/video/VideoUI;)V
     .registers 2
 
-    .line 550
+    .line 551
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI$3;->this$0:Lcom/transsion/camera/app/ui/mode/video/VideoUI;
 
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
@@ -35,7 +35,7 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 553
+    .line 554
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI$3;->this$0:Lcom/transsion/camera/app/ui/mode/video/VideoUI;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;

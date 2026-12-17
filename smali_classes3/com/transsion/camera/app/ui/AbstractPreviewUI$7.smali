@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
     .registers 2
 
-    .line 1502
+    .line 1532
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$7;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onAnimationEnd(Landroid/view/animation/Animation;)V
     .registers 3
 
-    .line 1510
+    .line 1540
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$7;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmAuxPreviewView(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Landroid/view/View;
@@ -49,7 +49,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1511
+    .line 1541
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$7;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmAuxPreviewView(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Landroid/view/View;
@@ -78,7 +78,7 @@
 
     if-nez p1, :cond_2c
 
-    .line 1512
+    .line 1542
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$7;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mupdateAuxPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V

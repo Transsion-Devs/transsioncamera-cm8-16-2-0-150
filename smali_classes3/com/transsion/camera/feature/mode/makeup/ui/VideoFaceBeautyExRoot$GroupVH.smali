@@ -50,18 +50,18 @@
 .method public constructor <init>(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;Landroid/view/View;)V
     .registers 8
 
-    .line 1395
+    .line 1424
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->this$0:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;
 
-    .line 1396
+    .line 1425
     invoke-direct {p0, p2}, Lcom/transsion/camera/feature/mode/makeup/adapter/ItemVH;-><init>(Landroid/view/View;)V
 
-    .line 1397
+    .line 1426
     invoke-virtual {p2}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 1398
+    .line 1427
     sget v1, Lcom/transsion/camera/feature/makeup/R$id;->mu_item_icon:I
 
     invoke-virtual {p2, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -72,7 +72,7 @@
 
     iput-object v1, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
-    .line 1399
+    .line 1428
     sget v1, Lcom/transsion/camera/feature/makeup/R$id;->mu_item_title:I
 
     invoke-virtual {p2, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -83,7 +83,7 @@
 
     iput-object v1, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mTitleView:Landroid/widget/TextView;
 
-    .line 1400
+    .line 1429
     sget v2, Lcom/transsion/camera/feature/makeup/R$id;->face_beauty_item_root:I
 
     invoke-virtual {p2, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -94,7 +94,7 @@
 
     iput-object v2, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mFaceBeautyItemRoot:Lcom/transsion/camera/app/ui/widget/RotateLinearLayout;
 
-    .line 1401
+    .line 1430
     sget v3, Lcom/transsion/camera/featurelibs/commonwidget/R$color;->mu_item_shadow_color:I
 
     invoke-virtual {v0, v3}, Landroid/content/Context;->getColor(I)I
@@ -107,17 +107,17 @@
 
     invoke-virtual {v1, v3, v4, v4, v0}, Landroid/widget/TextView;->setShadowLayer(FFFI)V
 
-    .line 1403
+    .line 1432
     invoke-static {p1, p2, v2}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;->-$$Nest$mupdateFaceBeautyItemLayout(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;Landroid/view/View;Lcom/transsion/camera/app/ui/widget/RotateLinearLayout;)V
 
-    .line 1404
+    .line 1433
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result p1
 
     if-eqz p1, :cond_55
 
-    .line 1405
+    .line 1434
     sget p1, Lcom/transsion/camera/feature/makeup/R$id;->video_face_item_circle_bar:I
 
     invoke-virtual {p2, p1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -128,19 +128,19 @@
 
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mProgressBar:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceCircularProgressBar;
 
-    .line 1406
+    .line 1435
     sget p1, Lcom/transsion/camera/feature/makeup/R$id;->mu_item_icon_background:I
 
     invoke-virtual {p2, p1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object p1
 
-    .line 1407
+    .line 1436
     instance-of p2, p1, Landroid/widget/FrameLayout;
 
     if-eqz p2, :cond_55
 
-    .line 1408
+    .line 1437
     check-cast p1, Landroid/widget/FrameLayout;
 
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconBackgroundView:Landroid/widget/FrameLayout;
@@ -152,14 +152,14 @@
 .method private bindHolderGroup(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Group;Z)V
     .registers 9
 
-    .line 1432
+    .line 1461
     iget-boolean v0, p1, Lcom/transsion/camera/feature/mode/makeup/adapter/Item;->isExpand:Z
 
     if-eqz v0, :cond_1c
 
     if-eqz p2, :cond_e
 
-    .line 1434
+    .line 1463
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
     iget p1, p1, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Group;->blackExpandDrawableId:I
@@ -168,7 +168,7 @@
 
     goto :goto_15
 
-    .line 1436
+    .line 1465
     :cond_e
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
@@ -176,7 +176,7 @@
 
     invoke-virtual {p2, p1}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 1438
+    .line 1467
     :goto_15
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mTitleView:Landroid/widget/TextView;
 
@@ -186,7 +186,7 @@
 
     return-void
 
-    .line 1441
+    .line 1470
     :cond_1c
     invoke-virtual {p1}, Lcom/transsion/camera/feature/mode/makeup/adapter/Item;->getSubItems()Ljava/util/ArrayList;
 
@@ -203,7 +203,7 @@
     :cond_26
     if-ge v3, v1, :cond_52
 
-    .line 1443
+    .line 1472
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v4
@@ -212,15 +212,15 @@
 
     check-cast v4, Lcom/transsion/camera/feature/mode/makeup/adapter/Item;
 
-    .line 1444
+    .line 1473
     instance-of v5, v4, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Child;
 
     if-eqz v5, :cond_26
 
-    .line 1445
+    .line 1474
     check-cast v4, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Child;
 
-    .line 1446
+    .line 1475
     invoke-static {v4}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Child;->-$$Nest$fgetkey(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Child;)Ljava/lang/String;
 
     move-result-object v4
@@ -237,32 +237,32 @@
 
     if-eqz v4, :cond_26
 
-    .line 1453
+    .line 1482
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setSelected(Z)V
 
-    .line 1454
+    .line 1483
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mTitleView:Landroid/widget/TextView;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setSelected(Z)V
 
     goto :goto_5c
 
-    .line 1456
+    .line 1485
     :cond_52
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
     invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setSelected(Z)V
 
-    .line 1457
+    .line 1486
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mTitleView:Landroid/widget/TextView;
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setSelected(Z)V
 
-    .line 1459
+    .line 1488
     :goto_5c
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mTitleView:Landroid/widget/TextView;
 
@@ -270,7 +270,7 @@
 
     if-eqz p2, :cond_6d
 
-    .line 1462
+    .line 1491
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mTitleView:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->this$0:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;
@@ -281,7 +281,7 @@
 
     goto :goto_76
 
-    .line 1464
+    .line 1493
     :cond_6d
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mTitleView:Landroid/widget/TextView;
 
@@ -291,7 +291,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
 
-    .line 1466
+    .line 1495
     :goto_76
     iget v0, p1, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Group;->drawableId:I
 
@@ -299,7 +299,7 @@
 
     if-eqz p2, :cond_a8
 
-    .line 1468
+    .line 1497
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->this$0:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;->-$$Nest$fgetmBlackIconMap(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;)Ljava/util/Map;
@@ -320,14 +320,14 @@
 
     if-eqz p2, :cond_a0
 
-    .line 1469
+    .line 1498
     invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
 
     move-result v0
 
     if-lez v0, :cond_a0
 
-    .line 1470
+    .line 1499
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
     invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
@@ -338,7 +338,7 @@
 
     return-void
 
-    .line 1472
+    .line 1501
     :cond_a0
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
@@ -348,7 +348,7 @@
 
     return-void
 
-    .line 1475
+    .line 1504
     :cond_a8
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
@@ -361,7 +361,7 @@
 .method private bindHolderGroupUI4Menu(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Group;Z)V
     .registers 9
 
-    .line 1491
+    .line 1520
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     move-result-object v0
@@ -374,7 +374,7 @@
 
     if-eqz v0, :cond_18
 
-    .line 1492
+    .line 1521
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->this$0:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;->-$$Nest$fgetmCurrentFeatureKey(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;)Ljava/lang/String;
@@ -389,7 +389,7 @@
 
     goto :goto_69
 
-    .line 1494
+    .line 1523
     :cond_18
     invoke-static {}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;->-$$Nest$sfgetSKIN_COLOR_LIST()Ljava/util/List;
 
@@ -404,7 +404,7 @@
     :goto_21
     if-ge v3, v0, :cond_68
 
-    .line 1496
+    .line 1525
     iget-object v4, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->this$0:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;
 
     invoke-static {v4}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;->-$$Nest$fgetmCurrentSkinColorFeatureKey(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;)Ljava/lang/String;
@@ -437,7 +437,7 @@
 
     if-eqz v4, :cond_65
 
-    .line 1497
+    .line 1526
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->this$0:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;->-$$Nest$fgetmCurrentFeatureKey(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;)Ljava/lang/String;
@@ -482,7 +482,7 @@
     :cond_68
     move v0, v2
 
-    .line 1504
+    .line 1533
     :goto_69
     invoke-static {}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -532,15 +532,15 @@
 
     invoke-static {v3, v4}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1506
+    .line 1535
     iget-object v3, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mProgressBar:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceCircularProgressBar;
 
     if-eqz v3, :cond_d1
 
-    .line 1507
+    .line 1536
     invoke-virtual {v3, v0}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceCircularProgressBar;->setSelect(Z)V
 
-    .line 1508
+    .line 1537
     iget-object v3, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mProgressBar:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceCircularProgressBar;
 
     if-eqz p2, :cond_bb
@@ -559,7 +559,7 @@
 
     goto :goto_c7
 
-    .line 1509
+    .line 1538
     :cond_bb
     iget-object v4, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->this$0:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;
 
@@ -573,11 +573,11 @@
 
     move-result v4
 
-    .line 1508
+    .line 1537
     :goto_c7
     invoke-virtual {v3, v4}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceCircularProgressBar;->setNormalColor(I)V
 
-    .line 1510
+    .line 1539
     iget-object v3, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mProgressBar:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceCircularProgressBar;
 
     iget v4, p1, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Group;->progress:I
@@ -587,30 +587,30 @@
     :cond_d1
     if-eqz v0, :cond_de
 
-    .line 1514
+    .line 1543
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setSelected(Z)V
 
-    .line 1515
+    .line 1544
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mTitleView:Landroid/widget/TextView;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setSelected(Z)V
 
     goto :goto_e8
 
-    .line 1517
+    .line 1546
     :cond_de
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
     invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setSelected(Z)V
 
-    .line 1518
+    .line 1547
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mTitleView:Landroid/widget/TextView;
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setSelected(Z)V
 
-    .line 1520
+    .line 1549
     :goto_e8
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mTitleView:Landroid/widget/TextView;
 
@@ -618,7 +618,7 @@
 
     if-eqz p2, :cond_f9
 
-    .line 1523
+    .line 1552
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mTitleView:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->this$0:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;
@@ -629,7 +629,7 @@
 
     goto :goto_102
 
-    .line 1525
+    .line 1554
     :cond_f9
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mTitleView:Landroid/widget/TextView;
 
@@ -639,7 +639,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
 
-    .line 1527
+    .line 1556
     :goto_102
     iget v0, p1, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Group;->drawableId:I
 
@@ -647,7 +647,7 @@
 
     if-eqz p2, :cond_134
 
-    .line 1529
+    .line 1558
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->this$0:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;->-$$Nest$fgetmBlackIconMap(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;)Ljava/util/Map;
@@ -668,14 +668,14 @@
 
     if-eqz v0, :cond_12c
 
-    .line 1530
+    .line 1559
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 
     move-result v1
 
     if-lez v1, :cond_12c
 
-    .line 1531
+    .line 1560
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
@@ -686,7 +686,7 @@
 
     goto :goto_139
 
-    .line 1533
+    .line 1562
     :cond_12c
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
@@ -696,13 +696,13 @@
 
     goto :goto_139
 
-    .line 1536
+    .line 1565
     :cond_134
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconView:Landroid/widget/ImageView;
 
     invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 1540
+    .line 1569
     :cond_139
     :goto_139
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mIconBackgroundView:Landroid/widget/FrameLayout;
@@ -711,7 +711,7 @@
 
     if-nez p2, :cond_150
 
-    .line 1542
+    .line 1571
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p1
@@ -720,22 +720,22 @@
 
     if-eqz p1, :cond_14a
 
-    .line 1543
+    .line 1572
     sget p1, Lcom/transsion/camera/featurelibs/commonwidget/R$drawable;->ic_mu_item_background_black_light_ui5:I
 
     goto :goto_14c
 
-    .line 1544
+    .line 1573
     :cond_14a
     sget p1, Lcom/transsion/camera/featurelibs/commonwidget/R$drawable;->ic_mu_item_background:I
 
-    .line 1542
+    .line 1571
     :goto_14c
     invoke-virtual {p0, p1}, Landroid/view/View;->setBackgroundResource(I)V
 
     return-void
 
-    .line 1546
+    .line 1575
     :cond_150
     sget p1, Lcom/transsion/camera/featurelibs/commonwidget/R$drawable;->ic_mu_item_black_background:I
 
@@ -750,12 +750,12 @@
 .method public bindHolder(Ljava/lang/Object;Z)V
     .registers 6
 
-    .line 1420
+    .line 1449
     instance-of v0, p1, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Group;
 
     if-eqz v0, :cond_1c
 
-    .line 1421
+    .line 1450
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->this$0:Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;
 
     iget-object v1, p0, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
@@ -764,22 +764,22 @@
 
     invoke-static {v0, v1, v2}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;->-$$Nest$mupdateFaceBeautyItemLayout(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;Landroid/view/View;Lcom/transsion/camera/app/ui/widget/RotateLinearLayout;)V
 
-    .line 1422
+    .line 1451
     check-cast p1, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Group;
 
-    .line 1423
+    .line 1452
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result v0
 
     if-eqz v0, :cond_19
 
-    .line 1424
+    .line 1453
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->bindHolderGroupUI4Menu(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Group;Z)V
 
     return-void
 
-    .line 1426
+    .line 1455
     :cond_19
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->bindHolderGroup(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Group;Z)V
 
@@ -802,7 +802,7 @@
 
     return-void
 
-    .line 1486
+    .line 1515
     :cond_3
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$GroupVH;->mFaceBeautyItemRoot:Lcom/transsion/camera/app/ui/widget/RotateLinearLayout;
 

@@ -155,21 +155,25 @@
 .end method
 
 .method public constructor <init>(Ljava/lang/String;)V
-    .registers 5
+    .registers 8
 
-    .line 102
+    .line 104
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;-><init>(Ljava/lang/String;)V
 
     .line 81
-    const-string p1, "com.google.android.youtube"
+    const-string v4, "shareit.lite.fileProvider"
 
-    const-string v0, "com.flipkart.android"
+    const-string v5, "com.phonepe.app.fileprovider"
 
-    const-string v1, "com.google.android.apps.youtube"
+    const-string v0, "com.google.android.apps.youtube"
 
-    const-string v2, "com.eterno.shortvideos"
+    const-string v1, "com.eterno.shortvideos"
 
-    filled-new-array {v1, v2, p1, v0}, [Ljava/lang/String;
+    const-string v2, "com.google.android.youtube"
+
+    const-string v3, "com.flipkart.android"
+
+    filled-new-array/range {v0 .. v5}, [Ljava/lang/String;
 
     move-result-object p1
 
@@ -179,12 +183,12 @@
 
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->NEED_INTENT_APK_LIST:Ljava/util/List;
 
-    .line 96
+    .line 98
     const-string p1, ""
 
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mFilePath:Ljava/lang/String;
 
-    .line 103
+    .line 105
     new-instance p1, Lcom/transsion/camera/app/ui/IntentReviewUI;
 
     invoke-direct {p1}, Lcom/transsion/camera/app/ui/IntentReviewUI;-><init>()V
@@ -368,28 +372,28 @@
 .method private attachToCropIntent()V
     .registers 5
 
-    .line 422
+    .line 424
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[attachToCropIntent]"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 424
+    .line 426
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->getTempUri()Landroid/net/Uri;
 
     move-result-object v0
 
     if-nez v0, :cond_1c
 
-    .line 426
+    .line 428
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[attachToCropIntent] return because temp uri is null"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 427
+    .line 429
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mIntentAction:Lcom/transsion/camera/app/common/IApp$IIntentAction;
 
     const/4 v0, 0x0
@@ -400,13 +404,13 @@
 
     return-void
 
-    .line 430
+    .line 432
     :cond_1c
     new-instance v1, Landroid/os/Bundle;
 
     invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
 
-    .line 431
+    .line 433
     const-string v2, "circle"
 
     iget-object v3, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mCropValue:Ljava/lang/String;
@@ -417,27 +421,27 @@
 
     if-eqz v2, :cond_33
 
-    .line 432
+    .line 434
     const-string v2, "circleCrop"
 
     const-string/jumbo v3, "true"
 
     invoke-virtual {v1, v2, v3}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 434
+    .line 436
     :cond_33
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mSaveUri:Landroid/net/Uri;
 
     if-eqz v2, :cond_3d
 
-    .line 435
+    .line 437
     const-string v3, "output"
 
     invoke-virtual {v1, v3, v2}, Landroid/os/Bundle;->putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V
 
     goto :goto_43
 
-    .line 437
+    .line 439
     :cond_3d
     const-string v2, "return-data"
 
@@ -445,7 +449,7 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/os/BaseBundle;->putBoolean(Ljava/lang/String;Z)V
 
-    .line 439
+    .line 441
     :goto_43
     new-instance v2, Landroid/content/Intent;
 
@@ -453,13 +457,13 @@
 
     invoke-direct {v2, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 440
+    .line 442
     invoke-virtual {v2, v0}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
 
-    .line 441
+    .line 443
     invoke-virtual {v2, v1}, Landroid/content/Intent;->putExtras(Landroid/os/Bundle;)Landroid/content/Intent;
 
-    .line 442
+    .line 444
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mIntentAction:Lcom/transsion/camera/app/common/IApp$IIntentAction;
 
     const/16 v0, 0x3e8
@@ -472,21 +476,21 @@
 .method private attachToInLinedIntent()V
     .registers 4
 
-    .line 412
+    .line 414
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[attachToInLinedIntent]"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 413
+    .line 415
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mJpegData:[B
 
     invoke-static {v0}, Lcom/transsion/camera/utils/ExifUtils;->getOrientationFromExif([B)I
 
     move-result v0
 
-    .line 414
+    .line 416
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mJpegData:[B
 
     const v2, 0xc800
@@ -497,24 +501,24 @@
 
     const/4 v2, 0x0
 
-    .line 415
+    .line 417
     invoke-static {v1, v0, v2}, Lcom/transsion/camera/utils/BitmapUtils;->rotateAndMirror(Landroid/graphics/Bitmap;IZ)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
-    .line 416
+    .line 418
     new-instance v1, Landroid/content/Intent;
 
     const-string v2, "inline-data"
 
     invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 417
+    .line 419
     const-string v2, "data"
 
     invoke-virtual {v1, v2, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
 
-    .line 418
+    .line 420
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mIntentAction:Lcom/transsion/camera/app/common/IApp$IIntentAction;
 
     const/4 v0, -0x1
@@ -527,10 +531,10 @@
 .method private changeFlashState(Ljava/lang/String;Z)V
     .registers 6
 
-    .line 292
+    .line 294
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
-    .line 293
+    .line 295
     invoke-static {}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoModeRestriction;->getFlashRestriction()Lcom/transsion/camera/app/common/relation/RelationGroup;
 
     move-result-object v1
@@ -541,12 +545,12 @@
 
     move-result-object p1
 
-    .line 292
+    .line 294
     invoke-interface {v0, p1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->postRestriction(Lcom/transsion/camera/app/common/relation/Relation;)V
 
     if-eqz p2, :cond_1a
 
-    .line 296
+    .line 298
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->getFlashKey()Ljava/lang/String;
@@ -557,7 +561,7 @@
 
     return-void
 
-    .line 298
+    .line 300
     :cond_1a
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
@@ -573,17 +577,17 @@
 .method private doAttach()V
     .registers 3
 
-    .line 326
+    .line 328
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mCropValue:Ljava/lang/String;
 
     if-nez v0, :cond_19
 
-    .line 330
+    .line 332
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mSaveUri:Landroid/net/Uri;
 
     if-eqz v0, :cond_15
 
-    .line 331
+    .line 333
     new-instance v0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$SaveTask;
 
     const/4 v1, 0x0
@@ -598,13 +602,13 @@
 
     return-void
 
-    .line 333
+    .line 335
     :cond_15
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->attachToInLinedIntent()V
 
     return-void
 
-    .line 336
+    .line 338
     :cond_19
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->attachToCropIntent()V
 
@@ -614,17 +618,17 @@
 .method private getFlashKey()Ljava/lang/String;
     .registers 2
 
-    .line 303
+    .line 305
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
-    .line 304
+    .line 306
     const-string v0, "key_flash_facade"
 
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->queryValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 303
+    .line 305
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result p0
@@ -633,7 +637,7 @@
 
     return-object v0
 
-    .line 307
+    .line 309
     :cond_f
     const-string p0, "key_flash"
 
@@ -643,7 +647,7 @@
 .method private getTempUri()Landroid/net/Uri;
     .registers 6
 
-    .line 448
+    .line 450
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mContext:Landroid/content/Context;
 
     const-string v1, "crop-temp"
@@ -652,12 +656,12 @@
 
     move-result-object v0
 
-    .line 449
+    .line 451
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
     const/4 v2, 0x0
 
-    .line 451
+    .line 453
     :try_start_c
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mContext:Landroid/content/Context;
 
@@ -670,16 +674,16 @@
     .catch Ljava/io/FileNotFoundException; {:try_start_c .. :try_end_13} :catch_2f
     .catchall {:try_start_c .. :try_end_13} :catchall_2d
 
-    .line 453
+    .line 455
     :try_start_13
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mJpegData:[B
 
     invoke-virtual {v1, p0}, Ljava/io/FileOutputStream;->write([B)V
 
-    .line 454
+    .line 456
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
 
-    .line 455
+    .line 457
     invoke-static {v0}, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;
 
     move-result-object v2
@@ -699,14 +703,14 @@
     :catch_23
     move-exception p0
 
-    .line 457
+    .line 459
     :try_start_24
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
     :try_end_27
     .catch Ljava/io/FileNotFoundException; {:try_start_24 .. :try_end_27} :catch_2b
     .catchall {:try_start_24 .. :try_end_27} :catchall_20
 
-    .line 462
+    .line 464
     :goto_27
     invoke-static {v1}, Lcom/transsion/camera/utils/CameraUtil;->closeSilently(Ljava/io/Closeable;)V
 
@@ -727,7 +731,7 @@
 
     move-object v1, v2
 
-    .line 460
+    .line 462
     :goto_31
     :try_start_31
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
@@ -739,11 +743,11 @@
     :goto_35
     return-object v2
 
-    .line 462
+    .line 464
     :goto_36
     invoke-static {v2}, Lcom/transsion/camera/utils/CameraUtil;->closeSilently(Ljava/io/Closeable;)V
 
-    .line 463
+    .line 465
     throw p0
 .end method
 
@@ -752,10 +756,10 @@
 
     const/4 v0, 0x3
 
-    .line 316
+    .line 318
     invoke-virtual {p1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 318
+    .line 320
     const-string v0, "crop"
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
@@ -764,7 +768,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mCropValue:Ljava/lang/String;
 
-    .line 319
+    .line 321
     const-string v0, "android.intent.extra.quickCapture"
 
     const/4 v1, 0x0
@@ -775,7 +779,7 @@
 
     iput-boolean v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIsQuickCapture:Z
 
-    .line 320
+    .line 322
     const-string v0, "output"
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
@@ -786,7 +790,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mSaveUri:Landroid/net/Uri;
 
-    .line 321
+    .line 323
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -829,7 +833,7 @@
 .method private queryFlashValue()Ljava/lang/String;
     .registers 3
 
-    .line 174
+    .line 176
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v1, "key_flash_facade"
@@ -838,7 +842,7 @@
 
     move-result-object v0
 
-    .line 175
+    .line 177
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
@@ -847,7 +851,7 @@
 
     return-object v0
 
-    .line 178
+    .line 180
     :cond_f
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
@@ -865,7 +869,7 @@
 .method public buildCaptureInfo()Lcom/transsion/camera/app/common/mode/CaptureInfo;
     .registers 4
 
-    .line 498
+    .line 500
     new-instance v0, Lcom/transsion/camera/app/common/mode/CaptureInfo;
 
     iget v1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->mCaptureOrientation:I
@@ -897,7 +901,7 @@
 .method public createImageProcessor()Lcom/transsion/camera/feature/mode/photo/IntentPhotoImageProcessor;
     .registers 2
 
-    .line 503
+    .line 505
     new-instance v0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoImageProcessor;
 
     invoke-direct {v0, p0, p0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoImageProcessor;-><init>(Lcom/transsion/camera/app/common/ICameraControl$IPictureCallback;Lcom/transsion/camera/app/common/ICameraControl$IContinuousShotCallback;)V
@@ -908,12 +912,12 @@
 .method protected getBackZoomConfig()Lcom/transsion/camera/app/common/ZoomConfig;
     .registers 9
 
-    .line 508
+    .line 510
     new-instance v0, Lcom/transsion/camera/app/common/ZoomConfig;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/common/ZoomConfig;-><init>()V
 
-    .line 509
+    .line 511
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v1
@@ -922,7 +926,7 @@
 
     if-eqz v1, :cond_10
 
-    .line 510
+    .line 512
     sget v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_15X:I
 
     goto :goto_12
@@ -930,7 +934,7 @@
     :cond_10
     sget v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_10X:I
 
-    .line 511
+    .line 513
     :goto_12
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -940,12 +944,12 @@
 
     if-eqz v2, :cond_1d
 
-    .line 512
+    .line 514
     sget v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_4X:I
 
     goto :goto_27
 
-    .line 513
+    .line 515
     :cond_1d
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -955,10 +959,10 @@
 
     if-eqz v2, :cond_27
 
-    .line 514
+    .line 516
     sget v1, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_10X:I
 
-    .line 517
+    .line 519
     :cond_27
     :goto_27
     iget-boolean v2, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mIsMainZoom3XSupported:Z
@@ -972,7 +976,7 @@
     :cond_2e
     sget v2, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_2X:I
 
-    .line 519
+    .line 521
     :goto_30
     new-instance v3, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
 
@@ -986,14 +990,14 @@
 
     const/4 v5, 0x1
 
-    .line 520
+    .line 522
     invoke-virtual {v3, v4, v1, v5}, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->setRatioRange(IIZ)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
 
     move-result-object v3
 
     const/4 v6, 0x2
 
-    .line 521
+    .line 523
     invoke-virtual {v3, v6}, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->setLensType(I)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
 
     move-result-object v3
@@ -1004,7 +1008,7 @@
 
     move-result-object v3
 
-    .line 519
+    .line 521
     invoke-virtual {v0, v3}, Lcom/transsion/camera/app/common/ZoomConfig;->addLensInfo(Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;)Lcom/transsion/camera/app/common/ZoomConfig;
 
     move-result-object v3
@@ -1013,17 +1017,17 @@
 
     invoke-direct {v7}, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;-><init>()V
 
-    .line 522
+    .line 524
     invoke-virtual {v7, v4}, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->setBaseRatio(I)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
 
     move-result-object v7
 
-    .line 523
+    .line 525
     invoke-virtual {v7, v2, v1, v5}, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->setRatioRange(IIZ)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
 
     move-result-object v2
 
-    .line 524
+    .line 526
     invoke-virtual {v2, v6}, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->setLensType(I)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
 
     move-result-object v2
@@ -1034,12 +1038,12 @@
 
     move-result-object v2
 
-    .line 522
+    .line 524
     invoke-virtual {v3, v2}, Lcom/transsion/camera/app/common/ZoomConfig;->addLensInfo(Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;)Lcom/transsion/camera/app/common/ZoomConfig;
 
     move-result-object v2
 
-    .line 525
+    .line 527
     invoke-virtual {v2, v4, v1}, Lcom/transsion/camera/app/common/ZoomConfig;->setZoomRange(II)Lcom/transsion/camera/app/common/ZoomConfig;
 
     move-result-object v1
@@ -1056,12 +1060,12 @@
 
     move-result-object v2
 
-    .line 526
+    .line 528
     invoke-virtual {v1, v2}, Lcom/transsion/camera/app/common/ZoomConfig;->setSupportedZoomTypes([I)Lcom/transsion/camera/app/common/ZoomConfig;
 
     move-result-object v1
 
-    .line 530
+    .line 532
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CameraMode;->getModeSettingUISpec()Lcom/transsion/camera/app/common/ModeSettingUISpec;
 
     move-result-object v2
@@ -1070,14 +1074,14 @@
 
     move-result v2
 
-    .line 529
+    .line 531
     invoke-virtual {v1, v6, v2}, Lcom/transsion/camera/app/common/ZoomConfig;->setMarginOffset(II)Lcom/transsion/camera/app/common/ZoomConfig;
 
     move-result-object v1
 
     iget p0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mZoomTickViewMarginOffset:I
 
-    .line 531
+    .line 533
     invoke-virtual {v1, v4, p0}, Lcom/transsion/camera/app/common/ZoomConfig;->setMarginOffset(II)Lcom/transsion/camera/app/common/ZoomConfig;
 
     return-object v0
@@ -1086,7 +1090,7 @@
 .method public getDataFlowType()I
     .registers 2
 
-    .line 184
+    .line 186
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -1097,7 +1101,7 @@
 
     if-eqz v0, :cond_15
 
-    .line 185
+    .line 187
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isForceCloseOfflineJNISupport()Z
 
     move-result p0
@@ -1113,7 +1117,7 @@
 
     return p0
 
-    .line 192
+    .line 194
     :cond_15
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->getDataFlowType()I
 
@@ -1125,7 +1129,7 @@
 .method protected getFrontZoomConfig()Lcom/transsion/camera/app/common/ZoomConfig;
     .registers 3
 
-    .line 538
+    .line 540
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CameraMode;->getFrontZoomConfig()Lcom/transsion/camera/app/common/ZoomConfig;
 
     move-result-object p0
@@ -1148,7 +1152,7 @@
 .method public getModeFeatures(Landroid/content/Context;)[Ljava/lang/String;
     .registers 11
 
-    .line 138
+    .line 140
     const-string v7, "key_lens_correction"
 
     const-string v8, "key_touch_capture"
@@ -1177,7 +1181,7 @@
 .method public getModeRelation()Lcom/transsion/camera/app/common/relation/Relation;
     .registers 3
 
-    .line 312
+    .line 314
     invoke-static {}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoModeRestriction;->getRestriction()Lcom/transsion/camera/app/common/relation/RelationGroup;
 
     move-result-object p0
@@ -1196,21 +1200,21 @@
 .method public getRealPathFromURI(Landroid/net/Uri;)V
     .registers 9
 
-    .line 341
+    .line 343
     const-string v0, "_data"
 
     if-nez p1, :cond_5
 
     goto :goto_30
 
-    .line 345
+    .line 347
     :cond_5
     :try_start_5
     filled-new-array {v0}, [Ljava/lang/String;
 
     move-result-object v3
 
-    .line 346
+    .line 348
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mContext:Landroid/content/Context;
 
     invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
@@ -1225,26 +1229,26 @@
 
     move-object v2, p1
 
-    .line 347
+    .line 349
     invoke-virtual/range {v1 .. v6}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
 
     move-result-object p1
 
     if-eqz p1, :cond_30
 
-    .line 349
+    .line 351
     invoke-interface {p1}, Landroid/database/Cursor;->moveToFirst()Z
 
     move-result v1
 
     if-eqz v1, :cond_2d
 
-    .line 350
+    .line 352
     invoke-interface {p1, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
 
     move-result v0
 
-    .line 351
+    .line 353
     invoke-interface {p1, v0}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
 
     move-result-object v0
@@ -1260,7 +1264,7 @@
 
     goto :goto_31
 
-    .line 353
+    .line 355
     :cond_2d
     :goto_2d
     invoke-interface {p1}, Landroid/database/Cursor;->close()V
@@ -1271,7 +1275,7 @@
     :goto_30
     return-void
 
-    .line 356
+    .line 358
     :goto_31
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1297,7 +1301,7 @@
 .method public getSettingGroup()J
     .registers 5
 
-    .line 133
+    .line 135
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->getSettingGroup()J
 
     move-result-wide v0
@@ -1312,7 +1316,7 @@
 .method protected getShutterTypeSelftimerOff()I
     .registers 1
 
-    .line 108
+    .line 110
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->getShutterTypeSelftimerOff()I
 
     move-result p0
@@ -1323,17 +1327,17 @@
 .method public init(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/IAppUI;Lcom/transsion/camera/app/common/mode/CameraDeviceControl;Ljava/lang/String;Lcom/transsion/camera/app/common/IApp$IIntentAction;I)V
     .registers 8
 
-    .line 120
+    .line 122
     invoke-super/range {p0 .. p7}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->init(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/IAppUI;Lcom/transsion/camera/app/common/mode/CameraDeviceControl;Ljava/lang/String;Lcom/transsion/camera/app/common/IApp$IIntentAction;I)V
 
-    .line 121
+    .line 123
     invoke-interface {p6}, Lcom/transsion/camera/app/common/IApp$IIntentAction;->getSourceIntent()Landroid/content/Intent;
 
     move-result-object p2
 
     invoke-direct {p0, p2}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->parseIntent(Landroid/content/Intent;)V
 
-    .line 122
+    .line 124
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     iget-object p3, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1352,7 +1356,7 @@
 
     invoke-interface {p2, p3, p4, p5, p7}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->init(Landroid/view/ViewGroup;Lcom/transsion/camera/app/ui/IIntentReviewUI$IActionCallback;II)V
 
-    .line 123
+    .line 125
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     iget-object p3, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1363,7 +1367,7 @@
 
     invoke-interface {p2, p3}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->setNavigationBarHeight(I)V
 
-    .line 124
+    .line 126
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     iget-object p3, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1374,7 +1378,7 @@
 
     invoke-interface {p2, p3}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->setBottomBarHeight(I)V
 
-    .line 125
+    .line 127
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     iget-object p3, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1391,14 +1395,14 @@
 
     invoke-interface {p2, p3, p4}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->setPanelPaddingValue(II)V
 
-    .line 126
+    .line 128
     iget-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     iget-object p3, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {p2, p3}, Lcom/transsion/camera/app/common/IAppUI;->registerPreviewRectListener(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;)V
 
-    .line 127
+    .line 129
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -1425,7 +1429,7 @@
 .method public notifyPictureTaken([BZIJ)I
     .registers 6
 
-    .line 267
+    .line 269
     iget-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->takePictureEnded()V
@@ -1434,10 +1438,10 @@
 
     if-eqz p1, :cond_53
 
-    .line 269
+    .line 271
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mJpegData:[B
 
-    .line 270
+    .line 272
     iget-object p3, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {p3}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->getReviewViewSize()Landroid/util/Size;
@@ -1448,12 +1452,12 @@
 
     move-result p3
 
-    .line 271
+    .line 273
     invoke-static {p1, p3, p2}, Lcom/transsion/camera/utils/BitmapUtils;->createBitmapFromJpeg([BIZ)Landroid/graphics/Bitmap;
 
     move-result-object p1
 
-    .line 272
+    .line 274
     iget p3, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->mPreOrientation:I
 
     neg-int p3, p3
@@ -1462,55 +1466,55 @@
 
     move-result-object p1
 
-    .line 273
+    .line 275
     iget-boolean p3, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIsQuickCapture:Z
 
     if-eqz p3, :cond_31
 
-    .line 274
+    .line 276
     iget-object p3, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {p3}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->hideActionView()V
 
-    .line 275
+    .line 277
     iget-object p3, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {p3, p1}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->showReviewView(Landroid/graphics/Bitmap;)V
 
-    .line 276
+    .line 278
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->doAttach()V
 
     goto :goto_4b
 
-    .line 278
+    .line 280
     :cond_31
     iget-object p3, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {p3}, Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;->hideAllHints()V
 
-    .line 279
+    .line 281
     iget-object p3, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {p3}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->showActionView()V
 
-    .line 280
+    .line 282
     iget-object p3, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {p3, p1}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->showReviewView(Landroid/graphics/Bitmap;)V
 
-    .line 281
+    .line 283
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->queryFlashValue()Ljava/lang/String;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mKeyFlashValue:Ljava/lang/String;
 
-    .line 282
+    .line 284
     const-string p1, "off"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->changeFlashState(Ljava/lang/String;Z)V
 
-    .line 284
+    .line 286
     :goto_4b
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
@@ -1520,7 +1524,7 @@
 
     goto :goto_5a
 
-    .line 286
+    .line 288
     :cond_53
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
@@ -1535,14 +1539,14 @@
 .method public onBackPressed()Z
     .registers 5
 
-    .line 242
+    .line 244
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mKeyFlashValue:Ljava/lang/String;
 
     const/4 v1, 0x1
 
     if-eqz v0, :cond_23
 
-    .line 243
+    .line 245
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v2, "Battery"
@@ -1551,7 +1555,7 @@
 
     move-result v0
 
-    .line 244
+    .line 246
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v3, "Temperature"
@@ -1566,7 +1570,7 @@
 
     if-ne v2, v1, :cond_20
 
-    .line 246
+    .line 248
     :cond_1a
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mKeyFlashValue:Ljava/lang/String;
 
@@ -1577,10 +1581,10 @@
     :cond_20
     const/4 v0, 0x0
 
-    .line 249
+    .line 251
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mKeyFlashValue:Ljava/lang/String;
 
-    .line 251
+    .line 253
     :cond_23
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
@@ -1590,21 +1594,21 @@
 
     if-eqz v0, :cond_43
 
-    .line 252
+    .line 254
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 v2, 0x85
 
     invoke-interface {v0, v2}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 253
+    .line 255
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 v2, 0xe
 
     invoke-interface {v0, v2}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 254
+    .line 256
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     const-string v0, "capture_state"
@@ -1615,7 +1619,7 @@
 
     return v1
 
-    .line 257
+    .line 259
     :cond_43
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CameraMode;->onBackPressed()Z
 
@@ -1627,7 +1631,7 @@
 .method protected onCreatePhotoHelper()Lcom/transsion/camera/app/common/mode/CommonPhotoHelper;
     .registers 1
 
-    .line 113
+    .line 115
     new-instance p0, Lcom/transsion/camera/feature/mode/photo/PhotoHelper;
 
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/photo/PhotoHelper;-><init>()V
@@ -1638,10 +1642,10 @@
 .method public onOrientationChanged(I)V
     .registers 2
 
-    .line 212
+    .line 214
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraMode;->onOrientationChanged(I)V
 
-    .line 213
+    .line 215
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/IAppUIListener$IOrientationListener;->onOrientationChanged(I)V
@@ -1652,10 +1656,10 @@
 .method public onScreenFormChanged(IZ)V
     .registers 6
 
-    .line 218
+    .line 220
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/CameraMode;->onScreenFormChanged(IZ)V
 
-    .line 219
+    .line 221
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1666,7 +1670,7 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->setBottomBarHeight(I)V
 
-    .line 220
+    .line 222
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -1683,7 +1687,7 @@
 
     invoke-interface {v0, v1, v2}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->setPanelPaddingValue(II)V
 
-    .line 221
+    .line 223
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {p0, p1, p2}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->onScreenFormChanged(IZ)V
@@ -1694,22 +1698,22 @@
 .method public onSettingReady()V
     .registers 6
 
-    .line 160
+    .line 162
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->onSettingReady()V
 
-    .line 162
+    .line 164
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->queryFlashValue()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 163
+    .line 165
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {v1}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->isShowing()Z
 
     move-result v1
 
-    .line 165
+    .line 167
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1736,10 +1740,10 @@
 
     if-eqz v1, :cond_35
 
-    .line 168
+    .line 170
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mKeyFlashValue:Ljava/lang/String;
 
-    .line 169
+    .line 171
     const-string v0, "off"
 
     const/4 v1, 0x1
@@ -1753,7 +1757,7 @@
 .method public onShutterClick(II)Z
     .registers 4
 
-    .line 226
+    .line 228
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->isShowing()Z
@@ -1766,7 +1770,7 @@
 
     return p0
 
-    .line 229
+    .line 231
     :cond_a
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->onShutterClick(II)Z
 
@@ -1778,7 +1782,7 @@
 .method public onShutterLongClick(II)Z
     .registers 4
 
-    .line 234
+    .line 236
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->isShowing()Z
@@ -1791,13 +1795,22 @@
 
     return p0
 
-    .line 237
+    .line 239
     :cond_a
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->onShutterLongClick(II)Z
 
     move-result p0
 
     return p0
+.end method
+
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
+
+    return-void
 .end method
 
 .method public bridge synthetic queryState(Ljava/lang/String;)Lcom/transsion/camera/app/common/IAppUI$UIState;
@@ -1814,17 +1827,17 @@
 .method public unInit()V
     .registers 3
 
-    .line 153
+    .line 155
     invoke-super {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->unInit()V
 
-    .line 154
+    .line 156
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUI;->unregisterPreviewRectListener(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;)V
 
-    .line 155
+    .line 157
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->mIntentReviewUI:Lcom/transsion/camera/app/ui/IIntentReviewUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->unInit()V
@@ -1835,12 +1848,12 @@
 .method public updatePicSurface()Lcom/transsion/camera/app/common/mode/CaptureSurface;
     .registers 4
 
-    .line 197
+    .line 199
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->getDataFlowType()I
 
     move-result v0
 
-    .line 198
+    .line 200
     invoke-static {v0}, Lcom/transsion/camera/adapter/DataFlowSpec;->jpegCapture(I)Z
 
     move-result v0
@@ -1849,7 +1862,7 @@
 
     if-nez v0, :cond_13
 
-    .line 199
+    .line 201
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "no need jpeg image surface"
@@ -1858,7 +1871,7 @@
 
     return-object v1
 
-    .line 202
+    .line 204
     :cond_13
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
@@ -1872,13 +1885,13 @@
 
     return-object v1
 
-    .line 206
+    .line 208
     :cond_1e
     invoke-static {v0}, Landroid/util/Size;->parseSize(Ljava/lang/String;)Landroid/util/Size;
 
     move-result-object v0
 
-    .line 207
+    .line 209
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mImageProcessor:Lcom/transsion/camera/app/common/mode/IImageProcessor;
 
     check-cast p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoImageProcessor;

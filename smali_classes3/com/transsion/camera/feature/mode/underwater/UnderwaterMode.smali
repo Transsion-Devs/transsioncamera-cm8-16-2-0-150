@@ -151,7 +151,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "switchUnderwaterCamera after playDrainageSound success = "
+    const-string/jumbo v2, "switchUnderwaterCamera after playDrainageSound success = "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -171,12 +171,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-eqz p1, :cond_60
+    if-eqz p1, :cond_61
 
     .line 181
     iget-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->mResumed:Z
 
-    if-eqz p1, :cond_60
+    if-eqz p1, :cond_61
 
     .line 182
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -200,7 +200,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_4e
+    if-eqz p1, :cond_4f
 
     .line 186
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -222,7 +222,7 @@
     return-void
 
     .line 188
-    :cond_4e
+    :cond_4f
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mContext:Landroid/content/Context;
@@ -242,7 +242,7 @@
     return-void
 
     .line 191
-    :cond_60
+    :cond_61
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/underwater/UnderwaterMode;->mUnderwaterUI:Lcom/transsion/camera/app/ui/mode/underwater/UnderwaterUI;
 
     const/4 p1, 0x0
@@ -1135,12 +1135,12 @@
     .line 144
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/underwater/UnderwaterMode;->mUnderwaterUI:Lcom/transsion/camera/app/ui/mode/underwater/UnderwaterUI;
 
-    if-eqz v0, :cond_48
+    if-eqz v0, :cond_49
 
     .line 145
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopDrainageSound after pause"
+    const-string/jumbo v1, "stopDrainageSound after pause"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1166,7 +1166,16 @@
 
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/ui/mode/underwater/UnderwaterUI;->hideNotice(Z)V
 
-    :cond_48
+    :cond_49
+    return-void
+.end method
+
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
+
     return-void
 .end method
 

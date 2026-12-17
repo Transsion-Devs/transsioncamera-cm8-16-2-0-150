@@ -75,17 +75,17 @@
     sput-object v0, Lcom/transsion/camera/feature/mode/aiartmuseum/preview/RenderManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     .line 51
-    const-string v6, "style_picasso"
+    const-string/jumbo v6, "style_picasso"
 
-    const-string v7, "style_wood_carve"
+    const-string/jumbo v7, "style_wood_carve"
 
-    const-string v2, "style_graffiti"
+    const-string/jumbo v2, "style_graffiti"
 
-    const-string v3, "style_malevich"
+    const-string/jumbo v3, "style_malevich"
 
-    const-string v4, "style_monet"
+    const-string/jumbo v4, "style_monet"
 
-    const-string v5, "style_van_gogh"
+    const-string/jumbo v5, "style_van_gogh"
 
     filled-new-array/range {v2 .. v7}, [Ljava/lang/String;
 
@@ -524,7 +524,7 @@
 
     iget v0, p0, Lcom/transsion/camera/feature/mode/aiartmuseum/preview/RenderManager;->mSurfaceHeight:I
 
-    if-eq v0, p4, :cond_5a
+    if-eq v0, p4, :cond_5b
 
     .line 161
     :cond_8
@@ -543,7 +543,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "surfaceSizeChanged mSurfaceWidth: "
+    const-string/jumbo v2, "surfaceSizeChanged mSurfaceWidth: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -609,7 +609,7 @@
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/aiartmuseum/preview/RenderManager;->updateRender()V
 
     .line 177
-    :cond_5a
+    :cond_5b
     const-string v0, "key_ai_art_museum_style"
 
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/aiartmuseum/preview/RenderManager;->mEffect:Ljava/lang/String;
@@ -618,18 +618,18 @@
 
     move-result v0
 
-    if-eqz v0, :cond_68
+    if-eqz v0, :cond_69
 
     .line 178
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/transsion/camera/feature/mode/aiartmuseum/preview/RenderManager;->drawStylePreview(Landroid/graphics/SurfaceTexture;III)V
 
-    goto :goto_6b
+    goto :goto_6c
 
     .line 180
-    :cond_68
+    :cond_69
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/transsion/camera/feature/mode/aiartmuseum/preview/RenderManager;->drawOtherPreview(Landroid/graphics/SurfaceTexture;III)V
 
-    :goto_6b
+    :goto_6c
     const/4 p0, 0x1
 
     return p0

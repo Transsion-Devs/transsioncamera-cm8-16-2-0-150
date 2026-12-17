@@ -120,7 +120,7 @@
 .method public static bitmapToJpeg(Landroid/graphics/Bitmap;)[B
     .registers 4
 
-    .line 647
+    .line 672
     :try_start_0
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
@@ -128,7 +128,7 @@
     :try_end_5
     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_5} :catch_1e
 
-    .line 648
+    .line 673
     :try_start_5
     sget-object v1, Landroid/graphics/Bitmap$CompressFormat;->JPEG:Landroid/graphics/Bitmap$CompressFormat;
 
@@ -136,14 +136,14 @@
 
     invoke-virtual {p0, v1, v2, v0}, Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
 
-    .line 649
+    .line 674
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object p0
     :try_end_10
     .catchall {:try_start_5 .. :try_end_10} :catchall_14
 
-    .line 650
+    .line 675
     :try_start_10
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->close()V
     :try_end_13
@@ -154,7 +154,7 @@
     :catchall_14
     move-exception p0
 
-    .line 647
+    .line 672
     :try_start_15
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->close()V
     :try_end_18
@@ -176,7 +176,7 @@
     :catch_1e
     move-exception p0
 
-    .line 651
+    .line 676
     sget-object v0, Lcom/transsion/camera/utils/BitmapUtils;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -219,7 +219,7 @@
 
     goto/16 :goto_29f
 
-    .line 746
+    .line 771
     :cond_b
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getConfig()Landroid/graphics/Bitmap$Config;
 
@@ -229,19 +229,19 @@
 
     move-result-object v10
 
-    .line 748
+    .line 773
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v3
 
-    .line 749
+    .line 774
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v17
 
     mul-int v11, v3, v17
 
-    .line 751
+    .line 776
     new-array v1, v11, [I
 
     const/4 v4, 0x0
@@ -254,7 +254,7 @@
 
     move/from16 v7, v17
 
-    .line 752
+    .line 777
     invoke-virtual/range {v0 .. v7}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
 
     add-int/lit8 v0, v3, -0x1
@@ -265,16 +265,16 @@
 
     add-int/lit8 v5, v4, 0x1
 
-    .line 759
+    .line 784
     new-array v6, v11, [I
 
-    .line 760
+    .line 785
     new-array v12, v11, [I
 
-    .line 761
+    .line 786
     new-array v11, v11, [I
 
-    .line 763
+    .line 788
     invoke-static {v3, v7}, Ljava/lang/Math;->max(II)I
 
     move-result v13
@@ -293,7 +293,7 @@
 
     move/from16 v16, v9
 
-    .line 767
+    .line 792
     new-array v9, v15, [I
 
     const/4 v14, 0x0
@@ -303,7 +303,7 @@
     :goto_49
     if-ge v14, v15, :cond_52
 
-    .line 769
+    .line 794
     div-int v18, v14, v4
 
     aput v18, v9, v14
@@ -315,7 +315,7 @@
     :cond_52
     const/4 v14, 0x2
 
-    .line 774
+    .line 799
     new-array v4, v14, [I
 
     const/4 v14, 0x3
@@ -378,7 +378,7 @@
 
     move/from16 v4, v17
 
-    .line 786
+    .line 811
     invoke-static {v1, v4}, Ljava/lang/Math;->max(II)I
 
     move-result v5
@@ -393,52 +393,52 @@
 
     add-int v17, v1, v8
 
-    .line 787
+    .line 812
     aget-object v34, v32, v17
 
     and-int v17, v5, v31
 
     shr-int/lit8 v17, v17, 0x10
 
-    .line 788
+    .line 813
     aput v17, v34, v4
 
     and-int v17, v5, v30
 
     shr-int/lit8 v17, v17, 0x8
 
-    .line 789
+    .line 814
     aput v17, v34, v16
 
     and-int/lit16 v5, v5, 0xff
 
     const/16 v30, 0x2
 
-    .line 790
+    .line 815
     aput v5, v34, v30
 
-    .line 791
+    .line 816
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
     move-result v5
 
     sub-int v5, v14, v5
 
-    .line 792
+    .line 817
     aget v31, v34, v4
 
     mul-int v4, v31, v5
 
     add-int v21, v21, v4
 
-    .line 793
+    .line 818
     aget v4, v34, v16
 
     mul-int v35, v4, v5
 
     add-int v22, v22, v35
 
-    .line 794
+    .line 819
     aget v34, v34, v30
 
     mul-int v5, v5, v34
@@ -485,17 +485,17 @@
     :goto_e6
     if-ge v1, v3, :cond_16d
 
-    .line 809
+    .line 834
     aget v5, v9, v21
 
     aput v5, v6, v18
 
-    .line 810
+    .line 835
     aget v5, v9, v22
 
     aput v5, v12, v18
 
-    .line 811
+    .line 836
     aget v5, v9, v23
 
     aput v5, v11, v18
@@ -510,26 +510,26 @@
 
     add-int v5, v5, v33
 
-    .line 818
+    .line 843
     rem-int v5, v5, v33
 
     aget-object v5, v32, v5
 
     const/16 v17, 0x0
 
-    .line 820
+    .line 845
     aget v34, v5, v17
 
     sub-int v24, v24, v34
 
-    .line 821
+    .line 846
     aget v34, v5, v16
 
     sub-int v25, v25, v34
 
     const/16 v34, 0x2
 
-    .line 822
+    .line 847
     aget v35, v5, v34
 
     sub-int v26, v26, v35
@@ -542,7 +542,7 @@
 
     add-int/lit8 v1, v34, 0x1
 
-    .line 825
+    .line 850
     invoke-static {v1, v0}, Ljava/lang/Math;->min(II)I
 
     move-result v1
@@ -554,7 +554,7 @@
     :cond_121
     move/from16 v35, v1
 
-    .line 827
+    .line 852
     :goto_123
     aget v1, v13, v35
 
@@ -568,21 +568,21 @@
 
     const/16 v17, 0x0
 
-    .line 829
+    .line 854
     aput v34, v5, v17
 
     and-int v36, v1, v30
 
     shr-int/lit8 v36, v36, 0x8
 
-    .line 830
+    .line 855
     aput v36, v5, v16
 
     and-int/lit16 v1, v1, 0xff
 
     const/16 v37, 0x2
 
-    .line 831
+    .line 856
     aput v1, v5, v37
 
     add-int v27, v27, v34
@@ -599,29 +599,29 @@
 
     add-int/lit8 v4, v4, 0x1
 
-    .line 841
+    .line 866
     rem-int v4, v4, v33
 
-    .line 842
+    .line 867
     rem-int v1, v4, v33
 
     aget-object v1, v32, v1
 
     const/16 v17, 0x0
 
-    .line 844
+    .line 869
     aget v5, v1, v17
 
     add-int v24, v24, v5
 
-    .line 845
+    .line 870
     aget v34, v1, v16
 
     add-int v25, v25, v34
 
     const/16 v37, 0x2
 
-    .line 846
+    .line 871
     aget v1, v1, v37
 
     add-int v26, v26, v1
@@ -694,7 +694,7 @@
 
     const/4 v3, 0x0
 
-    .line 861
+    .line 886
     invoke-static {v3, v1}, Ljava/lang/Math;->max(II)I
 
     move-result v17
@@ -703,48 +703,48 @@
 
     add-int v17, v0, v8
 
-    .line 863
+    .line 888
     aget-object v28, v32, v17
 
-    .line 865
+    .line 890
     aget v17, v6, v27
 
     aput v17, v28, v3
 
-    .line 866
+    .line 891
     aget v3, v12, v27
 
     aput v3, v28, v16
 
-    .line 867
+    .line 892
     aget v3, v11, v27
 
     const/16 v37, 0x2
 
     aput v3, v28, v37
 
-    .line 869
+    .line 894
     invoke-static {v0}, Ljava/lang/Math;->abs(I)I
 
     move-result v3
 
     sub-int v3, v14, v3
 
-    .line 871
+    .line 896
     aget v29, v6, v27
 
     mul-int v29, v29, v3
 
     add-int v5, v5, v29
 
-    .line 872
+    .line 897
     aget v29, v12, v27
 
     mul-int v29, v29, v3
 
     add-int v15, v15, v29
 
-    .line 873
+    .line 898
     aget v27, v11, v27
 
     mul-int v27, v27, v3
@@ -755,19 +755,19 @@
 
     const/16 v17, 0x0
 
-    .line 876
+    .line 901
     aget v3, v28, v17
 
     add-int v23, v23, v3
 
-    .line 877
+    .line 902
     aget v3, v28, v16
 
     add-int v24, v24, v3
 
     const/16 v37, 0x2
 
-    .line 878
+    .line 903
     aget v3, v28, v37
 
     add-int v25, v25, v3
@@ -779,17 +779,17 @@
 
     const/16 v37, 0x2
 
-    .line 880
+    .line 905
     aget v3, v28, v17
 
     add-int v19, v19, v3
 
-    .line 881
+    .line 906
     aget v3, v28, v16
 
     add-int v21, v21, v3
 
-    .line 882
+    .line 907
     aget v3, v28, v37
 
     add-int v22, v22, v3
@@ -820,7 +820,7 @@
 
     const/high16 v27, -0x1000000
 
-    .line 892
+    .line 917
     aget v28, v20, v1
 
     and-int v27, v28, v27
@@ -853,26 +853,26 @@
 
     add-int v27, v27, v33
 
-    .line 899
+    .line 924
     rem-int v27, v27, v33
 
     aget-object v27, v32, v27
 
     const/16 v17, 0x0
 
-    .line 901
+    .line 926
     aget v28, v27, v17
 
     sub-int v19, v19, v28
 
-    .line 902
+    .line 927
     aget v28, v27, v16
 
     sub-int v21, v21, v28
 
     const/16 v37, 0x2
 
-    .line 903
+    .line 928
     aget v28, v27, v37
 
     sub-int v22, v22, v28
@@ -883,7 +883,7 @@
 
     add-int v0, v28, v14
 
-    .line 906
+    .line 931
     invoke-static {v0, v2}, Ljava/lang/Math;->min(II)I
 
     move-result v0
@@ -892,25 +892,25 @@
 
     aput v0, v13, v28
 
-    .line 908
+    .line 933
     :cond_243
     aget v0, v13, v28
 
     add-int/2addr v0, v4
 
-    .line 910
+    .line 935
     aget v29, v6, v0
 
     const/16 v17, 0x0
 
     aput v29, v27, v17
 
-    .line 911
+    .line 936
     aget v30, v12, v0
 
     aput v30, v27, v16
 
-    .line 912
+    .line 937
     aget v0, v11, v0
 
     const/16 v37, 0x2
@@ -931,27 +931,27 @@
 
     add-int/lit8 v3, v3, 0x1
 
-    .line 922
+    .line 947
     rem-int v3, v3, v33
 
-    .line 923
+    .line 948
     aget-object v0, v32, v3
 
     const/16 v17, 0x0
 
-    .line 925
+    .line 950
     aget v27, v0, v17
 
     add-int v19, v19, v27
 
-    .line 926
+    .line 951
     aget v29, v0, v16
 
     add-int v21, v21, v29
 
     const/16 v37, 0x2
 
-    .line 927
+    .line 952
     aget v0, v0, v37
 
     add-int v22, v22, v0
@@ -996,7 +996,7 @@
 
     move/from16 v13, v26
 
-    .line 936
+    .line 961
     invoke-virtual/range {v10 .. v17}, Landroid/graphics/Bitmap;->setPixels([IIIIIII)V
 
     return-object v10
@@ -1009,12 +1009,12 @@
 .method private static computeInitialSampleSize(Landroid/graphics/BitmapFactory$Options;II)I
     .registers 11
 
-    .line 388
+    .line 411
     iget v0, p0, Landroid/graphics/BitmapFactory$Options;->outWidth:I
 
     int-to-double v0, v0
 
-    .line 389
+    .line 412
     iget p0, p0, Landroid/graphics/BitmapFactory$Options;->outHeight:I
 
     int-to-double v2, p0
@@ -1034,7 +1034,7 @@
 
     div-double/2addr v4, v6
 
-    .line 391
+    .line 414
     invoke-static {v4, v5}, Ljava/lang/Math;->sqrt(D)D
 
     move-result-wide v4
@@ -1057,19 +1057,19 @@
 
     div-double/2addr v0, v5
 
-    .line 393
+    .line 416
     invoke-static {v0, v1}, Ljava/lang/Math;->floor(D)D
 
     move-result-wide v0
 
     div-double/2addr v2, v5
 
-    .line 394
+    .line 417
     invoke-static {v2, v3}, Ljava/lang/Math;->floor(D)D
 
     move-result-wide v2
 
-    .line 393
+    .line 416
     invoke-static {v0, v1, v2, v3}, Ljava/lang/Math;->min(DD)D
 
     move-result-wide v0
@@ -1101,7 +1101,7 @@
 .method private static computeSampleSize(Landroid/graphics/BitmapFactory$Options;II)I
     .registers 3
 
-    .line 371
+    .line 394
     invoke-static {p0, p1, p2}, Lcom/transsion/camera/utils/BitmapUtils;->computeInitialSampleSize(Landroid/graphics/BitmapFactory$Options;II)I
 
     move-result p0
@@ -1125,7 +1125,7 @@
     :cond_f
     add-int/lit8 p0, p0, 0x7
 
-    .line 380
+    .line 403
     div-int/2addr p0, p1
 
     mul-int/2addr p0, p1
@@ -1293,6 +1293,116 @@
     const-string v1, "[createBitmapFromByte] Got oom exception:"
 
     invoke-static {p1, v1, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    return-object v0
+.end method
+
+.method public static createBitmapFromByte([BIZ)Landroid/graphics/Bitmap;
+    .registers 8
+
+    const/4 v0, 0x0
+
+    .line 371
+    :try_start_1
+    new-instance v1, Landroid/graphics/BitmapFactory$Options;
+
+    invoke-direct {v1}, Landroid/graphics/BitmapFactory$Options;-><init>()V
+
+    const/4 v2, 0x1
+
+    .line 372
+    iput-boolean v2, v1, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
+
+    .line 373
+    array-length v2, p0
+
+    const/4 v3, 0x0
+
+    invoke-static {p0, v3, v2, v1}, Landroid/graphics/BitmapFactory;->decodeByteArray([BIILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+
+    .line 374
+    iget-boolean v2, v1, Landroid/graphics/BitmapFactory$Options;->mCancel:Z
+
+    if-nez v2, :cond_41
+
+    iget v2, v1, Landroid/graphics/BitmapFactory$Options;->outWidth:I
+
+    const/4 v4, -0x1
+
+    if-eq v2, v4, :cond_41
+
+    iget v2, v1, Landroid/graphics/BitmapFactory$Options;->outHeight:I
+
+    if-ne v2, v4, :cond_1c
+
+    goto :goto_41
+
+    .line 377
+    :cond_1c
+    invoke-static {v1, v4, p1}, Lcom/transsion/camera/utils/BitmapUtils;->computeSampleSize(Landroid/graphics/BitmapFactory$Options;II)I
+
+    move-result p1
+
+    iput p1, v1, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+
+    .line 378
+    iput-boolean v3, v1, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
+
+    .line 380
+    iput-boolean v3, v1, Landroid/graphics/BitmapFactory$Options;->inDither:Z
+
+    .line 381
+    sget-object p1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    iput-object p1, v1, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
+
+    if-eqz p2, :cond_3b
+
+    .line 382
+    sget-boolean p1, Lcom/transsion/camera/utils/BitmapUtils;->sWcgSupport:Z
+
+    if-eqz p1, :cond_3b
+
+    .line 383
+    sget-object p1, Landroid/graphics/ColorSpace$Named;->DISPLAY_P3:Landroid/graphics/ColorSpace$Named;
+
+    invoke-static {p1}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
+
+    move-result-object p1
+
+    iput-object p1, v1, Landroid/graphics/BitmapFactory$Options;->inPreferredColorSpace:Landroid/graphics/ColorSpace;
+
+    goto :goto_3b
+
+    :catch_39
+    move-exception p0
+
+    goto :goto_42
+
+    .line 385
+    :cond_3b
+    :goto_3b
+    array-length p1, p0
+
+    invoke-static {p0, v3, p1, v1}, Landroid/graphics/BitmapFactory;->decodeByteArray([BIILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+
+    move-result-object p0
+    :try_end_40
+    .catch Ljava/lang/OutOfMemoryError; {:try_start_1 .. :try_end_40} :catch_39
+
+    return-object p0
+
+    :cond_41
+    :goto_41
+    return-object v0
+
+    .line 387
+    :goto_42
+    sget-object p1, Lcom/transsion/camera/utils/BitmapUtils;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    const-string p2, "[createBitmapFromByte] Got oom exception:"
+
+    invoke-static {p1, p2, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     return-object v0
 .end method
@@ -2207,7 +2317,7 @@
 .method public static decodeBitmap(I)Landroid/graphics/Bitmap;
     .registers 2
 
-    .line 685
+    .line 710
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -2224,7 +2334,7 @@
 .method public static decodeFile(Ljava/lang/String;)Landroid/graphics/Bitmap;
     .registers 1
 
-    .line 681
+    .line 706
     invoke-static {p0}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;)Landroid/graphics/Bitmap;
 
     move-result-object p0
@@ -2257,7 +2367,7 @@
     :goto_d
     if-ge v7, v0, :cond_7c
 
-    .line 442
+    .line 467
     aget v8, p1, v6
 
     const/high16 v9, 0xff0000
@@ -2341,10 +2451,10 @@
     :goto_52
     int-to-byte v10, v12
 
-    .line 455
+    .line 480
     aput-byte v10, p0, v5
 
-    .line 456
+    .line 481
     rem-int/lit8 v5, v4, 0x2
 
     if-nez v5, :cond_76
@@ -2370,7 +2480,7 @@
     :goto_66
     int-to-byte v8, v8
 
-    .line 457
+    .line 482
     aput-byte v8, p0, v2
 
     add-int/lit8 v2, v2, 0x2
@@ -2392,7 +2502,7 @@
     :goto_73
     int-to-byte v8, v11
 
-    .line 458
+    .line 483
     aput-byte v8, p0, v5
 
     :cond_76
@@ -2416,7 +2526,7 @@
 .method public static getAlpha(Landroid/graphics/Bitmap;)[B
     .registers 11
 
-    .line 466
+    .line 491
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v0
@@ -2429,7 +2539,7 @@
 
     new-array v2, v0, [I
 
-    .line 467
+    .line 492
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v1
@@ -2442,7 +2552,7 @@
 
     new-array v9, v1, [B
 
-    .line 468
+    .line 493
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v4
@@ -2470,7 +2580,7 @@
     :goto_2a
     if-ge p0, v0, :cond_42
 
-    .line 471
+    .line 496
     aget v1, v2, p0
 
     ushr-int/lit8 v1, v1, 0x18
@@ -2481,7 +2591,7 @@
 
     int-to-byte v1, v1
 
-    .line 473
+    .line 498
     aput-byte v1, v9, p0
 
     goto :goto_3f
@@ -2493,7 +2603,7 @@
 
     int-to-byte v1, v1
 
-    .line 475
+    .line 500
     aput-byte v1, v9, p0
 
     :goto_3f
@@ -2508,12 +2618,12 @@
 .method public static getColorSpace()Landroid/graphics/ColorSpace;
     .registers 1
 
-    .line 689
+    .line 714
     sget-boolean v0, Lcom/transsion/camera/utils/BitmapUtils;->sWcgSupport:Z
 
     if-eqz v0, :cond_b
 
-    .line 690
+    .line 715
     sget-object v0, Landroid/graphics/ColorSpace$Named;->DISPLAY_P3:Landroid/graphics/ColorSpace$Named;
 
     invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
@@ -2522,7 +2632,7 @@
 
     return-object v0
 
-    .line 692
+    .line 717
     :cond_b
     sget-object v0, Landroid/graphics/ColorSpace$Named;->SRGB:Landroid/graphics/ColorSpace$Named;
 
@@ -2538,7 +2648,7 @@
 
     mul-int v0, p0, p1
 
-    .line 419
+    .line 442
     new-array v2, v0, [I
 
     const/4 v5, 0x0
@@ -2555,48 +2665,60 @@
 
     move-object v1, p2
 
-    .line 420
+    .line 443
     invoke-virtual/range {v1 .. v8}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
 
-    int-to-float p0, v8
+    .line 444
+    sget-object p0, Lcom/transsion/camera/utils/BitmapUtils;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const/high16 p1, 0x40000000    # 2.0f
+    const-string p1, "getNV21 : getPixels"
 
-    div-float/2addr p0, p1
+    invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    float-to-double v5, p0
+    int-to-float p1, v8
 
-    .line 421
+    const/high16 p2, 0x40000000    # 2.0f
+
+    div-float/2addr p1, p2
+
+    float-to-double v5, p1
+
+    .line 445
     invoke-static {v5, v6}, Ljava/lang/Math;->ceil(D)D
 
     move-result-wide v5
 
-    double-to-int p0, v5
+    double-to-int p1, v5
 
-    mul-int/lit8 p0, p0, 0x2
+    mul-int/lit8 p1, p1, 0x2
 
-    int-to-float p2, v4
+    int-to-float v1, v4
 
-    div-float/2addr p2, p1
+    div-float/2addr v1, p2
 
-    float-to-double p1, p2
+    float-to-double v5, v1
 
-    invoke-static {p1, p2}, Ljava/lang/Math;->ceil(D)D
+    invoke-static {v5, v6}, Ljava/lang/Math;->ceil(D)D
 
-    move-result-wide p1
+    move-result-wide v5
 
-    double-to-int p1, p1
+    double-to-int p2, v5
 
-    mul-int/2addr p0, p1
+    mul-int/2addr p1, p2
 
-    add-int/2addr v0, p0
+    add-int/2addr v0, p1
 
-    new-array p0, v0, [B
+    new-array p1, v0, [B
 
-    .line 422
-    invoke-static {p0, v2, v4, v8}, Lcom/transsion/camera/utils/BitmapUtils;->encodeYUV420SP([B[III)V
+    .line 446
+    invoke-static {p1, v2, v4, v8}, Lcom/transsion/camera/utils/BitmapUtils;->encodeYUV420SP([B[III)V
 
-    return-object p0
+    .line 447
+    const-string p2, "getNV21 : encodeYUV420SP"
+
+    invoke-static {p0, p2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    return-object p1
 .end method
 
 .method public static getTargetBitmap(Landroid/graphics/Bitmap;F)Landroid/graphics/Bitmap;
@@ -2606,7 +2728,7 @@
 
     if-eqz p0, :cond_40
 
-    .line 497
+    .line 522
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->isRecycled()Z
 
     move-result v0
@@ -2615,23 +2737,23 @@
 
     goto :goto_40
 
-    .line 502
+    .line 527
     :cond_a
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v5
 
-    .line 503
+    .line 528
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v6
 
-    .line 504
+    .line 529
     new-instance v7, Landroid/graphics/Matrix;
 
     invoke-direct {v7}, Landroid/graphics/Matrix;-><init>()V
 
-    .line 505
+    .line 530
     invoke-virtual {v7, p1, p1}, Landroid/graphics/Matrix;->postScale(FF)Z
 
     const/4 v4, 0x0
@@ -2642,13 +2764,14 @@
 
     move-object v2, p0
 
-    .line 507
+    .line 532
     :try_start_1e
     invoke-static/range {v2 .. v8}, Landroid/graphics/Bitmap;->createBitmap(Landroid/graphics/Bitmap;IIIILandroid/graphics/Matrix;Z)Landroid/graphics/Bitmap;
 
     move-result-object p0
     :try_end_22
     .catch Ljava/lang/IllegalArgumentException; {:try_start_1e .. :try_end_22} :catch_23
+    .catch Ljava/lang/IllegalStateException; {:try_start_1e .. :try_end_22} :catch_23
 
     return-object p0
 
@@ -2657,7 +2780,7 @@
 
     move-object p0, v0
 
-    .line 509
+    .line 534
     sget-object p1, Lcom/transsion/camera/utils/BitmapUtils;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -2682,7 +2805,7 @@
 
     return-object v1
 
-    .line 498
+    .line 523
     :cond_40
     :goto_40
     sget-object p0, Lcom/transsion/camera/utils/BitmapUtils;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -2749,7 +2872,7 @@
 
     const/4 v0, 0x4
 
-    .line 482
+    .line 507
     new-array v1, v0, [B
 
     const/4 v2, 0x0
@@ -2763,7 +2886,7 @@
 
     int-to-byte v3, v3
 
-    .line 484
+    .line 509
     aput-byte v3, v1, v2
 
     add-int/lit8 v2, v2, 0x1
@@ -2786,7 +2909,7 @@
 .method public static mergeBytes([B[B)[B
     .registers 5
 
-    .line 490
+    .line 515
     array-length v0, p0
 
     array-length v1, p1
@@ -2795,14 +2918,14 @@
 
     new-array v0, v0, [B
 
-    .line 491
+    .line 516
     array-length v1, p0
 
     const/4 v2, 0x0
 
     invoke-static {p0, v2, v0, v2, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 492
+    .line 517
     array-length p0, p0
 
     array-length v1, p1
@@ -2815,7 +2938,7 @@
 .method public static montageBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
     .registers 13
 
-    .line 605
+    .line 630
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->isRecycled()Z
 
     move-result v0
@@ -2834,7 +2957,7 @@
 
     goto/16 :goto_ff
 
-    .line 609
+    .line 634
     :cond_11
     sget-object v0, Lcom/transsion/camera/utils/BitmapUtils;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2876,7 +2999,7 @@
 
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 610
+    .line 635
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -2913,12 +3036,12 @@
 
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 612
+    .line 637
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v3
 
-    .line 613
+    .line 638
     invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v5
@@ -2927,7 +3050,7 @@
 
     if-eq v5, v3, :cond_df
 
-    .line 615
+    .line 640
     invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v5
@@ -2940,7 +3063,7 @@
 
     div-int/2addr v5, v7
 
-    .line 616
+    .line 641
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v7
@@ -2953,12 +3076,12 @@
 
     move-result-object v7
 
-    .line 617
+    .line 642
     new-instance v8, Landroid/graphics/Canvas;
 
     invoke-direct {v8, v7}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
 
-    .line 618
+    .line 643
     new-instance v9, Ljava/lang/StringBuilder;
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
@@ -2995,7 +3118,7 @@
 
     invoke-static {v0, v4}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 619
+    .line 644
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->isRecycled()Z
 
     move-result v4
@@ -3010,16 +3133,16 @@
 
     goto :goto_db
 
-    .line 623
+    .line 648
     :cond_cb
     invoke-static {p1, v3, v5}, Lcom/transsion/camera/utils/BitmapUtils;->resizeBitmap(Landroid/graphics/Bitmap;II)Landroid/graphics/Bitmap;
 
     move-result-object p1
 
-    .line 624
+    .line 649
     invoke-virtual {v8, p0, v6, v6, v2}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
 
-    .line 625
+    .line 650
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result p0
@@ -3030,14 +3153,14 @@
 
     return-object v7
 
-    .line 620
+    .line 645
     :cond_db
     :goto_db
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-object v2
 
-    .line 628
+    .line 653
     :cond_df
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
 
@@ -3055,15 +3178,15 @@
 
     move-result-object v0
 
-    .line 629
+    .line 654
     new-instance v1, Landroid/graphics/Canvas;
 
     invoke-direct {v1, v0}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
 
-    .line 630
+    .line 655
     invoke-virtual {v1, p0, v6, v6, v2}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V
 
-    .line 631
+    .line 656
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result p0
@@ -3074,7 +3197,7 @@
 
     return-object v0
 
-    .line 606
+    .line 631
     :cond_ff
     :goto_ff
     sget-object p0, Lcom/transsion/camera/utils/BitmapUtils;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -3091,18 +3214,18 @@
 
     goto :goto_2f
 
-    .line 585
+    .line 610
     :cond_3
     invoke-virtual {p0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
-    .line 587
+    .line 612
     instance-of v1, v0, Landroid/graphics/drawable/BitmapDrawable;
 
     if-eqz v1, :cond_1d
 
-    .line 588
+    .line 613
     move-object v1, v0
 
     check-cast v1, Landroid/graphics/drawable/BitmapDrawable;
@@ -3113,17 +3236,17 @@
 
     if-eqz v1, :cond_1d
 
-    .line 589
+    .line 614
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->isRecycled()Z
 
     move-result v2
 
     if-nez v2, :cond_1d
 
-    .line 590
+    .line 615
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 593
+    .line 618
     :cond_1d
     instance-of v1, v0, Landroid/graphics/drawable/VectorDrawable;
 
@@ -3133,19 +3256,19 @@
 
     const/4 v1, 0x0
 
-    .line 594
+    .line 619
     invoke-virtual {p0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
     goto :goto_2a
 
-    .line 596
+    .line 621
     :cond_27
     invoke-virtual {p0, v2}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
     :goto_2a
     if-eqz v0, :cond_2f
 
-    .line 600
+    .line 625
     invoke-virtual {v0, v2}, Landroid/graphics/drawable/Drawable;->setCallback(Landroid/graphics/drawable/Drawable$Callback;)V
 
     :cond_2f
@@ -3158,21 +3281,21 @@
 
     if-eqz p0, :cond_11
 
-    .line 734
+    .line 759
     invoke-virtual {p0}, Landroid/graphics/drawable/BitmapDrawable;->getBitmap()Landroid/graphics/Bitmap;
 
     move-result-object p0
 
     if-eqz p0, :cond_11
 
-    .line 735
+    .line 760
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->isRecycled()Z
 
     move-result v0
 
     if-nez v0, :cond_11
 
-    .line 736
+    .line 761
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->recycle()V
 
     :cond_11
@@ -3184,7 +3307,7 @@
 
     int-to-float p1, p1
 
-    .line 638
+    .line 663
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v0
@@ -3195,7 +3318,7 @@
 
     int-to-float p2, p2
 
-    .line 639
+    .line 664
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v0
@@ -3204,15 +3327,15 @@
 
     div-float/2addr p2, v0
 
-    .line 640
+    .line 665
     new-instance v5, Landroid/graphics/Matrix;
 
     invoke-direct {v5}, Landroid/graphics/Matrix;-><init>()V
 
-    .line 641
+    .line 666
     invoke-virtual {v5, p1, p2}, Landroid/graphics/Matrix;->postScale(FF)Z
 
-    .line 642
+    .line 667
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v3
@@ -3417,6 +3540,7 @@
     :try_end_95
     .catch Ljava/lang/OutOfMemoryError; {:try_start_8d .. :try_end_95} :catch_a7
     .catch Ljava/lang/IllegalArgumentException; {:try_start_8d .. :try_end_95} :catch_a7
+    .catch Ljava/lang/IllegalStateException; {:try_start_8d .. :try_end_95} :catch_a7
 
     const/4 v7, 0x1
 
@@ -3438,6 +3562,7 @@
     :try_end_a2
     .catch Ljava/lang/OutOfMemoryError; {:try_start_99 .. :try_end_a2} :catch_a3
     .catch Ljava/lang/IllegalArgumentException; {:try_start_99 .. :try_end_a2} :catch_a3
+    .catch Ljava/lang/IllegalStateException; {:try_start_99 .. :try_end_a2} :catch_a3
 
     return-object p0
 
@@ -3485,7 +3610,7 @@
 
     if-nez p1, :cond_a
 
-    .line 698
+    .line 723
     sget-object p0, Lcom/transsion/camera/utils/BitmapUtils;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "bm is null"
@@ -3494,7 +3619,7 @@
 
     return-void
 
-    .line 702
+    .line 727
     :cond_a
     sget-object v0, Lcom/transsion/camera/utils/BitmapUtils;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -3502,12 +3627,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 703
+    .line 728
     invoke-static {}, Landroid/os/Environment;->getExternalStorageDirectory()Ljava/io/File;
 
     move-result-object v1
 
-    .line 704
+    .line 729
     new-instance v2, Ljava/io/File;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -3530,17 +3655,17 @@
 
     invoke-direct {v2, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 705
+    .line 730
     invoke-virtual {v2}, Ljava/io/File;->exists()Z
 
     move-result v1
 
     if-nez v1, :cond_38
 
-    .line 706
+    .line 731
     invoke-virtual {v2}, Ljava/io/File;->mkdirs()Z
 
-    .line 709
+    .line 734
     :cond_38
     new-instance v1, Ljava/text/SimpleDateFormat;
 
@@ -3548,7 +3673,7 @@
 
     invoke-direct {v1, v3}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 
-    .line 710
+    .line 735
     new-instance v3, Ljava/util/Date;
 
     invoke-direct {v3}, Ljava/util/Date;-><init>()V
@@ -3557,7 +3682,7 @@
 
     move-result-object v1
 
-    .line 712
+    .line 737
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -3582,31 +3707,31 @@
 
     move-result-object v1
 
-    .line 715
+    .line 740
     :try_start_65
     new-instance v2, Ljava/io/File;
 
     invoke-direct {v2, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 716
+    .line 741
     new-instance v3, Ljava/io/FileOutputStream;
 
     invoke-direct {v3, v2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 717
+    .line 742
     sget-object v2, Landroid/graphics/Bitmap$CompressFormat;->JPEG:Landroid/graphics/Bitmap$CompressFormat;
 
     const/16 v4, 0x64
 
     invoke-virtual {p1, v2, v4, v3}, Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
 
-    .line 718
+    .line 743
     invoke-virtual {v3}, Ljava/io/OutputStream;->flush()V
 
-    .line 719
+    .line 744
     invoke-virtual {v3}, Ljava/io/FileOutputStream;->close()V
 
-    .line 720
+    .line 745
     const-string p1, "\u5df2\u7ecf\u4fdd\u5b58"
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
@@ -3626,17 +3751,17 @@
 
     goto :goto_8a
 
-    .line 727
+    .line 752
     :goto_86
     invoke-virtual {p1}, Ljava/lang/Throwable;->printStackTrace()V
 
     goto :goto_96
 
-    .line 723
+    .line 748
     :goto_8a
     invoke-virtual {p1}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 724
+    .line 749
     sget-object v0, Lcom/transsion/camera/utils/BitmapUtils;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
@@ -3645,7 +3770,7 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 729
+    .line 754
     :goto_96
     filled-new-array {v1}, [Ljava/lang/String;
 
@@ -3667,7 +3792,7 @@
 
     return-object v0
 
-    .line 518
+    .line 543
     :cond_4
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->isRecycled()Z
 
@@ -3677,7 +3802,7 @@
 
     return-object v0
 
-    .line 521
+    .line 546
     :cond_b
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -3689,14 +3814,14 @@
 
     if-lez v3, :cond_1a
 
-    .line 523
+    .line 548
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/BitmapUtils;->getTargetBitmap(Landroid/graphics/Bitmap;F)Landroid/graphics/Bitmap;
 
     move-result-object p0
 
     return-object p0
 
-    .line 525
+    .line 550
     :cond_1a
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
@@ -3704,14 +3829,14 @@
 
     const/high16 v4, 0x3f000000    # 0.5f
 
-    .line 528
+    .line 553
     invoke-static {p0, v4}, Lcom/transsion/camera/utils/BitmapUtils;->getTargetBitmap(Landroid/graphics/Bitmap;F)Landroid/graphics/Bitmap;
 
     move-result-object p0
 
     if-eqz p0, :cond_69
 
-    .line 530
+    .line 555
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v0
@@ -3728,12 +3853,12 @@
 
     if-lez v0, :cond_48
 
-    .line 532
+    .line 557
     invoke-static {p0, v4}, Lcom/transsion/camera/utils/BitmapUtils;->getTargetBitmap(Landroid/graphics/Bitmap;F)Landroid/graphics/Bitmap;
 
     move-result-object p0
 
-    .line 533
+    .line 558
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v0
@@ -3756,7 +3881,7 @@
 
     goto :goto_2d
 
-    .line 538
+    .line 563
     :cond_48
     sget-object p1, Lcom/transsion/camera/utils/BitmapUtils;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 

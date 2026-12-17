@@ -8224,13 +8224,13 @@
     .registers 3
 
     .line 133
-    const-string v0, "stellartrack"
+    const-string/jumbo v0, "stellartrack"
 
     invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_17
+    if-eqz p1, :cond_18
 
     .line 134
     iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/ScrollerRulerView;->mContext:Landroid/content/Context;
@@ -8250,7 +8250,7 @@
     return-void
 
     .line 136
-    :cond_17
+    :cond_18
     iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/ScrollerRulerView;->mContext:Landroid/content/Context;
 
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;

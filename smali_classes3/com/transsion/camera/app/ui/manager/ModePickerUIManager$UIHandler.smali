@@ -22,14 +22,14 @@
 .method private constructor <init>(Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;)V
     .registers 3
 
-    .line 1517
+    .line 1589
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
     move-result-object v0
 
     invoke-direct {p0, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 1518
+    .line 1590
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -53,7 +53,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 5
 
-    .line 1523
+    .line 1595
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager$UIHandler;->mUIReference:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -64,7 +64,7 @@
 
     if-nez p0, :cond_2a
 
-    .line 1525
+    .line 1597
     invoke-static {}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -93,7 +93,7 @@
 
     return-void
 
-    .line 1528
+    .line 1600
     :cond_2a
     iget p1, p1, Landroid/os/Message;->what:I
 
@@ -113,18 +113,18 @@
 
     goto :goto_47
 
-    .line 1539
+    .line 1611
     :cond_37
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->setEnable(Z)V
 
-    .line 1540
+    .line 1612
     invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->-$$Nest$fgetmModePickerUI(Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;)Lcom/transsion/camera/app/ui/ModePickerUI;
 
     move-result-object p1
 
     if-eqz p1, :cond_47
 
-    .line 1541
+    .line 1613
     invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->-$$Nest$fgetmModePickerUI(Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;)Lcom/transsion/camera/app/ui/ModePickerUI;
 
     move-result-object p0
@@ -135,7 +135,7 @@
     :goto_47
     return-void
 
-    .line 1533
+    .line 1605
     :cond_48
     invoke-static {}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -167,13 +167,13 @@
 
     const/4 p1, 0x0
 
-    .line 1534
+    .line 1606
     invoke-static {p0, p1}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->-$$Nest$fputmIsCapturing(Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;Z)V
 
-    .line 1535
+    .line 1607
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->setEnable(Z)V
 
-    .line 1536
+    .line 1608
     invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->-$$Nest$fgetmModePickerUI(Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;)Lcom/transsion/camera/app/ui/ModePickerUI;
 
     move-result-object p0
@@ -182,7 +182,7 @@
 
     return-void
 
-    .line 1530
+    .line 1602
     :cond_78
     invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->-$$Nest$fgetmModePickerUI(Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;)Lcom/transsion/camera/app/ui/ModePickerUI;
 

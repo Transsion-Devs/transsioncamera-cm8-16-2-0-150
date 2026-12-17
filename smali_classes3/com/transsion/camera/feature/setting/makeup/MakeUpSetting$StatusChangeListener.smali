@@ -32,7 +32,7 @@
 .method private constructor <init>(Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;)V
     .registers 2
 
-    .line 90
+    .line 108
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -54,7 +54,7 @@
 .method public bridge synthetic onStatusChanged(Ljava/lang/String;Ljava/lang/Object;)V
     .registers 3
 
-    .line 90
+    .line 108
     check-cast p2, Ljava/lang/String;
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$StatusChangeListener;->onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
@@ -65,7 +65,7 @@
 .method public onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
     .registers 7
 
-    .line 93
+    .line 111
     const-string v0, "key_mu_face_beauty"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -76,7 +76,7 @@
 
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
-    .line 94
+    .line 112
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mModeKey:Ljava/lang/String;
     invoke-static {p1}, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;->access$000(Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;)Ljava/lang/String;
 
@@ -90,7 +90,7 @@
 
     if-eqz p1, :cond_46
 
-    .line 95
+    .line 113
     invoke-static {}, Lcom/transsion/camera/utils/MemoryUtils;->getTotalMemory()J
 
     move-result-wide v0
@@ -101,7 +101,7 @@
 
     if-gez p1, :cond_46
 
-    .line 96
+    .line 114
     const-string p1, "off"
 
     invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -110,14 +110,14 @@
 
     if-nez p1, :cond_46
 
-    .line 97
+    .line 115
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
     const-string/jumbo p2, "{\"intensityArray\":[0.6,0.6],\"isContrast\":false,\"keyArray\":[],\"path\":\"\",\"styleNumber\":0,\"feature\":noeffect}"
 
     invoke-virtual {p1, p2}, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;->setValue(Ljava/lang/String;)V
 
-    .line 98
+    .line 116
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/makeup/MakeUpSetting;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;

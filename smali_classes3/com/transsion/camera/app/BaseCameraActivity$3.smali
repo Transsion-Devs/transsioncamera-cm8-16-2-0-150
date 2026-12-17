@@ -3,12 +3,12 @@
 .source "SourceFile"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperatorListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/transsion/camera/app/BaseCameraActivity;->onStopTasks()V
+    value = Lcom/transsion/camera/app/BaseCameraActivity;->initAppStorageManager()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,11 +17,17 @@
 .end annotation
 
 
+# instance fields
+.field final synthetic this$0:Lcom/transsion/camera/app/BaseCameraActivity;
+
+
 # direct methods
 .method constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;)V
     .registers 2
 
-    .line 1332
+    .line 951
+    iput-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$3;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -29,47 +35,94 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 4
+.method public onMediaScannerFinished()V
+    .registers 3
 
-    .line 1337
-    :try_start_0
-    invoke-static {}, Ljava/lang/System;->runFinalization()V
-
-    .line 1338
-    invoke-static {}, Ljava/lang/System;->gc()V
-    :try_end_6
-    .catch Ljava/lang/OutOfMemoryError; {:try_start_0 .. :try_end_6} :catch_7
-
-    return-void
-
-    :catch_7
-    move-exception p0
-
-    .line 1340
+    .line 965
     invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    const-string v1, "loadLatestThumbnail when onMediaScannerFinished."
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    const-string v2, "ReleaseGraphicBuffer OutOfMemoryError:"
+    .line 966
+    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$3;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const/4 v0, 0x0
 
-    invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+    invoke-virtual {p0, v0}, Lcom/transsion/camera/app/BaseCameraActivity;->loadLatestThumbnail(Z)V
 
-    move-result-object p0
+    return-void
+.end method
 
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+.method public onOperatorChanged(Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;I)V
+    .registers 4
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    .line 954
+    iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$3;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
-    move-result-object p0
+    iget-object v0, v0, Lcom/transsion/camera/app/BaseCameraActivity;->mModeManager:Lcom/transsion/camera/app/common/mode/ModeManager;
 
-    invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-virtual {v0, p1, p2}, Lcom/transsion/camera/app/common/mode/ModeManager;->updateStorageOperator(Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;I)V
+
+    .line 955
+    invoke-static {}, Lcom/transsion/camera/app/common/ai/AIGCManager;->getInstance()Lcom/transsion/camera/app/common/ai/AIGCManager;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/ai/AIGCManager;->setStorageOperator(Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;)V
+
+    .line 956
+    invoke-static {}, Lcom/transsion/camera/app/common/ai/AIArtManager;->getInstance()Lcom/transsion/camera/app/common/ai/AIArtManager;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/ai/AIArtManager;->setStorageOperator(Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;)V
+
+    const/4 p1, 0x1
+
+    if-ne p2, p1, :cond_23
+
+    .line 958
+    iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$3;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
+
+    invoke-virtual {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->showExternalStorageUnmountedTip()V
+
+    .line 959
+    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$3;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
+
+    const/4 p1, 0x0
+
+    invoke-virtual {p0, p1}, Lcom/transsion/camera/app/BaseCameraActivity;->loadLatestThumbnail(Z)V
+
+    :cond_23
+    return-void
+.end method
+
+.method public onSDCardMounted()V
+    .registers 1
+
+    .line 971
+    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$3;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
+
+    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity;->mAppUI:Lcom/transsion/camera/app/ui/BaseAppUI;
+
+    invoke-virtual {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->exitAllFragments()V
+
+    return-void
+.end method
+
+.method public onSDCardUnMounted()V
+    .registers 1
+
+    .line 976
+    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$3;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
+
+    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity;->mAppUI:Lcom/transsion/camera/app/ui/BaseAppUI;
+
+    invoke-virtual {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->exitAllFragments()V
 
     return-void
 .end method

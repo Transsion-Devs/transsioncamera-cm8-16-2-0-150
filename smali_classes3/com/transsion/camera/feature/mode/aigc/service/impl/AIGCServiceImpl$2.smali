@@ -84,7 +84,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_88
+    if-eqz v0, :cond_89
 
     .line 419
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceImpl$2;->this$0:Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceImpl;
@@ -116,12 +116,12 @@
 
     invoke-static {p1, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    goto :goto_5e
+    goto :goto_5f
 
     :catchall_2f
     move-exception p0
 
-    goto :goto_86
+    goto :goto_87
 
     .line 424
     :cond_31
@@ -131,7 +131,7 @@
 
     move-result-object v1
 
-    const-string v2, "success"
+    const-string/jumbo v2, "success"
 
     invoke-virtual {p1, v2}, Landroid/os/BaseBundle;->getBoolean(Ljava/lang/String;)Z
 
@@ -167,10 +167,10 @@
     invoke-static {p1, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 427
-    :goto_5e
+    :goto_5f
     monitor-exit v0
-    :try_end_5f
-    .catchall {:try_start_1c .. :try_end_5f} :catchall_2f
+    :try_end_60
+    .catchall {:try_start_1c .. :try_end_60} :catchall_2f
 
     .line 429
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceImpl$2;->this$0:Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceImpl;
@@ -183,21 +183,21 @@
 
     move-result p1
 
-    if-eqz p1, :cond_73
+    if-eqz p1, :cond_74
 
     .line 430
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceImpl$2;->val$callback:Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceImpl$ICallback;
 
-    if-eqz p0, :cond_72
+    if-eqz p0, :cond_73
 
     .line 431
     invoke-interface {p0}, Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceImpl$ICallback;->onResult()V
 
-    :cond_72
+    :cond_73
     return-void
 
     .line 434
-    :cond_73
+    :cond_74
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceImpl$2;->this$0:Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceImpl;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceImpl;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceImpl;)Landroid/os/Handler;
@@ -217,16 +217,16 @@
     return-void
 
     .line 427
-    :goto_86
-    :try_start_86
+    :goto_87
+    :try_start_87
     monitor-exit v0
-    :try_end_87
-    .catchall {:try_start_86 .. :try_end_87} :catchall_2f
+    :try_end_88
+    .catchall {:try_start_87 .. :try_end_88} :catchall_2f
 
     throw p0
 
     .line 441
-    :cond_88
+    :cond_89
     invoke-static {}, Lcom/transsion/camera/feature/mode/aigc/service/impl/AIGCServiceImpl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0

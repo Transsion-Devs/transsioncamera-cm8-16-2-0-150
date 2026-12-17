@@ -22,14 +22,14 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/BaseAppUI;)V
     .registers 3
 
-    .line 3932
+    .line 4019
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
     move-result-object v0
 
     invoke-direct {p0, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 3933
+    .line 4020
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -44,7 +44,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 5
 
-    .line 3938
+    .line 4025
     iget-object p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$UIHandler;->mAppUIReference:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -55,7 +55,7 @@
 
     if-nez p0, :cond_25
 
-    .line 3940
+    .line 4027
     invoke-static {}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -80,7 +80,7 @@
 
     return-void
 
-    .line 3943
+    .line 4030
     :cond_25
     invoke-static {}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -104,7 +104,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3944
+    .line 4031
     iget v0, p1, Landroid/os/Message;->what:I
 
     packed-switch v0, :pswitch_data_96
@@ -112,31 +112,31 @@
     :pswitch_44
     return-void
 
-    .line 3962
+    .line 4049
     :pswitch_45
     invoke-static {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$mdoUpdateOptionBar(Lcom/transsion/camera/app/ui/BaseAppUI;)V
 
     return-void
 
-    .line 3965
+    .line 4052
     :pswitch_49
     invoke-static {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$mdoUpdatePopSettingUI(Lcom/transsion/camera/app/ui/BaseAppUI;)V
 
     return-void
 
-    .line 3953
+    .line 4040
     :pswitch_4d
     invoke-static {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$mdoUpdateHelpGuide(Lcom/transsion/camera/app/ui/BaseAppUI;)V
 
     return-void
 
-    .line 3983
+    .line 4070
     :pswitch_51
     invoke-static {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$mdoHideCustomPreviewCover(Lcom/transsion/camera/app/ui/BaseAppUI;)V
 
     return-void
 
-    .line 3980
+    .line 4067
     :pswitch_55
     iget-object p1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
@@ -146,7 +146,7 @@
 
     return-void
 
-    .line 3977
+    .line 4064
     :pswitch_5d
     iget v0, p1, Landroid/os/Message;->arg1:I
 
@@ -162,19 +162,19 @@
 
     return-void
 
-    .line 3959
+    .line 4046
     :pswitch_6b
     invoke-static {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$mdoUpdateTopBarAndOptionBar(Lcom/transsion/camera/app/ui/BaseAppUI;)V
 
     return-void
 
-    .line 3974
+    .line 4061
     :pswitch_6f
     invoke-static {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$mdoDelayLoadUIManager(Lcom/transsion/camera/app/ui/BaseAppUI;)V
 
     return-void
 
-    .line 3971
+    .line 4058
     :pswitch_73
     iget p1, p1, Landroid/os/Message;->arg1:I
 
@@ -182,7 +182,7 @@
 
     return-void
 
-    .line 3968
+    .line 4055
     :pswitch_79
     iget p1, p1, Landroid/os/Message;->arg1:I
 
@@ -190,13 +190,13 @@
 
     return-void
 
-    .line 3956
+    .line 4043
     :pswitch_7f
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->doUpdateSettingUIList()V
 
     return-void
 
-    .line 3950
+    .line 4037
     :pswitch_83
     iget v0, p1, Landroid/os/Message;->arg1:I
 
@@ -210,11 +210,11 @@
 
     return-void
 
-    .line 3946
+    .line 4033
     :pswitch_8f
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->doSetupUIManagers()V
 
-    .line 3947
+    .line 4034
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->onOrientationChanged()V
 
     return-void

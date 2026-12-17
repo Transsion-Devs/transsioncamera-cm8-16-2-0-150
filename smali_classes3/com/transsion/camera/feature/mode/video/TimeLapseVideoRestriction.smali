@@ -187,17 +187,17 @@
     return-object v0
 .end method
 
-.method public static getFrontFlashModeRelation()Lcom/transsion/camera/app/common/relation/Relation;
+.method public static getFlashOffRelation()Lcom/transsion/camera/app/common/relation/Relation;
     .registers 3
 
-    .line 72
+    .line 79
     new-instance v0, Lcom/transsion/camera/app/common/relation/Relation$Builder;
 
     sget-object v1, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoRestriction;->KEY_MODE:Ljava/lang/String;
 
     invoke-direct {v0, v1, v1}, Lcom/transsion/camera/app/common/relation/Relation$Builder;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 73
+    .line 80
     const-string v1, "key_flash"
 
     const-string v2, "off"
@@ -208,13 +208,24 @@
 
     const-string v1, "key_flash_facade"
 
-    .line 74
+    .line 81
     invoke-virtual {v0, v1, v2, v2}, Lcom/transsion/camera/app/common/relation/Relation$Builder;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/transsion/camera/app/common/relation/Relation$Builder;
 
     move-result-object v0
 
-    .line 75
+    .line 82
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/relation/Relation$Builder;->build()Lcom/transsion/camera/app/common/relation/Relation;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static getFrontFlashModeRelation()Lcom/transsion/camera/app/common/relation/Relation;
+    .registers 1
+
+    .line 72
+    invoke-static {}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoRestriction;->getFlashOffRelation()Lcom/transsion/camera/app/common/relation/Relation;
 
     move-result-object v0
 

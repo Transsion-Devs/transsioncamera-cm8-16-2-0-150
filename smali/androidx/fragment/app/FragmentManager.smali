@@ -254,24 +254,6 @@
     return-void
 .end method
 
-.method static synthetic access$000(Landroidx/fragment/app/FragmentManager;)Ljava/util/Map;
-    .registers 1
-
-    .line 96
-    iget-object p0, p0, Landroidx/fragment/app/FragmentManager;->mResults:Ljava/util/Map;
-
-    return-object p0
-.end method
-
-.method static synthetic access$100(Landroidx/fragment/app/FragmentManager;)Ljava/util/Map;
-    .registers 1
-
-    .line 96
-    iget-object p0, p0, Landroidx/fragment/app/FragmentManager;->mResultListeners:Ljava/util/Map;
-
-    return-object p0
-.end method
-
 .method static synthetic access$200(Landroidx/fragment/app/FragmentManager;)Landroidx/fragment/app/FragmentStore;
     .registers 1
 

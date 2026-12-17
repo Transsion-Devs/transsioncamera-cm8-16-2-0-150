@@ -295,24 +295,24 @@
 
     invoke-interface {p2}, Ljava/util/List;->clear()V
 
-    if-eqz p1, :cond_33
+    if-eqz p1, :cond_35
 
     .line 48
     array-length p2, p1
 
-    if-lez p2, :cond_33
+    if-lez p2, :cond_35
 
     .line 49
     iget-object p2, p0, Lcom/transsion/camera/feature/setting/clickzoom/ClickZoom;->mSupportList:Ljava/util/List;
 
-    const-string p3, "state_zoom_in"
+    const-string/jumbo p3, "state_zoom_in"
 
     invoke-interface {p2, p3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 50
     iget-object p2, p0, Lcom/transsion/camera/feature/setting/clickzoom/ClickZoom;->mSupportList:Ljava/util/List;
 
-    const-string v0, "state_zoom_out"
+    const-string/jumbo v0, "state_zoom_out"
 
     invoke-interface {p2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
@@ -337,7 +337,7 @@
     invoke-virtual {p2, v0, p1}, Landroid/util/ArrayMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 54
-    :cond_33
+    :cond_35
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p2, "need_memory_zoom_value"
@@ -362,7 +362,7 @@
         }
     .end annotation
 
-    if-eqz p1, :cond_5a
+    if-eqz p1, :cond_5c
 
     .line 66
     invoke-interface {p1}, Ljava/util/List;->size()I
@@ -371,7 +371,7 @@
 
     if-gtz p2, :cond_9
 
-    goto :goto_5a
+    goto :goto_5c
 
     .line 69
     :cond_9
@@ -384,7 +384,7 @@
     .line 70
     invoke-interface {p1}, Ljava/util/List;->clear()V
 
-    goto :goto_27
+    goto :goto_29
 
     .line 73
     :cond_12
@@ -397,7 +397,7 @@
 
     move-object v0, p2
 
-    goto :goto_27
+    goto :goto_29
 
     .line 78
     :cond_1a
@@ -407,19 +407,19 @@
 
     iget-boolean p2, p2, Lcom/transsion/camera/utils/CustomConfigUtil;->mClickZoomDefaultZoomOut:Z
 
-    if-eqz p2, :cond_25
+    if-eqz p2, :cond_26
 
     .line 79
-    const-string v0, "state_zoom_out"
+    const-string/jumbo v0, "state_zoom_out"
 
-    goto :goto_27
+    goto :goto_29
 
     .line 81
-    :cond_25
-    const-string v0, "state_zoom_in"
+    :cond_26
+    const-string/jumbo v0, "state_zoom_in"
 
     .line 86
-    :goto_27
+    :goto_29
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setSupportedPlatformValues(Ljava/util/List;)V
 
     .line 87
@@ -465,8 +465,8 @@
 
     invoke-static {p1, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :cond_5a
-    :goto_5a
+    :cond_5c
+    :goto_5c
     return-void
 .end method
 
@@ -661,24 +661,24 @@
     .line 97
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/clickzoom/ClickZoom;->mModeSupported:Z
 
-    if-eqz v0, :cond_13
+    if-eqz v0, :cond_14
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getDefaultValue()Ljava/lang/String;
 
     move-result-object v0
 
-    const-string v1, "state_zoom_out"
+    const-string/jumbo v1, "state_zoom_out"
 
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_13
+    if-eqz v0, :cond_14
 
     .line 98
     invoke-direct {p0, v1}, Lcom/transsion/camera/feature/setting/clickzoom/ClickZoom;->postRestrictionIfNeeded(Ljava/lang/String;)V
 
-    :cond_13
+    :cond_14
     return-void
 .end method
 
@@ -691,24 +691,24 @@
     .line 105
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/clickzoom/ClickZoom;->mModeSupported:Z
 
-    if-eqz v0, :cond_16
+    if-eqz v0, :cond_17
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getDefaultValue()Ljava/lang/String;
 
     move-result-object v0
 
-    const-string v1, "state_zoom_out"
+    const-string/jumbo v1, "state_zoom_out"
 
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_16
+    if-eqz v0, :cond_17
 
     .line 106
     invoke-direct {p0, v1}, Lcom/transsion/camera/feature/setting/clickzoom/ClickZoom;->postRestrictionIfNeeded(Ljava/lang/String;)V
 
-    :cond_16
+    :cond_17
     return-void
 .end method
 

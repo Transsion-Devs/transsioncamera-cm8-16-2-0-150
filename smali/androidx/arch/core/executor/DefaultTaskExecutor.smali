@@ -3,6 +3,14 @@
 .source "SourceFile"
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/arch/core/executor/DefaultTaskExecutor$Api28Impl;
+    }
+.end annotation
+
+
 # instance fields
 .field private final mDiskIO:Ljava/util/concurrent/ExecutorService;
 
@@ -15,17 +23,17 @@
 .method public constructor <init>()V
     .registers 3
 
-    .line 37
+    .line 38
     invoke-direct {p0}, Landroidx/arch/core/executor/TaskExecutor;-><init>()V
 
-    .line 39
+    .line 40
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     iput-object v0, p0, Landroidx/arch/core/executor/DefaultTaskExecutor;->mLock:Ljava/lang/Object;
 
-    .line 41
+    .line 42
     new-instance v0, Landroidx/arch/core/executor/DefaultTaskExecutor$1;
 
     invoke-direct {v0, p0}, Landroidx/arch/core/executor/DefaultTaskExecutor$1;-><init>(Landroidx/arch/core/executor/DefaultTaskExecutor;)V
@@ -44,8 +52,8 @@
 .method private static createAsync(Landroid/os/Looper;)Landroid/os/Handler;
     .registers 1
 
-    .line 82
-    invoke-static {p0}, Landroid/os/Handler;->createAsync(Landroid/os/Looper;)Landroid/os/Handler;
+    .line 85
+    invoke-static {p0}, Landroidx/arch/core/executor/DefaultTaskExecutor$Api28Impl;->createAsync(Landroid/os/Looper;)Landroid/os/Handler;
 
     move-result-object p0
 
@@ -57,7 +65,7 @@
 .method public executeOnDiskIO(Ljava/lang/Runnable;)V
     .registers 2
 
-    .line 59
+    .line 60
     iget-object p0, p0, Landroidx/arch/core/executor/DefaultTaskExecutor;->mDiskIO:Ljava/util/concurrent/ExecutorService;
 
     invoke-interface {p0, p1}, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
@@ -68,7 +76,7 @@
 .method public isMainThread()Z
     .registers 2
 
-    .line 77
+    .line 78
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
     move-result-object p0
@@ -96,23 +104,23 @@
 .method public postToMainThread(Ljava/lang/Runnable;)V
     .registers 4
 
-    .line 64
+    .line 65
     iget-object v0, p0, Landroidx/arch/core/executor/DefaultTaskExecutor;->mMainHandler:Landroid/os/Handler;
 
     if-nez v0, :cond_1c
 
-    .line 65
+    .line 66
     iget-object v0, p0, Landroidx/arch/core/executor/DefaultTaskExecutor;->mLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 66
+    .line 67
     :try_start_7
     iget-object v1, p0, Landroidx/arch/core/executor/DefaultTaskExecutor;->mMainHandler:Landroid/os/Handler;
 
     if-nez v1, :cond_18
 
-    .line 67
+    .line 68
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
     move-result-object v1
@@ -130,7 +138,7 @@
 
     goto :goto_1a
 
-    .line 69
+    .line 70
     :cond_18
     :goto_18
     monitor-exit v0
@@ -144,7 +152,7 @@
 
     throw p0
 
-    .line 72
+    .line 73
     :cond_1c
     :goto_1c
     iget-object p0, p0, Landroidx/arch/core/executor/DefaultTaskExecutor;->mMainHandler:Landroid/os/Handler;

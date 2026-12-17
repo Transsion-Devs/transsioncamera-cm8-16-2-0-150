@@ -35,7 +35,7 @@
 .method public final substringSafetyCheck(Ljava/lang/String;II)Z
     .registers 5
 
-    const-string p0, "str"
+    const-string/jumbo p0, "str"
 
     invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -48,38 +48,38 @@
 
     const/4 v0, 0x0
 
-    if-eqz p0, :cond_f
+    if-eqz p0, :cond_10
 
     return v0
 
-    :cond_f
-    if-ltz p2, :cond_24
+    :cond_10
+    if-ltz p2, :cond_25
 
-    if-ltz p3, :cond_24
+    if-ltz p3, :cond_25
 
-    if-lt p2, p3, :cond_16
+    if-lt p2, p3, :cond_17
 
-    goto :goto_24
+    goto :goto_25
 
     .line 17
-    :cond_16
+    :cond_17
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result p0
 
-    if-ge p2, p0, :cond_24
+    if-ge p2, p0, :cond_25
 
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result p0
 
-    if-gt p3, p0, :cond_24
+    if-gt p3, p0, :cond_25
 
     const/4 p0, 0x1
 
     return p0
 
-    :cond_24
-    :goto_24
+    :cond_25
+    :goto_25
     return v0
 .end method

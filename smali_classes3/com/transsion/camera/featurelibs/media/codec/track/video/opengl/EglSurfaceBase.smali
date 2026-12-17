@@ -85,7 +85,7 @@
     :cond_f
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "surface already created"
+    const-string/jumbo p1, "surface already created"
 
     invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 

@@ -241,24 +241,24 @@
 .method private onAllCaptureEnd()V
     .registers 3
 
-    .line 368
+    .line 379
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mPortraitModeEnhanceShot2ShotSkipPolicy:Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhanceShot2ShotSkipPolicy;
 
     if-eqz v0, :cond_1d
 
-    .line 369
+    .line 380
     sget-object v0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[Shot2ShotSkip] onAllCaptureEnd"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 370
+    .line 381
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mPortraitModeEnhanceShot2ShotSkipPolicy:Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhanceShot2ShotSkipPolicy;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhanceShot2ShotSkipPolicy;->resetCount()V
 
-    .line 371
+    .line 382
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->getKey()Ljava/lang/String;
@@ -278,24 +278,24 @@
 .method private onCaptureStart()V
     .registers 3
 
-    .line 358
+    .line 369
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mPortraitModeEnhanceShot2ShotSkipPolicy:Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhanceShot2ShotSkipPolicy;
 
     if-eqz v0, :cond_25
 
-    .line 359
+    .line 370
     sget-object v0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[Shot2ShotSkip]  onCaptureStart"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 360
+    .line 371
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mPortraitModeEnhanceShot2ShotSkipPolicy:Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhanceShot2ShotSkipPolicy;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhanceShot2ShotSkipPolicy;->increaseCount()V
 
-    .line 361
+    .line 372
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mPortraitModeEnhanceShot2ShotSkipPolicy:Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhanceShot2ShotSkipPolicy;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhanceShot2ShotSkipPolicy;->needSkipAlgo()Z
@@ -304,7 +304,7 @@
 
     if-eqz v0, :cond_25
 
-    .line 362
+    .line 373
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->getKey()Ljava/lang/String;
@@ -332,7 +332,7 @@
 .method public configParameters(Lcom/transsion/camera/adapter/CameraParameters;)I
     .registers 7
 
-    .line 299
+    .line 310
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mPortraitModeEnhanceSupport:Z
 
     const-string v1, "off"
@@ -345,13 +345,13 @@
 
     goto/16 :goto_80
 
-    .line 304
+    .line 315
     :cond_c
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 305
+    .line 316
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->rejectByPMasterTrueToneV2()Z
 
     move-result v2
@@ -360,7 +360,7 @@
 
     move-object v0, v1
 
-    .line 309
+    .line 320
     :cond_17
     iget-boolean v3, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mIsCloseBySuperDefinition:Z
 
@@ -372,7 +372,7 @@
 
     move-object v0, v1
 
-    .line 312
+    .line 323
     :cond_20
     iget-boolean v3, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mIsCloseByGroupCapture:Z
 
@@ -389,7 +389,7 @@
     :cond_2c
     move-object v0, v1
 
-    .line 315
+    .line 326
     :cond_2d
     invoke-static {}, Lcom/transsion/camera/utils/MonkeyUtils;->specialMonkeySupported()Z
 
@@ -399,7 +399,7 @@
 
     move-object v0, v1
 
-    .line 319
+    .line 330
     :cond_34
     iget-object v3, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mPortraitModeEnhanceShot2ShotSkipPolicy:Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhanceShot2ShotSkipPolicy;
 
@@ -411,7 +411,7 @@
 
     if-eqz v3, :cond_46
 
-    .line 320
+    .line 331
     sget-object v0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v3, "[Shot2ShotSkip] needSkipAlgo !!! "
@@ -423,7 +423,7 @@
     :cond_46
     move-object v1, v0
 
-    .line 323
+    .line 334
     :goto_47
     sget-object v0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -457,15 +457,15 @@
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 326
+    .line 337
     iget-boolean p0, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mSuperResolutionSupportPortraitMode:Z
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraParameters;->setSuperResolutionSupportPortraitMode(Z)V
 
-    .line 327
+    .line 338
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setPortraitModeEnhanceMode(Ljava/lang/String;)V
 
-    .line 328
+    .line 339
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p0
@@ -476,7 +476,7 @@
 
     return p0
 
-    .line 300
+    .line 311
     :cond_80
     :goto_80
     sget-object p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -485,7 +485,7 @@
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 301
+    .line 312
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p0
@@ -1390,11 +1390,11 @@
     .line 254
     iget-boolean v2, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mPortraitModeEnhanceSupport:Z
 
-    if-eqz v2, :cond_b2
+    if-eqz v2, :cond_cd
 
     iget-boolean v2, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mIsModeSupport:Z
 
-    if-eqz v2, :cond_b2
+    if-eqz v2, :cond_cd
 
     .line 255
     const-string v2, "on"
@@ -1404,16 +1404,9 @@
     .line 256
     iget-boolean v3, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mPortraitModeEnhanceSupportByAPP:Z
 
-    if-eqz v3, :cond_ae
+    if-eqz v3, :cond_c9
 
     .line 258
-    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isSprdPlatform()Z
-
-    move-result v3
-
-    if-eqz v3, :cond_aa
-
-    .line 259
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getCurrentCameraId()Ljava/lang/String;
 
     move-result-object v3
@@ -1422,12 +1415,19 @@
 
     move-result v3
 
-    .line 260
-    invoke-static {}, Lcom/transsion/camera/utils/MemoryUtils;->judgeMemory()I
+    .line 259
+    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isSprdPlatform()Z
 
     move-result v4
 
     const/4 v5, 0x4
+
+    if-eqz v4, :cond_a9
+
+    .line 260
+    invoke-static {}, Lcom/transsion/camera/utils/MemoryUtils;->judgeMemory()I
+
+    move-result v4
 
     const v6, 0x79ec00
 
@@ -1440,7 +1440,7 @@
 
     goto :goto_94
 
-    .line 266
+    .line 265
     :cond_74
     iget-object v4, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mMaxSensorSize:Landroid/util/Size;
 
@@ -1460,7 +1460,7 @@
 
     goto :goto_72
 
-    .line 273
+    .line 272
     :cond_84
     iget-object v4, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->mMaxSensorSize:Landroid/util/Size;
 
@@ -1480,7 +1480,7 @@
 
     goto :goto_72
 
-    .line 279
+    .line 278
     :cond_94
     :goto_94
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
@@ -1489,48 +1489,84 @@
 
     iget-object v2, v2, Lcom/transsion/camera/utils/CustomConfigUtil;->mPortraitEnhanceDefault:[Ljava/lang/String;
 
-    if-eqz v2, :cond_a9
+    if-eqz v2, :cond_c5
 
-    .line 280
+    .line 279
     array-length v4, v2
 
     const/4 v5, 0x2
 
-    if-ne v4, v5, :cond_a9
+    if-ne v4, v5, :cond_c5
 
     if-eqz v3, :cond_a6
 
     const/4 v0, 0x1
 
-    .line 282
-    aget-object v2, v2, v0
+    .line 281
+    aget-object v0, v2, v0
 
-    goto :goto_aa
+    goto :goto_c5
 
-    .line 284
+    .line 283
     :cond_a6
-    aget-object v2, v2, v1
+    aget-object v0, v2, v1
 
-    goto :goto_aa
+    goto :goto_c5
 
+    .line 286
     :cond_a9
-    move-object v2, v0
+    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isMtkPlatform()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_be
+
+    .line 287
+    invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
+
+    move-result-object v1
+
+    iget-boolean v1, v1, Lcom/transsion/camera/utils/CustomConfigUtil;->mMtkPortraitEnhanceMemoryDefaultPolicy:Z
+
+    if-eqz v1, :cond_be
 
     .line 288
-    :cond_aa
-    :goto_aa
-    invoke-virtual {p0, p1, v2}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->initValueAndSupport(Ljava/util/List;Ljava/lang/String;)V
+    invoke-static {}, Lcom/transsion/camera/utils/MemoryUtils;->judgeMemory()I
 
-    return-void
+    move-result v1
 
-    .line 290
-    :cond_ae
+    const/4 v4, 0x6
+
+    if-lt v1, v4, :cond_c0
+
+    :cond_be
+    :goto_be
+    move-object v0, v2
+
+    goto :goto_c5
+
+    :cond_c0
+    if-lt v1, v5, :cond_c5
+
+    if-eqz v3, :cond_c5
+
+    goto :goto_be
+
+    .line 299
+    :cond_c5
+    :goto_c5
     invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->initValueAndSupport(Ljava/util/List;Ljava/lang/String;)V
 
     return-void
 
-    .line 293
-    :cond_b2
+    .line 301
+    :cond_c9
+    invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->initValueAndSupport(Ljava/util/List;Ljava/lang/String;)V
+
+    return-void
+
+    .line 304
+    :cond_cd
     invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->initValueAndSupport(Ljava/util/List;Ljava/lang/String;)V
 
     return-void

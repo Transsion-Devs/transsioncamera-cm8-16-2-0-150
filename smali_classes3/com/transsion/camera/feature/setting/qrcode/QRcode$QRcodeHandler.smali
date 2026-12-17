@@ -30,10 +30,10 @@
 .method private constructor <init>(Landroid/os/Looper;Lcom/transsion/camera/feature/setting/qrcode/QRcode;)V
     .registers 3
 
-    .line 371
+    .line 365
     invoke-direct {p0, p1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 372
+    .line 366
     new-instance p1, Ljava/lang/ref/WeakReference;
 
     invoke-direct {p1, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -57,7 +57,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 5
 
-    .line 377
+    .line 371
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$QRcodeHandler;->mQRcode:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -70,11 +70,11 @@
 
     goto :goto_49
 
-    .line 381
+    .line 375
     :cond_b
     invoke-super {p0, p1}, Landroid/os/Handler;->handleMessage(Landroid/os/Message;)V
 
-    .line 382
+    .line 376
     iget p0, p1, Landroid/os/Message;->what:I
 
     const/16 v1, 0x64
@@ -97,13 +97,13 @@
 
     goto :goto_49
 
-    .line 409
+    .line 403
     :cond_22
     invoke-static {v0, v2}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fputmIsQRCodeEffect(Lcom/transsion/camera/feature/setting/qrcode/QRcode;Z)V
 
     return-void
 
-    .line 406
+    .line 400
     :cond_26
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fgetmRecognizeAlgorithm(Lcom/transsion/camera/feature/setting/qrcode/QRcode;)Lcom/transsion/camera/feature/setting/qrcode/algorithm/IQRcodeRecognizeAlgorithmImpl;
 
@@ -121,7 +121,7 @@
 
     return-void
 
-    .line 399
+    .line 393
     :cond_36
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fgetmInit(Lcom/transsion/camera/feature/setting/qrcode/QRcode;)Z
 
@@ -129,24 +129,24 @@
 
     if-eqz p0, :cond_49
 
-    .line 400
+    .line 394
     invoke-static {v0, v2}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fputmAllowRecognizeQrcode(Lcom/transsion/camera/feature/setting/qrcode/QRcode;Z)V
 
-    .line 401
+    .line 395
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fgetmRecognizeAlgorithm(Lcom/transsion/camera/feature/setting/qrcode/QRcode;)Lcom/transsion/camera/feature/setting/qrcode/algorithm/IQRcodeRecognizeAlgorithmImpl;
 
     move-result-object p0
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/qrcode/algorithm/IQRcodeRecognizeAlgorithmImpl;->unInitAlgorithm()V
 
-    .line 402
+    .line 396
     invoke-static {v0, v2}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fputmInit(Lcom/transsion/camera/feature/setting/qrcode/QRcode;Z)V
 
     :cond_49
     :goto_49
     return-void
 
-    .line 384
+    .line 378
     :cond_4a
     invoke-virtual {v0}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->isSupportCamera()Z
 
@@ -154,7 +154,7 @@
 
     if-nez p0, :cond_5a
 
-    .line 385
+    .line 379
     invoke-static {}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -165,7 +165,7 @@
 
     return-void
 
-    .line 388
+    .line 382
     :cond_5a
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fgetmRecognizeAlgorithm(Lcom/transsion/camera/feature/setting/qrcode/QRcode;)Lcom/transsion/camera/feature/setting/qrcode/algorithm/IQRcodeRecognizeAlgorithmImpl;
 
@@ -173,7 +173,7 @@
 
     if-nez p0, :cond_6a
 
-    .line 389
+    .line 383
     invoke-static {}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -184,7 +184,7 @@
 
     return-void
 
-    .line 392
+    .line 386
     :cond_6a
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fgetmInit(Lcom/transsion/camera/feature/setting/qrcode/QRcode;)Z
 
@@ -192,7 +192,7 @@
 
     if-eqz p0, :cond_7a
 
-    .line 393
+    .line 387
     invoke-static {}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -203,7 +203,7 @@
 
     return-void
 
-    .line 396
+    .line 390
     :cond_7a
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$minitAlgorithmWithTimeout(Lcom/transsion/camera/feature/setting/qrcode/QRcode;)V
 

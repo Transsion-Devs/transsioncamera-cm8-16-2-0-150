@@ -22,6 +22,8 @@
 
 .field public mAISuperResolutionSupport:Z
 
+.field public mAalDefaultStrength:I
+
 .field public mAggressiveSkipPolicy:Z
 
 .field public mAiFocusV2UiSupport:Z
@@ -31,6 +33,8 @@
 .field public mAiRawLiteAsdModeBv:I
 
 .field public mAiRawLiteMemLimit:I
+
+.field public mAiRawLiteZoomLimit:I
 
 .field public mAiRawRemosaicLimitISO:I
 
@@ -102,6 +106,8 @@
 
 .field public mBackgroundShot2shotExtraCount:I
 
+.field public mBackgroundShot2shotLimitCount:I
+
 .field public mBeautyModeVersion:I
 
 .field public mBillionPixelSupport:Z
@@ -171,6 +177,8 @@
 .field public mDefaultStartStreetPhoto:Z
 
 .field public mDefaultWatermarkOn:Z
+
+.field public mDistortionCorrectionSupportInBurst:Z
 
 .field public mDocAlgoIntensity:Ljava/lang/String;
 
@@ -368,6 +376,8 @@
 
 .field public mIsPictureRatioCustomizedIndia:Z
 
+.field public mIsPlatformD8400:Z
+
 .field public mIsPmasterGuideSupport:Z
 
 .field public mIsPortraitBlurConflictWithMakeUp:Z
@@ -526,6 +536,8 @@
 
 .field public mMotionCaptureType:I
 
+.field public mMtkPortraitEnhanceMemoryDefaultPolicy:Z
+
 .field public mMulticamCaptureFusionFastNightConflictSupport:Z
 
 .field public mMumonomerForceOff:Z
@@ -622,11 +634,11 @@
 
 .field public mRawSRMemLimit:Z
 
+.field public mRawSRTimeLongAlgoSupport:Z
+
 .field public mRecordingEffectSupport:Z
 
 .field public mRecordingUIRespondImmediately:Z
-
-.field public mReduceBitRateForD8400:Z
 
 .field public mReduceBitRateForHighFps:Z
 
@@ -657,6 +669,8 @@
 .field public mSdofLevelAdjustVibrate:Z
 
 .field public mSecondItemZoomValue:I
+
+.field public mSecureCameraSupportPrivacy:Z
 
 .field public mSendAudioParamForDualVideoMode:Z
 
@@ -1018,12 +1032,12 @@
 .method private constructor <init>()V
     .registers 2
 
-    .line 706
+    .line 716
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     const/4 v0, 0x3
 
-    .line 614
+    .line 618
     iput v0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->VALUE_FLASH_SNAP_LITE:I
 
     return-void
@@ -1032,18 +1046,18 @@
 .method public static createInstance()V
     .registers 2
 
-    .line 714
+    .line 724
     const-class v0, Lcom/transsion/camera/utils/CustomConfigUtil;
 
     monitor-enter v0
 
-    .line 715
+    .line 725
     :try_start_3
     sget-object v1, Lcom/transsion/camera/utils/CustomConfigUtil;->sCustomConfigUtil:Lcom/transsion/camera/utils/CustomConfigUtil;
 
     if-nez v1, :cond_11
 
-    .line 716
+    .line 726
     new-instance v1, Lcom/transsion/camera/utils/CustomConfigUtil;
 
     invoke-direct {v1}, Lcom/transsion/camera/utils/CustomConfigUtil;-><init>()V
@@ -1057,7 +1071,7 @@
 
     goto :goto_13
 
-    .line 718
+    .line 728
     :cond_11
     :goto_11
     monitor-exit v0
@@ -1075,7 +1089,7 @@
 .method public static getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
     .registers 1
 
-    .line 710
+    .line 720
     sget-object v0, Lcom/transsion/camera/utils/CustomConfigUtil;->sCustomConfigUtil:Lcom/transsion/camera/utils/CustomConfigUtil;
 
     return-object v0
@@ -1086,7 +1100,7 @@
 .method public getAsdConfigFaceAttribute()Z
     .registers 1
 
-    .line 808
+    .line 818
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mAsdConfigFaceAttribute:Z
 
     return p0
@@ -1095,7 +1109,7 @@
 .method public getDefaultShot2ShotPolicyPlatform()I
     .registers 2
 
-    .line 766
+    .line 776
     iget-boolean v0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mDXOTestSupport:Z
 
     if-eqz v0, :cond_c
@@ -1119,7 +1133,7 @@
 .method public getDisplayP3Support()Z
     .registers 1
 
-    .line 746
+    .line 756
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsDisplayP3Support:Z
 
     return p0
@@ -1128,7 +1142,7 @@
 .method public getFaceAttributeSupport()Z
     .registers 1
 
-    .line 804
+    .line 814
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mFaceAttributeSupport:Z
 
     return p0
@@ -1137,7 +1151,7 @@
 .method public getFlashSnapLiteV1ShowIconBvThreshold()I
     .registers 1
 
-    .line 1035
+    .line 1045
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mFlashSnapLiteV1ShowIconBvThreshold:I
 
     return p0
@@ -1146,7 +1160,7 @@
 .method public getFlashSnapLiteV2ShowIconBvThreshold()I
     .registers 1
 
-    .line 1039
+    .line 1049
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mFlashSnapLiteV2ShowIconBvThreshold:I
 
     return p0
@@ -1155,7 +1169,7 @@
 .method public getGroupCaptureZslDiffMills()I
     .registers 1
 
-    .line 911
+    .line 921
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mGroupCaptureZslDiffMills:I
 
     return p0
@@ -1164,7 +1178,7 @@
 .method public getHdr10PlusSupport()Z
     .registers 1
 
-    .line 758
+    .line 768
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSupportHdr10Plus:Z
 
     return p0
@@ -1173,7 +1187,7 @@
 .method public getHeadsetCaptureSupport()Z
     .registers 1
 
-    .line 875
+    .line 885
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mHeadsetCaptureSupport:Z
 
     return p0
@@ -1182,7 +1196,7 @@
 .method public getItdV2Support()Z
     .registers 1
 
-    .line 860
+    .line 870
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mItdV2Support:Z
 
     return p0
@@ -1191,7 +1205,7 @@
 .method public getLivePhotoAlgorithmType()I
     .registers 1
 
-    .line 1022
+    .line 1032
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mLivePhotoAlgorithmType:I
 
     return p0
@@ -1200,7 +1214,7 @@
 .method public getMakeUpCloseSBState()Z
     .registers 1
 
-    .line 770
+    .line 780
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMakeUpCloseSB:Z
 
     return p0
@@ -1209,7 +1223,7 @@
 .method public getMakeUpReducePreviewSizeHeight()I
     .registers 1
 
-    .line 820
+    .line 830
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMakeUpReducePreviewSizeHeight:I
 
     return p0
@@ -1218,7 +1232,7 @@
 .method public getMakeupSupport()Z
     .registers 1
 
-    .line 750
+    .line 760
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMakeupSupport:Z
 
     return p0
@@ -1227,7 +1241,7 @@
 .method public getMotionCaptureShot2ShotMaxCountForMFNR()I
     .registers 1
 
-    .line 1031
+    .line 1041
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMotionCaptureShot2ShotMaxCountForMFNR:I
 
     return p0
@@ -1236,7 +1250,7 @@
 .method public getMotionCaptureType()I
     .registers 1
 
-    .line 1018
+    .line 1028
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMotionCaptureType:I
 
     return p0
@@ -1245,7 +1259,7 @@
 .method public getNonsupportDualColorModes()[Ljava/lang/String;
     .registers 1
 
-    .line 887
+    .line 897
     iget-object p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mNonsupportDualColorModes:[Ljava/lang/String;
 
     return-object p0
@@ -1254,7 +1268,7 @@
 .method public getPMasterSupportSuperNightLiteUI()Z
     .registers 1
 
-    .line 812
+    .line 822
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mPMasterSupportSuperNightLiteUI:Z
 
     return p0
@@ -1263,7 +1277,7 @@
 .method public getPortraitFlareSupport()Z
     .registers 1
 
-    .line 754
+    .line 764
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mPortraitFlareSupport:Z
 
     return p0
@@ -1272,7 +1286,7 @@
 .method public getShot2ShotPolicyPlatform()I
     .registers 1
 
-    .line 762
+    .line 772
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getShot2ShotPolicyPlatform()I
 
     move-result p0
@@ -1283,7 +1297,7 @@
 .method public getStereoAodDefaultValue()Ljava/lang/String;
     .registers 1
 
-    .line 795
+    .line 805
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mStereoAodDefaultOpen:Z
 
     if-eqz p0, :cond_7
@@ -1301,7 +1315,7 @@
 .method public getStereoDefaultOpen()Z
     .registers 1
 
-    .line 786
+    .line 796
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mStereoDefaultOpen:Z
 
     return p0
@@ -1310,7 +1324,7 @@
 .method public getStereoDefaultValue()Ljava/lang/String;
     .registers 1
 
-    .line 790
+    .line 800
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mStereoDefaultOpen:Z
 
     if-eqz p0, :cond_7
@@ -1328,7 +1342,7 @@
 .method public getSuperNightLiteNotSupportFor6G()Z
     .registers 1
 
-    .line 734
+    .line 744
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSuperNightLiteNotSupportFor6G:Z
 
     return p0
@@ -1337,7 +1351,7 @@
 .method public getTeleCamDefaultOpen()Z
     .registers 1
 
-    .line 778
+    .line 788
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mTeleDefaultOpen:Z
 
     return p0
@@ -1346,7 +1360,7 @@
 .method public getUseHapticVibrator()Z
     .registers 1
 
-    .line 879
+    .line 889
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mUseHapticVibrator:Z
 
     return p0
@@ -1355,15 +1369,15 @@
 .method public getWMOptionalResNames(Ljava/lang/String;)Ljava/util/List;
     .registers 9
 
-    .line 954
+    .line 964
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 955
+    .line 965
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 959
+    .line 969
     iget-boolean v1, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mWMResBindWithSysProp:Z
 
     const-string v2, ""
@@ -1372,7 +1386,7 @@
 
     if-eqz v1, :cond_51
 
-    .line 960
+    .line 970
     iget-object v1, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mWmResBingWithSysPropName:Ljava/lang/String;
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1381,50 +1395,50 @@
 
     sget-object v4, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
 
-    .line 961
+    .line 971
     invoke-virtual {v1, v4}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 962
+    .line 972
     invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v1
 
     const-string v4, " "
 
-    .line 963
+    .line 973
     invoke-virtual {v1, v4, v3}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 964
+    .line 974
     invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v4
 
     if-nez v4, :cond_51
 
-    .line 965
+    .line 975
     iget-object v4, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mWatermarkCustomizePropValuesMap:Ljava/util/Map;
 
     if-eqz v4, :cond_51
 
-    .line 966
+    .line 976
     invoke-interface {v4, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/lang/String;
 
-    .line 967
+    .line 977
     invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v4
 
     if-nez v4, :cond_51
 
-    .line 968
+    .line 978
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1439,16 +1453,16 @@
 
     move-result-object p1
 
-    .line 969
+    .line 979
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 974
+    .line 984
     :cond_51
     iget-boolean v1, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mCustomizeByMarketPropName:Z
 
     if-eqz v1, :cond_96
 
-    .line 975
+    .line 985
     iget-object v1, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMarketPropName:Ljava/lang/String;
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1461,21 +1475,21 @@
 
     move-result-object v1
 
-    .line 976
+    .line 986
     invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v4
 
     if-nez v4, :cond_b3
 
-    .line 977
+    .line 987
     invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v1
 
     const/16 v4, 0x2d
 
-    .line 978
+    .line 988
     invoke-virtual {v1, v4}, Ljava/lang/String;->indexOf(I)I
 
     move-result v5
@@ -1486,7 +1500,7 @@
 
     add-int/lit8 v5, v5, 0x1
 
-    .line 980
+    .line 990
     invoke-virtual {v1, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object v1
@@ -1494,12 +1508,12 @@
     :cond_7a
     const/16 v5, 0x5f
 
-    .line 982
+    .line 992
     invoke-virtual {v1, v4, v5}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 983
+    .line 993
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1514,23 +1528,23 @@
 
     move-result-object p1
 
-    .line 984
+    .line 994
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_b3
 
-    .line 986
+    .line 996
     :cond_96
     iget-boolean v1, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mCustomizeByMarket:Z
 
     if-eqz v1, :cond_b3
 
-    .line 987
+    .line 997
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getMarket()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 988
+    .line 998
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1542,85 +1556,20 @@
     invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    .line 989
-    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 992
-    :cond_b3
-    :goto_b3
-    iget-boolean v1, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mCustomizeByRegion:Z
-
-    if-eqz v1, :cond_ef
-
-    .line 993
-    iget-object v1, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mPersistOobeName:Ljava/lang/String;
-
-    invoke-static {v1, v2}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    sget-object v2, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
-
-    invoke-virtual {v1, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 994
-    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_114
-
-    .line 995
-    iget-object v2, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mWatermarkCustomizeRegionsMap:Ljava/util/Map;
-
-    if-eqz v2, :cond_114
-
-    .line 996
-    invoke-interface {v2, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Ljava/lang/String;
-
-    .line 997
-    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_114
-
-    .line 998
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p1
 
     .line 999
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_114
+    .line 1002
+    :cond_b3
+    :goto_b3
+    iget-boolean v1, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mCustomizeByRegion:Z
+
+    if-eqz v1, :cond_ef
 
     .line 1003
-    :cond_ef
-    iget-boolean v1, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mCustomizeByCountry:Z
-
-    if-eqz v1, :cond_114
-
-    .line 1004
     iget-object v1, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mPersistOobeName:Ljava/lang/String;
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1633,7 +1582,33 @@
 
     move-result-object v1
 
+    .line 1004
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_114
+
     .line 1005
+    iget-object v2, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mWatermarkCustomizeRegionsMap:Ljava/util/Map;
+
+    if-eqz v2, :cond_114
+
+    .line 1006
+    invoke-interface {v2, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    .line 1007
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_114
+
+    .line 1008
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -1648,22 +1623,61 @@
 
     move-result-object p1
 
-    .line 1006
+    .line 1009
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1009
+    goto :goto_114
+
+    .line 1013
+    :cond_ef
+    iget-boolean v1, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mCustomizeByCountry:Z
+
+    if-eqz v1, :cond_114
+
+    .line 1014
+    iget-object v1, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mPersistOobeName:Ljava/lang/String;
+
+    invoke-static {v1, v2}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 1015
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 1016
+    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1019
     :cond_114
     :goto_114
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mCustomizeByMemory:Z
 
     if-eqz p0, :cond_131
 
-    .line 1010
+    .line 1020
     invoke-static {}, Lcom/transsion/camera/utils/MemoryUtils;->getMemoryString()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 1011
+    .line 1021
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1678,7 +1692,7 @@
 
     move-result-object p0
 
-    .line 1012
+    .line 1022
     invoke-interface {v0, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     :cond_131
@@ -1690,7 +1704,7 @@
 
     if-eqz p1, :cond_42
 
-    .line 927
+    .line 937
     invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
 
     move-result p0
@@ -1704,7 +1718,7 @@
 
     move v0, p0
 
-    .line 932
+    .line 942
     :goto_b
     invoke-interface {p1}, Ljava/util/List;->size()I
 
@@ -1712,7 +1726,7 @@
 
     if-ge p0, v1, :cond_3a
 
-    .line 933
+    .line 943
     invoke-interface {p1, p0}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v1
@@ -1729,7 +1743,7 @@
 
     if-eq v1, v2, :cond_37
 
-    .line 935
+    .line 945
     const-string v2, "drawable"
 
     invoke-static {p3, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -1740,14 +1754,14 @@
 
     const-string v2, "raw"
 
-    .line 936
+    .line 946
     invoke-static {p3, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v2
 
     if-eqz v2, :cond_36
 
-    .line 937
+    .line 947
     :cond_30
     invoke-static {v1}, Lcom/transsion/camera/utils/CameraUtil;->canDecodeDrawableRes(I)Z
 
@@ -1766,7 +1780,7 @@
     :cond_3a
     if-nez v0, :cond_41
 
-    .line 947
+    .line 957
     invoke-static {p2, p3}, Lcom/transsion/camera/utils/CameraUtil;->getIdByResName(Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p0
@@ -1776,7 +1790,7 @@
     :cond_41
     return v0
 
-    .line 928
+    .line 938
     :cond_42
     :goto_42
     invoke-static {p2, p3}, Lcom/transsion/camera/utils/CameraUtil;->getIdByResName(Ljava/lang/String;Ljava/lang/String;)I
@@ -1789,7 +1803,7 @@
 .method public isAIFrameSupport()Z
     .registers 1
 
-    .line 1080
+    .line 1090
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsAIFrameSupport:Z
 
     return p0
@@ -1798,7 +1812,7 @@
 .method public isAIMakeupSupport()Z
     .registers 1
 
-    .line 828
+    .line 838
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMakeUpDefaultAI:Z
 
     return p0
@@ -1807,7 +1821,7 @@
 .method public isAIZoomSRSupport()Z
     .registers 1
 
-    .line 1084
+    .line 1094
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsAIZoomSRSupport:Z
 
     return p0
@@ -1816,7 +1830,7 @@
 .method public isCaptureVipThreadSupport()Z
     .registers 4
 
-    .line 855
+    .line 865
     sget-object v0, Lcom/transsion/camera/utils/CustomConfigUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1837,7 +1851,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 856
+    .line 866
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mCaptureVipThreadSupport:Z
 
     return p0
@@ -1846,7 +1860,7 @@
 .method public isCloseAllForMonkey()Z
     .registers 1
 
-    .line 891
+    .line 901
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mCloseAllForMonkeyTest:Z
 
     return p0
@@ -1855,7 +1869,7 @@
 .method public isCloseRingVibration()Z
     .registers 1
 
-    .line 923
+    .line 933
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mCloseRingVibration:Z
 
     return p0
@@ -1864,7 +1878,7 @@
 .method public isDualVideoSupportFrontAndWide()Z
     .registers 1
 
-    .line 726
+    .line 736
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mDualVideoSupportFrontAndWide:Z
 
     return p0
@@ -1873,7 +1887,7 @@
 .method public isFlareCaptureSupport()Z
     .registers 1
 
-    .line 895
+    .line 905
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsFlareCaptureSupport:Z
 
     return p0
@@ -1882,7 +1896,7 @@
 .method public isFlashSnapLiteV1()Z
     .registers 2
 
-    .line 1052
+    .line 1062
     iget v0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMotionCaptureType:I
 
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->VALUE_FLASH_SNAP_LITE:I
@@ -1902,7 +1916,7 @@
 .method public isFlashSnapV2_24M()Z
     .registers 2
 
-    .line 1060
+    .line 1070
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMotionCaptureType:I
 
     const/4 v0, 0x5
@@ -1922,7 +1936,7 @@
 .method public isFlashSnapV2_G200()Z
     .registers 2
 
-    .line 1056
+    .line 1066
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMotionCaptureType:I
 
     const/4 v0, 0x4
@@ -1942,7 +1956,7 @@
 .method public isForceHideDeviceInfo()Z
     .registers 1
 
-    .line 722
+    .line 732
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mForceHideDeviceInfo:Z
 
     return p0
@@ -1951,7 +1965,7 @@
 .method public isGroupCaptureEnableZSL()Z
     .registers 1
 
-    .line 907
+    .line 917
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsGroupCaptureEnableZSL:Z
 
     return p0
@@ -1960,7 +1974,7 @@
 .method public isGroupCaptureSupport()Z
     .registers 1
 
-    .line 899
+    .line 909
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsGroupCaptureSupport:Z
 
     return p0
@@ -1969,7 +1983,7 @@
 .method public isGroupCaptureZoomLimited()Z
     .registers 1
 
-    .line 915
+    .line 925
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsGroupCaptureZoomLimited:Z
 
     return p0
@@ -1978,7 +1992,7 @@
 .method public isLensCorrectionLimitedByMemory()Z
     .registers 1
 
-    .line 919
+    .line 929
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsLensCorrectionLimitedByMemory:Z
 
     return p0
@@ -1987,7 +2001,7 @@
 .method public isLongFocusDefaultForMacro()Z
     .registers 1
 
-    .line 782
+    .line 792
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mLongFocusDefaultForMacro:Z
 
     return p0
@@ -1996,7 +2010,7 @@
 .method public isQcomCaptureFlow()Z
     .registers 1
 
-    .line 832
+    .line 842
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsQcomCaptureFlow:Z
 
     return p0
@@ -2005,7 +2019,7 @@
 .method public isShoulderKeySupport()Z
     .registers 1
 
-    .line 883
+    .line 893
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mShoulderKeySupport:Z
 
     return p0
@@ -2014,7 +2028,7 @@
 .method public isSupportFlashLiteV2()Z
     .registers 2
 
-    .line 1048
+    .line 1058
     invoke-virtual {p0}, Lcom/transsion/camera/utils/CustomConfigUtil;->getMotionCaptureType()I
 
     move-result p0
@@ -2036,7 +2050,7 @@
 .method public isSupportFlashSnapProV1()Z
     .registers 2
 
-    .line 1076
+    .line 1086
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMotionCaptureType:I
 
     const/4 v0, 0x2
@@ -2056,7 +2070,7 @@
 .method public isSupportFlashSnapV1_G100()Z
     .registers 3
 
-    .line 1068
+    .line 1078
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMotionCaptureType:I
 
     const/4 v0, 0x1
@@ -2080,7 +2094,7 @@
 .method public isSupportFlashSnapV2()Z
     .registers 2
 
-    .line 1064
+    .line 1074
     invoke-virtual {p0}, Lcom/transsion/camera/utils/CustomConfigUtil;->isFlashSnapV2_G200()Z
 
     move-result v0
@@ -2110,7 +2124,7 @@
 .method public isSupportFlashSnapV2_G100_ForOSUpToW()Z
     .registers 3
 
-    .line 1072
+    .line 1082
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMotionCaptureType:I
 
     const/4 v0, 0x1
@@ -2134,7 +2148,7 @@
 .method public isSupportMagicSkyMultiFrame()Z
     .registers 1
 
-    .line 738
+    .line 748
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSupportMagicSkyMultiFrame:Z
 
     return p0
@@ -2143,7 +2157,7 @@
 .method public isThumbnailPostView()Z
     .registers 1
 
-    .line 844
+    .line 854
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsThumbnailPostView:Z
 
     return p0
@@ -2152,7 +2166,7 @@
 .method public isThumbnailTransitionSupport()Z
     .registers 1
 
-    .line 851
+    .line 861
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mThumbnailTransitionSupport:Z
 
     return p0
@@ -2161,7 +2175,7 @@
 .method public isVideoAutoFpsSupportFront()Z
     .registers 1
 
-    .line 1092
+    .line 1102
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mVideoAutoFpsSupportType:I
 
     if-nez p0, :cond_6
@@ -2179,7 +2193,7 @@
 .method public isVideoAutoFpsSupportOnlyBackMain()Z
     .registers 2
 
-    .line 1088
+    .line 1098
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mVideoAutoFpsSupportType:I
 
     const/4 v0, 0x2
@@ -2199,7 +2213,7 @@
 .method public makeupDefaultClose()Z
     .registers 1
 
-    .line 824
+    .line 834
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mMakeUpDefaultClose:Z
 
     return p0
@@ -2208,7 +2222,7 @@
 .method public needWaitingGroupCapturePreJpeg()Z
     .registers 1
 
-    .line 903
+    .line 913
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mGroupCaptureWaitingPreJpeg:Z
 
     return p0
@@ -2217,7 +2231,7 @@
 .method public reConfigOobeCountryCode()V
     .registers 4
 
-    .line 1043
+    .line 1053
     iget-object v0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mPersistOobeName:Ljava/lang/String;
 
     const-string v1, ""
@@ -2228,7 +2242,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mOobeCountryCode:Ljava/lang/String;
 
-    .line 1044
+    .line 1054
     sget-object v0, Lcom/transsion/camera/utils/CustomConfigUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2255,7 +2269,7 @@
 .method public simpleThumbnailStrategy()Z
     .registers 1
 
-    .line 847
+    .line 857
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSimpleThumbnailStrategy:Z
 
     return p0
@@ -2264,7 +2278,7 @@
 .method public superNightStableDefaultOpen()Z
     .registers 1
 
-    .line 871
+    .line 881
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSuperNightStableDefaultOpen:Z
 
     return p0
@@ -2273,7 +2287,7 @@
 .method public superNightSupportAsd()Z
     .registers 2
 
-    .line 864
+    .line 874
     iget-boolean v0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mTurboFusionEnable:Z
 
     if-nez v0, :cond_c
@@ -2284,7 +2298,7 @@
 
     goto :goto_c
 
-    .line 867
+    .line 877
     :cond_9
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSuperNightAsdSupport:Z
 
@@ -2300,7 +2314,7 @@
 .method public supportMotionCaptureInAICAM()Z
     .registers 3
 
-    .line 1026
+    .line 1036
     invoke-virtual {p0}, Lcom/transsion/camera/utils/CustomConfigUtil;->getMotionCaptureType()I
 
     move-result v0
@@ -2309,7 +2323,7 @@
 
     if-eq v0, v1, :cond_12
 
-    .line 1027
+    .line 1037
     invoke-virtual {p0}, Lcom/transsion/camera/utils/CustomConfigUtil;->getMotionCaptureType()I
 
     move-result p0
@@ -2335,7 +2349,7 @@
 .method public videoFaceBeautyMakeupCombineUI()Z
     .registers 1
 
-    .line 840
+    .line 850
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mVideoFaceBeautyMakeupCombineUI:Z
 
     return p0
@@ -2344,7 +2358,7 @@
 .method public videoMakeUpExcludeFaceBeauty()Z
     .registers 1
 
-    .line 836
+    .line 846
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mVideoMakeUpExcludeFaceBeauty:Z
 
     return p0

@@ -673,20 +673,20 @@
     .line 200
     sget-object v0, Lcom/transsion/camera/app/ui/mode/underwater/CircleCountDownView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopCountDown"
+    const-string/jumbo v1, "stopCountDown"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 201
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/underwater/CircleCountDownView;->mCountDownAnimator:Landroid/animation/ValueAnimator;
 
-    if-eqz v0, :cond_18
+    if-eqz v0, :cond_19
 
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->isRunning()Z
 
     move-result v0
 
-    if-eqz v0, :cond_18
+    if-eqz v0, :cond_19
 
     .line 202
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/underwater/CircleCountDownView;->mCountDownAnimator:Landroid/animation/ValueAnimator;
@@ -697,7 +697,7 @@
 
     return p0
 
-    :cond_18
+    :cond_19
     const/4 p0, 0x0
 
     return p0

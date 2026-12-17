@@ -56,42 +56,40 @@
 
     .line 26
     :pswitch_26
-    const-string p0, "startPreviewing"
+    const-string/jumbo p0, "startPreviewing"
 
     return-object p0
 
     .line 24
-    :pswitch_29
+    :pswitch_2a
     const-string p0, "modeOpened"
 
     return-object p0
 
     .line 22
-    :pswitch_2c
+    :pswitch_2d
     const-string p0, "opened"
 
     return-object p0
 
     .line 20
-    :pswitch_2f
+    :pswitch_30
     const-string p0, "opening"
 
     return-object p0
 
     .line 18
-    :pswitch_32
+    :pswitch_33
     const-string p0, "closed"
 
     return-object p0
 
-    nop
-
     :pswitch_data_36
     .packed-switch 0x1
-        :pswitch_32
-        :pswitch_2f
-        :pswitch_2c
-        :pswitch_29
+        :pswitch_33
+        :pswitch_30
+        :pswitch_2d
+        :pswitch_2a
         :pswitch_26
         :pswitch_23
         :pswitch_20

@@ -618,7 +618,7 @@
 .method static constructor <clinit>()V
     .registers 6
 
-    .line 49
+    .line 50
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "ZoomPointBar"
@@ -627,7 +627,7 @@
 
     sput-object v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    .line 72
+    .line 74
     new-instance v0, Landroid/view/animation/PathInterpolator;
 
     const v1, 0x3ea8f5c3    # 0.33f
@@ -642,7 +642,7 @@
 
     sput-object v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->ANIMATION_INTERPOLATOR:Landroid/view/animation/Interpolator;
 
-    .line 75
+    .line 77
     new-instance v1, Landroid/view/animation/PathInterpolator;
 
     const v3, 0x3dcccccd    # 0.1f
@@ -653,13 +653,13 @@
 
     sput-object v1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TYPE_SWITCH_INTERPOLATOR:Landroid/view/animation/Interpolator;
 
-    .line 77
+    .line 79
     sput-object v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->SAME_TYPE_SWITCH_IN_INTERPOLATOR:Landroid/view/animation/Interpolator;
 
-    .line 78
+    .line 80
     sput-object v1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->DIFFERENT_TYPE_SWITCH_IN_INTERPOLATOR:Landroid/view/animation/Interpolator;
 
-    .line 79
+    .line 81
     new-instance v0, Landroid/view/animation/PathInterpolator;
 
     const v1, 0x3ecccccd    # 0.4f
@@ -674,35 +674,35 @@
 .method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
     .registers 5
 
-    .line 141
+    .line 143
     invoke-direct {p0, p1, p2}, Landroid/view/View;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
     const/16 p2, 0xff
 
-    .line 86
+    .line 88
     iput p2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleAlpha:I
 
     const/4 v0, 0x0
 
-    .line 87
+    .line 89
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mTypeSwitchItemInAlpha:I
 
-    .line 88
+    .line 90
     iput p2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mTypeSwitchItemOutAlpha:I
 
     const/high16 p2, 0x3f800000    # 1.0f
 
-    .line 102
+    .line 104
     iput p2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleFactor:F
 
-    .line 129
+    .line 131
     new-instance p2, Ljava/util/ArrayList;
 
     invoke-direct {p2}, Ljava/util/ArrayList;-><init>()V
 
     iput-object p2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
-    .line 130
+    .line 132
     new-instance p2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$DummyType;
 
     const/4 v0, 0x0
@@ -711,7 +711,7 @@
 
     iput-object p2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
-    .line 133
+    .line 135
     new-instance p2, Landroid/util/Range;
 
     sget v0, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_1X:I
@@ -728,27 +728,27 @@
 
     iput-object p2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mLimitedZoomRange:Landroid/util/Range;
 
-    .line 612
+    .line 615
     new-instance p2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$5;
 
     invoke-direct {p2, p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$5;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)V
 
     iput-object p2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mGestureListener:Landroid/view/GestureDetector$SimpleOnGestureListener;
 
-    .line 142
+    .line 144
     new-instance p2, Landroid/graphics/Rect;
 
     invoke-direct {p2}, Landroid/graphics/Rect;-><init>()V
 
     iput-object p2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mTextBounds:Landroid/graphics/Rect;
 
-    .line 143
+    .line 145
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->initResources()V
 
-    .line 144
+    .line 146
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->initAnimator()V
 
-    .line 145
+    .line 147
     new-instance p2, Landroid/view/GestureDetector;
 
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mGestureListener:Landroid/view/GestureDetector$SimpleOnGestureListener;
@@ -757,14 +757,14 @@
 
     iput-object p2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mGestureDetector:Landroid/view/GestureDetector;
 
-    .line 146
+    .line 148
     new-instance p1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;
 
     invoke-direct {p1, p0, p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;Landroid/view/View;)V
 
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mAccessHelper:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;
 
-    .line 147
+    .line 149
     invoke-static {p0, p1}, Landroidx/core/view/ViewCompat;->setAccessibilityDelegate(Landroid/view/View;Landroidx/core/view/AccessibilityDelegateCompat;)V
 
     return-void
@@ -773,17 +773,17 @@
 .method private getZoomItemText(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;)Ljava/lang/String;
     .registers 4
 
-    .line 550
+    .line 552
     iget p0, p1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mCurrentRatio:I
 
     invoke-static {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomUtils;->getZoomRatioText(I)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 551
+    .line 553
     iget-boolean v0, p1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mIsSelected:Z
 
-    if-nez v0, :cond_1b
+    if-nez v0, :cond_29
 
     const-string v0, "0.6"
 
@@ -791,11 +791,27 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1b
+    if-nez v0, :cond_20
 
+    .line 554
+    invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isFrontCameraSupport()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_29
+
+    const-string v0, "0.8"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_29
+
+    :cond_20
     const/4 v0, 0x1
 
-    .line 552
+    .line 555
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -804,13 +820,13 @@
 
     move-result-object p0
 
-    .line 554
-    :cond_1b
+    .line 557
+    :cond_29
     iget-boolean p1, p1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mIsSelected:Z
 
-    if-eqz p1, :cond_30
+    if-eqz p1, :cond_3e
 
-    .line 555
+    .line 558
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -825,14 +841,14 @@
 
     move-result-object p0
 
-    :cond_30
+    :cond_3e
     return-object p0
 .end method
 
 .method private getZoomPointNum()I
     .registers 1
 
-    .line 286
+    .line 288
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     if-nez p0, :cond_6
@@ -852,7 +868,7 @@
 .method private handleItemSelected(I)V
     .registers 5
 
-    .line 656
+    .line 659
     sget-object v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -871,7 +887,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 657
+    .line 660
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -880,7 +896,7 @@
 
     check-cast v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;
 
-    .line 658
+    .line 661
     iget-boolean v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mIsZoomRangeLimited:Z
 
     if-eqz v1, :cond_36
@@ -899,27 +915,27 @@
 
     if-nez v0, :cond_36
 
-    .line 659
+    .line 662
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     invoke-interface {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->onLongPressed()Z
 
     return-void
 
-    .line 662
+    .line 665
     :cond_36
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedIndex:I
 
     if-ne p1, v0, :cond_40
 
-    .line 663
+    .line 666
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     invoke-interface {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->onCurrentItemSelected()V
 
     return-void
 
-    .line 666
+    .line 669
     :cond_40
     invoke-direct {p0, p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->onItemSelected(I)V
 
@@ -929,7 +945,7 @@
 .method private handleSingleTapUp(Landroid/view/MotionEvent;)Z
     .registers 9
 
-    .line 636
+    .line 639
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->getZoomPointNum()I
 
     move-result v0
@@ -955,7 +971,7 @@
 
     move v2, v1
 
-    .line 640
+    .line 643
     :goto_13
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
@@ -965,7 +981,7 @@
 
     if-ge v2, v4, :cond_37
 
-    .line 641
+    .line 644
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     invoke-interface {v4, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -997,7 +1013,7 @@
 
     goto :goto_13
 
-    .line 645
+    .line 648
     :cond_37
     sget-object p1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1029,7 +1045,7 @@
 
     return v1
 
-    .line 651
+    .line 654
     :cond_5a
     invoke-direct {p0, v3}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->handleItemSelected(I)V
 
@@ -1045,7 +1061,7 @@
 .method private initAnimator()V
     .registers 8
 
-    .line 211
+    .line 213
     new-instance v0, Lcom/transsion/camera/ui/setting/zoom/RotateAnimator;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/ui/setting/zoom/RotateAnimator;-><init>(Landroid/view/View;)V
@@ -1054,7 +1070,7 @@
 
     const/4 v0, 0x2
 
-    .line 212
+    .line 214
     new-array v1, v0, [F
 
     fill-array-data v1, :array_8e
@@ -1065,19 +1081,19 @@
 
     iput-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemSwitchAnimator:Landroid/animation/ValueAnimator;
 
-    .line 213
+    .line 215
     sget-object v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->ANIMATION_INTERPOLATOR:Landroid/view/animation/Interpolator;
 
     invoke-virtual {v1, v2}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 214
+    .line 216
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemSwitchAnimator:Landroid/animation/ValueAnimator;
 
     const-wide/16 v3, 0xc8
 
     invoke-virtual {v1, v3, v4}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 215
+    .line 217
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemSwitchAnimator:Landroid/animation/ValueAnimator;
 
     new-instance v3, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$$ExternalSyntheticLambda5;
@@ -1086,7 +1102,7 @@
 
     invoke-virtual {v1, v3}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 223
+    .line 225
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemSwitchAnimator:Landroid/animation/ValueAnimator;
 
     new-instance v3, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$1;
@@ -1095,79 +1111,79 @@
 
     invoke-virtual {v1, v3}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    .line 242
+    .line 244
     new-instance v1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$$ExternalSyntheticLambda6;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$$ExternalSyntheticLambda6;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)V
 
-    .line 246
+    .line 248
     new-instance v3, Landroid/animation/ValueAnimator;
 
     invoke-direct {v3}, Landroid/animation/ValueAnimator;-><init>()V
 
     iput-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleDownAnimator:Landroid/animation/ValueAnimator;
 
-    .line 247
+    .line 249
     new-array v4, v0, [F
 
     fill-array-data v4, :array_96
 
     invoke-virtual {v3, v4}, Landroid/animation/ValueAnimator;->setFloatValues([F)V
 
-    .line 248
+    .line 250
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleDownAnimator:Landroid/animation/ValueAnimator;
 
     const-wide/16 v4, 0x96
 
     invoke-virtual {v3, v4, v5}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 249
+    .line 251
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleDownAnimator:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v3, v2}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 250
+    .line 252
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleDownAnimator:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v3, v1}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 252
+    .line 254
     new-instance v3, Landroid/animation/ValueAnimator;
 
     invoke-direct {v3}, Landroid/animation/ValueAnimator;-><init>()V
 
     iput-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleUpAnimator:Landroid/animation/ValueAnimator;
 
-    .line 253
+    .line 255
     new-array v6, v0, [F
 
     fill-array-data v6, :array_9e
 
     invoke-virtual {v3, v6}, Landroid/animation/ValueAnimator;->setFloatValues([F)V
 
-    .line 254
+    .line 256
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleUpAnimator:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v3, v4, v5}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 255
+    .line 257
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleUpAnimator:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v3, v2}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 256
+    .line 258
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleUpAnimator:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v2, v1}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 258
+    .line 260
     new-instance v1, Landroid/animation/AnimatorSet;
 
     invoke-direct {v1}, Landroid/animation/AnimatorSet;-><init>()V
 
     iput-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemClickFeedbackAnimatorSet:Landroid/animation/AnimatorSet;
 
-    .line 259
+    .line 261
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleDownAnimator:Landroid/animation/ValueAnimator;
 
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleUpAnimator:Landroid/animation/ValueAnimator;
@@ -1210,7 +1226,7 @@
 .method private initResources()V
     .registers 7
 
-    .line 151
+    .line 153
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1227,10 +1243,10 @@
 
     div-float/2addr v0, v1
 
-    .line 152
+    .line 154
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItemRadius:F
 
-    .line 153
+    .line 155
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1243,7 +1259,7 @@
 
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomPointRadius:F
 
-    .line 154
+    .line 156
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1256,7 +1272,7 @@
 
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mBackgroundPadding:F
 
-    .line 155
+    .line 157
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1269,7 +1285,7 @@
 
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mPointPadding:F
 
-    .line 156
+    .line 158
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItemRadius:F
 
     iget v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mBackgroundPadding:F
@@ -1278,7 +1294,7 @@
 
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mBarRadius:F
 
-    .line 157
+    .line 159
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1291,7 +1307,7 @@
 
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mRatioTextSize:F
 
-    .line 158
+    .line 160
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1304,7 +1320,7 @@
 
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mFocalLengthSuffixTopMargin:F
 
-    .line 160
+    .line 162
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0}, Landroid/graphics/Paint;-><init>()V
@@ -1313,10 +1329,10 @@
 
     const/4 v1, 0x1
 
-    .line 161
+    .line 163
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 162
+    .line 164
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1331,12 +1347,12 @@
 
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mBackgroundColor:I
 
-    .line 163
+    .line 165
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mBackgroundPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v2, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 165
+    .line 167
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1347,29 +1363,29 @@
 
     move-result v0
 
-    .line 166
+    .line 168
     invoke-static {v0}, Landroid/graphics/Color;->alpha(I)I
 
     move-result v2
 
     iput v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCircleColorAlpha:I
 
-    .line 167
+    .line 169
     new-instance v2, Landroid/graphics/Paint;
 
     invoke-direct {v2}, Landroid/graphics/Paint;-><init>()V
 
     iput-object v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCirclePaint:Landroid/graphics/Paint;
 
-    .line 168
+    .line 170
     invoke-virtual {v2, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 169
+    .line 171
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCirclePaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 171
+    .line 173
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1380,42 +1396,42 @@
 
     move-result v0
 
-    .line 172
+    .line 174
     invoke-static {v0}, Landroid/graphics/Color;->alpha(I)I
 
     move-result v2
 
     iput v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedAlpha:I
 
-    .line 173
+    .line 175
     iput v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleAlpha:I
 
-    .line 174
+    .line 176
     new-instance v2, Landroid/graphics/Paint;
 
     invoke-direct {v2}, Landroid/graphics/Paint;-><init>()V
 
     iput-object v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectCirclePaint:Landroid/graphics/Paint;
 
-    .line 175
+    .line 177
     invoke-virtual {v2, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 176
+    .line 178
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectCirclePaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 178
+    .line 180
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0}, Landroid/graphics/Paint;-><init>()V
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mRatioTextPaint:Landroid/graphics/Paint;
 
-    .line 179
+    .line 181
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 180
+    .line 182
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mRatioTextPaint:Landroid/graphics/Paint;
 
     iget-boolean v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mIsInverted:Z
@@ -1432,28 +1448,28 @@
     :goto_c5
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 181
+    .line 183
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mRatioTextPaint:Landroid/graphics/Paint;
 
     iget v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mRatioTextSize:F
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 182
+    .line 184
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mRatioTextPaint:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 183
+    .line 185
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mRatioTextPaint:Landroid/graphics/Paint;
 
     const-string v3, "tnum"
 
     invoke-virtual {v0, v3}, Landroid/graphics/Paint;->setFontFeatureSettings(Ljava/lang/String;)V
 
-    .line 185
+    .line 187
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1466,29 +1482,29 @@
 
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedColor:I
 
-    .line 186
+    .line 188
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0}, Landroid/graphics/Paint;-><init>()V
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedRatioTextPaint:Landroid/graphics/Paint;
 
-    .line 187
+    .line 189
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 188
+    .line 190
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedRatioTextPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 189
+    .line 191
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedRatioTextPaint:Landroid/graphics/Paint;
 
     iget v4, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedColor:I
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 190
+    .line 192
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1499,63 +1515,63 @@
 
     move-result v0
 
-    .line 191
+    .line 193
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedRatioTextPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v4, v0}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 192
+    .line 194
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedRatioTextPaint:Landroid/graphics/Paint;
 
     sget-object v5, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 193
+    .line 195
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedRatioTextPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v4, v3}, Landroid/graphics/Paint;->setFontFeatureSettings(Ljava/lang/String;)V
 
-    .line 195
+    .line 197
     new-instance v3, Landroid/graphics/Paint;
 
     invoke-direct {v3}, Landroid/graphics/Paint;-><init>()V
 
     iput-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mFocalLengthPaint:Landroid/graphics/Paint;
 
-    .line 196
+    .line 198
     invoke-virtual {v3, v1}, Landroid/graphics/Paint;->setAntiAlias(Z)V
 
-    .line 197
+    .line 199
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mFocalLengthPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v3, v0}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 198
+    .line 200
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mFocalLengthPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 199
+    .line 201
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mFocalLengthPaint:Landroid/graphics/Paint;
 
     iget v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedColor:I
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 200
+    .line 202
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mFocalLengthPaint:Landroid/graphics/Paint;
 
     const v2, 0x3cf5c28f    # 0.03f
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setLetterSpacing(F)V
 
-    .line 201
+    .line 203
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mFocalLengthPaint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v5}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 203
+    .line 205
     new-instance v0, Landroid/graphics/Paint;
 
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mFocalLengthPaint:Landroid/graphics/Paint;
@@ -1564,7 +1580,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mFocalLengthSuffixPaint:Landroid/graphics/Paint;
 
-    .line 205
+    .line 207
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -1575,17 +1591,17 @@
 
     move-result v2
 
-    .line 204
+    .line 206
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 206
+    .line 208
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mFocalLengthSuffixPaint:Landroid/graphics/Paint;
 
     const v2, 0x3e2e147b    # 0.17f
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setLetterSpacing(F)V
 
-    .line 207
+    .line 209
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mFocalLengthSuffixPaint:Landroid/graphics/Paint;
 
     const-string v0, "roboto_medium"
@@ -1602,12 +1618,12 @@
 .method private synthetic lambda$initAnimator$0(Landroid/animation/ValueAnimator;)V
     .registers 3
 
-    .line 216
+    .line 218
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedFraction()F
 
     move-result p1
 
-    .line 217
+    .line 219
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedAlpha:I
 
     int-to-float v0, v0
@@ -1624,10 +1640,10 @@
 
     add-float/2addr p1, v0
 
-    .line 220
+    .line 222
     iput p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleFactor:F
 
-    .line 221
+    .line 223
     invoke-virtual {p0}, Landroid/view/View;->postInvalidateOnAnimation()V
 
     return-void
@@ -1636,7 +1652,7 @@
 .method private synthetic lambda$initAnimator$1(Landroid/animation/ValueAnimator;)V
     .registers 2
 
-    .line 243
+    .line 245
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
     move-result-object p1
@@ -1649,7 +1665,7 @@
 
     iput p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemCircleScaleFactor:F
 
-    .line 244
+    .line 246
     invoke-virtual {p0}, Landroid/view/View;->postInvalidateOnAnimation()V
 
     return-void
@@ -1658,14 +1674,14 @@
 .method private synthetic lambda$performTypeSwitchAnimation$3(Landroid/animation/ValueAnimator;)V
     .registers 2
 
-    .line 396
+    .line 398
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedFraction()F
 
     move-result p1
 
     iput p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mTypeSwitchFraction:F
 
-    .line 397
+    .line 399
     invoke-virtual {p0}, Landroid/view/View;->postInvalidateOnAnimation()V
 
     return-void
@@ -1674,7 +1690,7 @@
 .method private synthetic lambda$performTypeSwitchAnimation$4(ZLandroid/animation/ValueAnimator;)V
     .registers 4
 
-    .line 428
+    .line 430
     invoke-virtual {p2}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
     move-result-object v0
@@ -1693,7 +1709,7 @@
 
     goto :goto_19
 
-    .line 431
+    .line 433
     :cond_11
     invoke-virtual {p2}, Landroid/animation/ValueAnimator;->getAnimatedFraction()F
 
@@ -1708,7 +1724,7 @@
     :goto_19
     iput p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mTypeSwitchInScaleFactor:F
 
-    .line 433
+    .line 435
     invoke-virtual {p0}, Landroid/view/View;->postInvalidateOnAnimation()V
 
     return-void
@@ -1717,7 +1733,7 @@
 .method private synthetic lambda$performTypeSwitchAnimation$5(Landroid/animation/ValueAnimator;)V
     .registers 2
 
-    .line 442
+    .line 444
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
     move-result-object p1
@@ -1730,7 +1746,7 @@
 
     iput p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mTypeSwitchItemOutAlpha:I
 
-    .line 443
+    .line 445
     invoke-virtual {p0}, Landroid/view/View;->postInvalidateOnAnimation()V
 
     return-void
@@ -1739,14 +1755,14 @@
 .method private synthetic lambda$setZoomConfig$2(Z)V
     .registers 3
 
-    .line 321
+    .line 323
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mPreType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     if-eqz p1, :cond_e
 
-    .line 323
+    .line 325
     new-instance p1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$BarType;
 
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
@@ -1765,7 +1781,7 @@
     :goto_15
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
-    .line 324
+    .line 326
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->switchType()V
 
     return-void
@@ -1776,20 +1792,20 @@
 
     const v0, 0x3f4ccccd    # 0.8f
 
-    .line 516
+    .line 518
     invoke-virtual {p0, v0}, Landroid/view/View;->setScaleX(F)V
 
-    .line 517
+    .line 519
     invoke-virtual {p0, v0}, Landroid/view/View;->setScaleY(F)V
 
     const/4 v0, 0x0
 
-    .line 518
+    .line 520
     invoke-virtual {p0, v0}, Landroid/view/View;->setAlpha(F)V
 
     const/4 v0, 0x0
 
-    .line 519
+    .line 521
     invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
 
     return-void
@@ -1798,12 +1814,12 @@
 .method private notifyZoomRatio(I)V
     .registers 2
 
-    .line 683
+    .line 686
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomListener:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$Listener;
 
     if-eqz p0, :cond_7
 
-    .line 684
+    .line 687
     invoke-interface {p0, p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$Listener;->onZoomRatioChanged(I)V
 
     :cond_7
@@ -1813,14 +1829,14 @@
 .method private onItemSelected(I)V
     .registers 6
 
-    .line 670
+    .line 673
     iput p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedIndex:I
 
     const/4 p1, 0x0
 
     move v0, p1
 
-    .line 671
+    .line 674
     :goto_4
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
@@ -1832,7 +1848,7 @@
 
     if-ge v0, v1, :cond_23
 
-    .line 672
+    .line 675
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     invoke-interface {v1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -1841,7 +1857,7 @@
 
     check-cast v1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;
 
-    .line 673
+    .line 676
     iget v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedIndex:I
 
     if-ne v3, v0, :cond_1a
@@ -1854,18 +1870,18 @@
     :goto_1b
     iput-boolean v2, v1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mIsSelected:Z
 
-    .line 674
+    .line 677
     invoke-virtual {v1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->reset()V
 
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_4
 
-    .line 676
+    .line 679
     :cond_23
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->playItemSwitchAnimator()V
 
-    .line 677
+    .line 680
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedIndex:I
@@ -1878,10 +1894,10 @@
 
     iget p1, p1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mDefaultRatio:I
 
-    .line 678
+    .line 681
     invoke-direct {p0, p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->notifyZoomRatio(I)V
 
-    .line 679
+    .line 682
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mAccessHelper:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;
 
     iget p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedIndex:I
@@ -1894,12 +1910,12 @@
 .method private playItemClickFeedbackAnimation()V
     .registers 2
 
-    .line 694
+    .line 697
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemClickFeedbackAnimatorSet:Landroid/animation/AnimatorSet;
 
     invoke-virtual {v0}, Landroid/animation/AnimatorSet;->cancel()V
 
-    .line 695
+    .line 698
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemClickFeedbackAnimatorSet:Landroid/animation/AnimatorSet;
 
     invoke-virtual {p0}, Landroid/animation/AnimatorSet;->start()V
@@ -1910,12 +1926,12 @@
 .method private playItemSwitchAnimator()V
     .registers 2
 
-    .line 689
+    .line 692
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemSwitchAnimator:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->cancel()V
 
-    .line 690
+    .line 693
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mItemSwitchAnimator:Landroid/animation/ValueAnimator;
 
     invoke-virtual {p0}, Landroid/animation/ValueAnimator;->start()V
@@ -1926,17 +1942,17 @@
 .method private switchType()V
     .registers 3
 
-    .line 352
+    .line 354
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     invoke-interface {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->updateItemPosition()V
 
-    .line 353
+    .line 355
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mPreType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     if-eqz v0, :cond_44
 
-    .line 354
+    .line 356
     invoke-interface {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->getType()I
 
     move-result v0
@@ -1945,7 +1961,7 @@
 
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mPreType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
-    .line 355
+    .line 357
     invoke-interface {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->getType()I
 
     move-result v0
@@ -1960,7 +1976,7 @@
 
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mPreType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
-    .line 356
+    .line 358
     invoke-interface {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->getZoomItemNum()I
 
     move-result v0
@@ -1975,11 +1991,11 @@
 
     goto :goto_44
 
-    .line 361
+    .line 363
     :cond_2c
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->prepareTypeSwitchingItems()V
 
-    .line 362
+    .line 364
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mPreType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     invoke-interface {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->getType()I
@@ -2006,7 +2022,7 @@
 
     return-void
 
-    .line 357
+    .line 359
     :cond_44
     :goto_44
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
@@ -2017,7 +2033,7 @@
 .method private updateSelectedState(I)V
     .registers 7
 
-    .line 330
+    .line 332
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -2033,7 +2049,7 @@
 
     if-ltz v0, :cond_1b
 
-    .line 331
+    .line 333
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     invoke-interface {v3, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -2056,13 +2072,13 @@
     :cond_1b
     move v0, v2
 
-    .line 336
+    .line 338
     :goto_1c
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedIndex:I
 
     move v3, v2
 
-    .line 337
+    .line 339
     :goto_1f
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
@@ -2072,7 +2088,7 @@
 
     if-ge v3, v4, :cond_3e
 
-    .line 338
+    .line 340
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     invoke-interface {v4, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -2083,19 +2099,19 @@
 
     if-ne v3, v0, :cond_36
 
-    .line 340
+    .line 342
     iput-boolean v1, v4, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mIsSelected:Z
 
-    .line 341
+    .line 343
     iput p1, v4, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mCurrentRatio:I
 
     goto :goto_3b
 
-    .line 343
+    .line 345
     :cond_36
     iput-boolean v2, v4, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mIsSelected:Z
 
-    .line 344
+    .line 346
     invoke-virtual {v4}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->reset()V
 
     :goto_3b
@@ -2103,7 +2119,7 @@
 
     goto :goto_1f
 
-    .line 347
+    .line 349
     :cond_3e
     sget-object v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2139,7 +2155,7 @@
 .method public dispatchHoverEvent(Landroid/view/MotionEvent;)Z
     .registers 5
 
-    .line 264
+    .line 266
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mAccessHelper:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;
 
     invoke-virtual {v0, p1}, Landroidx/customview/widget/ExploreByTouchHelper;->dispatchHoverEvent(Landroid/view/MotionEvent;)Z
@@ -2165,7 +2181,7 @@
     :goto_11
     const/4 p0, 0x1
 
-    .line 265
+    .line 267
     :goto_12
     sget-object v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2183,7 +2199,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 266
+    .line 268
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
 
     move-result p1
@@ -2198,7 +2214,7 @@
 
     move-result-object p1
 
-    .line 265
+    .line 267
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return p0
@@ -2213,23 +2229,23 @@
 
     if-nez p1, :cond_15
 
-    .line 477
+    .line 479
     invoke-virtual {p0, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 478
+    .line 480
     invoke-virtual {p0, v1}, Landroid/view/View;->setScaleX(F)V
 
-    .line 479
+    .line 481
     invoke-virtual {p0, v1}, Landroid/view/View;->setScaleY(F)V
 
     const/16 p1, 0x8
 
-    .line 480
+    .line 482
     invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
     return-void
 
-    .line 484
+    .line 486
     :cond_15
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -2237,7 +2253,7 @@
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 485
+    .line 487
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -2260,14 +2276,14 @@
 
     sget-object v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->ANIMATION_INTERPOLATOR:Landroid/view/animation/Interpolator;
 
-    .line 486
+    .line 488
     invoke-virtual {p1, v0}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
     const-wide/16 v0, 0x96
 
-    .line 487
+    .line 489
     invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -2276,15 +2292,15 @@
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$3;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)V
 
-    .line 488
+    .line 490
     invoke-virtual {p1, v0}, Landroid/view/ViewPropertyAnimator;->setListener(Landroid/animation/Animator$AnimatorListener;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p0
 
-    .line 498
+    .line 500
     invoke-virtual {p0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 499
+    .line 501
     sget-object p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "hide start"
@@ -2297,15 +2313,15 @@
 .method public invertColor(Z)V
     .registers 3
 
-    .line 542
+    .line 544
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mIsInverted:Z
 
     if-eq v0, p1, :cond_14
 
-    .line 543
+    .line 545
     iput-boolean p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mIsInverted:Z
 
-    .line 544
+    .line 546
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mRatioTextPaint:Landroid/graphics/Paint;
 
     if-eqz p1, :cond_d
@@ -2320,7 +2336,7 @@
     :goto_e
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 545
+    .line 547
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
 
     :cond_14
@@ -2330,7 +2346,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 2
 
-    .line 296
+    .line 298
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->onDraw(Landroid/graphics/Canvas;)V
@@ -2341,7 +2357,7 @@
 .method public onLayout(ZIIII)V
     .registers 6
 
-    .line 290
+    .line 292
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 
     move-result p1
@@ -2354,7 +2370,7 @@
 
     iput p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCenterX:F
 
-    .line 291
+    .line 293
     invoke-virtual {p0}, Landroid/view/View;->getHeight()I
 
     move-result p1
@@ -2371,7 +2387,7 @@
 .method protected onMeasure(II)V
     .registers 5
 
-    .line 272
+    .line 274
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     if-eqz v0, :cond_30
@@ -2384,7 +2400,7 @@
 
     goto :goto_30
 
-    .line 277
+    .line 279
     :cond_b
     invoke-virtual {p0}, Landroid/view/View;->getSuggestedMinimumWidth()I
 
@@ -2394,7 +2410,7 @@
 
     move-result p1
 
-    .line 278
+    .line 280
     invoke-virtual {p0}, Landroid/view/View;->getSuggestedMinimumHeight()I
 
     move-result v0
@@ -2403,7 +2419,7 @@
 
     move-result v0
 
-    .line 279
+    .line 281
     invoke-static {p2}, Landroid/view/View$MeasureSpec;->getMode(I)I
 
     move-result p2
@@ -2412,7 +2428,7 @@
 
     if-ne p2, v1, :cond_2c
 
-    .line 280
+    .line 282
     iget p2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItemWidth:F
 
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mBackgroundPadding:F
@@ -2425,7 +2441,7 @@
 
     float-to-int v0, p2
 
-    .line 282
+    .line 284
     :cond_2c
     invoke-virtual {p0, p1, v0}, Landroid/view/View;->setMeasuredDimension(II)V
 
@@ -2435,7 +2451,7 @@
     :goto_30
     const/4 p1, 0x0
 
-    .line 273
+    .line 275
     invoke-virtual {p0, p1, p1}, Landroid/view/View;->setMeasuredDimension(II)V
 
     return-void
@@ -2444,7 +2460,7 @@
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
     .registers 9
 
-    .line 562
+    .line 565
     invoke-virtual {p0}, Landroid/view/View;->isEnabled()Z
 
     move-result v0
@@ -2453,7 +2469,7 @@
 
     if-nez v0, :cond_f
 
-    .line 563
+    .line 566
     sget-object p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "onTouchEvent, return for disabled"
@@ -2462,7 +2478,7 @@
 
     return v1
 
-    .line 567
+    .line 570
     :cond_f
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
@@ -2480,25 +2496,25 @@
 
     if-eqz v0, :cond_29
 
-    .line 568
+    .line 571
     sget-object p1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "onTouchEvent, return for out of content"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 569
+    .line 572
     iput-boolean v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mIsScrolling:Z
 
     return v1
 
-    .line 573
+    .line 576
     :cond_29
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mIsTypeSwitching:Z
 
     if-eqz v0, :cond_35
 
-    .line 574
+    .line 577
     sget-object p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "onTouchEvent, return for typeSwitching"
@@ -2507,7 +2523,7 @@
 
     return v1
 
-    .line 578
+    .line 581
     :cond_35
     invoke-static {p0}, Lcom/transsion/camera/utils/MultiTouchManager;->canPerformClick(Landroid/view/View;)Z
 
@@ -2517,7 +2533,7 @@
 
     return v1
 
-    .line 582
+    .line 585
     :cond_3c
     sget-object v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2543,7 +2559,7 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 583
+    .line 586
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v3
@@ -2564,15 +2580,15 @@
 
     move-result-object v2
 
-    .line 582
+    .line 585
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 584
+    .line 587
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mGestureDetector:Landroid/view/GestureDetector;
 
     invoke-virtual {v0, p1}, Landroid/view/GestureDetector;->onTouchEvent(Landroid/view/MotionEvent;)Z
 
-    .line 586
+    .line 589
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
 
     move-result v0
@@ -2585,7 +2601,7 @@
 
     move v2, v1
 
-    .line 588
+    .line 591
     :goto_80
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
@@ -2595,7 +2611,7 @@
 
     if-ge v2, v4, :cond_a4
 
-    .line 589
+    .line 592
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     invoke-interface {v4, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -2630,7 +2646,7 @@
     :cond_a4
     if-eq v3, v0, :cond_bf
 
-    .line 594
+    .line 597
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     invoke-interface {v0, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -2641,26 +2657,26 @@
 
     iget v0, v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mDefaultRatio:I
 
-    .line 595
+    .line 598
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomListener:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$Listener;
 
     if-eqz v2, :cond_bf
 
-    .line 596
+    .line 599
     invoke-interface {v2, v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$Listener;->onZoomPointBarTouchDown(I)V
 
     goto :goto_bf
 
-    .line 600
+    .line 603
     :cond_b8
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomListener:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$Listener;
 
     if-eqz v0, :cond_bf
 
-    .line 601
+    .line 604
     invoke-interface {v0, v1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$Listener;->onZoomPointBarTouchDown(I)V
 
-    .line 605
+    .line 608
     :cond_bf
     :goto_bf
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
@@ -2671,7 +2687,7 @@
 
     if-eq v0, v2, :cond_cd
 
-    .line 606
+    .line 609
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
 
     move-result p1
@@ -2680,7 +2696,7 @@
 
     if-ne p1, v0, :cond_cf
 
-    .line 607
+    .line 610
     :cond_cd
     iput-boolean v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mIsScrolling:Z
 
@@ -2693,7 +2709,7 @@
 
     const/4 v0, 0x2
 
-    .line 391
+    .line 393
     new-array v1, v0, [F
 
     fill-array-data v1, :array_92
@@ -2704,27 +2720,27 @@
 
     const-wide/16 v2, 0x15e
 
-    .line 392
+    .line 394
     invoke-virtual {v1, v2, v3}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
     move-result-object v1
 
-    .line 393
+    .line 395
     sget-object v4, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TYPE_SWITCH_INTERPOLATOR:Landroid/view/animation/Interpolator;
 
     invoke-virtual {v1, v4}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 394
+    .line 396
     invoke-virtual {v1, v2, v3}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 395
+    .line 397
     new-instance v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$$ExternalSyntheticLambda2;
 
     invoke-direct {v2, p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$$ExternalSyntheticLambda2;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)V
 
     invoke-virtual {v1, v2}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 399
+    .line 401
     new-instance v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$2;
 
     invoke-direct {v2, p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$2;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)V
@@ -2735,7 +2751,7 @@
 
     const/16 v3, 0xff
 
-    .line 426
+    .line 428
     filled-new-array {v2, v3}, [I
 
     move-result-object v4
@@ -2744,7 +2760,7 @@
 
     move-result-object v4
 
-    .line 427
+    .line 429
     new-instance v5, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$$ExternalSyntheticLambda3;
 
     invoke-direct {v5, p0, p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$$ExternalSyntheticLambda3;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;Z)V
@@ -2753,28 +2769,28 @@
 
     if-eqz p1, :cond_40
 
-    .line 435
+    .line 437
     sget-object p1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->SAME_TYPE_SWITCH_IN_INTERPOLATOR:Landroid/view/animation/Interpolator;
 
     goto :goto_42
 
-    .line 436
+    .line 438
     :cond_40
     sget-object p1, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->DIFFERENT_TYPE_SWITCH_IN_INTERPOLATOR:Landroid/view/animation/Interpolator;
 
-    .line 435
+    .line 437
     :goto_42
     invoke-virtual {v4, p1}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
     const-wide/16 v5, 0xc8
 
-    .line 437
+    .line 439
     invoke-virtual {v4, v5, v6}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 438
+    .line 440
     iput v2, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mTypeSwitchItemInAlpha:I
 
-    .line 440
+    .line 442
     filled-new-array {v3, v2}, [I
 
     move-result-object p1
@@ -2783,27 +2799,27 @@
 
     move-result-object p1
 
-    .line 441
+    .line 443
     new-instance v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$$ExternalSyntheticLambda4;
 
     invoke-direct {v2, p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$$ExternalSyntheticLambda4;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)V
 
     invoke-virtual {p1, v2}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 445
+    .line 447
     sget-object v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TYPE_SWITCH_OUT_INTERPOLATOR:Landroid/view/animation/Interpolator;
 
     invoke-virtual {p1, v2}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
     const-wide/16 v5, 0x64
 
-    .line 446
+    .line 448
     invoke-virtual {p1, v5, v6}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 447
+    .line 449
     iput v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mTypeSwitchItemOutAlpha:I
 
-    .line 449
+    .line 451
     new-array p0, v0, [F
 
     fill-array-data p0, :array_9a
@@ -2814,17 +2830,17 @@
 
     const-wide/16 v2, 0x96
 
-    .line 450
+    .line 452
     invoke-virtual {p0, v2, v3}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
     move-result-object p0
 
-    .line 451
+    .line 453
     new-instance v0, Landroid/animation/AnimatorSet;
 
     invoke-direct {v0}, Landroid/animation/AnimatorSet;-><init>()V
 
-    .line 452
+    .line 454
     invoke-virtual {v0, v1}, Landroid/animation/AnimatorSet;->play(Landroid/animation/Animator;)Landroid/animation/AnimatorSet$Builder;
 
     move-result-object v1
@@ -2835,14 +2851,14 @@
 
     invoke-virtual {v1, p1}, Landroid/animation/AnimatorSet$Builder;->with(Landroid/animation/Animator;)Landroid/animation/AnimatorSet$Builder;
 
-    .line 453
+    .line 455
     invoke-virtual {v0, v4}, Landroid/animation/AnimatorSet;->play(Landroid/animation/Animator;)Landroid/animation/AnimatorSet$Builder;
 
     move-result-object p1
 
     invoke-virtual {p1, p0}, Landroid/animation/AnimatorSet$Builder;->after(Landroid/animation/Animator;)Landroid/animation/AnimatorSet$Builder;
 
-    .line 454
+    .line 456
     invoke-virtual {v0}, Landroid/animation/AnimatorSet;->start()V
 
     return-void
@@ -2863,10 +2879,10 @@
 .method protected prepareTypeSwitchingItems()V
     .registers 8
 
-    .line 366
+    .line 368
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
-    .line 367
+    .line 369
     invoke-interface {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->getZoomItems()Ljava/util/List;
 
     move-result-object v0
@@ -2889,7 +2905,7 @@
 
     move-result-object v0
 
-    .line 368
+    .line 370
     invoke-static {}, Ljava/util/stream/Collectors;->toSet()Ljava/util/stream/Collector;
 
     move-result-object v1
@@ -2902,7 +2918,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mTypeSwitchingItems:Ljava/util/Set;
 
-    .line 370
+    .line 372
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     invoke-interface {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->getZoomItems()Ljava/util/List;
@@ -2919,7 +2935,7 @@
 
     iget v0, v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mDefaultRatio:I
 
-    .line 371
+    .line 373
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mTypeSwitchingItems:Ljava/util/Set;
 
     invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
@@ -2939,7 +2955,7 @@
 
     check-cast v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;
 
-    .line 372
+    .line 374
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mPreType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     iget v4, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mDefaultRatio:I
@@ -2948,7 +2964,7 @@
 
     move-result-object v3
 
-    .line 373
+    .line 375
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     iget v5, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mDefaultRatio:I
@@ -2965,10 +2981,10 @@
 
     const/4 v6, 0x3
 
-    .line 375
+    .line 377
     iput v6, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mSwitchState:I
 
-    .line 376
+    .line 378
     iget-object v6, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     invoke-interface {v6}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->getType()I
@@ -2977,12 +2993,12 @@
 
     iput v6, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mSwitchFromType:I
 
-    .line 377
+    .line 379
     iget v3, v3, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mCenterX:F
 
     iput v3, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mStartX:F
 
-    .line 378
+    .line 380
     iget v4, v4, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mCenterX:F
 
     sub-float/2addr v4, v3
@@ -2996,10 +3012,10 @@
 
     const/4 v3, 0x2
 
-    .line 380
+    .line 382
     iput v3, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mSwitchState:I
 
-    .line 381
+    .line 383
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mPreType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     invoke-interface {v3}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->getType()I
@@ -3010,11 +3026,11 @@
 
     goto :goto_88
 
-    .line 383
+    .line 385
     :cond_7e
     iput v5, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mSwitchState:I
 
-    .line 384
+    .line 386
     iget-object v3, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mCurrentType:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;
 
     invoke-interface {v3}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$IType;->getType()I
@@ -3023,7 +3039,7 @@
 
     iput v3, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mSwitchFromType:I
 
-    .line 386
+    .line 388
     :goto_88
     iget v3, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mDefaultRatio:I
 
@@ -3046,7 +3062,7 @@
 .method public setFocalLengthBase(F)V
     .registers 2
 
-    .line 703
+    .line 706
     iput p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mFocalLengthBase:F
 
     return-void
@@ -3055,7 +3071,7 @@
 .method public setListener(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$Listener;)V
     .registers 2
 
-    .line 699
+    .line 702
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomListener:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$Listener;
 
     return-void
@@ -3064,15 +3080,15 @@
 .method public setOrientation(I)V
     .registers 3
 
-    .line 535
+    .line 537
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mOrientation:I
 
     if-eq v0, p1, :cond_b
 
-    .line 536
+    .line 538
     iput p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mOrientation:I
 
-    .line 537
+    .line 539
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mRotateAnimator:Lcom/transsion/camera/ui/setting/zoom/RotateAnimator;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/ui/setting/zoom/RotateAnimator;->setOrientation(I)V
@@ -3084,17 +3100,17 @@
 .method public setZoomConfig(Lcom/transsion/camera/app/common/ZoomConfig;)V
     .registers 11
 
-    .line 300
+    .line 302
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 301
+    .line 303
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/ZoomConfig;->getLensInfo()Ljava/util/List;
 
     move-result-object v0
 
-    .line 302
+    .line 304
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
@@ -3112,21 +3128,21 @@
 
     check-cast v1, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
 
-    .line 303
+    .line 305
     new-instance v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;
 
     const/4 v3, 0x0
 
     invoke-direct {v2, p0, v3}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar-IA;)V
 
-    .line 304
+    .line 306
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->getCurrentRatio()I
 
     move-result v3
 
     if-lez v3, :cond_2a
 
-    .line 305
+    .line 307
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->getCurrentRatio()I
 
     move-result v3
@@ -3141,12 +3157,12 @@
     :goto_2e
     iput v3, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mDefaultRatio:I
 
-    .line 306
+    .line 308
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->getFocalLengths()[Ljava/lang/String;
 
     move-result-object v3
 
-    .line 307
+    .line 309
     array-length v4, v3
 
     new-array v4, v4, [Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$FocalLengthInfo;
@@ -3155,13 +3171,13 @@
 
     const/4 v4, 0x0
 
-    .line 308
+    .line 310
     :goto_3a
     array-length v5, v3
 
     if-ge v4, v5, :cond_53
 
-    .line 309
+    .line 311
     new-instance v5, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$FocalLengthInfo;
 
     aget-object v6, v3, v4
@@ -3170,14 +3186,14 @@
 
     iget v8, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mDefaultRatio:I
 
-    .line 310
+    .line 312
     invoke-static {v6, v7, v8}, Lcom/transsion/camera/ui/setting/zoom/ZoomUtils;->getZoomRatioByFocalLength(Ljava/lang/String;FI)I
 
     move-result v7
 
     invoke-direct {v5, p0, v6, v7}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$FocalLengthInfo;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;Ljava/lang/String;I)V
 
-    .line 311
+    .line 313
     iget-object v6, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mFocalLengthItems:[Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$FocalLengthInfo;
 
     aput-object v5, v6, v4
@@ -3186,7 +3202,7 @@
 
     goto :goto_3a
 
-    .line 313
+    .line 315
     :cond_53
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->getLensType()I
 
@@ -3194,14 +3210,14 @@
 
     iput v1, v2, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mLensType:I
 
-    .line 314
+    .line 316
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_d
 
-    .line 316
+    .line 318
     :cond_5f
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/ZoomConfig;->getDefaultZoomRatio()I
 
@@ -3209,26 +3225,26 @@
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->updateSelectedState(I)V
 
-    .line 317
+    .line 319
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/ZoomConfig;->isZoomRangeLimited()Z
 
     move-result v0
 
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mIsZoomRangeLimited:Z
 
-    .line 318
+    .line 320
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/ZoomConfig;->getLimitedZoomRange()Landroid/util/Range;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mLimitedZoomRange:Landroid/util/Range;
 
-    .line 319
+    .line 321
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/ZoomConfig;->isContinuousZoomSupported()Z
 
     move-result p1
 
-    .line 320
+    .line 322
     new-instance v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$$ExternalSyntheticLambda1;
 
     invoke-direct {v0, p0, p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$$ExternalSyntheticLambda1;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;Z)V
@@ -3245,23 +3261,23 @@
 
     if-nez p1, :cond_12
 
-    .line 504
+    .line 506
     invoke-virtual {p0, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 505
+    .line 507
     invoke-virtual {p0, v0}, Landroid/view/View;->setScaleX(F)V
 
-    .line 506
+    .line 508
     invoke-virtual {p0, v0}, Landroid/view/View;->setScaleY(F)V
 
     const/4 p1, 0x0
 
-    .line 507
+    .line 509
     invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
     return-void
 
-    .line 511
+    .line 513
     :cond_12
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -3269,7 +3285,7 @@
 
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->cancel()V
 
-    .line 512
+    .line 514
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -3292,14 +3308,14 @@
 
     sget-object v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->ANIMATION_INTERPOLATOR:Landroid/view/animation/Interpolator;
 
-    .line 513
+    .line 515
     invoke-virtual {p1, v0}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
 
     const-wide/16 v0, 0xc8
 
-    .line 514
+    .line 516
     invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -3308,7 +3324,7 @@
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)V
 
-    .line 515
+    .line 517
     invoke-virtual {p1, v0}, Landroid/view/ViewPropertyAnimator;->withStartAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -3317,15 +3333,15 @@
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$4;-><init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)V
 
-    .line 521
+    .line 523
     invoke-virtual {p1, v0}, Landroid/view/ViewPropertyAnimator;->setListener(Landroid/animation/Animator$AnimatorListener;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p0
 
-    .line 530
+    .line 532
     invoke-virtual {p0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 531
+    .line 533
     sget-object p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "show start"
@@ -3340,7 +3356,7 @@
 
     if-eqz p1, :cond_7
 
-    .line 469
+    .line 471
     iget p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mSelectedIndex:I
 
     add-int/lit8 p1, p1, 0x1
@@ -3357,7 +3373,7 @@
 
     if-le p1, v0, :cond_19
 
-    .line 470
+    .line 472
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->mZoomItems:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -3366,7 +3382,7 @@
 
     if-ge p1, v0, :cond_19
 
-    .line 471
+    .line 473
     invoke-direct {p0, p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->handleItemSelected(I)V
 
     :cond_19
@@ -3376,7 +3392,7 @@
 .method public updateZoomRatio(IZ)V
     .registers 6
 
-    .line 458
+    .line 460
     sget-object v0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3395,17 +3411,17 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 459
+    .line 461
     invoke-direct {p0, p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->updateSelectedState(I)V
 
     if-eqz p2, :cond_1f
 
-    .line 462
+    .line 464
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->playItemSwitchAnimator()V
 
     return-void
 
-    .line 465
+    .line 467
     :cond_1f
     invoke-virtual {p0}, Landroid/view/View;->invalidate()V
 

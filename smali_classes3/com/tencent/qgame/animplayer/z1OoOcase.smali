@@ -169,17 +169,17 @@
     move v15, v14
 
     :goto_15
-    if-nez v12, :cond_280
+    if-nez v12, :cond_283
 
     iget-boolean v4, v1, Lcom/tencent/qgame/animplayer/z1OoOnew;->z1OoOchar:Z
 
     const-string v5, "AnimPlayer.HardDecoder"
 
-    if-eqz v4, :cond_28
+    if-eqz v4, :cond_29
 
     sget-object v0, Lcom/tencent/qgame/animplayer/util/ALog;->INSTANCE:Lcom/tencent/qgame/animplayer/util/ALog;
 
-    const-string v4, "stop decode"
+    const-string/jumbo v4, "stop decode"
 
     invoke-virtual {v0, v5, v4}, Lcom/tencent/qgame/animplayer/util/ALog;->i(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -187,18 +187,18 @@
 
     return-void
 
-    :cond_28
+    :cond_29
     const-wide/16 v6, 0x2710
 
     const/16 v16, 0x1
 
-    if-nez v0, :cond_95
+    if-nez v0, :cond_97
 
     invoke-virtual {v3, v6, v7}, Landroid/media/MediaCodec;->dequeueInputBuffer(J)I
 
     move-result v4
 
-    if-ltz v4, :cond_8a
+    if-ltz v4, :cond_8c
 
     aget-object v8, v10, v4
 
@@ -206,7 +206,7 @@
 
     move-result v8
 
-    if-gez v8, :cond_59
+    if-gez v8, :cond_5a
 
     move-wide/from16 v17, v6
 
@@ -238,9 +238,9 @@
 
     move/from16 v4, v16
 
-    goto :goto_99
+    goto :goto_9b
 
-    :cond_59
+    :cond_5a
     move-object v11, v5
 
     move v6, v8
@@ -263,7 +263,7 @@
 
     new-instance v5, Ljava/lang/StringBuilder;
 
-    const-string v7, "submitted frame "
+    const-string/jumbo v7, "submitted frame "
 
     invoke-direct {v5, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -285,12 +285,12 @@
 
     invoke-virtual {v2}, Landroid/media/MediaExtractor;->advance()Z
 
-    :goto_88
+    :goto_8a
     move v4, v0
 
-    goto :goto_99
+    goto :goto_9b
 
-    :cond_8a
+    :cond_8c
     move-object v11, v5
 
     move/from16 v20, v12
@@ -301,17 +301,17 @@
 
     invoke-virtual {v4, v11, v5}, Lcom/tencent/qgame/animplayer/util/ALog;->d(Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_88
+    goto :goto_8a
 
-    :cond_95
+    :cond_97
     move-object v11, v5
 
     move/from16 v20, v12
 
-    goto :goto_88
+    goto :goto_8a
 
-    :goto_99
-    if-nez v20, :cond_276
+    :goto_9b
+    if-nez v20, :cond_279
 
     invoke-direct {v1}, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOfor()Landroid/media/MediaCodec$BufferInfo;
 
@@ -325,32 +325,32 @@
 
     const/4 v5, -0x1
 
-    if-ne v0, v5, :cond_b0
+    if-ne v0, v5, :cond_b2
 
     sget-object v0, Lcom/tencent/qgame/animplayer/util/ALog;->INSTANCE:Lcom/tencent/qgame/animplayer/util/ALog;
 
     const-string v5, "no output from decoder available"
 
-    :goto_ac
+    :goto_ae
     invoke-virtual {v0, v11, v5}, Lcom/tencent/qgame/animplayer/util/ALog;->d(Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_f7
+    goto :goto_fa
 
-    :cond_b0
+    :cond_b2
     const/4 v6, -0x3
 
-    if-ne v0, v6, :cond_b8
+    if-ne v0, v6, :cond_ba
 
     sget-object v0, Lcom/tencent/qgame/animplayer/util/ALog;->INSTANCE:Lcom/tencent/qgame/animplayer/util/ALog;
 
     const-string v5, "decoder output buffers changed"
 
-    goto :goto_ac
+    goto :goto_ae
 
-    :cond_b8
+    :cond_ba
     const/4 v6, -0x2
 
-    if-ne v0, v6, :cond_fd
+    if-ne v0, v6, :cond_100
 
     invoke-virtual {v3}, Landroid/media/MediaCodec;->getOutputFormat()Landroid/media/MediaFormat;
 
@@ -358,10 +358,10 @@
 
     iput-object v0, v1, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOsuper:Landroid/media/MediaFormat;
 
-    if-eqz v0, :cond_e2
+    if-eqz v0, :cond_e5
 
-    :try_start_c3
-    const-string v5, "stride"
+    :try_start_c5
+    const-string/jumbo v5, "stride"
 
     invoke-virtual {v0, v5}, Landroid/media/MediaFormat;->getInteger(Ljava/lang/String;)I
 
@@ -373,19 +373,19 @@
 
     move-result v0
 
-    if-lez v5, :cond_e2
+    if-lez v5, :cond_e5
 
-    if-lez v0, :cond_e2
+    if-lez v0, :cond_e5
 
     iput v5, v1, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOfinal:I
 
     iput v0, v1, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOfloat:I
-    :try_end_d7
-    .catchall {:try_start_c3 .. :try_end_d7} :catchall_d8
+    :try_end_da
+    .catchall {:try_start_c5 .. :try_end_da} :catchall_db
 
-    goto :goto_e2
+    goto :goto_e5
 
-    :catchall_d8
+    :catchall_db
     move-exception v0
 
     sget-object v5, Lcom/tencent/qgame/animplayer/util/ALog;->INSTANCE:Lcom/tencent/qgame/animplayer/util/ALog;
@@ -396,8 +396,8 @@
 
     invoke-virtual {v5, v11, v6, v0}, Lcom/tencent/qgame/animplayer/util/ALog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    :cond_e2
-    :goto_e2
+    :cond_e5
+    :goto_e5
     sget-object v0, Lcom/tencent/qgame/animplayer/util/ALog;->INSTANCE:Lcom/tencent/qgame/animplayer/util/ALog;
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -416,7 +416,7 @@
 
     invoke-virtual {v0, v11, v5}, Lcom/tencent/qgame/animplayer/util/ALog;->i(Ljava/lang/String;Ljava/lang/String;)V
 
-    :goto_f7
+    :goto_fa
     move v0, v4
 
     move/from16 v12, v20
@@ -425,8 +425,8 @@
 
     goto/16 :goto_15
 
-    :cond_fd
-    if-ltz v0, :cond_265
+    :cond_100
+    if-ltz v0, :cond_268
 
     invoke-direct {v1}, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOfor()Landroid/media/MediaCodec$BufferInfo;
 
@@ -436,7 +436,7 @@
 
     and-int/lit8 v6, v6, 0x4
 
-    if-eqz v6, :cond_11c
+    if-eqz v6, :cond_11f
 
     iget v6, v1, Lcom/tencent/qgame/animplayer/z1OoOnew;->z1OoObyte:I
 
@@ -450,24 +450,24 @@
 
     iget v6, v1, Lcom/tencent/qgame/animplayer/z1OoOnew;->z1OoObyte:I
 
-    if-gtz v6, :cond_11a
+    if-gtz v6, :cond_11d
 
     move/from16 v12, v16
 
-    goto :goto_11f
+    goto :goto_122
 
-    :cond_11a
+    :cond_11d
     const/4 v12, 0x0
 
-    goto :goto_11f
+    goto :goto_122
 
-    :cond_11c
+    :cond_11f
     move/from16 v12, v20
 
     const/4 v5, 0x0
 
-    :goto_11f
-    if-nez v12, :cond_12e
+    :goto_122
+    if-nez v12, :cond_131
 
     invoke-virtual {v1}, Lcom/tencent/qgame/animplayer/z1OoOnew;->z1OoOdo()Lcom/tencent/qgame/animplayer/util/SpeedControlUtil;
 
@@ -481,12 +481,12 @@
 
     invoke-virtual {v6, v7, v8}, Lcom/tencent/qgame/animplayer/util/SpeedControlUtil;->preRender(J)V
 
-    :cond_12e
+    :cond_131
     iget-boolean v6, v1, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOshort:Z
 
-    if-eqz v6, :cond_1f4
+    if-eqz v6, :cond_1f7
 
-    if-nez v12, :cond_1f4
+    if-nez v12, :cond_1f7
 
     invoke-virtual {v3}, Landroid/media/MediaCodec;->getOutputBuffers()[Ljava/nio/ByteBuffer;
 
@@ -494,7 +494,7 @@
 
     aget-object v6, v6, v0
 
-    if-eqz v6, :cond_1f4
+    if-eqz v6, :cond_1f7
 
     const/4 v8, 0x0
 
@@ -524,17 +524,17 @@
 
     invoke-virtual {v6, v9}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
 
-    if-nez v8, :cond_15e
+    if-nez v8, :cond_161
 
     move/from16 v8, v16
 
-    goto :goto_15f
+    goto :goto_162
 
-    :cond_15e
+    :cond_161
     const/4 v8, 0x0
 
-    :goto_15f
-    if-nez v8, :cond_1f4
+    :goto_162
+    if-nez v8, :cond_1f7
 
     iget v6, v1, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOclass:I
 
@@ -564,7 +564,7 @@
 
     move-object/from16 v18, v4
 
-    if-eqz v8, :cond_18c
+    if-eqz v8, :cond_18f
 
     const-string v4, "color-format"
 
@@ -574,13 +574,13 @@
 
     const/16 v8, 0x15
 
-    if-ne v4, v8, :cond_18c
+    if-ne v4, v8, :cond_18f
 
     invoke-direct {v1, v9}, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOdo([B)[B
 
     move-result-object v9
 
-    :cond_18c
+    :cond_18f
     move-object/from16 v20, v9
 
     iget v4, v1, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOfinal:I
@@ -657,7 +657,7 @@
 
     iget-object v6, v1, Lcom/tencent/qgame/animplayer/z1OoOnew;->z1OoOif:Lcom/tencent/qgame/animplayer/z1OoOchar;
 
-    if-eqz v6, :cond_1f0
+    if-eqz v6, :cond_1f3
 
     iget v7, v1, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOclass:I
 
@@ -677,40 +677,40 @@
 
     invoke-interface/range {v20 .. v25}, Lcom/tencent/qgame/animplayer/z1OoOchar;->z1OoOdo(II[B[B[B)V
 
-    :cond_1f0
+    :cond_1f3
     invoke-direct {v1}, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOint()V
 
-    goto :goto_1f8
+    goto :goto_1fb
 
-    :cond_1f4
+    :cond_1f7
     move/from16 v19, v4
 
     const/16 v17, 0x2
 
-    :goto_1f8
-    if-nez v12, :cond_201
+    :goto_1fb
+    if-nez v12, :cond_204
 
     iget-boolean v4, v1, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOshort:Z
 
-    if-nez v4, :cond_201
+    if-nez v4, :cond_204
 
     move/from16 v8, v16
 
-    goto :goto_202
+    goto :goto_205
 
-    :cond_201
+    :cond_204
     const/4 v8, 0x0
 
-    :goto_202
+    :goto_205
     invoke-virtual {v3, v0, v8}, Landroid/media/MediaCodec;->releaseOutputBuffer(IZ)V
 
-    if-nez v14, :cond_20c
+    if-nez v14, :cond_20f
 
-    if-nez v15, :cond_20c
+    if-nez v15, :cond_20f
 
     invoke-virtual {v1}, Lcom/tencent/qgame/animplayer/z1OoOnew;->onVideoStart()V
 
-    :cond_20c
+    :cond_20f
     iget-object v0, v1, Lcom/tencent/qgame/animplayer/z1OoOnew;->z1OoOelse:Lcom/tencent/qgame/animplayer/z1OoOif;
 
     iget-object v0, v0, Lcom/tencent/qgame/animplayer/z1OoOif;->z1OoOclass:Lcom/tencent/qgame/animplayer/z1OoOif/z1OoOdo;
@@ -741,7 +741,7 @@
 
     invoke-virtual {v0, v11, v4}, Lcom/tencent/qgame/animplayer/util/ALog;->d(Ljava/lang/String;Ljava/lang/String;)V
 
-    if-lez v5, :cond_25a
+    if-lez v5, :cond_25d
 
     const-string v4, "Reached EOD, looping"
 
@@ -783,26 +783,26 @@
 
     move/from16 v15, v16
 
-    goto :goto_25d
+    goto :goto_260
 
-    :cond_25a
+    :cond_25d
     const/4 v5, 0x0
 
     move/from16 v4, v19
 
-    :goto_25d
-    if-eqz v12, :cond_262
+    :goto_260
+    if-eqz v12, :cond_265
 
     invoke-direct {v1, v3, v2}, Lcom/tencent/qgame/animplayer/z1OoOcase;->z1OoOdo(Landroid/media/MediaCodec;Landroid/media/MediaExtractor;)V
 
-    :cond_262
+    :cond_265
     move v0, v4
 
     move v14, v8
 
-    goto :goto_27d
+    goto :goto_280
 
-    :cond_265
+    :cond_268
     new-instance v1, Ljava/lang/RuntimeException;
 
     const-string/jumbo v2, "unexpected result from decoder.dequeueOutputBuffer: "
@@ -819,7 +819,7 @@
 
     throw v1
 
-    :cond_276
+    :cond_279
     move/from16 v19, v4
 
     const/4 v5, 0x0
@@ -828,12 +828,12 @@
 
     move/from16 v12, v20
 
-    :goto_27d
+    :goto_280
     move v11, v5
 
     goto/16 :goto_15
 
-    :cond_280
+    :cond_283
     return-void
 .end method
 

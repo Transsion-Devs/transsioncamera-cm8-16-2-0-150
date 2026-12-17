@@ -158,7 +158,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
-    .line 402
+    .line 411
     new-instance v0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark$2;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark$2;-><init>(Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;)V
@@ -225,7 +225,7 @@
 .method private getLocationPlainText()Ljava/lang/String;
     .registers 4
 
-    .line 418
+    .line 427
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkType:Ljava/lang/String;
 
     const-string v1, "3"
@@ -242,7 +242,7 @@
 
     const-string v2, "4"
 
-    .line 419
+    .line 428
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -254,7 +254,7 @@
     :cond_16
     return-object v1
 
-    .line 420
+    .line 429
     :cond_17
     :goto_17
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mLocationPlainText:Ljava/lang/String;
@@ -265,7 +265,7 @@
 
     if-eqz v0, :cond_47
 
-    .line 421
+    .line 430
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const-string v2, "key_plain_location_text"
@@ -278,7 +278,7 @@
 
     move-result-object p0
 
-    .line 422
+    .line 431
     sget-object v0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -303,7 +303,7 @@
 
     return-object p0
 
-    .line 425
+    .line 434
     :cond_47
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mLocationPlainText:Ljava/lang/String;
 
@@ -313,7 +313,7 @@
 .method private is24HourFormat()Z
     .registers 1
 
-    .line 431
+    .line 440
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mContext:Landroid/content/Context;
 
     invoke-static {p0}, Landroid/text/format/DateFormat;->is24HourFormat(Landroid/content/Context;)Z
@@ -426,7 +426,7 @@
 .method private setLocationManagerStatus(Z)V
     .registers 5
 
-    .line 325
+    .line 334
     sget-object v0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -445,7 +445,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 327
+    .line 336
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mLocationReceiverHelper:Lcom/transsion/camera/app/common/location/LocationReceiveHelper;
 
     if-nez p0, :cond_1b
@@ -455,12 +455,12 @@
     :cond_1b
     if-eqz p1, :cond_21
 
-    .line 332
+    .line 341
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->startRequestLocation()V
 
     return-void
 
-    .line 334
+    .line 343
     :cond_21
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->stopRequestLocation()V
 
@@ -534,112 +534,122 @@
     move-result-object v4
 
     .line 135
+    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->shouldHideGoldWatermarkCity()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_3e
+
+    move-object v4, v1
+
+    .line 138
+    :cond_3e
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
     const-string v6, "0"
 
-    if-eqz v5, :cond_72
+    if-eqz v5, :cond_79
 
-    .line 136
+    .line 139
     iget-boolean v5, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mIsLongExposureMode:Z
 
     const-string v7, "1"
 
-    if-eqz v5, :cond_48
+    if-eqz v5, :cond_4f
 
-    .line 137
+    .line 140
     iput-object v7, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkType:Ljava/lang/String;
 
-    goto :goto_74
+    goto :goto_7b
 
-    .line 138
-    :cond_48
+    .line 141
+    :cond_4f
     invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_59
+    if-eqz v5, :cond_60
 
     invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_59
+    if-eqz v5, :cond_60
 
-    .line 139
+    .line 142
     const-string v3, "4"
 
     iput-object v3, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkType:Ljava/lang/String;
 
-    goto :goto_74
+    goto :goto_7b
 
-    .line 140
-    :cond_59
+    .line 143
+    :cond_60
     invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_64
+    if-eqz v3, :cond_6b
 
-    .line 141
+    .line 144
     const-string v3, "2"
 
     iput-object v3, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkType:Ljava/lang/String;
 
-    goto :goto_74
+    goto :goto_7b
 
-    .line 142
-    :cond_64
+    .line 145
+    :cond_6b
     invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_6f
+    if-eqz v3, :cond_76
 
-    .line 143
+    .line 146
     const-string v3, "3"
 
     iput-object v3, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkType:Ljava/lang/String;
 
-    goto :goto_74
-
-    .line 145
-    :cond_6f
-    iput-object v7, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkType:Ljava/lang/String;
-
-    goto :goto_74
+    goto :goto_7b
 
     .line 148
-    :cond_72
+    :cond_76
+    iput-object v7, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkType:Ljava/lang/String;
+
+    goto :goto_7b
+
+    .line 151
+    :cond_79
     iput-object v6, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkType:Ljava/lang/String;
 
-    .line 150
-    :goto_74
+    .line 153
+    :goto_7b
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_82
+    if-eqz v0, :cond_89
 
     invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_82
+    if-eqz v0, :cond_89
 
     const/4 v0, 0x1
 
-    goto :goto_83
+    goto :goto_8a
 
-    :cond_82
+    :cond_89
     const/4 v0, 0x0
 
-    :goto_83
+    :goto_8a
     invoke-direct {p0, v0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->setLocationManagerStatus(Z)V
 
-    .line 151
+    .line 154
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object v0
@@ -652,14 +662,14 @@
 
     move-result v1
 
-    if-eqz v1, :cond_95
+    if-eqz v1, :cond_9c
 
-    goto :goto_97
+    goto :goto_9e
 
-    :cond_95
+    :cond_9c
     iget-object v6, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkType:Ljava/lang/String;
 
-    :goto_97
+    :goto_9e
     invoke-virtual {v0, v6}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setGoldWaterMarkValue(Ljava/lang/String;)V
 
     return-void
@@ -676,7 +686,7 @@
 .method public configParameters(Lcom/transsion/camera/adapter/CameraParameters;)I
     .registers 8
 
-    .line 365
+    .line 374
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWaterMarkSupport:Z
 
     const/4 v1, 0x0
@@ -701,7 +711,7 @@
 
     goto/16 :goto_c2
 
-    .line 372
+    .line 381
     :cond_17
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mAIArtMuseumMode:Z
 
@@ -709,17 +719,17 @@
 
     if-eqz v0, :cond_42
 
-    .line 373
+    .line 382
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const-string v5, "key_gold_watermark_normal"
 
-    .line 374
+    .line 383
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 373
+    .line 382
     invoke-virtual {v0, v5, v3, p0}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -735,15 +745,15 @@
     :cond_31
     const/4 p0, 0x1
 
-    .line 375
+    .line 384
     invoke-virtual {p1, p0, v3}, Lcom/transsion/camera/adapter/CameraParameters;->setGoldWatermarkMode(ZLjava/lang/String;)V
 
-    .line 376
+    .line 385
     const-string p0, "1"
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraParameters;->setGoldWatermarkType(Ljava/lang/String;)V
 
-    .line 377
+    .line 386
     invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result p0
@@ -752,7 +762,7 @@
 
     return v1
 
-    .line 381
+    .line 390
     :cond_42
     const-string v0, "on"
 
@@ -766,7 +776,7 @@
 
     if-eqz v0, :cond_59
 
-    .line 382
+    .line 391
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->getGoldWatermarkType()Ljava/lang/String;
 
     move-result-object v0
@@ -779,7 +789,7 @@
 
     move-object v3, v4
 
-    .line 386
+    .line 395
     :cond_59
     sget-object v0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -807,7 +817,7 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 387
+    .line 396
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->getGoldWatermarkType()Ljava/lang/String;
 
     move-result-object v4
@@ -828,24 +838,24 @@
 
     move-result-object v2
 
-    .line 386
+    .line 395
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 388
+    .line 397
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->isModeSupport()Z
 
     move-result v0
 
     invoke-virtual {p1, v0, v3}, Lcom/transsion/camera/adapter/CameraParameters;->setGoldWatermarkMode(ZLjava/lang/String;)V
 
-    .line 389
+    .line 398
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->getGoldWatermarkType()Ljava/lang/String;
 
     move-result-object v0
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/adapter/CameraParameters;->setGoldWatermarkType(Ljava/lang/String;)V
 
-    .line 390
+    .line 399
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->getProWatermarkType()Ljava/lang/String;
 
     move-result-object v0
@@ -856,14 +866,14 @@
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/adapter/CameraParameters;->setProWatermarkStyle(I)V
 
-    .line 391
+    .line 400
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->getLocationPlainText()Ljava/lang/String;
 
     move-result-object v0
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/adapter/CameraParameters;->setPlainLocationText(Ljava/lang/String;)V
 
-    .line 392
+    .line 401
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->is24HourFormat()Z
 
     move-result p0
@@ -882,7 +892,7 @@
 
     return v1
 
-    .line 366
+    .line 375
     :cond_c2
     :goto_c2
     sget-object p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -891,10 +901,10 @@
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 367
+    .line 376
     invoke-virtual {p1, v1, v3}, Lcom/transsion/camera/adapter/CameraParameters;->setGoldWatermarkMode(ZLjava/lang/String;)V
 
-    .line 368
+    .line 377
     invoke-virtual {p1, v2}, Lcom/transsion/camera/adapter/CameraParameters;->setGoldWatermarkType(Ljava/lang/String;)V
 
     const/4 p0, -0x1
@@ -923,7 +933,7 @@
 .method public getGoldWatermarkType()Ljava/lang/String;
     .registers 1
 
-    .line 317
+    .line 326
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkType:Ljava/lang/String;
 
     return-object p0
@@ -932,7 +942,7 @@
 .method public getKey()Ljava/lang/String;
     .registers 1
 
-    .line 221
+    .line 230
     const-string p0, "key_gold_watermark"
 
     return-object p0
@@ -955,7 +965,7 @@
 .method public getProWatermarkType()Ljava/lang/String;
     .registers 1
 
-    .line 321
+    .line 330
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkBgValue:Ljava/lang/String;
 
     return-object p0
@@ -1000,7 +1010,7 @@
 .method public getSettingType()Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;
     .registers 1
 
-    .line 216
+    .line 225
     sget-object p0, Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;->PHOTO_AND_VIDEO:Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;
 
     return-object p0
@@ -1017,7 +1027,7 @@
         }
     .end annotation
 
-    .line 249
+    .line 258
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getEntryValues()Ljava/util/List;
 
     move-result-object p0
@@ -1039,13 +1049,13 @@
 .method public init(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/storage/DataStore;)V
     .registers 7
 
-    .line 157
+    .line 160
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->init(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/storage/DataStore;)V
 
-    .line 158
+    .line 161
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mContext:Landroid/content/Context;
 
-    .line 159
+    .line 162
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p3
@@ -1054,7 +1064,7 @@
 
     iput-boolean p3, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkConfig:Z
 
-    .line 160
+    .line 163
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p3
@@ -1063,7 +1073,7 @@
 
     iput-boolean p3, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mProWatermarkConfig:Z
 
-    .line 161
+    .line 164
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p3
@@ -1092,14 +1102,14 @@
     :goto_28
     iput-boolean p3, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkDefaultValueOn:Z
 
-    .line 162
+    .line 165
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result p3
 
     iput-boolean p3, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mTreasureBoxSupport:Z
 
-    .line 163
+    .line 166
     iget-boolean p3, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkConfig:Z
 
     if-nez p3, :cond_38
@@ -1114,7 +1124,7 @@
     :cond_39
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldSupport:Z
 
-    .line 164
+    .line 167
     sget-object p3, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -1143,14 +1153,14 @@
 
     invoke-static {p3, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 165
+    .line 168
     invoke-interface {p2}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getLocationManager()Lcom/transsion/camera/app/common/location/LocationManager;
 
     move-result-object p2
 
     iput-object p2, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mLocationManager:Lcom/transsion/camera/app/common/location/LocationManager;
 
-    .line 167
+    .line 170
     new-instance p2, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;
 
     iget-object p3, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mContext:Landroid/content/Context;
@@ -1167,10 +1177,10 @@
 
     const/16 p3, 0x14
 
-    .line 168
+    .line 171
     invoke-virtual {p2, p3}, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->setRetry(I)V
 
-    .line 169
+    .line 172
     iget-object p2, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p3, "key_gold_watermark_normal"
@@ -1179,7 +1189,7 @@
 
     invoke-virtual {p2, p3, v0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 170
+    .line 173
     iget-object p2, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p3, "key_gold_watermark_time"
@@ -1188,14 +1198,14 @@
 
     invoke-virtual {p2, p3, v0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 171
+    .line 174
     iget-object p2, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     iget-object p3, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
     invoke-virtual {p2, v2, p3}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 172
+    .line 175
     iget-object p2, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p3, "key_pro_watermark"
@@ -1204,7 +1214,7 @@
 
     invoke-virtual {p2, p3, v0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 173
+    .line 176
     iget-object p2, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p3, "key_pro_watermark_type"
@@ -1213,7 +1223,7 @@
 
     invoke-virtual {p2, p3, v0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 174
+    .line 177
     new-instance p2, Lcom/transsion/camera/app/common/permission/PermissionManager;
 
     check-cast p1, Landroid/app/Activity;
@@ -1238,19 +1248,19 @@
         }
     .end annotation
 
-    .line 179
+    .line 182
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setSupportedPlatformValues(Ljava/util/List;)V
 
-    .line 180
+    .line 183
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setSupportedEntryValues(Ljava/util/List;)V
 
-    .line 181
+    .line 184
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setEntryValues(Ljava/util/List;)V
 
-    .line 182
+    .line 185
     invoke-virtual {p0, p2}, Lcom/transsion/camera/app/common/setting/SettingBase;->setDefaultValue(Ljava/lang/String;)V
 
-    .line 183
+    .line 186
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->getKey()Ljava/lang/String;
@@ -1265,7 +1275,7 @@
 
     move-result-object v0
 
-    .line 184
+    .line 187
     sget-object v1, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1296,7 +1306,7 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 186
+    .line 189
     invoke-interface {p1, v0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
     move-result p1
@@ -1305,125 +1315,147 @@
 
     move-object v0, p2
 
-    .line 189
+    .line 192
     :cond_47
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/setting/SettingBase;->setValue(Ljava/lang/String;)V
 
-    .line 191
+    .line 194
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mLocationPermission:Lcom/transsion/camera/app/common/permission/PermissionManager;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/permission/PermissionManager;->checkCameraLocationPermissions()Z
 
     move-result p1
 
-    const/4 v0, 0x0
+    const-string v0, "key_gold_watermark_location"
 
-    const-string v2, "off"
+    const/4 v2, 0x0
+
+    const-string v3, "off"
 
     if-nez p1, :cond_65
 
-    .line 192
+    .line 195
     const-string p1, "initValueAndSupport mLocationPermission = false"
 
     invoke-static {v1, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 193
+    .line 196
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
-
-    const-string v1, "key_gold_watermark_location"
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v4
 
-    invoke-virtual {p1, v1, v2, v3, v0}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+    invoke-virtual {p1, v0, v3, v4, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 196
+    .line 200
     :cond_65
+    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->shouldHideGoldWatermarkCity()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_79
+
+    .line 201
+    const-string p1, "initValueAndSupport city option unsupported area, turn off location"
+
+    invoke-static {v1, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 202
+    iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    invoke-virtual {p1}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p1, v0, v3, v1, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+
+    .line 205
+    :cond_79
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    const-string v3, "key_gold_watermark_normal"
+    const-string v1, "key_gold_watermark_normal"
 
     const/4 v4, 0x0
 
-    invoke-virtual {p1, v3, v4, v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p1, v1, v4, v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    if-nez p1, :cond_7d
+    if-nez p1, :cond_91
 
-    .line 198
+    .line 207
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-virtual {p1, v3, p2, v1, v0}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+    invoke-virtual {p1, v1, p2, v0, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 201
-    :cond_7d
+    .line 210
+    :cond_91
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
 
     move-result-object p2
 
-    const-string v1, "key_pro_watermark_type"
+    const-string v0, "key_pro_watermark_type"
 
-    invoke-virtual {p1, v1, v4, p2}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p1, v0, v4, p2}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkBgValue:Ljava/lang/String;
 
-    if-nez p1, :cond_ad
+    if-nez p1, :cond_c1
 
-    .line 203
+    .line 212
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p1
 
     iget p1, p1, Lcom/transsion/camera/utils/CustomConfigUtil;->mGoldWatermarkDefaultStyleValue:I
 
-    if-ltz p1, :cond_99
+    if-ltz p1, :cond_ad
 
     const/4 p2, 0x2
 
-    if-gt p1, p2, :cond_99
+    if-gt p1, p2, :cond_ad
 
-    goto :goto_9a
+    goto :goto_ae
 
-    :cond_99
-    move p1, v0
+    :cond_ad
+    move p1, v2
 
-    .line 205
-    :goto_9a
+    .line 214
+    :goto_ae
     iget-object p2, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v1
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
 
     move-result-object v4
 
-    invoke-virtual {p2, v1, v3, v4, v0}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+    invoke-virtual {p2, v0, v1, v4, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 206
+    .line 215
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkBgValue:Ljava/lang/String;
 
-    .line 208
-    :cond_ad
+    .line 217
+    :cond_c1
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p1
@@ -1432,49 +1464,49 @@
 
     move-result-object p2
 
-    invoke-static {p2, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_be
-
-    const-string p2, "0"
-
-    goto :goto_c0
-
-    :cond_be
-    iget-object p2, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkType:Ljava/lang/String;
-
-    :goto_c0
-    invoke-virtual {p1, p2}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setGoldWaterMarkValue(Ljava/lang/String;)V
-
-    .line 209
-    invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
-
-    move-result-object p1
-
-    invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
-
-    move-result-object p2
-
-    invoke-static {p2, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    invoke-static {p2, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p2
 
     if-eqz p2, :cond_d2
 
+    const-string p2, "0"
+
     goto :goto_d4
 
     :cond_d2
-    iget-object v2, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkBgValue:Ljava/lang/String;
+    iget-object p2, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkType:Ljava/lang/String;
 
     :goto_d4
-    invoke-virtual {p1, v2}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setGoldWatermarkBgValue(Ljava/lang/String;)V
+    invoke-virtual {p1, p2}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setGoldWaterMarkValue(Ljava/lang/String;)V
 
-    .line 210
+    .line 218
+    invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
+
+    move-result-object p1
+
+    invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-static {p2, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_e6
+
+    goto :goto_e8
+
+    :cond_e6
+    iget-object v3, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkBgValue:Ljava/lang/String;
+
+    :goto_e8
+    invoke-virtual {p1, v3}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setGoldWatermarkBgValue(Ljava/lang/String;)V
+
+    .line 219
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->updateGoldWaterMarkType()V
 
-    .line 211
+    .line 220
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->setGoldWatermarkRealOpened()V
 
     return-void
@@ -1483,7 +1515,7 @@
 .method public isGoldWatermarkDefaultValueOn()Z
     .registers 1
 
-    .line 339
+    .line 348
     iget-boolean p0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkDefaultValueOn:Z
 
     return p0
@@ -1492,7 +1524,7 @@
 .method public isGoldWatermarkSupport()Z
     .registers 1
 
-    .line 313
+    .line 322
     iget-boolean p0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldSupport:Z
 
     return p0
@@ -1501,7 +1533,7 @@
 .method public isModeSupport()Z
     .registers 1
 
-    .line 309
+    .line 318
     iget-boolean p0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mIsModeSupport:Z
 
     return p0
@@ -1512,21 +1544,21 @@
 
     monitor-enter p0
 
-    .line 436
+    .line 445
     :try_start_1
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->onModeClosed(Ljava/lang/String;)V
 
     const/4 p1, 0x0
 
-    .line 437
+    .line 446
     invoke-direct {p0, p1}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->setLocationManagerStatus(Z)V
 
-    .line 438
+    .line 447
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mLocationReceiverHelper:Lcom/transsion/camera/app/common/location/LocationReceiveHelper;
 
     if-eqz p1, :cond_12
 
-    .line 439
+    .line 448
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->removeCallbacksAndMessages()V
     :try_end_f
     .catchall {:try_start_1 .. :try_end_f} :catchall_10
@@ -1538,7 +1570,7 @@
 
     goto :goto_14
 
-    .line 441
+    .line 450
     :cond_12
     :goto_12
     monitor-exit p0
@@ -1557,10 +1589,10 @@
 .method public onModeOpened(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;[Ljava/lang/String;)V
     .registers 5
 
-    .line 254
+    .line 263
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->onModeOpened(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;[Ljava/lang/String;)V
 
-    .line 255
+    .line 264
     const-string p2, "key_gold_watermark"
 
     invoke-static {p3, p2}, Lcom/transsion/camera/utils/ArrayUtils;->contains([Ljava/lang/Object;Ljava/lang/Object;)Z
@@ -1569,7 +1601,7 @@
 
     iput-boolean p2, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mIsModeSupport:Z
 
-    .line 256
+    .line 265
     const-string p2, "com.transsion.camera.feature.mode.longexposure.LongExposureModeEntry"
 
     invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -1578,7 +1610,7 @@
 
     iput-boolean p2, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mIsLongExposureMode:Z
 
-    .line 257
+    .line 266
     const-string p2, "com.transsion.camera.feature.mode.aigc.AIGCModeEntry"
 
     invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -1587,7 +1619,7 @@
 
     iput-boolean p2, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mAIGCMode:Z
 
-    .line 258
+    .line 267
     const-string p2, "com.transsion.camera.feature.mode.aiartmuseum.AIArtMuseumModeEntry"
 
     invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -1596,7 +1628,7 @@
 
     iput-boolean p2, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mAIArtMuseumMode:Z
 
-    .line 259
+    .line 268
     sget-object p2, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p3, Ljava/lang/StringBuilder;
@@ -1629,7 +1661,7 @@
 .method public onValueChanged(Ljava/lang/String;)V
     .registers 6
 
-    .line 226
+    .line 235
     sget-object v0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1648,10 +1680,10 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 227
+    .line 236
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setValue(Ljava/lang/String;)V
 
-    .line 228
+    .line 237
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->getKey()Ljava/lang/String;
@@ -1666,10 +1698,10 @@
 
     invoke-virtual {v0, v1, p1, v2, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 229
+    .line 238
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->setGoldWatermarkRealOpened()V
 
-    .line 230
+    .line 239
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->getKey()Ljava/lang/String;
@@ -1678,7 +1710,7 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;->requestChangeSettingValue(Ljava/lang/String;)V
 
-    .line 231
+    .line 240
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object v0
@@ -1701,7 +1733,7 @@
     :goto_44
     invoke-virtual {v0, v2}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setGoldWaterMarkValue(Ljava/lang/String;)V
 
-    .line 232
+    .line 241
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object v0
@@ -1726,10 +1758,10 @@
 .method public onValueChangedOnly(Ljava/lang/String;)V
     .registers 6
 
-    .line 237
+    .line 246
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setValue(Ljava/lang/String;)V
 
-    .line 238
+    .line 247
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->getKey()Ljava/lang/String;
@@ -1744,7 +1776,7 @@
 
     invoke-virtual {v0, v1, p1, v2, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 239
+    .line 248
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->setGoldWatermarkRealOpened()V
 
     return-void
@@ -1762,15 +1794,15 @@
 .method public pause()V
     .registers 2
 
-    .line 269
+    .line 278
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->pause()V
 
     const/4 v0, 0x0
 
-    .line 270
+    .line 279
     invoke-direct {p0, v0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->setLocationManagerStatus(Z)V
 
-    .line 271
+    .line 280
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mLocationReceiverHelper:Lcom/transsion/camera/app/common/location/LocationReceiveHelper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->removeCallbacksAndMessages()V
@@ -1781,10 +1813,10 @@
 .method public restoreToSupportedPlatformValue()V
     .registers 7
 
-    .line 294
+    .line 303
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->restoreToSupportedPlatformValue()V
 
-    .line 295
+    .line 304
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getDefaultValue()Ljava/lang/String;
@@ -1801,7 +1833,7 @@
 
     invoke-virtual {v0, v3, v1, v2, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 296
+    .line 305
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
@@ -1814,7 +1846,7 @@
 
     invoke-virtual {v0, v2, v3, v1, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 297
+    .line 306
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const-string v1, "key_gold_watermark_location"
@@ -1825,7 +1857,7 @@
 
     invoke-virtual {v0, v1, v3, v2, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 298
+    .line 307
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const/4 v1, 0x0
@@ -1838,7 +1870,7 @@
 
     invoke-virtual {v0, v3, v1, v2, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 299
+    .line 308
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -1856,7 +1888,7 @@
     :cond_43
     move v0, v4
 
-    .line 301
+    .line 310
     :goto_44
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -1872,17 +1904,17 @@
 
     invoke-virtual {v1, v5, v2, v3, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 302
+    .line 311
     invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWatermarkBgValue:Ljava/lang/String;
 
-    .line 303
+    .line 312
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->updateGoldWaterMarkType()V
 
-    .line 304
+    .line 313
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->setGoldWatermarkRealOpened()V
 
     return-void
@@ -1891,7 +1923,7 @@
 .method public resume()V
     .registers 1
 
-    .line 264
+    .line 273
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->resume()V
 
     return-void
@@ -1906,14 +1938,14 @@
 .method public setCameraCapabilities(Lcom/transsion/camera/adapter/ICameraCapabilities;)V
     .registers 5
 
-    .line 349
+    .line 358
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->isGoldWaterMarkSupport()Z
 
     move-result p1
 
     if-eqz p1, :cond_e
 
-    .line 350
+    .line 359
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->isGoldWatermarkSupport()Z
 
     move-result p1
@@ -1930,22 +1962,22 @@
     :goto_f
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWaterMarkSupport:Z
 
-    .line 351
+    .line 360
     new-instance p1, Ljava/util/ArrayList;
 
     invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 353
+    .line 362
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mGoldWaterMarkSupport:Z
 
     const-string v1, "on"
 
     if-eqz v0, :cond_1f
 
-    .line 354
+    .line 363
     invoke-interface {p1, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 356
+    .line 365
     :cond_1f
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->isGoldWatermarkDefaultValueOn()Z
 
@@ -1960,11 +1992,11 @@
     :cond_28
     move-object v1, v2
 
-    .line 359
+    .line 368
     :goto_29
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 360
+    .line 369
     invoke-virtual {p0, p1, v1}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->initValueAndSupport(Ljava/util/List;Ljava/lang/String;)V
 
     return-void
@@ -1991,17 +2023,17 @@
 .method public unInit()V
     .registers 4
 
-    .line 281
+    .line 290
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->unInit()V
 
-    .line 282
+    .line 291
     sget-object v0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string/jumbo v1, "unInit"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 284
+    .line 293
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_gold_watermark_normal"
@@ -2010,7 +2042,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 285
+    .line 294
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_gold_watermark_time"
@@ -2019,7 +2051,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 286
+    .line 295
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_gold_watermark_location"
@@ -2028,7 +2060,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 287
+    .line 296
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_pro_watermark"
@@ -2037,7 +2069,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 288
+    .line 297
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_pro_watermark_type"
@@ -2046,7 +2078,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 289
+    .line 298
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->mLocationReceiverHelper:Lcom/transsion/camera/app/common/location/LocationReceiveHelper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->quit()V

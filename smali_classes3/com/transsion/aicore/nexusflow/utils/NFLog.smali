@@ -73,7 +73,7 @@
 .method public final d(Ljava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    const-string p0, "tag"
+    const-string/jumbo p0, "tag"
 
     invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -86,18 +86,18 @@
 
     const/4 v0, 0x3
 
-    if-gt p0, v0, :cond_12
+    if-gt p0, v0, :cond_13
 
     invoke-static {p1, p2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    :cond_12
+    :cond_13
     return-void
 .end method
 
 .method public final e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
     .registers 5
 
-    const-string p0, "tag"
+    const-string/jumbo p0, "tag"
 
     invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -110,9 +110,9 @@
 
     const/4 v0, 0x6
 
-    if-gt p0, v0, :cond_18
+    if-gt p0, v0, :cond_19
 
-    if-eqz p3, :cond_15
+    if-eqz p3, :cond_16
 
     .line 2
     invoke-static {p1, p2, p3}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
@@ -120,17 +120,17 @@
     return-void
 
     .line 3
-    :cond_15
+    :cond_16
     invoke-static {p1, p2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
-    :cond_18
+    :cond_19
     return-void
 .end method
 
 .method public final i(Ljava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    const-string p0, "tag"
+    const-string/jumbo p0, "tag"
 
     invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -143,11 +143,11 @@
 
     const/4 v0, 0x4
 
-    if-gt p0, v0, :cond_12
+    if-gt p0, v0, :cond_13
 
     invoke-static {p1, p2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    :cond_12
+    :cond_13
     return-void
 .end method
 
@@ -182,7 +182,7 @@
 .method public final v(Ljava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    const-string p0, "tag"
+    const-string/jumbo p0, "tag"
 
     invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -195,18 +195,18 @@
 
     const/4 v0, 0x2
 
-    if-gt p0, v0, :cond_12
+    if-gt p0, v0, :cond_13
 
     invoke-static {p1, p2}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
 
-    :cond_12
+    :cond_13
     return-void
 .end method
 
 .method public final w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
     .registers 5
 
-    const-string p0, "tag"
+    const-string/jumbo p0, "tag"
 
     invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -219,9 +219,9 @@
 
     const/4 v0, 0x5
 
-    if-gt p0, v0, :cond_18
+    if-gt p0, v0, :cond_19
 
-    if-eqz p3, :cond_15
+    if-eqz p3, :cond_16
 
     .line 2
     invoke-static {p1, p2, p3}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
@@ -229,9 +229,9 @@
     return-void
 
     .line 3
-    :cond_15
+    :cond_16
     invoke-static {p1, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    :cond_18
+    :cond_19
     return-void
 .end method

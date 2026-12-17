@@ -589,9 +589,18 @@
     :cond_1b
     sget-object p0, Lcom/transsion/camera/feature/supernightfilter/mode/SuperNightFilterMode;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p1, "supernight init"
+    const-string/jumbo p1, "supernight init"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
 
     return-void
 .end method
@@ -708,7 +717,7 @@
     .line 80
     sget-object p0, Lcom/transsion/camera/feature/supernightfilter/mode/SuperNightFilterMode;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "supernight uninit"
+    const-string/jumbo v0, "supernight uninit"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

@@ -698,30 +698,30 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_11
+    if-nez v0, :cond_12
 
     .line 57
     sget-object v0, Lcom/transsion/camera/featurelibs/voicerecorder/AudioRecordManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v2, "startRecording: not prepared"
+    const-string/jumbo v2, "startRecording: not prepared"
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_d
-    .catchall {:try_start_1 .. :try_end_d} :catchall_f
+    :try_end_e
+    .catchall {:try_start_1 .. :try_end_e} :catchall_10
 
     .line 58
     monitor-exit p0
 
     return v1
 
-    :catchall_f
+    :catchall_10
     move-exception v0
 
-    goto :goto_3a
+    goto :goto_3e
 
     .line 60
-    :cond_11
-    :try_start_11
+    :cond_12
+    :try_start_12
     invoke-virtual {v0}, Landroid/media/AudioRecord;->getRecordingState()I
 
     move-result v0
@@ -730,16 +730,16 @@
 
     const/4 v3, 0x1
 
-    if-ne v0, v2, :cond_22
+    if-ne v0, v2, :cond_24
 
     .line 61
     sget-object v0, Lcom/transsion/camera/featurelibs/voicerecorder/AudioRecordManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startRecording: already recording"
+    const-string/jumbo v1, "startRecording: already recording"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_20
-    .catchall {:try_start_11 .. :try_end_20} :catchall_f
+    :try_end_22
+    .catchall {:try_start_12 .. :try_end_22} :catchall_10
 
     .line 62
     monitor-exit p0
@@ -747,8 +747,8 @@
     return v3
 
     .line 65
-    :cond_22
-    :try_start_22
+    :cond_24
+    :try_start_24
     iget-object v0, p0, Lcom/transsion/camera/featurelibs/voicerecorder/AudioRecordManager;->mAudioRecord:Landroid/media/AudioRecord;
 
     invoke-virtual {v0}, Landroid/media/AudioRecord;->startRecording()V
@@ -756,41 +756,41 @@
     .line 66
     sget-object v0, Lcom/transsion/camera/featurelibs/voicerecorder/AudioRecordManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v2, "startRecording: ok"
+    const-string/jumbo v2, "startRecording: ok"
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_2e
-    .catch Ljava/lang/Exception; {:try_start_22 .. :try_end_2e} :catch_30
-    .catchall {:try_start_22 .. :try_end_2e} :catchall_f
+    :try_end_31
+    .catch Ljava/lang/Exception; {:try_start_24 .. :try_end_31} :catch_33
+    .catchall {:try_start_24 .. :try_end_31} :catchall_10
 
     .line 67
     monitor-exit p0
 
     return v3
 
-    :catch_30
+    :catch_33
     move-exception v0
 
     .line 69
-    :try_start_31
+    :try_start_34
     sget-object v2, Lcom/transsion/camera/featurelibs/voicerecorder/AudioRecordManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v3, "startRecording: exception"
+    const-string/jumbo v3, "startRecording: exception"
 
     invoke-static {v2, v3, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
-    :try_end_38
-    .catchall {:try_start_31 .. :try_end_38} :catchall_f
+    :try_end_3c
+    .catchall {:try_start_34 .. :try_end_3c} :catchall_10
 
     .line 70
     monitor-exit p0
 
     return v1
 
-    :goto_3a
-    :try_start_3a
+    :goto_3e
+    :try_start_3e
     monitor-exit p0
-    :try_end_3b
-    .catchall {:try_start_3a .. :try_end_3b} :catchall_f
+    :try_end_3f
+    .catchall {:try_start_3e .. :try_end_3f} :catchall_10
 
     throw v0
 .end method

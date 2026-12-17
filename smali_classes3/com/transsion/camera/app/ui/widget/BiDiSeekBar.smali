@@ -3646,7 +3646,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startThumbIntervalAnimation, fromCenterX:"
+    const-string/jumbo v2, "startThumbIntervalAnimation, fromCenterX:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3678,7 +3678,7 @@
     .line 1086
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/BiDiSeekBar;->mThumbIntervalAnimator:Landroid/animation/ValueAnimator;
 
-    if-nez v0, :cond_34
+    if-nez v0, :cond_35
 
     .line 1087
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/BiDiSeekBar;->createThumbIntervalAnimator()Landroid/animation/ValueAnimator;
@@ -3687,15 +3687,15 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/widget/BiDiSeekBar;->mThumbIntervalAnimator:Landroid/animation/ValueAnimator;
 
-    goto :goto_45
+    goto :goto_46
 
     .line 1089
-    :cond_34
+    :cond_35
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->isRunning()Z
 
     move-result v0
 
-    if-eqz v0, :cond_45
+    if-eqz v0, :cond_46
 
     .line 1090
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/BiDiSeekBar;->mThumbIntervalAnimator:Landroid/animation/ValueAnimator;
@@ -3710,8 +3710,8 @@
     iput-object v0, p0, Lcom/transsion/camera/app/ui/widget/BiDiSeekBar;->mThumbIntervalAnimator:Landroid/animation/ValueAnimator;
 
     .line 1094
-    :cond_45
-    :goto_45
+    :cond_46
+    :goto_46
     iput-boolean p5, p0, Lcom/transsion/camera/app/ui/widget/BiDiSeekBar;->mNeedDragEnd:Z
 
     .line 1095
@@ -3731,7 +3731,7 @@
 
     cmpl-float p5, p3, p4
 
-    if-lez p5, :cond_68
+    if-lez p5, :cond_69
 
     sub-float/2addr p3, p4
 
@@ -3746,22 +3746,22 @@
 
     cmpl-float v0, p3, p5
 
-    if-lez v0, :cond_65
+    if-lez v0, :cond_66
 
     move p3, p5
 
     .line 1104
-    :cond_65
+    :cond_66
     iput p3, p0, Lcom/transsion/camera/app/ui/widget/BiDiSeekBar;->mCenterThumbHalfLen:F
 
-    goto :goto_6a
+    goto :goto_6b
 
     .line 1106
-    :cond_68
+    :cond_69
     iput p4, p0, Lcom/transsion/camera/app/ui/widget/BiDiSeekBar;->mCenterThumbHalfLen:F
 
     .line 1108
-    :goto_6a
+    :goto_6b
     iget p3, p0, Lcom/transsion/camera/app/ui/widget/BiDiSeekBar;->mCurrentThumbInHalfWidth:F
 
     iput p3, p0, Lcom/transsion/camera/app/ui/widget/BiDiSeekBar;->mFromThumbHalfLen:F

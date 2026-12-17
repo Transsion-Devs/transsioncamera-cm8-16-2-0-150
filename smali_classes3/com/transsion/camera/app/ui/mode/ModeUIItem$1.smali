@@ -24,7 +24,7 @@
     .line 48
     const-string v0, "com.transsion.camera.feature.mode.supernight.SuperNightModeEntry"
 
-    const-string v1, "super_night"
+    const-string/jumbo v1, "super_night"
 
     invoke-virtual {p0, v0, v1}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 

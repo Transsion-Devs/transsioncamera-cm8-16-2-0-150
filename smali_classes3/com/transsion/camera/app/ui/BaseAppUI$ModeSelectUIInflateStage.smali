@@ -22,10 +22,10 @@
 .method public constructor <init>(Lcom/transsion/camera/app/ui/BaseAppUI;Lcom/transsion/camera/app/ui/BaseAppUI$UIInflateStage;)V
     .registers 3
 
-    .line 5673
+    .line 5877
     iput-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$ModeSelectUIInflateStage;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
-    .line 5674
+    .line 5878
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ui/BaseAppUI$UIInflateStage;-><init>(Lcom/transsion/camera/app/ui/BaseAppUI;Lcom/transsion/camera/app/ui/BaseAppUI$UIInflateStage;)V
 
     return-void
@@ -36,12 +36,12 @@
 .method public process()V
     .registers 2
 
-    .line 5679
+    .line 5883
     iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$ModeSelectUIInflateStage;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$mdoInflateModeSelectUI(Lcom/transsion/camera/app/ui/BaseAppUI;)V
 
-    .line 5680
+    .line 5884
     invoke-super {p0}, Lcom/transsion/camera/app/ui/BaseAppUI$UIInflateStage;->process()V
 
     return-void

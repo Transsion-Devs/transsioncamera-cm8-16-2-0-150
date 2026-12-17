@@ -115,7 +115,7 @@
 
     if-nez p1, :cond_9
 
-    goto :goto_3a
+    goto :goto_3d
 
     .line 61
     :cond_9
@@ -131,76 +131,76 @@
 
     const/4 v2, -0x1
 
-    sparse-switch p1, :sswitch_data_4e
+    sparse-switch p1, :sswitch_data_52
 
-    goto :goto_37
+    goto :goto_3a
 
     :sswitch_17
-    const-string p1, "status_self_timer_begin"
+    const-string/jumbo p1, "status_self_timer_begin"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_20
+    if-nez p1, :cond_21
 
-    goto :goto_37
+    goto :goto_3a
 
-    :cond_20
+    :cond_21
     const/4 v2, 0x2
 
-    goto :goto_37
+    goto :goto_3a
 
-    :sswitch_22
-    const-string p1, "status_self_timer_cancel"
+    :sswitch_23
+    const-string/jumbo p1, "status_self_timer_cancel"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_2b
+    if-nez p1, :cond_2d
 
-    goto :goto_37
+    goto :goto_3a
 
-    :cond_2b
+    :cond_2d
     move v2, v0
 
-    goto :goto_37
+    goto :goto_3a
 
-    :sswitch_2d
-    const-string p1, "status_self_timer_end"
+    :sswitch_2f
+    const-string/jumbo p1, "status_self_timer_end"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_36
+    if-nez p1, :cond_39
 
-    goto :goto_37
+    goto :goto_3a
 
-    :cond_36
+    :cond_39
     move v2, v1
 
-    :goto_37
-    packed-switch v2, :pswitch_data_5c
-
     :goto_3a
+    packed-switch v2, :pswitch_data_60
+
+    :goto_3d
     return-void
 
     .line 63
-    :pswitch_3b
+    :pswitch_3e
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/flashfacade/monitor/SelfTimerStatusMonitor;->mSelfTiming:Z
 
     return-void
 
     .line 67
-    :pswitch_3e
+    :pswitch_41
     iput-boolean v1, p0, Lcom/transsion/camera/feature/setting/flashfacade/monitor/SelfTimerStatusMonitor;->mSelfTiming:Z
 
     return-void
 
     .line 73
-    :pswitch_41
+    :pswitch_44
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/flashfacade/monitor/SelfTimerStatusMonitor;->mHandler:Landroid/os/Handler;
 
     new-instance p2, Lcom/transsion/camera/feature/setting/flashfacade/monitor/SelfTimerStatusMonitor$$ExternalSyntheticLambda0;
@@ -213,18 +213,20 @@
 
     return-void
 
-    :sswitch_data_4e
+    nop
+
+    :sswitch_data_52
     .sparse-switch
-        -0xaded465 -> :sswitch_2d
-        -0x5096c46 -> :sswitch_22
+        -0xaded465 -> :sswitch_2f
+        -0x5096c46 -> :sswitch_23
         0x31566b69 -> :sswitch_17
     .end sparse-switch
 
-    :pswitch_data_5c
+    :pswitch_data_60
     .packed-switch 0x0
+        :pswitch_44
         :pswitch_41
         :pswitch_3e
-        :pswitch_3b
     .end packed-switch
 .end method
 

@@ -14,13 +14,13 @@
 
 
 # static fields
-.field public static is_stblur_cheat_zoom:I = 0x7f0500ea
+.field public static is_stblur_cheat_zoom:I = 0x7f0500ec
 
-.field public static stblur_level_support:I = 0x7f0501b3
+.field public static stblur_level_support:I = 0x7f0501b8
 
-.field public static stblur_support_flash:I = 0x7f0501b7
+.field public static stblur_support_flash:I = 0x7f0501bc
 
-.field public static stblur_zoom_support:I = 0x7f0501b8
+.field public static stblur_zoom_support:I = 0x7f0501bd
 
 
 # direct methods

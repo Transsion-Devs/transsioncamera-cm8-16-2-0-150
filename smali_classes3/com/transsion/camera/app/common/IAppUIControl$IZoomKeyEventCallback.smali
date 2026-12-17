@@ -4,6 +4,9 @@
 
 
 # virtual methods
+.method public abstract applyZoomRatio(I)V
+.end method
+
 .method public abstract onContinuousZoomSwiping(ZI)V
 .end method
 

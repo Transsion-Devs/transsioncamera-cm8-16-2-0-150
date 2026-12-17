@@ -54,7 +54,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "state change from "
+    const-string/jumbo v2, "state change from "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -65,7 +65,7 @@
 
     move-result-object v2
 
-    if-eqz v2, :cond_1f
+    if-eqz v2, :cond_20
 
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;->this$0:Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI;
 
@@ -75,12 +75,12 @@
 
     iget-object v2, v2, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;->mName:Ljava/lang/String;
 
-    goto :goto_21
+    goto :goto_22
 
-    :cond_1f
+    :cond_20
     const-string v2, ""
 
-    :goto_21
+    :goto_22
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string v2, " to "
@@ -105,7 +105,7 @@
 
     move-result-object v0
 
-    if-eq v0, p0, :cond_56
+    if-eq v0, p0, :cond_57
 
     .line 179
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;->this$0:Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI;
@@ -114,7 +114,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_4e
+    if-eqz v0, :cond_4f
 
     .line 180
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;->this$0:Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI;
@@ -126,7 +126,7 @@
     invoke-virtual {v0}, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;->onLeave()V
 
     .line 182
-    :cond_4e
+    :cond_4f
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;->this$0:Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI;
 
     invoke-static {v0, p0}, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI;->-$$Nest$fputmCurrentHint(Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI;Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;)V
@@ -134,7 +134,7 @@
     .line 183
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;->onEntry()V
 
-    :cond_56
+    :cond_57
     return-void
 .end method
 

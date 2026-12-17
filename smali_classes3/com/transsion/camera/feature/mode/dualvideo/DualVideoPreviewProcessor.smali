@@ -7672,14 +7672,14 @@
     .line 350
     sget-object v0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "takeVideoPicture"
+    const-string/jumbo v1, "takeVideoPicture"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 351
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor;->mDualPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
-    if-eqz p0, :cond_11
+    if-eqz p0, :cond_12
 
     const/4 v0, 0x1
 
@@ -7688,7 +7688,7 @@
     .line 352
     invoke-interface {p0, v0, v1}, Lcom/transsion/camera/app/common/preview/IPreviewOperator;->loadGLResource(ZI)V
 
-    :cond_11
+    :cond_12
     return-void
 .end method
 

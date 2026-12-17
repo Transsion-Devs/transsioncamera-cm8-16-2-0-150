@@ -183,7 +183,7 @@
     :goto_8
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/video/node/BufferNode;->mRunning:Z
 
-    if-eqz v0, :cond_3f
+    if-eqz v0, :cond_40
 
     .line 75
     :try_start_c
@@ -227,7 +227,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "take exception: "
+    const-string/jumbo v3, "take exception: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -246,7 +246,7 @@
     goto :goto_8
 
     .line 87
-    :cond_3f
+    :cond_40
     sget-object v0, Lcom/transsion/camera/feature/mode/video/node/BufferNode;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;

@@ -14,15 +14,15 @@
 
 
 # static fields
-.field public static manual_focus_af_title:I = 0x7f1303af
+.field public static manual_focus_af_title:I = 0x7f1303c0
 
-.field public static manual_focus_mf_title:I = 0x7f1303b2
+.field public static manual_focus_mf_title:I = 0x7f1303c3
 
-.field public static professional_mode_description:I = 0x7f130495
+.field public static professional_mode_description:I = 0x7f1304a6
 
-.field public static professional_mode_title:I = 0x7f130496
+.field public static professional_mode_title:I = 0x7f1304a7
 
-.field public static shutter_button_inside_rounded_square_198_22:I = 0x7f1304d5
+.field public static shutter_button_inside_rounded_square_198_22:I = 0x7f1304e6
 
 
 # direct methods

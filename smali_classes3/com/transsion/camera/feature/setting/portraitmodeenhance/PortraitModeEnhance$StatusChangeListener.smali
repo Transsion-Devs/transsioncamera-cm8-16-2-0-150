@@ -32,7 +32,7 @@
 .method private constructor <init>(Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;)V
     .registers 2
 
-    .line 335
+    .line 346
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -54,7 +54,7 @@
 .method public bridge synthetic onStatusChanged(Ljava/lang/String;Ljava/lang/Object;)V
     .registers 3
 
-    .line 335
+    .line 346
     check-cast p2, Ljava/lang/String;
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance$StatusChangeListener;->onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
@@ -65,7 +65,7 @@
 .method public onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
     .registers 6
 
-    .line 338
+    .line 349
     sget-object v0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -90,7 +90,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 339
+    .line 350
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     const-string v1, "capture_state"
@@ -103,7 +103,7 @@
 
     goto :goto_5b
 
-    .line 341
+    .line 352
     :cond_2a
     const-string p1, "capture_start"
 
@@ -113,14 +113,14 @@
 
     if-eqz p1, :cond_38
 
-    .line 342
+    .line 353
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->-$$Nest$monCaptureStart(Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;)V
 
     return-void
 
-    .line 343
+    .line 354
     :cond_38
     const-string p1, "capture_end"
 
@@ -130,14 +130,14 @@
 
     if-eqz p1, :cond_46
 
-    .line 344
+    .line 355
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->-$$Nest$monAllCaptureEnd(Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;)V
 
     return-void
 
-    .line 345
+    .line 356
     :cond_46
     const-string p1, "shot2shot_end"
 
@@ -147,7 +147,7 @@
 
     if-eqz p1, :cond_5b
 
-    .line 346
+    .line 357
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;->-$$Nest$fgetmPortraitModeEnhanceShot2ShotSkipPolicy(Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhance;)Lcom/transsion/camera/feature/setting/portraitmodeenhance/PortraitModeEnhanceShot2ShotSkipPolicy;
@@ -156,7 +156,7 @@
 
     if-eqz p0, :cond_5b
 
-    .line 347
+    .line 358
     const-string p0, "[Shot2ShotSkip] onShot2ShotEnd"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V

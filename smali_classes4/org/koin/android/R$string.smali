@@ -68,9 +68,9 @@
 
 .field public static abc_toolbar_collapse_description:I = 0x7f13001a
 
-.field public static search_menu_title:I = 0x7f1304b5
+.field public static search_menu_title:I = 0x7f1304c6
 
-.field public static status_bar_notification_info_overflow:I = 0x7f130506
+.field public static status_bar_notification_info_overflow:I = 0x7f130517
 
 
 # direct methods

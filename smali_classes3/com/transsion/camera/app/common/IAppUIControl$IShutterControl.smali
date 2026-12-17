@@ -19,6 +19,9 @@
 .method public abstract setShutterTypeSelftimerOn(I)V
 .end method
 
+.method public abstract triggerCameraSwitchClick()V
+.end method
+
 .method public abstract triggerShutterClick(I)V
 .end method
 

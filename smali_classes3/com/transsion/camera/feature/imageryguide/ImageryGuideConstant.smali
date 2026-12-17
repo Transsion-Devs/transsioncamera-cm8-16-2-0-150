@@ -1167,7 +1167,7 @@
     :goto_f
     array-length v4, p0
 
-    if-ge v3, v4, :cond_50
+    if-ge v3, v4, :cond_51
 
     .line 165
     aget-object v4, p0, v3
@@ -1182,7 +1182,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_4d
+    if-eqz v4, :cond_4e
 
     .line 167
     invoke-virtual {v1, v4}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
@@ -1198,7 +1198,7 @@
     move-result-object v6
 
     .line 169
-    const-string v7, "string"
+    const-string/jumbo v7, "string"
 
     invoke-virtual {v1, v5, v7, v6}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1237,12 +1237,12 @@
 
     invoke-interface {v0, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    :cond_4d
+    :cond_4e
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_f
 
-    :cond_50
+    :cond_51
     return-object v0
 .end method
 
@@ -1282,7 +1282,7 @@
     :goto_f
     array-length v4, p0
 
-    if-ge v3, v4, :cond_4f
+    if-ge v3, v4, :cond_50
 
     .line 137
     aget-object v4, p0, v3
@@ -1297,7 +1297,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_4c
+    if-eqz v4, :cond_4d
 
     .line 139
     invoke-virtual {v1, v4}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
@@ -1307,7 +1307,7 @@
     .line 141
     aget-object v5, v4, v2
 
-    const-string v6, "string"
+    const-string/jumbo v6, "string"
 
     .line 144
     invoke-virtual {p1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
@@ -1352,11 +1352,11 @@
 
     invoke-interface {v0, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    :cond_4c
+    :cond_4d
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_f
 
-    :cond_4f
+    :cond_50
     return-object v0
 .end method

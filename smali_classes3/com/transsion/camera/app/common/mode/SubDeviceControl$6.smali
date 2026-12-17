@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)V
     .registers 2
 
-    .line 1996
+    .line 2056
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onCaptureCompleted(Lcom/transsion/camera/adapter/CameraResults;Landroid/hardware/camera2/CaptureResult;Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;)V
     .registers 6
 
-    .line 2034
+    .line 2094
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetTAG(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -49,7 +49,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2035
+    .line 2095
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$mcheckCaptureCompleted(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Z
@@ -58,7 +58,7 @@
 
     if-eqz v0, :cond_1c
 
-    .line 2036
+    .line 2096
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmSettingDeviceConfigurator(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceConfigurator;
@@ -67,7 +67,7 @@
 
     invoke-interface {v0}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceConfigurator;->onCaptureEnded()V
 
-    .line 2038
+    .line 2098
     :cond_1c
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
@@ -83,7 +83,7 @@
 .method public onCaptureFailed(JZ[J)V
     .registers 8
 
-    .line 2024
+    .line 2084
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetTAG(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -106,7 +106,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2025
+    .line 2085
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmSettingDeviceConfigurator(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceConfigurator;
@@ -143,7 +143,7 @@
     :goto_37
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceConfigurator;->onTakePictureEnded(Z)V
 
-    .line 2026
+    .line 2086
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmCurrentMode(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/app/common/mode/ICameraMode;
@@ -152,7 +152,7 @@
 
     invoke-interface {v0, p3, p4}, Lcom/transsion/camera/app/common/mode/ICameraMode;->onModeCaptureFailed(Z[J)V
 
-    .line 2027
+    .line 2087
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmCurrentMode(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/app/common/mode/ICameraMode;
@@ -163,7 +163,7 @@
 
     if-eqz p0, :cond_54
 
-    .line 2028
+    .line 2088
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManagerProxy;->getInstance()Lcom/transsion/camera/app/common/storage/BackgroundStorageManagerProxy;
 
     move-result-object p0
@@ -179,7 +179,7 @@
 
     const/4 v0, 0x0
 
-    .line 2014
+    .line 2074
     invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->onCaptureFailed(Z[J)V
 
     return-void
@@ -190,7 +190,7 @@
 
     const-wide/16 v0, -0x1
 
-    .line 2019
+    .line 2079
     invoke-virtual {p0, v0, v1, p1, p2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->onCaptureFailed(JZ[J)V
 
     return-void
@@ -199,7 +199,7 @@
 .method public onCaptureStarted(JLcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
     .registers 6
 
-    .line 1999
+    .line 2059
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetTAG(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -210,7 +210,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2000
+    .line 2060
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmSettingDeviceConfigurator(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceConfigurator;
@@ -219,7 +219,7 @@
 
     invoke-interface {v0}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceConfigurator;->onCaptureStarted()V
 
-    .line 2001
+    .line 2061
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmCurrentMode(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/app/common/mode/ICameraMode;
@@ -234,7 +234,7 @@
 .method public onDoCapture()V
     .registers 2
 
-    .line 2006
+    .line 2066
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmCamera(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/adapter/CameraProxy;
@@ -245,7 +245,7 @@
 
     return-void
 
-    .line 2009
+    .line 2069
     :cond_9
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$6;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 

@@ -118,7 +118,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "state change from "
+    const-string/jumbo v3, "state change from "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -129,7 +129,7 @@
 
     move-result-object v3
 
-    if-eqz v3, :cond_28
+    if-eqz v3, :cond_29
 
     iget-object v3, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$BaseState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
 
@@ -139,17 +139,17 @@
 
     iget-object v3, v3, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$BaseState;->mName:Ljava/lang/String;
 
-    goto :goto_2a
+    goto :goto_2b
 
-    :catchall_26
+    :catchall_27
     move-exception p0
 
-    goto :goto_61
+    goto :goto_62
 
-    :cond_28
+    :cond_29
     const-string v3, ""
 
-    :goto_2a
+    :goto_2b
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string v3, " to "
@@ -174,7 +174,7 @@
 
     move-result-object v1
 
-    if-eq v1, p0, :cond_5f
+    if-eq v1, p0, :cond_60
 
     .line 245
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$BaseState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
@@ -183,7 +183,7 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_57
+    if-eqz v1, :cond_58
 
     .line 246
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$BaseState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
@@ -195,7 +195,7 @@
     invoke-virtual {v1}, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$BaseState;->onLeave()V
 
     .line 248
-    :cond_57
+    :cond_58
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$BaseState;->this$0:Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;
 
     invoke-static {v1, p0}, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;->-$$Nest$fputmCurrentState(Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager;Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$BaseState;)V
@@ -204,15 +204,15 @@
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/longexposure/capture/CaptureManager$BaseState;->onEntry()V
 
     .line 251
-    :cond_5f
+    :cond_60
     monitor-exit v0
 
     return-void
 
-    :goto_61
+    :goto_62
     monitor-exit v0
-    :try_end_62
-    .catchall {:try_start_7 .. :try_end_62} :catchall_26
+    :try_end_63
+    .catchall {:try_start_7 .. :try_end_63} :catchall_27
 
     throw p0
 .end method

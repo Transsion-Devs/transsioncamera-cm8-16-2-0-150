@@ -132,6 +132,9 @@
 .method public abstract isSupportBackgroundPreview()Z
 .end method
 
+.method public abstract isSupportBadgePreview()Z
+.end method
+
 .method public abstract isSupportDualVideo()Z
 .end method
 
@@ -237,7 +240,7 @@
 .method public queryState(Ljava/lang/String;)Lcom/transsion/camera/app/common/IAppUI$UIState;
     .registers 2
 
-    .line 174
+    .line 175
     sget-object p0, Lcom/transsion/camera/app/common/IAppUI$UIState;->UNKNOWN:Lcom/transsion/camera/app/common/IAppUI$UIState;
 
     return-object p0

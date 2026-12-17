@@ -14,7 +14,7 @@
 
 
 # static fields
-.field public static bgservice_type:I = 0x7f13017c
+.field public static bgservice_type:I = 0x7f130188
 
 
 # direct methods

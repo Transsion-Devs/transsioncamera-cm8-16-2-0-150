@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;)V
     .registers 2
 
-    .line 143
+    .line 142
     iput-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark$1;->this$0:Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onItemSelected(I)V
     .registers 5
 
-    .line 146
+    .line 145
     invoke-static {}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -59,7 +59,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 147
+    .line 146
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark$1;->this$0:Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->-$$Nest$fgetmProWMPreview(Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;)Lcom/transsion/camera/app/ui/widget/ProWMPreview;
@@ -68,7 +68,7 @@
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/ui/widget/ProWMPreview;->updateSelectedStyle(I)V
 
-    .line 148
+    .line 147
     iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark$1;->this$0:Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->-$$Nest$fgetmProWMPreviewInfo(Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;)Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;
@@ -79,14 +79,14 @@
 
     move-result-object p1
 
-    .line 149
+    .line 148
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark$1;->this$0:Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz p0, :cond_3a
 
-    .line 150
+    .line 149
     const-string v0, "key_pro_watermark_type"
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;

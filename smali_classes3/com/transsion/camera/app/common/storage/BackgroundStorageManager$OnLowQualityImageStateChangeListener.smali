@@ -40,7 +40,7 @@
 
     const/4 v0, 0x1
 
-    .line 2057
+    .line 2058
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/common/taps/IThumbnailController;->updateThumbnailUIEnable(Z)V
 
     return-void
@@ -49,14 +49,14 @@
 .method public static synthetic $r8$lambda$M2eBU2_xcBg4DoV8uxkSOC7fO70(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;)V
     .registers 4
 
-    .line 2091
+    .line 2088
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;->getUri()Landroid/net/Uri;
 
     move-result-object p0
 
     if-eqz p0, :cond_d
 
-    .line 2093
+    .line 2090
     invoke-static {p0}, Landroid/content/ContentUris;->parseId(Landroid/net/Uri;)J
 
     move-result-wide v0
@@ -83,7 +83,7 @@
 
     const/4 v0, 0x1
 
-    .line 2084
+    .line 2081
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/common/taps/IThumbnailController;->updateThumbnailUIEnable(Z)V
 
     return-void
@@ -94,7 +94,7 @@
 
     const/4 v0, 0x1
 
-    .line 2046
+    .line 2047
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/common/taps/IThumbnailController;->updateThumbnailUIEnable(Z)V
 
     return-void
@@ -114,12 +114,12 @@
 .method private constructor <init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)V
     .registers 2
 
-    .line 1993
+    .line 1992
     iput-object p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1994
+    .line 1993
     new-instance p1, Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-direct {p1}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
@@ -141,7 +141,7 @@
 .method private checkPostViewProcessing()V
     .registers 4
 
-    .line 2109
+    .line 2106
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmPostViewBitmapProcessingCount(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/util/concurrent/CountDownLatch;
@@ -152,7 +152,7 @@
 
     goto :goto_22
 
-    .line 2113
+    .line 2110
     :cond_9
     :try_start_9
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
@@ -171,7 +171,7 @@
 
     if-nez p0, :cond_22
 
-    .line 2114
+    .line 2111
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -189,7 +189,7 @@
     :catch_23
     move-exception p0
 
-    .line 2117
+    .line 2114
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -198,7 +198,7 @@
 .method private doSaveLowQualityJpeg(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)V
     .registers 5
 
-    .line 2066
+    .line 2067
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -223,10 +223,10 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2067
+    .line 2068
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->updatePostViewPicture(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)V
 
-    .line 2068
+    .line 2069
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmFailedLowQualityPicture(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/util/Set;
@@ -235,34 +235,18 @@
 
     monitor-enter v0
 
-    .line 2069
+    .line 2070
     :try_start_27
     iget-object v1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {v1, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$mapplyLowQualityPictureCache(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)V
 
-    .line 2070
+    .line 2071
     monitor-exit v0
     :try_end_2d
-    .catchall {:try_start_27 .. :try_end_2d} :catchall_4e
-
-    .line 2071
-    invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$sfgetFLUSH_BEFORE_LOW_QUALITY_JPEG_SAVE()Z
-
-    move-result v0
-
-    if-nez v0, :cond_3a
+    .catchall {:try_start_27 .. :try_end_2d} :catchall_41
 
     .line 2072
-    invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->checkPostViewProcessing()V
-
-    const/4 v0, 0x0
-
-    .line 2073
-    invoke-direct {p0, p1, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->updateThumbnailUIEnable(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;Z)V
-
-    .line 2075
-    :cond_3a
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
@@ -283,14 +267,14 @@
 
     return-void
 
-    :catchall_4e
+    :catchall_41
     move-exception p0
 
-    .line 2070
-    :try_start_4f
+    .line 2071
+    :try_start_42
     monitor-exit v0
-    :try_end_50
-    .catchall {:try_start_4f .. :try_end_50} :catchall_4e
+    :try_end_43
+    .catchall {:try_start_42 .. :try_end_43} :catchall_41
 
     throw p0
 .end method
@@ -298,7 +282,7 @@
 .method private isLowQuality(Ljava/lang/Object;)Z
     .registers 2
 
-    .line 2062
+    .line 2063
     instance-of p0, p1, Lcom/transsion/camera/app/common/taps/entity/QualityInfo;
 
     if-eqz p0, :cond_e
@@ -324,7 +308,7 @@
 .method private synthetic lambda$onBackgroundImageFailed$2(Ljava/lang/ref/WeakReference;)Lcom/transsion/camera/app/common/taps/IThumbnailController;
     .registers 2
 
-    .line 2056
+    .line 2057
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmThumbnailController(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/lang/ref/WeakReference;
@@ -343,7 +327,7 @@
 .method private synthetic lambda$onBackgroundImageSaveCancel$0(Ljava/lang/ref/WeakReference;)Lcom/transsion/camera/app/common/taps/IThumbnailController;
     .registers 2
 
-    .line 2045
+    .line 2046
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmThumbnailController(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/lang/ref/WeakReference;
@@ -362,7 +346,7 @@
 .method private synthetic lambda$updateThumbnailUIEnable$4(Ljava/lang/ref/WeakReference;)Lcom/transsion/camera/app/common/taps/IThumbnailController;
     .registers 2
 
-    .line 2083
+    .line 2080
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmThumbnailController(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/lang/ref/WeakReference;
@@ -381,7 +365,7 @@
 .method private updateLowQualityJpegSaveTimeCost(J)V
     .registers 5
 
-    .line 2099
+    .line 2096
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->mLowQualityJpegSaveTimeCache:Ljava/util/Map;
 
     invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -396,7 +380,7 @@
 
     if-eqz p1, :cond_1e
 
-    .line 2101
+    .line 2098
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -422,7 +406,7 @@
 .method private updatePostViewPicture(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)V
     .registers 5
 
-    .line 2089
+    .line 2086
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -443,7 +427,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2090
+    .line 2087
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
@@ -462,7 +446,7 @@
 .method private updateThumbnailUIEnable(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;Z)V
     .registers 6
 
-    .line 2079
+    .line 2076
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmCaptureProgressImpl(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;
@@ -491,7 +475,7 @@
 
     if-eqz p1, :cond_4f
 
-    .line 2080
+    .line 2077
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -512,7 +496,7 @@
 
     invoke-static {p1, p2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2082
+    .line 2079
     iget-object p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmThumbnailController(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/lang/ref/WeakReference;
@@ -527,7 +511,7 @@
 
     invoke-direct {p2, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener$$ExternalSyntheticLambda2;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;)V
 
-    .line 2083
+    .line 2080
     invoke-virtual {p1, p2}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object p0
@@ -536,7 +520,7 @@
 
     invoke-direct {p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener$$ExternalSyntheticLambda3;-><init>()V
 
-    .line 2084
+    .line 2081
     invoke-virtual {p0, p1}, Ljava/util/Optional;->ifPresent(Ljava/util/function/Consumer;)V
 
     :cond_4f
@@ -548,7 +532,7 @@
 .method public onBackgroundImageFailed(J)V
     .registers 6
 
-    .line 2052
+    .line 2053
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -569,7 +553,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2053
+    .line 2054
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmLowQualityPictureSavingCache(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/util/Set;
@@ -582,7 +566,7 @@
 
     invoke-interface {v0, v1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
 
-    .line 2054
+    .line 2055
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmCaptureProgressImpl(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;
@@ -595,7 +579,7 @@
 
     if-eqz p1, :cond_4c
 
-    .line 2055
+    .line 2056
     iget-object p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmThumbnailController(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/lang/ref/WeakReference;
@@ -610,7 +594,7 @@
 
     invoke-direct {p2, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener$$ExternalSyntheticLambda4;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;)V
 
-    .line 2056
+    .line 2057
     invoke-virtual {p1, p2}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object p0
@@ -619,7 +603,7 @@
 
     invoke-direct {p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener$$ExternalSyntheticLambda5;-><init>()V
 
-    .line 2057
+    .line 2058
     invoke-virtual {p0, p1}, Ljava/util/Optional;->ifPresent(Ljava/util/function/Consumer;)V
 
     :cond_4c
@@ -629,7 +613,7 @@
 .method public onBackgroundImageSaveCancel(J)V
     .registers 6
 
-    .line 2039
+    .line 2040
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -650,7 +634,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2040
+    .line 2041
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmLowQualityPictureSavingCache(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/util/Set;
@@ -663,14 +647,14 @@
 
     invoke-interface {v0, v1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
 
-    .line 2041
+    .line 2042
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     const/4 v1, 0x2
 
     invoke-virtual {v0, p1, p2, v1, v1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->setTapCapConfig(JII)V
 
-    .line 2043
+    .line 2044
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmCaptureProgressImpl(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;
@@ -683,7 +667,7 @@
 
     if-eqz p1, :cond_52
 
-    .line 2044
+    .line 2045
     iget-object p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmThumbnailController(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/lang/ref/WeakReference;
@@ -698,7 +682,7 @@
 
     invoke-direct {p2, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;)V
 
-    .line 2045
+    .line 2046
     invoke-virtual {p1, p2}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object p0
@@ -707,7 +691,7 @@
 
     invoke-direct {p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener$$ExternalSyntheticLambda1;-><init>()V
 
-    .line 2046
+    .line 2047
     invoke-virtual {p0, p1}, Ljava/util/Optional;->ifPresent(Ljava/util/function/Consumer;)V
 
     :cond_52
@@ -717,7 +701,7 @@
 .method public varargs onBackgroundImageSaveCompleted(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;I[Ljava/lang/Object;)V
     .registers 6
 
-    .line 2026
+    .line 2027
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p2
@@ -738,7 +722,7 @@
 
     invoke-static {p2, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2027
+    .line 2028
     iget-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {p2}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmLowQualityPictureSavingCache(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/util/Set;
@@ -757,7 +741,7 @@
 
     if-eqz p3, :cond_38
 
-    .line 2028
+    .line 2029
     array-length p2, p3
 
     if-lez p2, :cond_38
@@ -774,7 +758,7 @@
 
     return-void
 
-    .line 2031
+    .line 2032
     :cond_38
     new-instance p2, Ljava/lang/StringBuilder;
 
@@ -796,17 +780,17 @@
 
     invoke-static {p2}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 2032
+    .line 2033
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->doSaveLowQualityJpeg(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)V
 
-    .line 2033
+    .line 2034
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
 
     move-result-wide p1
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->updateLowQualityJpegSaveTimeCost(J)V
 
-    .line 2034
+    .line 2035
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
     return-void
@@ -817,7 +801,7 @@
 
     if-eqz p2, :cond_f
 
-    .line 2004
+    .line 2003
     array-length v0, p2
 
     if-lez v0, :cond_f
@@ -834,7 +818,7 @@
 
     return-void
 
-    .line 2007
+    .line 2006
     :cond_f
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -856,7 +840,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2008
+    .line 2007
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -877,7 +861,7 @@
 
     invoke-static {v0}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 2009
+    .line 2008
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->mLowQualityJpegSaveTimeCache:Ljava/util/Map;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
@@ -898,10 +882,10 @@
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 2010
+    .line 2009
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->updatePostViewPicture(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)V
 
-    .line 2011
+    .line 2010
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmFailedLowQualityPicture(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/util/Set;
@@ -910,65 +894,84 @@
 
     monitor-enter v0
 
-    .line 2012
+    .line 2011
     :try_start_5e
     iget-object v1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {v1, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$mapplyLowQualityPictureCache(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)V
 
-    .line 2013
+    .line 2012
     monitor-exit v0
     :try_end_64
-    .catchall {:try_start_5e .. :try_end_64} :catchall_85
+    .catchall {:try_start_5e .. :try_end_64} :catchall_97
 
-    .line 2014
-    invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$sfgetFLUSH_BEFORE_LOW_QUALITY_JPEG_SAVE()Z
+    .line 2013
+    invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
-    move-result v0
+    move-result-object v0
+
+    iget-boolean v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSuperDefinition200mSupport:Z
 
     const/4 v1, 0x1
 
-    if-eqz v0, :cond_71
+    if-eqz v0, :cond_83
 
-    .line 2015
-    invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->checkPostViewProcessing()V
+    iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
+
+    invoke-static {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmTranssionCameraMode(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)I
+
+    move-result v0
+
+    const-string v2, "com.transsion.camera.feature.mode.ultrahd.UltraHDModeEntry"
+
+    const-string v3, ""
+
+    .line 2014
+    invoke-static {v2, v3}, Lcom/transsion/camera/utils/TranssionCameraModeUtil;->getTranssionCameraMode(Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v2
+
+    if-ne v0, v2, :cond_83
 
     .line 2016
+    invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->checkPostViewProcessing()V
+
+    .line 2017
     invoke-direct {p0, p1, v1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->updateThumbnailUIEnable(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;Z)V
 
-    :cond_71
-    if-eqz p2, :cond_81
+    :cond_83
+    if-eqz p2, :cond_93
 
-    .line 2018
+    .line 2019
     array-length p0, p2
 
-    if-le p0, v1, :cond_81
+    if-le p0, v1, :cond_93
 
     aget-object p0, p2, v1
 
     instance-of p1, p0, Ljava/lang/Runnable;
 
-    if-eqz p1, :cond_81
+    if-eqz p1, :cond_93
 
-    .line 2019
+    .line 2020
     check-cast p0, Ljava/lang/Runnable;
 
     invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 
-    .line 2021
-    :cond_81
+    .line 2022
+    :cond_93
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
     return-void
 
-    :catchall_85
+    :catchall_97
     move-exception p0
 
-    .line 2013
-    :try_start_86
+    .line 2012
+    :try_start_98
     monitor-exit v0
-    :try_end_87
-    .catchall {:try_start_86 .. :try_end_87} :catchall_85
+    :try_end_99
+    .catchall {:try_start_98 .. :try_end_99} :catchall_97
 
     throw p0
 .end method
@@ -976,7 +979,7 @@
 .method public onBackgroundImageSaveStarted(J)V
     .registers 6
 
-    .line 1998
+    .line 1997
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -997,7 +1000,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1999
+    .line 1998
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;->this$0:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->-$$Nest$fgetmLowQualityPictureSavingCache(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)Ljava/util/Set;

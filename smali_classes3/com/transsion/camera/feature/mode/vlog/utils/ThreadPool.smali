@@ -136,19 +136,19 @@
 .method public static execute(Ljava/lang/Runnable;)V
     .registers 2
 
-    if-nez p0, :cond_a
+    if-nez p0, :cond_b
 
     .line 51
     sget-object p0, Lcom/transsion/camera/feature/mode/vlog/utils/ThreadPool;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "task is null"
+    const-string/jumbo v0, "task is null"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
     .line 55
-    :cond_a
+    :cond_b
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/utils/ThreadPool;->sInstance:Lcom/transsion/camera/feature/mode/vlog/utils/ThreadPool;
 
     iget-object v0, v0, Lcom/transsion/camera/feature/mode/vlog/utils/ThreadPool;->THREAD_POOL_EXECUTOR:Ljava/util/concurrent/ThreadPoolExecutor;

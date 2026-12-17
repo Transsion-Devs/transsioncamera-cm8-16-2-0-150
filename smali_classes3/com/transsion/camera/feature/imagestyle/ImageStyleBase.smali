@@ -1988,7 +1988,7 @@
     .line 254
     sget-object p0, Lcom/transsion/camera/feature/imagestyle/ImageStyleBase;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p1, "surfaceCreatedCallback"
+    const-string/jumbo p1, "surfaceCreatedCallback"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -2004,7 +2004,7 @@
     .line 260
     sget-object p0, Lcom/transsion/camera/feature/imagestyle/ImageStyleBase;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p1, "surfaceDestroyCallback"
+    const-string/jumbo p1, "surfaceDestroyCallback"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

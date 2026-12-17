@@ -3,6 +3,7 @@
 .source "SourceFile"
 
 # interfaces
+.implements Landroidx/lifecycle/HasDefaultViewModelProviderFactory;
 .implements Landroidx/savedstate/SavedStateRegistryOwner;
 .implements Landroidx/lifecycle/ViewModelStoreOwner;
 

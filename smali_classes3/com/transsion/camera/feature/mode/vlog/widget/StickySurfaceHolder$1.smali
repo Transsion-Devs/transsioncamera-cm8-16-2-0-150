@@ -60,7 +60,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "surfaceChanged : "
+    const-string/jumbo v2, "surfaceChanged : "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -89,12 +89,12 @@
 
     move-result-object p0
 
-    :goto_37
+    :goto_38
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_47
+    if-eqz v0, :cond_48
 
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -105,9 +105,9 @@
     .line 45
     invoke-interface {v0, p1, p2, p3, p4}, Landroid/view/SurfaceHolder$Callback;->surfaceChanged(Landroid/view/SurfaceHolder;III)V
 
-    goto :goto_37
+    goto :goto_38
 
-    :cond_47
+    :cond_48
     return-void
 .end method
 
@@ -124,7 +124,7 @@
     .line 30
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/widget/StickySurfaceHolder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "surfaceCreated"
+    const-string/jumbo v1, "surfaceCreated"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -139,12 +139,12 @@
 
     move-result-object p0
 
-    :goto_17
+    :goto_18
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_27
+    if-eqz v0, :cond_28
 
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -155,9 +155,9 @@
     .line 33
     invoke-interface {v0, p1}, Landroid/view/SurfaceHolder$Callback;->surfaceCreated(Landroid/view/SurfaceHolder;)V
 
-    goto :goto_17
+    goto :goto_18
 
-    :cond_27
+    :cond_28
     return-void
 .end method
 
@@ -174,7 +174,7 @@
     .line 52
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/widget/StickySurfaceHolder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "surfaceDestroyed"
+    const-string/jumbo v1, "surfaceDestroyed"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -189,12 +189,12 @@
 
     move-result-object p0
 
-    :goto_17
+    :goto_18
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_27
+    if-eqz v0, :cond_28
 
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -205,8 +205,8 @@
     .line 55
     invoke-interface {v0, p1}, Landroid/view/SurfaceHolder$Callback;->surfaceDestroyed(Landroid/view/SurfaceHolder;)V
 
-    goto :goto_17
+    goto :goto_18
 
-    :cond_27
+    :cond_28
     return-void
 .end method

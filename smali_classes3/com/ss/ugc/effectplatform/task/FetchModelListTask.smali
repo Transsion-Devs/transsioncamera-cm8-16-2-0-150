@@ -139,7 +139,7 @@
     :cond_27
     check-cast v0, Ljava/lang/String;
 
-    if-eqz v0, :cond_67
+    if-eqz v0, :cond_68
 
     .line 55
     :try_start_2b
@@ -212,10 +212,10 @@
     :goto_5a
     check-cast v3, Lcom/ss/ugc/effectplatform/model/TagInfo;
 
-    if-eqz v3, :cond_67
+    if-eqz v3, :cond_68
 
     .line 57
-    const-string v0, "tag"
+    const-string/jumbo v0, "tag"
 
     invoke-virtual {v3}, Lcom/ss/ugc/effectplatform/model/TagInfo;->getTag()Ljava/lang/String;
 
@@ -224,7 +224,7 @@
     invoke-interface {v1, v0, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 59
-    :cond_67
+    :cond_68
     iget-object v0, p0, Lcom/ss/ugc/effectplatform/task/FetchModelListTask;->customModelsMappingConfig:Lcom/ss/ugc/effectplatform/algorithm/ModelsMappingConfig;
 
     invoke-virtual {v0}, Lcom/ss/ugc/effectplatform/algorithm/ModelsMappingConfig;->getRequestParams()Ljava/util/Map;
@@ -235,7 +235,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_7c
+    if-nez v0, :cond_7d
 
     .line 60
     iget-object v0, p0, Lcom/ss/ugc/effectplatform/task/FetchModelListTask;->customModelsMappingConfig:Lcom/ss/ugc/effectplatform/algorithm/ModelsMappingConfig;
@@ -247,7 +247,7 @@
     invoke-virtual {v1, v0}, Ljava/util/HashMap;->putAll(Ljava/util/Map;)V
 
     .line 62
-    :cond_7c
+    :cond_7d
     sget-object v2, Lcom/ss/ugc/effectplatform/util/EffectRequestUtil;->INSTANCE:Lcom/ss/ugc/effectplatform/util/EffectRequestUtil;
 
     iget-object v3, p0, Lcom/ss/ugc/effectplatform/task/FetchModelListTask;->config:Lcom/ss/ugc/effectplatform/EffectConfig;

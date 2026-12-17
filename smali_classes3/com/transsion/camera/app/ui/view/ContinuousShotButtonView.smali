@@ -995,22 +995,22 @@
 
     cmpl-float p1, p1, v2
 
-    if-ltz p1, :cond_8f
+    if-ltz p1, :cond_90
 
     .line 390
     iget-object p1, p0, Lcom/transsion/camera/app/ui/view/ContinuousShotButtonView;->mICShotButtonOperationControl:Lcom/transsion/camera/app/ui/view/ContinuousShotButtonView$ICShotButtonOperationControl;
 
-    if-eqz p1, :cond_82
+    if-eqz p1, :cond_83
 
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
 
     move-result p1
 
-    if-nez p1, :cond_82
+    if-nez p1, :cond_83
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/view/ContinuousShotButtonView;->mIsCShooting:Z
 
-    if-nez p1, :cond_82
+    if-nez p1, :cond_83
 
     const/4 p1, 0x1
 
@@ -1020,7 +1020,7 @@
     .line 392
     sget-object p2, Lcom/transsion/camera/app/ui/view/ContinuousShotButtonView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "start continuous shot"
+    const-string/jumbo v0, "start continuous shot"
 
     invoke-static {p2, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1035,7 +1035,7 @@
     invoke-interface {p2, p1}, Lcom/transsion/camera/app/ui/view/ContinuousShotButtonView$ICShotButtonOperationControl;->setContinuousShotSuccessful(Z)V
 
     .line 396
-    :cond_82
+    :cond_83
     iget-object p1, p0, Lcom/transsion/camera/app/ui/view/ContinuousShotButtonView;->mBurstCountText:Landroid/widget/TextView;
 
     const/high16 p2, 0x3f800000    # 1.0f
@@ -1050,21 +1050,21 @@
     return-void
 
     .line 399
-    :cond_8f
+    :cond_90
     iget-object p1, p0, Lcom/transsion/camera/app/ui/view/ContinuousShotButtonView;->mICShotButtonOperationControl:Lcom/transsion/camera/app/ui/view/ContinuousShotButtonView$ICShotButtonOperationControl;
 
-    if-eqz p1, :cond_9c
+    if-eqz p1, :cond_9d
 
     iget p0, p0, Lcom/transsion/camera/app/ui/view/ContinuousShotButtonView;->mTransDistance:F
 
     cmpg-float p0, p0, v1
 
-    if-gez p0, :cond_9c
+    if-gez p0, :cond_9d
 
     .line 400
     invoke-interface {p1, p2}, Lcom/transsion/camera/app/ui/view/ContinuousShotButtonView$ICShotButtonOperationControl;->setContinuousShotSuccessful(Z)V
 
-    :cond_9c
+    :cond_9d
     return-void
 .end method
 

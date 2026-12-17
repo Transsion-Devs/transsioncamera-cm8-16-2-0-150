@@ -119,14 +119,14 @@
 
     sget-object v0, Lcom/transsion/camera/app/common/location/LocationProvider;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v3, "startReceivingLocationUpdates ++++"
+    const-string/jumbo v3, "startReceivingLocationUpdates ++++"
 
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 97
     iget-object v0, p0, Lcom/transsion/camera/app/common/location/LocationProvider;->mLocationManager:Landroid/location/LocationManager;
 
-    if-nez v0, :cond_1b
+    if-nez v0, :cond_1c
 
     .line 98
     iget-object v0, p0, Lcom/transsion/camera/app/common/location/LocationProvider;->mContext:Landroid/content/Context;
@@ -143,15 +143,15 @@
     iput-object v0, p0, Lcom/transsion/camera/app/common/location/LocationProvider;->mLocationManager:Landroid/location/LocationManager;
 
     .line 101
-    :cond_1b
+    :cond_1c
     iget-object v3, p0, Lcom/transsion/camera/app/common/location/LocationProvider;->mLocationManager:Landroid/location/LocationManager;
 
-    if-eqz v3, :cond_8c
+    if-eqz v3, :cond_8e
 
     const/4 v0, 0x1
 
     .line 103
-    :try_start_20
+    :try_start_21
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/location/LocationProvider;->mRecordLocation:Z
 
     .line 104
@@ -166,24 +166,24 @@
     const/4 v7, 0x0
 
     invoke-virtual/range {v3 .. v8}, Landroid/location/LocationManager;->requestLocationUpdates(Ljava/lang/String;JFLandroid/location/LocationListener;)V
-    :try_end_2e
-    .catch Ljava/lang/SecurityException; {:try_start_20 .. :try_end_2e} :catch_31
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_20 .. :try_end_2e} :catch_2f
+    :try_end_2f
+    .catch Ljava/lang/SecurityException; {:try_start_21 .. :try_end_2f} :catch_32
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_21 .. :try_end_2f} :catch_30
 
-    goto :goto_51
+    goto :goto_52
 
-    :catch_2f
+    :catch_30
     move-exception v0
 
-    goto :goto_33
+    goto :goto_34
 
-    :catch_31
+    :catch_32
     move-exception v0
 
-    goto :goto_4c
+    goto :goto_4d
 
     .line 110
-    :goto_33
+    :goto_34
     sget-object v3, Lcom/transsion/camera/app/common/location/LocationProvider;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -204,17 +204,17 @@
 
     invoke-static {v3, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    goto :goto_51
+    goto :goto_52
 
     .line 108
-    :goto_4c
+    :goto_4d
     sget-object v3, Lcom/transsion/camera/app/common/location/LocationProvider;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     invoke-static {v3, v1, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     .line 114
-    :goto_51
-    :try_start_51
+    :goto_52
+    :try_start_52
     iget-object v4, p0, Lcom/transsion/camera/app/common/location/LocationProvider;->mLocationManager:Landroid/location/LocationManager;
 
     const-string v5, "gps"
@@ -230,28 +230,28 @@
     const/4 v8, 0x0
 
     invoke-virtual/range {v4 .. v9}, Landroid/location/LocationManager;->requestLocationUpdates(Ljava/lang/String;JFLandroid/location/LocationListener;)V
-    :try_end_60
-    .catch Ljava/lang/SecurityException; {:try_start_51 .. :try_end_60} :catch_64
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_51 .. :try_end_60} :catch_61
+    :try_end_61
+    .catch Ljava/lang/SecurityException; {:try_start_52 .. :try_end_61} :catch_65
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_52 .. :try_end_61} :catch_62
 
-    goto :goto_85
+    goto :goto_86
 
-    :catch_61
+    :catch_62
     move-exception v0
 
     move-object p0, v0
 
-    goto :goto_67
+    goto :goto_68
 
-    :catch_64
+    :catch_65
     move-exception v0
 
     move-object p0, v0
 
-    goto :goto_80
+    goto :goto_81
 
     .line 120
-    :goto_67
+    :goto_68
     sget-object v0, Lcom/transsion/camera/app/common/location/LocationProvider;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -272,23 +272,23 @@
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    goto :goto_85
+    goto :goto_86
 
     .line 118
-    :goto_80
+    :goto_81
     sget-object v0, Lcom/transsion/camera/app/common/location/LocationProvider;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     invoke-static {v0, v1, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     .line 122
-    :goto_85
+    :goto_86
     sget-object p0, Lcom/transsion/camera/app/common/location/LocationProvider;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "startReceivingLocationUpdates----"
+    const-string/jumbo v0, "startReceivingLocationUpdates----"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :cond_8c
+    :cond_8e
     return-void
 .end method
 
@@ -298,12 +298,12 @@
     .line 127
     iget-object v0, p0, Lcom/transsion/camera/app/common/location/LocationProvider;->mLocationManager:Landroid/location/LocationManager;
 
-    if-eqz v0, :cond_2e
+    if-eqz v0, :cond_30
 
     .line 128
     sget-object v0, Lcom/transsion/camera/app/common/location/LocationProvider;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopReceivingLocationUpdates++++"
+    const-string/jumbo v1, "stopReceivingLocationUpdates++++"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -316,25 +316,25 @@
 
     move v3, v2
 
-    :goto_10
-    if-ge v3, v1, :cond_27
+    :goto_11
+    if-ge v3, v1, :cond_28
 
     aget-object v4, v0, v3
 
     .line 131
-    :try_start_14
+    :try_start_15
     iput-boolean v2, p0, Lcom/transsion/camera/app/common/location/LocationProvider;->mRecordLocation:Z
 
     .line 132
     iget-object v5, p0, Lcom/transsion/camera/app/common/location/LocationProvider;->mLocationManager:Landroid/location/LocationManager;
 
     invoke-virtual {v5, v4}, Landroid/location/LocationManager;->removeUpdates(Landroid/location/LocationListener;)V
-    :try_end_1b
-    .catch Ljava/lang/Exception; {:try_start_14 .. :try_end_1b} :catch_1c
+    :try_end_1c
+    .catch Ljava/lang/Exception; {:try_start_15 .. :try_end_1c} :catch_1d
 
-    goto :goto_24
+    goto :goto_25
 
-    :catch_1c
+    :catch_1d
     move-exception v4
 
     .line 134
@@ -344,20 +344,20 @@
 
     invoke-static {v5, v6, v4}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    :goto_24
+    :goto_25
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_10
+    goto :goto_11
 
     .line 137
-    :cond_27
+    :cond_28
     sget-object p0, Lcom/transsion/camera/app/common/location/LocationProvider;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "stopReceivingLocationUpdates----"
+    const-string/jumbo v0, "stopReceivingLocationUpdates----"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :cond_2e
+    :cond_30
     return-void
 .end method
 

@@ -24,7 +24,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/BaseAppUI;Z)V
     .registers 3
 
-    .line 4808
+    .line 4895
     iput-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$5;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iput-boolean p2, p0, Lcom/transsion/camera/app/ui/BaseAppUI$5;->val$isSupportMoreMode:Z
@@ -39,7 +39,7 @@
 .method public onAnimationCancel(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 4831
+    .line 4918
     iget-object p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$5;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI;->mCameraSwitcherUIManager:Lcom/transsion/camera/app/ui/manager/CameraSwitcherUIManager;
@@ -48,7 +48,7 @@
 
     const/4 p1, 0x1
 
-    .line 4832
+    .line 4919
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/manager/CameraSwitcherUIManager;->setEnable(Z)V
 
     :cond_a
@@ -58,7 +58,7 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 4
 
-    .line 4812
+    .line 4899
     iget-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$5;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object p1, p1, Lcom/transsion/camera/app/ui/BaseAppUI;->mCurrentModeName:Ljava/lang/String;
@@ -77,7 +77,7 @@
 
     if-nez p1, :cond_26
 
-    .line 4814
+    .line 4901
     iget-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$5;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$fgetmModePickerLayout(Lcom/transsion/camera/app/ui/BaseAppUI;)Landroid/view/View;
@@ -88,7 +88,7 @@
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 4815
+    .line 4902
     invoke-static {}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -99,7 +99,7 @@
 
     goto :goto_38
 
-    .line 4817
+    .line 4904
     :cond_26
     invoke-static {}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -109,7 +109,7 @@
 
     invoke-static {p1, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4818
+    .line 4905
     iget-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$5;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$fgetmModePickerLayout(Lcom/transsion/camera/app/ui/BaseAppUI;)Landroid/view/View;
@@ -118,7 +118,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 4820
+    .line 4907
     :goto_38
     iget-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$5;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
@@ -126,10 +126,10 @@
 
     if-eqz p1, :cond_4a
 
-    .line 4821
+    .line 4908
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/manager/AbstractModePickerUIManager;->updateGuideRightRootVisibleState(I)V
 
-    .line 4822
+    .line 4909
     invoke-static {}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -138,7 +138,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4824
+    .line 4911
     :cond_4a
     iget-object p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$5;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
@@ -148,7 +148,7 @@
 
     const/4 p1, 0x1
 
-    .line 4825
+    .line 4912
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/manager/CameraSwitcherUIManager;->setEnable(Z)V
 
     :cond_54

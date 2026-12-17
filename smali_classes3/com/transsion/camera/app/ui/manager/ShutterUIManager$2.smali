@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)V
     .registers 2
 
-    .line 472
+    .line 484
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$2;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onNotifyUIStateChange(Z)V
     .registers 6
 
-    .line 475
+    .line 487
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$2;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmAppUI(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Lcom/transsion/camera/app/common/IAppUI;
@@ -56,7 +56,7 @@
 
     if-eqz p1, :cond_4c
 
-    .line 479
+    .line 491
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$2;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmAppUI(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Lcom/transsion/camera/app/common/IAppUI;
@@ -67,7 +67,7 @@
 
     invoke-interface {p1, v2}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 480
+    .line 492
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$2;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     # getter for: Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -87,10 +87,10 @@
 
     const-string/jumbo v3, "value_state_idle"
 
-    .line 481
+    .line 493
     invoke-virtual {p1, v2, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 482
+    .line 494
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$2;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmIsContinuousShooting(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Z
@@ -99,7 +99,7 @@
 
     if-nez p1, :cond_41
 
-    .line 483
+    .line 495
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$2;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmAppUI(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Lcom/transsion/camera/app/common/IAppUI;
@@ -112,7 +112,7 @@
 
     return-void
 
-    .line 486
+    .line 498
     :cond_41
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$2;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
@@ -126,7 +126,7 @@
 
     return-void
 
-    .line 488
+    .line 500
     :cond_4c
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$2;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 

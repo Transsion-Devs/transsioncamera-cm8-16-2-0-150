@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)V
     .registers 2
 
-    .line 115
+    .line 116
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$1;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onError(I)V
     .registers 4
 
-    .line 123
+    .line 124
     invoke-static {}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -69,7 +69,7 @@
 .method public onExit()V
     .registers 2
 
-    .line 134
+    .line 135
     invoke-static {}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -84,7 +84,7 @@
 .method public onReady(Ljava/lang/String;)V
     .registers 4
 
-    .line 118
+    .line 119
     invoke-static {}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -111,7 +111,7 @@
 .method public onResult(Ljava/lang/String;Ljava/lang/String;)V
     .registers 6
 
-    .line 128
+    .line 129
     invoke-static {}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -138,7 +138,7 @@
 
     invoke-static {v0, p2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 129
+    .line 130
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$1;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-static {p0, p1}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$mhandleRecognitionResult(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;Ljava/lang/String;)V

@@ -50,7 +50,7 @@
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 
     .line 25
-    const-string v0, "teal_orange"
+    const-string/jumbo v0, "teal_orange"
 
     invoke-virtual {p0, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
 

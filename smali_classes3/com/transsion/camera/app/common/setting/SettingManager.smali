@@ -3096,7 +3096,7 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "takePictureStart"
+    const-string/jumbo v4, "takePictureStart"
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3125,9 +3125,9 @@
     .line 683
     const-string v4, "ms"
 
-    const-string v5, "takePictureStart, cost:"
+    const-string/jumbo v5, "takePictureStart, cost:"
 
-    if-nez v3, :cond_4d
+    if-nez v3, :cond_4f
 
     .line 684
     iget-object p0, p0, Lcom/transsion/camera/app/common/setting/SettingManager;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -3159,7 +3159,7 @@
     return-void
 
     .line 688
-    :cond_4d
+    :cond_4f
     iget-object v3, p0, Lcom/transsion/camera/app/common/setting/SettingManager;->mSettingTable:Lcom/transsion/camera/app/common/setting/SettingTable;
 
     iget-wide v6, p0, Lcom/transsion/camera/app/common/setting/SettingManager;->mCurrentModeSettingGroup:J
@@ -3175,9 +3175,9 @@
 
     const/4 v7, 0x0
 
-    :cond_5a
-    :goto_5a
-    if-ge v7, v6, :cond_79
+    :cond_5c
+    :goto_5c
+    if-ge v7, v6, :cond_7b
 
     invoke-virtual {v3, v7}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
@@ -3192,17 +3192,17 @@
 
     move-result v9
 
-    if-nez v9, :cond_6b
+    if-nez v9, :cond_6d
 
-    goto :goto_79
+    goto :goto_7b
 
     .line 693
-    :cond_6b
+    :cond_6d
     invoke-interface {v8}, Lcom/transsion/camera/app/common/setting/ICameraSetting;->getDevicePictureStateCallback()Lcom/transsion/camera/app/common/setting/ICameraSetting$DevicePictureStateCallback;
 
     move-result-object v9
 
-    if-eqz v9, :cond_5a
+    if-eqz v9, :cond_5c
 
     .line 694
     invoke-interface {v8}, Lcom/transsion/camera/app/common/setting/ICameraSetting;->getDevicePictureStateCallback()Lcom/transsion/camera/app/common/setting/ICameraSetting$DevicePictureStateCallback;
@@ -3211,11 +3211,11 @@
 
     invoke-interface {v8}, Lcom/transsion/camera/app/common/setting/ICameraSetting$DevicePictureStateCallback;->takePictureStart()V
 
-    goto :goto_5a
+    goto :goto_5c
 
     .line 697
-    :cond_79
-    :goto_79
+    :cond_7b
+    :goto_7b
     iget-object v3, p0, Lcom/transsion/camera/app/common/setting/SettingManager;->mSettingAccessManager:Lcom/transsion/camera/app/common/setting/SettingAccessManager;
 
     invoke-virtual {v3, v2}, Lcom/transsion/camera/app/common/setting/SettingAccessManager;->recycleAccess(Lcom/transsion/camera/app/common/setting/SettingAccessManager$Access;)V

@@ -103,7 +103,7 @@
 
     const/4 v3, -0x1
 
-    sparse-switch v0, :sswitch_data_ee
+    sparse-switch v0, :sswitch_data_f0
 
     goto :goto_57
 
@@ -175,7 +175,7 @@
 
     const-string v0, "on"
 
-    packed-switch v3, :pswitch_data_100
+    packed-switch v3, :pswitch_data_102
 
     return-void
 
@@ -185,25 +185,25 @@
 
     move-result v0
 
-    if-nez v0, :cond_73
+    if-nez v0, :cond_74
 
-    const-string v0, "super"
+    const-string/jumbo v0, "super"
 
     .line 126
     invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_73
+    if-nez v0, :cond_74
 
     .line 127
     invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_81
+    if-eqz p1, :cond_82
 
-    :cond_73
+    :cond_74
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;
 
     .line 128
@@ -211,7 +211,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_81
+    if-eqz p1, :cond_82
 
     .line 129
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;
@@ -221,7 +221,7 @@
     return-void
 
     .line 131
-    :cond_81
+    :cond_82
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;
 
     invoke-static {p0, v1}, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->-$$Nest$fputmSuperAntiVideoPlugInValue(Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;I)V
@@ -229,12 +229,12 @@
     return-void
 
     .line 147
-    :pswitch_87
+    :pswitch_88
     invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_93
+    if-eqz p1, :cond_94
 
     .line 148
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;
@@ -244,7 +244,7 @@
     return-void
 
     .line 150
-    :cond_93
+    :cond_94
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;
 
     invoke-static {p0, v1}, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->-$$Nest$fputmVideoEnhancePlugInValue(Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;I)V
@@ -252,19 +252,19 @@
     return-void
 
     .line 116
-    :pswitch_99
+    :pswitch_9a
     invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_b4
+    if-nez v0, :cond_b5
 
     .line 117
     invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_ae
+    if-eqz p1, :cond_af
 
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;
 
@@ -273,12 +273,12 @@
 
     move-result p1
 
-    if-eqz p1, :cond_ae
+    if-eqz p1, :cond_af
 
-    goto :goto_b4
+    goto :goto_b5
 
     .line 121
-    :cond_ae
+    :cond_af
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;
 
     invoke-static {p0, v1}, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->-$$Nest$fputmAntiVideoPlugInValue(Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;I)V
@@ -286,8 +286,8 @@
     return-void
 
     .line 119
-    :cond_b4
-    :goto_b4
+    :cond_b5
+    :goto_b5
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;
 
     invoke-static {p0, v2}, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->-$$Nest$fputmAntiVideoPlugInValue(Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;I)V
@@ -295,14 +295,14 @@
     return-void
 
     .line 135
-    :pswitch_ba
+    :pswitch_bb
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;
 
     invoke-static {p1, p2}, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->-$$Nest$mnoFeatureForceEnablePlugin(Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;Ljava/lang/String;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_e8
+    if-eqz p1, :cond_e9
 
     const-string p1, "8"
 
@@ -311,7 +311,7 @@
 
     move-result p1
 
-    if-nez p1, :cond_e2
+    if-nez p1, :cond_e3
 
     const-string p1, "11"
 
@@ -320,7 +320,7 @@
 
     move-result p1
 
-    if-nez p1, :cond_e2
+    if-nez p1, :cond_e3
 
     const-string p1, "6_60"
 
@@ -329,7 +329,7 @@
 
     move-result p1
 
-    if-nez p1, :cond_e2
+    if-nez p1, :cond_e3
 
     const-string p1, "8_60"
 
@@ -338,10 +338,10 @@
 
     move-result p1
 
-    if-eqz p1, :cond_e8
+    if-eqz p1, :cond_e9
 
     .line 140
-    :cond_e2
+    :cond_e3
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;
 
     invoke-static {p0, v2}, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->-$$Nest$fputmVideoQualityPlugInValue(Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;I)V
@@ -349,14 +349,16 @@
     return-void
 
     .line 142
-    :cond_e8
+    :cond_e9
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin$StatusChangeListener;->this$0:Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;
 
     invoke-static {p0, v1}, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->-$$Nest$fputmVideoQualityPlugInValue(Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;I)V
 
     return-void
 
-    :sswitch_data_ee
+    nop
+
+    :sswitch_data_f0
     .sparse-switch
         -0x60d2d0a5 -> :sswitch_4d
         0x17b8ff3e -> :sswitch_42
@@ -364,11 +366,11 @@
         0x7ddb1282 -> :sswitch_2c
     .end sparse-switch
 
-    :pswitch_data_100
+    :pswitch_data_102
     .packed-switch 0x0
-        :pswitch_ba
-        :pswitch_99
-        :pswitch_87
+        :pswitch_bb
+        :pswitch_9a
+        :pswitch_88
         :pswitch_5f
     .end packed-switch
 .end method

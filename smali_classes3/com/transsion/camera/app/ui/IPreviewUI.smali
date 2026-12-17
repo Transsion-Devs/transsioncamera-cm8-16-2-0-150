@@ -92,6 +92,12 @@
 .method public abstract setBackgroundPreviewSize(II)V
 .end method
 
+.method public abstract setBadgePreviewModeSupport(Z)V
+.end method
+
+.method public abstract setBadgePreviewSize(II)V
+.end method
+
 .method public abstract setDVModeCoverVisible(Z)V
 .end method
 

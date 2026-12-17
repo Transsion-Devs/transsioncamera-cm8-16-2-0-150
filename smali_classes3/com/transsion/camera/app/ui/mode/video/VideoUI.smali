@@ -1321,14 +1321,14 @@
 .method public resetRecordingUI()V
     .registers 6
 
-    .line 564
+    .line 565
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "resetRecordingUI: "
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 565
+    .line 566
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->getVideoUISpec()Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
     move-result-object v0
@@ -1345,7 +1345,7 @@
 
     if-eqz v0, :cond_3c
 
-    .line 566
+    .line 567
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mPauseResumeBtnRecordingAnimator:Landroid/animation/Animator;
 
     if-eqz v0, :cond_24
@@ -1356,38 +1356,38 @@
 
     if-eqz v0, :cond_24
 
-    .line 567
+    .line 568
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mPauseResumeBtnRecordingAnimator:Landroid/animation/Animator;
 
     invoke-virtual {v0}, Landroid/animation/Animator;->cancel()V
 
-    .line 569
+    .line 570
     :cond_24
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mPauseResumeButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
     if-eqz v0, :cond_3c
 
-    .line 570
-    invoke-virtual {v0}, Landroid/view/View;->clearAnimation()V
-
     .line 571
-    iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mPauseResumeButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
-
-    invoke-virtual {v0, v3}, Landroid/view/View;->setAlpha(F)V
+    invoke-virtual {v0}, Landroid/view/View;->clearAnimation()V
 
     .line 572
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mPauseResumeButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
-    invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {v0, v3}, Landroid/view/View;->setAlpha(F)V
 
     .line 573
+    iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mPauseResumeButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+
+    .line 574
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mPauseResumeButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
     sget v4, Lcom/transsion/camera/app/common/R$id;->key_video_recording_state:I
 
     invoke-virtual {v0, v4, v1}, Landroid/view/View;->setTag(ILjava/lang/Object;)V
 
-    .line 577
+    .line 578
     :cond_3c
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->getVideoUISpec()Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
@@ -1399,7 +1399,7 @@
 
     if-eqz v0, :cond_6d
 
-    .line 578
+    .line 579
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotBtnRecordingAnimator:Landroid/animation/Animator;
 
     if-eqz v0, :cond_55
@@ -1410,31 +1410,31 @@
 
     if-eqz v0, :cond_55
 
-    .line 579
+    .line 580
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotBtnRecordingAnimator:Landroid/animation/Animator;
 
     invoke-virtual {v0}, Landroid/animation/Animator;->cancel()V
 
-    .line 581
+    .line 582
     :cond_55
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
     if-eqz v0, :cond_6d
 
-    .line 582
-    invoke-virtual {v0}, Landroid/view/View;->clearAnimation()V
-
     .line 583
-    iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
-
-    invoke-virtual {v0, v3}, Landroid/view/View;->setAlpha(F)V
+    invoke-virtual {v0}, Landroid/view/View;->clearAnimation()V
 
     .line 584
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
-    invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+    invoke-virtual {v0, v3}, Landroid/view/View;->setAlpha(F)V
 
     .line 585
+    iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
+
+    invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+
+    .line 586
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
     sget v0, Lcom/transsion/camera/app/common/R$id;->key_video_recording_state:I
@@ -1528,7 +1528,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "startRecordingAnimation: isRecordBegin = "
+    const-string/jumbo v1, "startRecordingAnimation: isRecordBegin = "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1578,7 +1578,7 @@
 
     const/4 p2, 0x0
 
-    if-eqz p1, :cond_57
+    if-eqz p1, :cond_58
 
     .line 519
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
@@ -1589,13 +1589,13 @@
 
     move-result v0
 
-    goto :goto_58
+    goto :goto_59
 
-    :cond_57
+    :cond_58
     move v0, p2
 
     .line 520
-    :goto_58
+    :goto_59
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->getVideoUISpec()Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
     move-result-object v3
@@ -1604,7 +1604,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_bc
+    if-eqz v3, :cond_bd
 
     .line 521
     iget-object v3, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mPauseResumeButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
@@ -1613,7 +1613,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_bc
+    if-eqz v3, :cond_bd
 
     .line 522
     iget-object v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1672,31 +1672,31 @@
 
     iput-object v3, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mPauseResumeBtnRecordingAnimator:Landroid/animation/Animator;
 
-    if-eqz p1, :cond_af
+    if-eqz p1, :cond_b0
 
     .line 528
     iget-object v3, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mPauseResumeButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
     invoke-virtual {v3, p2}, Landroid/view/View;->setAlpha(F)V
 
-    goto :goto_b7
+    goto :goto_b8
 
     .line 530
-    :cond_af
+    :cond_b0
     new-instance v4, Lcom/transsion/camera/app/ui/mode/video/VideoUI$2;
 
     invoke-direct {v4, p0}, Lcom/transsion/camera/app/ui/mode/video/VideoUI$2;-><init>(Lcom/transsion/camera/app/ui/mode/video/VideoUI;)V
 
     invoke-virtual {v3, v4}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    .line 537
-    :goto_b7
+    .line 538
+    :goto_b8
     iget-object v3, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mPauseResumeBtnRecordingAnimator:Landroid/animation/Animator;
 
     invoke-virtual {v3}, Landroid/animation/Animator;->start()V
 
-    .line 540
-    :cond_bc
+    .line 541
+    :cond_bd
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->getVideoUISpec()Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
     move-result-object v3
@@ -1705,18 +1705,18 @@
 
     move-result v3
 
-    if-eqz v3, :cond_11e
+    if-eqz v3, :cond_11f
 
-    .line 541
+    .line 542
     iget-object v3, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
     invoke-interface {p0, v3, p1}, Lcom/transsion/camera/app/common/ui/anim/IRecordingAnimationManager;->isNextRecordingAnimationEnable(Landroid/view/View;Z)Z
 
     move-result v3
 
-    if-eqz v3, :cond_11e
+    if-eqz v3, :cond_11f
 
-    .line 542
+    .line 543
     iget-object v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -1731,7 +1731,7 @@
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
-    .line 543
+    .line 544
     invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
 
     move-result v1
@@ -1752,15 +1752,15 @@
 
     move-result-object v1
 
-    .line 542
+    .line 543
     invoke-static {v3, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 544
+    .line 545
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotBtnRecordingAnimator:Landroid/animation/Animator;
 
     invoke-static {v1}, Lcom/transsion/camera/utils/AnimationUtils;->stopAnimator(Landroid/animation/Animator;)V
 
-    .line 545
+    .line 546
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
     xor-int/lit8 v2, p1, 0x1
@@ -1771,30 +1771,30 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotBtnRecordingAnimator:Landroid/animation/Animator;
 
-    if-eqz p1, :cond_111
+    if-eqz p1, :cond_112
 
-    .line 548
+    .line 549
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotButton:Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
     invoke-virtual {p1, p2}, Landroid/view/View;->setAlpha(F)V
 
-    goto :goto_119
+    goto :goto_11a
 
-    .line 550
-    :cond_111
+    .line 551
+    :cond_112
     new-instance p1, Lcom/transsion/camera/app/ui/mode/video/VideoUI$3;
 
     invoke-direct {p1, p0}, Lcom/transsion/camera/app/ui/mode/video/VideoUI$3;-><init>(Lcom/transsion/camera/app/ui/mode/video/VideoUI;)V
 
     invoke-virtual {v0, p1}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    .line 557
-    :goto_119
+    .line 558
+    :goto_11a
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->mVideoSnapShotBtnRecordingAnimator:Landroid/animation/Animator;
 
     invoke-virtual {p0}, Landroid/animation/Animator;->start()V
 
-    :cond_11e
+    :cond_11f
     return-void
 .end method
 

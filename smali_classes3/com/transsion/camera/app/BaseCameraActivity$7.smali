@@ -1,11 +1,14 @@
 .class Lcom/transsion/camera/app/BaseCameraActivity$7;
-.super Landroid/app/SharedElementCallback;
+.super Ljava/lang/Object;
 .source "SourceFile"
+
+# interfaces
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/transsion/camera/app/BaseCameraActivity;->setupGooglePhotosSharedAnimation(Landroid/graphics/Bitmap;)V
+    value = Lcom/transsion/camera/app/BaseCameraActivity;->setThumbnailTransition(Landroid/view/View;Landroid/net/Uri;Landroid/content/Intent;Landroid/graphics/Rect;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,86 +20,52 @@
 # instance fields
 .field final synthetic this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
+.field final synthetic val$thumbnailView:Landroid/view/View;
+
 
 # direct methods
-.method constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;)V
-    .registers 2
+.method constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;Landroid/view/View;)V
+    .registers 3
 
-    .line 2438
+    .line 2089
     iput-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$7;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
-    invoke-direct {p0}, Landroid/app/SharedElementCallback;-><init>()V
+    iput-object p2, p0, Lcom/transsion/camera/app/BaseCameraActivity$7;->val$thumbnailView:Landroid/view/View;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public onCaptureSharedElementSnapshot(Landroid/view/View;Landroid/graphics/Matrix;Landroid/graphics/RectF;)Landroid/os/Parcelable;
-    .registers 7
+.method public run()V
+    .registers 4
 
-    .line 2441
-    invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
+    .line 2092
+    const-string v0, "setThumbnailTransition gotoGallery"
 
-    move-result-object v0
+    invoke-static {v0}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "onCaptureSharedElementSnapshot: "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v2, p0, Lcom/transsion/camera/app/BaseCameraActivity$7;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
-
-    invoke-static {v2}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmExitSharedElementBitmap(Lcom/transsion/camera/app/BaseCameraActivity;)Landroid/graphics/Bitmap;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-
-    .line 2442
+    .line 2093
     iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$7;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
-    invoke-static {v0}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmExitSharedElementBitmap(Lcom/transsion/camera/app/BaseCameraActivity;)Landroid/graphics/Bitmap;
+    iget-object v1, v0, Lcom/transsion/camera/app/BaseCameraActivity;->mThumbnailTransitionManager:Lcom/transsion/camera/feature/thumbnailtransition/ThumbnailTransitionManager;
 
-    move-result-object v0
+    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$7;->val$thumbnailView:Landroid/view/View;
 
-    if-eqz v0, :cond_39
-
-    iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$7;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
-
-    invoke-static {v0}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmExitSharedElementBitmap(Lcom/transsion/camera/app/BaseCameraActivity;)Landroid/graphics/Bitmap;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/graphics/Bitmap;->isRecycled()Z
+    invoke-static {v0}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmThumbnailTransitionLowQualityBitmap(Lcom/transsion/camera/app/BaseCameraActivity;)Z
 
     move-result v0
 
-    if-nez v0, :cond_39
+    xor-int/lit8 v0, v0, 0x1
 
-    .line 2443
-    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$7;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
+    const/4 v2, 0x0
 
-    invoke-static {p0}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmExitSharedElementBitmap(Lcom/transsion/camera/app/BaseCameraActivity;)Landroid/graphics/Bitmap;
+    invoke-virtual {v1, p0, v2, v0}, Lcom/transsion/camera/feature/thumbnailtransition/ThumbnailTransitionManager;->gotoGallery(Landroid/view/View;IZ)Landroid/graphics/Bitmap;
 
-    move-result-object p0
+    .line 2094
+    invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
-    return-object p0
-
-    .line 2445
-    :cond_39
-    invoke-super {p0, p1, p2, p3}, Landroid/app/SharedElementCallback;->onCaptureSharedElementSnapshot(Landroid/view/View;Landroid/graphics/Matrix;Landroid/graphics/RectF;)Landroid/os/Parcelable;
-
-    move-result-object p0
-
-    return-object p0
+    return-void
 .end method

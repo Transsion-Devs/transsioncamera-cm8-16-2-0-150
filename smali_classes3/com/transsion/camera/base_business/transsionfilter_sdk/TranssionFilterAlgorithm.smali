@@ -514,19 +514,19 @@
 
     move-result v0
 
-    if-nez v0, :cond_6a
+    if-nez v0, :cond_6b
 
     :cond_34
-    const-string v0, "supernight_filter_off"
+    const-string/jumbo v0, "supernight_filter_off"
 
     .line 264
     invoke-static {v2, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_48
+    if-nez v0, :cond_49
 
-    if-eqz v2, :cond_48
+    if-eqz v2, :cond_49
 
     iget-object v0, p0, Lcom/transsion/camera/base_business/transsionfilter_sdk/TranssionFilterAlgorithm;->mCurrentModeName:Ljava/lang/String;
 
@@ -536,17 +536,17 @@
 
     move-result v0
 
-    if-nez v0, :cond_6a
+    if-nez v0, :cond_6b
 
     .line 265
-    :cond_48
+    :cond_49
     invoke-static {v1, v4}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_58
+    if-nez v0, :cond_59
 
-    if-eqz v1, :cond_58
+    if-eqz v1, :cond_59
 
     iget-object v0, p0, Lcom/transsion/camera/base_business/transsionfilter_sdk/TranssionFilterAlgorithm;->mCurrentModeName:Ljava/lang/String;
 
@@ -554,17 +554,17 @@
 
     move-result v0
 
-    if-nez v0, :cond_6a
+    if-nez v0, :cond_6b
 
     .line 266
-    :cond_58
+    :cond_59
     invoke-static {v3, v4}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_6c
+    if-nez v0, :cond_6d
 
-    if-eqz v3, :cond_6c
+    if-eqz v3, :cond_6d
 
     iget-object p0, p0, Lcom/transsion/camera/base_business/transsionfilter_sdk/TranssionFilterAlgorithm;->mCurrentModeName:Ljava/lang/String;
 
@@ -574,14 +574,14 @@
 
     move-result p0
 
-    if-eqz p0, :cond_6c
+    if-eqz p0, :cond_6d
 
-    :cond_6a
+    :cond_6b
     const/4 p0, 0x1
 
     return p0
 
-    :cond_6c
+    :cond_6d
     const/4 p0, 0x0
 
     return p0

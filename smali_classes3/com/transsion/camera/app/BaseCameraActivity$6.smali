@@ -3,12 +3,12 @@
 .source "SourceFile"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Lcom/transsion/camera/app/common/physicalkey/IKeyEventListener;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/transsion/camera/app/BaseCameraActivity;->setThumbnailTransition(Landroid/view/View;Landroid/net/Uri;Landroid/content/Intent;Landroid/graphics/Rect;)V
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/transsion/camera/app/BaseCameraActivity;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,17 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
-.field final synthetic val$thumbnailView:Landroid/view/View;
-
 
 # direct methods
-.method constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;Landroid/view/View;)V
-    .registers 3
+.method constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;)V
+    .registers 2
 
-    .line 1881
+    .line 1571
     iput-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$6;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
-
-    iput-object p2, p0, Lcom/transsion/camera/app/BaseCameraActivity$6;->val$thumbnailView:Landroid/view/View;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -39,33 +35,21 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 4
+.method public notifyKeyEvent(Lcom/transsion/camera/app/common/physicalkey/IKeyEventListener$KeyEventType;)V
+    .registers 2
 
-    .line 1884
-    const-string v0, "setThumbnailTransition gotoGallery"
+    .line 1574
+    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$6;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
-    invoke-static {v0}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
+    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity;->mAppUI:Lcom/transsion/camera/app/ui/BaseAppUI;
 
-    .line 1885
-    iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$6;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
+    if-eqz p0, :cond_b
 
-    iget-object v1, v0, Lcom/transsion/camera/app/BaseCameraActivity;->mThumbnailTransitionManager:Lcom/transsion/camera/feature/thumbnailtransition/ThumbnailTransitionManager;
+    const/16 p1, 0x176
 
-    iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$6;->val$thumbnailView:Landroid/view/View;
+    .line 1575
+    invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/BaseAppUI;->notifyRawActionToAppUI(I)V
 
-    invoke-static {v0}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmThumbnailTransitionSuccess(Lcom/transsion/camera/app/BaseCameraActivity;)Z
-
-    move-result v0
-
-    xor-int/lit8 v0, v0, 0x1
-
-    const/4 v2, 0x0
-
-    invoke-virtual {v1, p0, v2, v0}, Lcom/transsion/camera/feature/thumbnailtransition/ThumbnailTransitionManager;->gotoGallery(Landroid/view/View;IZ)Landroid/graphics/Bitmap;
-
-    .line 1886
-    invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
-
+    :cond_b
     return-void
 .end method

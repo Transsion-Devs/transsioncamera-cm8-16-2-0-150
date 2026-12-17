@@ -3,7 +3,7 @@
 .source "SourceFile"
 
 # interfaces
-.implements Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;
+.implements Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)V
     .registers 2
 
-    .line 490
+    .line 493
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$2;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,10 +35,10 @@
 
 
 # virtual methods
-.method public onPreviewFrame(Landroid/media/Image;II)V
-    .registers 5
+.method public onPreviewFrame(Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
+    .registers 3
 
-    .line 493
+    .line 496
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$2;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmIsPause(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Z
@@ -49,7 +49,7 @@
 
     goto :goto_1e
 
-    .line 496
+    .line 499
     :cond_9
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$2;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
@@ -67,10 +67,10 @@
 
     if-eqz v0, :cond_1e
 
-    .line 497
+    .line 500
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$2;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
-    invoke-static {p0, p1, p2, p3}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$mdetectorImage(Lcom/transsion/camera/feature/mode/doc/DocumentMode;Landroid/media/Image;II)V
+    invoke-static {p0, p1}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$mdetectorImage(Lcom/transsion/camera/feature/mode/doc/DocumentMode;Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
 
     :cond_1e
     :goto_1e

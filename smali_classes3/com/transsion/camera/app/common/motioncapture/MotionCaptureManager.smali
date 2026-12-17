@@ -2869,7 +2869,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_32
+    if-nez v0, :cond_34
 
     const-string v0, "key_self_timer_status"
 
@@ -2879,17 +2879,17 @@
 
     if-nez p1, :cond_14
 
-    goto :goto_31
+    goto :goto_33
 
     .line 357
     :cond_14
-    const-string p1, "status_self_timer_begin"
+    const-string/jumbo p1, "status_self_timer_begin"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_26
+    if-eqz p1, :cond_27
 
     const/4 p1, 0x1
 
@@ -2905,26 +2905,26 @@
     return-void
 
     .line 361
-    :cond_26
-    const-string p1, "status_self_timer_end"
+    :cond_27
+    const-string/jumbo p1, "status_self_timer_end"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_31
+    if-eqz p1, :cond_33
 
     const/4 p1, 0x0
 
     .line 362
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/motioncapture/MotionCaptureManager;->mIsShowSelfTimer:Z
 
-    :cond_31
-    :goto_31
+    :cond_33
+    :goto_33
     return-void
 
     .line 354
-    :cond_32
+    :cond_34
     invoke-direct {p0, p2}, Lcom/transsion/camera/app/common/motioncapture/MotionCaptureManager;->doOnCaptureStateChanged(Ljava/lang/String;)V
 
     return-void

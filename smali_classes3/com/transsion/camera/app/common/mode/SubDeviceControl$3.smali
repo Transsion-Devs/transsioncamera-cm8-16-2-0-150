@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)V
     .registers 2
 
-    .line 1858
+    .line 1917
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$3;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public getDataStoreValue(Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 1879
+    .line 1938
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$3;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmSettingController(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -47,7 +47,7 @@
 
     if-eqz v0, :cond_27
 
-    .line 1880
+    .line 1939
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$3;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmSettingController(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -89,7 +89,7 @@
 .method public getSettingValue(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 1871
+    .line 1930
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$3;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmSettingController(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -98,7 +98,7 @@
 
     if-eqz v0, :cond_13
 
-    .line 1872
+    .line 1931
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$3;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmSettingController(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -120,7 +120,7 @@
 .method public onFirstSteadyFrame(Ljava/lang/String;)V
     .registers 4
 
-    .line 1861
+    .line 1920
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$3;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmIsRestore(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Z
@@ -129,14 +129,14 @@
 
     if-eqz v0, :cond_e
 
-    .line 1862
+    .line 1921
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$3;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     const/4 v1, 0x0
 
     invoke-static {v0, v1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fputmIsRestore(Lcom/transsion/camera/app/common/mode/SubDeviceControl;Z)V
 
-    .line 1864
+    .line 1923
     :cond_e
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$3;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
@@ -146,7 +146,7 @@
 
     if-eqz v0, :cond_1f
 
-    .line 1865
+    .line 1924
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/SubDeviceControl$3;->this$0:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->-$$Nest$fgetmNotifyCallback(Lcom/transsion/camera/app/common/mode/SubDeviceControl;)Lcom/transsion/camera/app/common/mode/SubDeviceControl$NotifyDeviceStateCallback;

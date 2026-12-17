@@ -32,7 +32,7 @@
 
     check-cast p1, Lcom/transsion/camera/app/common/IModuleTransfer;
 
-    invoke-static {p0, p1}, Lcom/transsion/camera/app/common/ModuleTransferManager;->$r8$lambda$BdUo2cLGJe5Zh8bvMY5iutM-OEU(ZLcom/transsion/camera/app/common/IModuleTransfer;)V
+    invoke-static {p0, p1}, Lcom/transsion/camera/app/common/ModuleTransferManager;->$r8$lambda$qRLT0-8PGh59CtlRqEpSnmw5DSg(ZLcom/transsion/camera/app/common/IModuleTransfer;)V
 
     return-void
 .end method

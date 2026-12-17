@@ -434,10 +434,10 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     :cond_1a
-    const-string v0, "super"
+    const-string/jumbo v0, "super"
 
     .line 152
     const-string v1, "key_super_anti_video"
@@ -450,7 +450,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     .line 153
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/common/setting/SettingBase;->queryValue(Ljava/lang/String;)Ljava/lang/String;
@@ -461,7 +461,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     .line 154
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/common/setting/SettingBase;->queryValue(Ljava/lang/String;)Ljava/lang/String;
@@ -472,7 +472,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     const-string v0, "8_60"
 
@@ -487,7 +487,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     const-string v0, "8"
 
@@ -500,7 +500,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     const-string v0, "11"
 
@@ -513,7 +513,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     const-string v0, "6_60"
 
@@ -526,7 +526,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     const-string v0, "key_video_enhance_yuv"
 
@@ -539,7 +539,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mModeKey:Ljava/lang/String;
 
@@ -548,7 +548,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mModeKey:Ljava/lang/String;
 
@@ -557,7 +557,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mModeKey:Ljava/lang/String;
 
@@ -566,7 +566,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mModeKey:Ljava/lang/String;
 
@@ -575,7 +575,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mModeKey:Ljava/lang/String;
 
@@ -584,7 +584,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mModeKey:Ljava/lang/String;
 
@@ -593,7 +593,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_cc
+    if-eqz v0, :cond_cd
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mModeKey:Ljava/lang/String;
 
@@ -602,7 +602,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mModeKey:Ljava/lang/String;
 
@@ -611,7 +611,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mModeKey:Ljava/lang/String;
 
@@ -620,7 +620,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_cc
+    if-nez v0, :cond_cd
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mModeKey:Ljava/lang/String;
 
@@ -629,13 +629,13 @@
 
     move-result p0
 
-    if-nez p0, :cond_cc
+    if-nez p0, :cond_cd
 
     const/4 p0, 0x1
 
     return p0
 
-    :cond_cc
+    :cond_cd
     const/4 p0, 0x0
 
     return p0

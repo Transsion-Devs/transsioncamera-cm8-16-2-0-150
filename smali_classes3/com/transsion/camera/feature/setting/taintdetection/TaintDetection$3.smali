@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)V
     .registers 2
 
-    .line 524
+    .line 535
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$3;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -59,7 +59,7 @@
 .method public takePictureStart()V
     .registers 3
 
-    .line 527
+    .line 538
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$3;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mModeKey:Ljava/lang/String;
@@ -75,7 +75,7 @@
 
     if-eqz v0, :cond_13
 
-    .line 528
+    .line 539
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$3;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$mhideTaintHint(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)V

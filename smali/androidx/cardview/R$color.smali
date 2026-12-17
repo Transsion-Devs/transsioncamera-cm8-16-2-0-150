@@ -3,6 +3,6 @@
 
 
 # static fields
-.field public static cardview_dark_background:I = 0x7f06006e
+.field public static cardview_dark_background:I = 0x7f060078
 
-.field public static cardview_light_background:I = 0x7f06006f
+.field public static cardview_light_background:I = 0x7f060079

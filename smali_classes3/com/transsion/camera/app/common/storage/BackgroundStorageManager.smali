@@ -18,8 +18,6 @@
 
 
 # static fields
-.field private static final FLUSH_BEFORE_LOW_QUALITY_JPEG_SAVE:Z
-
 .field private static final LOW_QUALITY_PROJECTION:[Ljava/lang/String;
 
 .field private static final PROJECTION:[Ljava/lang/String;
@@ -85,17 +83,17 @@
 .method public static synthetic $r8$lambda$-pv99j5JLRpDj55mpAurgpbkWlU(Landroid/database/Cursor;)Ljava/util/List;
     .registers 6
 
-    .line 1398
+    .line 1397
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1399
+    .line 1398
     new-instance v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;-><init>(Landroid/database/Cursor;)V
 
-    .line 1401
+    .line 1400
     :goto_a
     invoke-interface {p0}, Landroid/database/Cursor;->moveToNext()Z
 
@@ -103,96 +101,96 @@
 
     if-eqz v2, :cond_70
 
-    .line 1402
+    .line 1401
     new-instance v2, Landroid/content/ContentValues;
 
     invoke-direct {v2}, Landroid/content/ContentValues;-><init>()V
 
-    .line 1403
+    .line 1402
     const-string v3, "_display_name"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;->mDisplayNameIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putString(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1404
+    .line 1403
     const-string v3, "_id"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;->mIdIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1405
+    .line 1404
     const-string v3, "datetaken"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;->mDateTakenIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1406
+    .line 1405
     const-string/jumbo v3, "title"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;->mTitleIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putString(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1407
+    .line 1406
     const-string v3, "mime_type"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;->mMimeTypeIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putString(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1408
+    .line 1407
     const-string/jumbo v3, "width"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;->mWidthIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putInt(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1409
+    .line 1408
     const-string v3, "height"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;->mHeightIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putInt(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1410
+    .line 1409
     const-string v3, "orientation"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;->mOrientationIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putInt(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1411
+    .line 1410
     const-string v3, "_data"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;->mDataIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putString(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1412
+    .line 1411
     const-string v3, "latitude"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;->mLatitudeIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putDouble(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1413
+    .line 1412
     const-string v3, "longitude"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;->mLongitudeIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putDouble(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1414
+    .line 1413
     const-string/jumbo v3, "xmp"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$ColumnIndices;->mXmpIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putBlob(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1415
+    .line 1414
     invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_a
@@ -204,7 +202,7 @@
 .method public static synthetic $r8$lambda$2AzLAM8t9x5nKb6hPanvYfU2bh0(Landroid/os/Bundle;)V
     .registers 3
 
-    .line 1418
+    .line 1417
     const-string v0, "android:query-arg-match-trashed"
 
     const/4 v1, 0x1
@@ -235,17 +233,17 @@
 .method public static synthetic $r8$lambda$KyH6d9dKBQ9YW1hhbB4UR5VU-hw(Landroid/database/Cursor;)Ljava/util/List;
     .registers 9
 
-    .line 1539
+    .line 1538
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1540
+    .line 1539
     new-instance v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;-><init>(Landroid/database/Cursor;)V
 
-    .line 1542
+    .line 1541
     :goto_a
     invoke-interface {p0}, Landroid/database/Cursor;->moveToNext()Z
 
@@ -257,104 +255,104 @@
 
     if-eqz v2, :cond_75
 
-    .line 1543
+    .line 1542
     new-instance v2, Landroid/content/ContentValues;
 
     invoke-direct {v2}, Landroid/content/ContentValues;-><init>()V
 
-    .line 1544
+    .line 1543
     iget v5, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mDisplayNameIndex:I
 
     invoke-static {v2, v4, p0, v5}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putString(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1545
+    .line 1544
     const-string v4, "_id"
 
     iget v5, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mIdIndex:I
 
     invoke-static {v2, v4, p0, v5}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1546
+    .line 1545
     const-string v4, "bucket_id"
 
     iget v5, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mBucketIdIndex:I
 
     invoke-static {v2, v4, p0, v5}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1547
+    .line 1546
     const-string v4, "mime_type"
 
     iget v5, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mMimeTypeIndex:I
 
     invoke-static {v2, v4, p0, v5}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putString(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1548
+    .line 1547
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mDateTakenIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1549
+    .line 1548
     const-string v3, "date_added"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mDateAddedIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1550
+    .line 1549
     const-string v3, "date_modified"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mDateModifiedIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1551
+    .line 1550
     const-string v3, "_data"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mDataIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putString(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1552
+    .line 1551
     const-string v3, "_size"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mSizeIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1553
+    .line 1552
     const-string v3, "is_favorite"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mIsFavoriteIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putInt(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1554
+    .line 1553
     const-string/jumbo v3, "width"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mWidthIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putInt(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1555
+    .line 1554
     const-string v3, "height"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mHeightIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putInt(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1556
+    .line 1555
     const-string v3, "orientation"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mOrientationIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putInt(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1558
+    .line 1557
     invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_a
 
-    .line 1560
+    .line 1559
     :cond_75
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
@@ -373,7 +371,7 @@
 
     check-cast v2, Landroid/content/ContentValues;
 
-    .line 1561
+    .line 1560
     sget-object v5, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v6, Ljava/lang/StringBuilder;
@@ -394,7 +392,7 @@
 
     invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1562
+    .line 1561
     invoke-virtual {v2, v3}, Landroid/content/ContentValues;->getAsString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -405,7 +403,7 @@
 
     move-result-object v2
 
-    .line 1561
+    .line 1560
     invoke-static {v5, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     goto :goto_7a
@@ -421,7 +419,7 @@
 
     return-object p4
 
-    .line 713
+    .line 712
     :cond_3
     sget-object p3, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -447,7 +445,7 @@
 
     invoke-static {p3, p2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 714
+    .line 713
     invoke-static {p0, p1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object p0
@@ -469,7 +467,7 @@
 
     if-eqz p2, :cond_e
 
-    .line 668
+    .line 667
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo;->getDisplayNameInfo()Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;
 
     move-result-object v0
@@ -484,7 +482,7 @@
 
     return-object p0
 
-    .line 671
+    .line 670
     :cond_e
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -510,7 +508,7 @@
 
     invoke-static {v0, p2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 672
+    .line 671
     invoke-virtual {p1, p0}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;->setDisplayNameInfo(Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;)Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;
 
     move-result-object p0
@@ -521,7 +519,7 @@
 .method public static synthetic $r8$lambda$U8HJznly-svYn9FlwD1MVzYroyc(Ljava/io/File;)Z
     .registers 2
 
-    .line 1451
+    .line 1450
     invoke-virtual {p0}, Ljava/io/File;->isDirectory()Z
 
     move-result v0
@@ -553,122 +551,122 @@
 .method public static synthetic $r8$lambda$XEuYZEw8ggZMK82mxjc2rwUs6mY(Landroid/database/Cursor;)Ljava/util/List;
     .registers 6
 
-    .line 1581
+    .line 1580
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     if-eqz p0, :cond_76
 
-    .line 1583
+    .line 1582
     new-instance v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;-><init>(Landroid/database/Cursor;)V
 
-    .line 1584
+    .line 1583
     invoke-interface {p0}, Landroid/database/Cursor;->moveToFirst()Z
 
     move-result v2
 
     if-eqz v2, :cond_76
 
-    .line 1585
+    .line 1584
     new-instance v2, Landroid/content/ContentValues;
 
     invoke-direct {v2}, Landroid/content/ContentValues;-><init>()V
 
-    .line 1586
+    .line 1585
     const-string v3, "_display_name"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mDisplayNameIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putString(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1587
+    .line 1586
     const-string v3, "_id"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mIdIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1588
+    .line 1587
     const-string v3, "bucket_id"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mBucketIdIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1589
+    .line 1588
     const-string v3, "mime_type"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mMimeTypeIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putString(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1590
+    .line 1589
     const-string v3, "datetaken"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mDateTakenIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1591
+    .line 1590
     const-string v3, "date_added"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mDateAddedIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1592
+    .line 1591
     const-string v3, "date_modified"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mDateModifiedIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1593
+    .line 1592
     const-string v3, "_data"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mDataIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putString(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1594
+    .line 1593
     const-string v3, "_size"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mSizeIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putLong(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1595
+    .line 1594
     const-string v3, "is_favorite"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mIsFavoriteIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putInt(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1596
+    .line 1595
     const-string/jumbo v3, "width"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mWidthIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putInt(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1597
+    .line 1596
     const-string v3, "height"
 
     iget v4, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mHeightIndex:I
 
     invoke-static {v2, v3, p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putInt(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1598
+    .line 1597
     const-string v3, "orientation"
 
     iget v1, v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$LowQualityColumnIndices;->mOrientationIndex:I
 
     invoke-static {v2, v3, p0, v1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->putInt(Landroid/content/ContentValues;Ljava/lang/String;Landroid/database/Cursor;I)V
 
-    .line 1600
+    .line 1599
     invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     :cond_76
@@ -680,7 +678,7 @@
 
     const/4 v0, 0x0
 
-    .line 999
+    .line 998
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/common/taps/IThumbnailController;->updateThumbnailUIEnable(Z)V
 
     return-void
@@ -700,7 +698,7 @@
 
     if-eqz p2, :cond_e
 
-    .line 643
+    .line 642
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo;->getImageInfo()Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;
 
     move-result-object p2
@@ -715,7 +713,7 @@
 
     return-object p0
 
-    .line 646
+    .line 645
     :cond_e
     sget-object p2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -735,7 +733,7 @@
 
     invoke-static {p2, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 647
+    .line 646
     invoke-virtual {p1, p0}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;->setImageInfo(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;
 
     move-result-object p0
@@ -755,7 +753,7 @@
 .method public static synthetic $r8$lambda$fzL2EYrqvJpDtPLFTxctRdEPUUw([BLcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;)V
     .registers 2
 
-    .line 469
+    .line 468
     invoke-virtual {p1, p0}, Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;->setPostViewJpeg([B)Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;
 
     return-void
@@ -775,7 +773,7 @@
 
     if-eqz p2, :cond_e
 
-    .line 657
+    .line 656
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo;->getQualityInfo()Lcom/transsion/camera/app/common/taps/entity/QualityInfo;
 
     move-result-object p2
@@ -790,7 +788,7 @@
 
     return-object p0
 
-    .line 660
+    .line 659
     :cond_e
     sget-object p2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -810,7 +808,7 @@
 
     invoke-static {p2, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 661
+    .line 660
     invoke-virtual {p1, p0}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;->setQualityInfo(Lcom/transsion/camera/app/common/taps/entity/QualityInfo;)Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;
 
     move-result-object p0
@@ -821,7 +819,7 @@
 .method public static synthetic $r8$lambda$hIaN1XmQXHl5dUvNfnTq9Id-GLE(Landroid/graphics/Bitmap;Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;)V
     .registers 2
 
-    .line 472
+    .line 471
     invoke-virtual {p1, p0}, Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;->setPostViewBitmap(Landroid/graphics/Bitmap;)Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;
 
     return-void
@@ -843,7 +841,7 @@
 
     if-eqz p2, :cond_e
 
-    .line 605
+    .line 604
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo;->getLivePhotoInfo()Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;
 
     move-result-object v1
@@ -861,7 +859,7 @@
 
     goto :goto_15
 
-    .line 608
+    .line 607
     :cond_11
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo;->getLivePhotoInfo()Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;
 
@@ -872,13 +870,13 @@
 
     goto :goto_49
 
-    .line 613
+    .line 612
     :cond_18
     new-instance p2, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo$Builder;
 
     invoke-direct {p2, v0}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo$Builder;-><init>(Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;)V
 
-    .line 614
+    .line 613
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->getPresentationTimeUs()J
 
     move-result-wide v0
@@ -887,7 +885,7 @@
 
     move-result-object p2
 
-    .line 615
+    .line 614
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->getLivePhotoVideoPath()Ljava/lang/String;
 
     move-result-object v0
@@ -896,7 +894,7 @@
 
     move-result-object p2
 
-    .line 616
+    .line 615
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->isProcessing()Z
 
     move-result v0
@@ -905,7 +903,7 @@
 
     move-result-object p2
 
-    .line 617
+    .line 616
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->getCamFilePath()Ljava/lang/String;
 
     move-result-object v0
@@ -914,7 +912,7 @@
 
     move-result-object p2
 
-    .line 618
+    .line 617
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->getGyroFilePath()Ljava/lang/String;
 
     move-result-object p0
@@ -923,12 +921,12 @@
 
     move-result-object p0
 
-    .line 619
+    .line 618
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo$Builder;->build()Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;
 
     move-result-object p0
 
-    .line 621
+    .line 620
     :goto_49
     sget-object p2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -948,7 +946,7 @@
 
     invoke-static {p2, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 622
+    .line 621
     invoke-virtual {p1, p0}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;->setLivePhotoInfo(Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;)Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;
 
     move-result-object p0
@@ -961,7 +959,7 @@
 
     if-nez p2, :cond_c
 
-    .line 687
+    .line 686
     new-instance v0, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;
 
     invoke-virtual {p1}, Ljava/lang/Long;->longValue()J
@@ -972,13 +970,13 @@
 
     goto :goto_11
 
-    .line 688
+    .line 687
     :cond_c
     new-instance v0, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;
 
     invoke-direct {v0, p2}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;-><init>(Lcom/transsion/camera/app/common/taps/entity/CacheInfo;)V
 
-    .line 690
+    .line 689
     :goto_11
     invoke-interface {p0, v0, p2}, Ljava/util/function/BiFunction;->apply(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -988,7 +986,7 @@
 
     if-eqz p0, :cond_1e
 
-    .line 692
+    .line 691
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;->build()Lcom/transsion/camera/app/common/taps/entity/CacheInfo;
 
     move-result-object p0
@@ -1020,7 +1018,7 @@
 .method public static synthetic $r8$lambda$vwD9YNTxuGlP5NC89N4ut4Qo77U(Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;
     .registers 2
 
-    .line 1345
+    .line 1344
     invoke-interface {p1, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -1035,14 +1033,14 @@
 
     if-eqz p0, :cond_b
 
-    .line 627
+    .line 626
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo;->getLivePhotoInfo()Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;
 
     move-result-object p0
 
     if-eqz p0, :cond_b
 
-    .line 629
+    .line 628
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->complete()V
 
     :cond_b
@@ -1052,7 +1050,7 @@
 .method public static synthetic $r8$lambda$ww9tmv7tZdoXF74p4ARdnXhzvR4(Ljava/io/File;)Z
     .registers 2
 
-    .line 1503
+    .line 1502
     invoke-virtual {p0}, Ljava/io/File;->exists()Z
 
     move-result v0
@@ -1089,7 +1087,7 @@
 .method public static synthetic $r8$lambda$zmw2-KBwnUgLv-tWB7X6lkDq75M(Ljava/lang/String;)Z
     .registers 1
 
-    .line 1346
+    .line 1345
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result p0
@@ -1180,6 +1178,15 @@
     return-object p0
 .end method
 
+.method static bridge synthetic -$$Nest$fgetmTranssionCameraMode(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)I
+    .registers 1
+
+    .line 0
+    iget p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mTranssionCameraMode:I
+
+    return p0
+.end method
+
 .method static bridge synthetic -$$Nest$mapplyLowQualityPictureCache(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)V
     .registers 2
 
@@ -1236,15 +1243,6 @@
     return-void
 .end method
 
-.method static bridge synthetic -$$Nest$sfgetFLUSH_BEFORE_LOW_QUALITY_JPEG_SAVE()Z
-    .registers 1
-
-    .line 0
-    sget-boolean v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->FLUSH_BEFORE_LOW_QUALITY_JPEG_SAVE:Z
-
-    return v0
-.end method
-
 .method static bridge synthetic -$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
     .registers 1
 
@@ -1257,7 +1255,7 @@
 .method static constructor <clinit>()V
     .registers 14
 
-    .line 106
+    .line 107
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "BackgroundStorageManager"
@@ -1266,7 +1264,7 @@
 
     sput-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    .line 120
+    .line 121
     const-string v12, "longitude"
 
     const-string/jumbo v13, "xmp"
@@ -1297,7 +1295,7 @@
 
     sput-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->PROJECTION:[Ljava/lang/String;
 
-    .line 134
+    .line 135
     const-string v12, "height"
 
     const-string v13, "orientation"
@@ -1330,24 +1328,12 @@
 
     sput-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->LOW_QUALITY_PROJECTION:[Ljava/lang/String;
 
-    .line 149
+    .line 150
     new-instance v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$1;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$1;-><init>()V
 
     sput-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->USER_COMMENT_IDS:Ljava/util/Set;
-
-    .line 157
-    const-string v0, "debug.vendor.sys.taps.flush_before_low_quality_jpeg_save"
-
-    const/4 v1, 0x1
-
-    .line 158
-    invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    sput-boolean v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->FLUSH_BEFORE_LOW_QUALITY_JPEG_SAVE:Z
 
     return-void
 .end method
@@ -1355,10 +1341,10 @@
 .method protected constructor <init>(Landroid/content/Context;Lcom/transsion/camera/app/common/storage/DataStore;Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;)V
     .registers 6
 
-    .line 204
+    .line 203
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/common/storage/BaseStorageManager;-><init>(Landroid/content/Context;Lcom/transsion/camera/app/common/storage/DataStore;)V
 
-    .line 160
+    .line 159
     new-instance p2, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -1369,35 +1355,35 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mMainHandler:Landroid/os/Handler;
 
-    .line 163
+    .line 162
     new-instance p2, Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-direct {p2}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureCache:Ljava/util/Map;
 
-    .line 164
+    .line 163
     new-instance p2, Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-direct {p2}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureTimestampKey:Ljava/util/Map;
 
-    .line 165
+    .line 164
     invoke-static {}, Ljava/util/concurrent/ConcurrentHashMap;->newKeySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
 
     move-result-object p2
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureSavingCache:Ljava/util/Set;
 
-    .line 166
+    .line 165
     new-instance p2, Ljava/util/HashSet;
 
     invoke-direct {p2}, Ljava/util/HashSet;-><init>()V
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mFailedLowQualityPicture:Ljava/util/Set;
 
-    .line 167
+    .line 166
     new-instance p2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$OnLowQualityImageStateChangeListener;
 
     const/4 v0, 0x0
@@ -1406,14 +1392,14 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityMediaSaverListener:Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;
 
-    .line 170
+    .line 169
     new-instance p2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;
 
     invoke-direct {p2, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)V
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mCaptureProgressImpl:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;
 
-    .line 171
+    .line 170
     new-instance p2, Ljava/util/concurrent/atomic/AtomicInteger;
 
     const/high16 v1, -0x80000000
@@ -1422,7 +1408,7 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mSystemUserID:Ljava/util/concurrent/atomic/AtomicInteger;
 
-    .line 172
+    .line 171
     new-instance p2, Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x0
@@ -1431,14 +1417,14 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mCTSVerifierInstalled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    .line 173
+    .line 172
     new-instance p2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda9;
 
     invoke-direct {p2, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda9;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)V
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mRestoreCacheTask:Ljava/lang/Runnable;
 
-    .line 177
+    .line 176
     new-instance p2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$2;
 
     invoke-direct {p2, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$2;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)V
@@ -1447,30 +1433,30 @@
 
     const/4 p2, 0x1
 
-    .line 200
+    .line 199
     iput-boolean p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mRestoreCacheNeeded:Z
 
-    .line 201
+    .line 200
     iput-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
-    .line 205
+    .line 204
     iput-object p3, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundStorageLifecycle:Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;
 
-    .line 206
+    .line 205
     new-instance p2, Lcom/transsion/camera/app/common/mode/CommonPhotoHelper;
 
     invoke-direct {p2}, Lcom/transsion/camera/app/common/mode/CommonPhotoHelper;-><init>()V
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mPhotoHelper:Lcom/transsion/camera/app/common/mode/CommonPhotoHelper;
 
-    .line 207
+    .line 206
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->createWorkHandler()Landroid/os/Handler;
 
     move-result-object p2
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mWorkHandler:Landroid/os/Handler;
 
-    .line 209
+    .line 208
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v1
@@ -1479,7 +1465,7 @@
 
     if-eqz v1, :cond_78
 
-    .line 210
+    .line 209
     new-instance v0, Lcom/transsion/camera/app/common/taps/skilpolicy/BackgroundShot2ShotSkipPolicy;
 
     invoke-direct {v0, p2}, Lcom/transsion/camera/app/common/taps/skilpolicy/BackgroundShot2ShotSkipPolicy;-><init>(Landroid/os/Handler;)V
@@ -1489,14 +1475,14 @@
 
     if-eqz p3, :cond_7f
 
-    .line 212
+    .line 211
     invoke-interface {p3, p0}, Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;->onBackgroundStorageCreate(Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager;)V
 
-    .line 214
+    .line 213
     :cond_7f
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->registerReceiver(Landroid/content/Context;)V
 
-    .line 215
+    .line 214
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->registerContentObserver(Landroid/content/Context;)V
 
     return-void
@@ -1507,7 +1493,7 @@
 
     const/4 v0, 0x0
 
-    .line 679
+    .line 678
     invoke-direct {p0, p1, p2, p3, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->applyLowQualityPictureCache(JLjava/util/function/BiFunction;Ljava/util/function/Consumer;)V
 
     return-void
@@ -1516,7 +1502,7 @@
 .method private applyLowQualityPictureCache(JLjava/util/function/BiFunction;Ljava/util/function/Consumer;)V
     .registers 5
 
-    .line 685
+    .line 684
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureCache:Ljava/util/Map;
 
     invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1537,7 +1523,7 @@
 
     if-eqz p0, :cond_18
 
-    .line 695
+    .line 694
     invoke-interface {p4, p0}, Ljava/util/function/Consumer;->accept(Ljava/lang/Object;)V
 
     :cond_18
@@ -1547,14 +1533,14 @@
 .method private applyLowQualityPictureCache(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)V
     .registers 5
 
-    .line 637
+    .line 636
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;->getUri()Landroid/net/Uri;
 
     move-result-object v0
 
     if-nez v0, :cond_e
 
-    .line 638
+    .line 637
     sget-object p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "applyLowQualityPictureCache: invalid imageInfo"
@@ -1563,13 +1549,13 @@
 
     return-void
 
-    .line 641
+    .line 640
     :cond_e
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
 
     move-result-wide v0
 
-    .line 642
+    .line 641
     new-instance v2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda29;
 
     invoke-direct {v2, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda29;-><init>(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)V
@@ -1586,12 +1572,12 @@
 .method private applyLowQualityPictureCache(Lcom/transsion/camera/app/common/taps/entity/CacheInfo;)V
     .registers 6
 
-    .line 700
+    .line 699
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
 
     move-result-wide v0
 
-    .line 701
+    .line 700
     iget-object v2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureCache:Ljava/util/Map;
 
     invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1600,7 +1586,7 @@
 
     invoke-interface {v2, v3, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 702
+    .line 701
     invoke-static {p1}, Ljava/util/Optional;->of(Ljava/lang/Object;)Ljava/util/Optional;
 
     move-result-object p1
@@ -1609,7 +1595,7 @@
 
     invoke-direct {v2}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda12;-><init>()V
 
-    .line 703
+    .line 702
     invoke-virtual {p1, v2}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object p1
@@ -1618,7 +1604,7 @@
 
     invoke-direct {v2}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda13;-><init>()V
 
-    .line 704
+    .line 703
     invoke-virtual {p1, v2}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object p1
@@ -1627,7 +1613,7 @@
 
     invoke-direct {v2, p0, v0, v1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda14;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;J)V
 
-    .line 705
+    .line 704
     invoke-virtual {p1, v2}, Ljava/util/Optional;->ifPresent(Ljava/util/function/Consumer;)V
 
     return-void
@@ -1636,7 +1622,7 @@
 .method private applyLowQualityPictureCache(Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;)V
     .registers 5
 
-    .line 667
+    .line 666
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
 
     move-result-wide v0
@@ -1655,7 +1641,7 @@
 
     const/4 v0, 0x0
 
-    .line 591
+    .line 590
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->applyLowQualityPictureCache(Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;Z)Z
 
     return-void
@@ -1664,7 +1650,7 @@
 .method private applyLowQualityPictureCache(Lcom/transsion/camera/app/common/taps/entity/QualityInfo;)V
     .registers 5
 
-    .line 656
+    .line 655
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
 
     move-result-wide v0
@@ -1681,7 +1667,7 @@
 .method private applyLowQualityPictureCache(Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;Z)Z
     .registers 7
 
-    .line 596
+    .line 595
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getBackgroundServiceType()Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
 
     move-result-object v0
@@ -1694,7 +1680,7 @@
 
     return v2
 
-    .line 599
+    .line 598
     :cond_a
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
 
@@ -1702,7 +1688,7 @@
 
     if-eqz p2, :cond_1d
 
-    .line 600
+    .line 599
     iget-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureCache:Ljava/util/Map;
 
     invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1717,7 +1703,7 @@
 
     return v2
 
-    .line 603
+    .line 602
     :cond_1d
     new-instance p2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda15;
 
@@ -1737,7 +1723,7 @@
 .method private applyLowQualityPictureTimestampKeyCache(Landroid/net/Uri;J)V
     .registers 6
 
-    .line 709
+    .line 708
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureTimestampKey:Ljava/util/Map;
 
     invoke-static {p1}, Landroid/content/ContentUris;->parseId(Landroid/net/Uri;)J
@@ -1760,14 +1746,14 @@
 .method private checkBackgroundService()V
     .registers 2
 
-    .line 1081
+    .line 1080
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     if-eqz p0, :cond_5
 
     return-void
 
-    .line 1082
+    .line 1081
     :cond_5
     new-instance p0, Ljava/lang/NullPointerException;
 
@@ -1781,7 +1767,7 @@
 .method private clearLowQualityPictureCache(J)V
     .registers 6
 
-    .line 720
+    .line 719
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureCache:Ljava/util/Map;
 
     invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1794,7 +1780,7 @@
 
     if-eqz v0, :cond_66
 
-    .line 721
+    .line 720
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureCache:Ljava/util/Map;
 
     invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -1815,7 +1801,7 @@
 
     invoke-direct {v1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda12;-><init>()V
 
-    .line 722
+    .line 721
     invoke-virtual {v0, v1}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object v0
@@ -1824,7 +1810,7 @@
 
     invoke-direct {v1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda13;-><init>()V
 
-    .line 723
+    .line 722
     invoke-virtual {v0, v1}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object v0
@@ -1833,10 +1819,10 @@
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda35;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)V
 
-    .line 724
+    .line 723
     invoke-virtual {v0, v1}, Ljava/util/Optional;->ifPresent(Ljava/util/function/Consumer;)V
 
-    .line 725
+    .line 724
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1855,7 +1841,7 @@
 
     iget-object p2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureCache:Ljava/util/Map;
 
-    .line 726
+    .line 725
     invoke-interface {p2}, Ljava/util/Map;->size()I
 
     move-result p2
@@ -1876,7 +1862,7 @@
 
     move-result-object p0
 
-    .line 725
+    .line 724
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     :cond_66
@@ -1886,7 +1872,7 @@
 .method private static createSqlQueryBundle(Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/os/Bundle;
     .registers 5
 
-    .line 1699
+    .line 1698
     new-instance v0, Landroid/os/Bundle;
 
     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
@@ -1902,7 +1888,7 @@
     :cond_c
     if-eqz p0, :cond_13
 
-    .line 1705
+    .line 1704
     const-string v1, "android:query-arg-sql-selection"
 
     invoke-virtual {v0, v1, p0}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
@@ -1910,7 +1896,7 @@
     :cond_13
     if-eqz p1, :cond_1a
 
-    .line 1708
+    .line 1707
     const-string p0, "android:query-arg-sql-selection-args"
 
     invoke-virtual {v0, p0, p1}, Landroid/os/BaseBundle;->putStringArray(Ljava/lang/String;[Ljava/lang/String;)V
@@ -1918,7 +1904,7 @@
     :cond_1a
     if-eqz p2, :cond_21
 
-    .line 1711
+    .line 1710
     const-string p0, "android:query-arg-sql-sort-order"
 
     invoke-virtual {v0, p0, p2}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
@@ -1931,17 +1917,17 @@
 .method private createWorkHandler()Landroid/os/Handler;
     .registers 2
 
-    .line 230
+    .line 229
     new-instance p0, Landroid/os/HandlerThread;
 
     const-string v0, "BackgroundStorageManager"
 
     invoke-direct {p0, v0}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
 
-    .line 231
+    .line 230
     invoke-virtual {p0}, Ljava/lang/Thread;->start()V
 
-    .line 232
+    .line 231
     new-instance v0, Landroid/os/Handler;
 
     invoke-virtual {p0}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
@@ -1962,10 +1948,10 @@
 
     if-eqz v2, :cond_24
 
-    .line 497
+    .line 496
     invoke-static {p4}, Lcom/transsion/camera/utils/ExifUtils;->updateExifForAnalytics([B)V
 
-    .line 498
+    .line 497
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1978,7 +1964,7 @@
 
     const-string v4, "SceneType"
 
-    .line 499
+    .line 498
     invoke-static {p4, v4}, Lcom/transsion/camera/utils/ExifUtils;->getExifStringValue([BLjava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
@@ -1989,10 +1975,10 @@
 
     move-result-object v3
 
-    .line 498
+    .line 497
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 501
+    .line 500
     :cond_24
     const-string v0, "[TranMemoryFlow] available memory when save file:"
 
@@ -2004,7 +1990,7 @@
 
     const/4 v2, 0x0
 
-    .line 505
+    .line 504
     :try_start_2e
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
@@ -2023,7 +2009,7 @@
     :catch_39
     move-exception v0
 
-    .line 508
+    .line 507
     sget-object v3, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -2044,7 +2030,7 @@
 
     const/4 v0, -0x1
 
-    .line 511
+    .line 510
     :goto_51
     new-instance v3, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;
 
@@ -2059,7 +2045,7 @@
     :cond_5c
     move-object/from16 v4, p7
 
-    .line 513
+    .line 512
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getStorageOperator()Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
 
     move-result-object v9
@@ -2100,7 +2086,7 @@
 .method private static getBaseSelection(Landroid/content/Context;)Ljava/lang/String;
     .registers 3
 
-    .line 1717
+    .line 1716
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2129,7 +2115,7 @@
 .method public static getBaseSelection(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 1721
+    .line 1720
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2152,7 +2138,7 @@
 
     move-result-object p0
 
-    .line 1722
+    .line 1721
     invoke-static {p1, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mergeSelections(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -2163,14 +2149,14 @@
 .method public static getBytesFromUri(Landroid/content/Context;Landroid/net/Uri;)[B
     .registers 6
 
-    .line 1879
+    .line 1878
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p0
 
     const/4 v0, 0x0
 
-    .line 1880
+    .line 1879
     :try_start_5
     invoke-virtual {p0, p1}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
 
@@ -2180,7 +2166,7 @@
 
     if-nez p0, :cond_1c
 
-    .line 1882
+    .line 1881
     :try_start_b
     sget-object p1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2188,14 +2174,14 @@
 
     invoke-static {p1, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1883
+    .line 1882
     new-array p1, v0, [B
     :try_end_14
     .catchall {:try_start_b .. :try_end_14} :catchall_1a
 
     if-eqz p0, :cond_19
 
-    .line 1892
+    .line 1891
     :goto_16
     :try_start_16
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
@@ -2210,7 +2196,7 @@
 
     goto :goto_35
 
-    .line 1885
+    .line 1884
     :cond_1c
     :try_start_1c
     new-instance p1, Ljava/io/ByteArrayOutputStream;
@@ -2219,10 +2205,10 @@
 
     const/16 v1, 0x1000
 
-    .line 1886
+    .line 1885
     new-array v1, v1, [B
 
-    .line 1888
+    .line 1887
     :goto_25
     invoke-virtual {p0, v1}, Ljava/io/InputStream;->read([B)I
 
@@ -2232,12 +2218,12 @@
 
     if-eq v2, v3, :cond_30
 
-    .line 1889
+    .line 1888
     invoke-virtual {p1, v1, v0, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
     goto :goto_25
 
-    .line 1891
+    .line 1890
     :cond_30
     invoke-virtual {p1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
@@ -2250,7 +2236,7 @@
     :goto_35
     if-eqz p0, :cond_3f
 
-    .line 1880
+    .line 1879
     :try_start_37
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
     :try_end_3a
@@ -2270,7 +2256,7 @@
     :try_end_40
     .catch Ljava/io/IOException; {:try_start_3c .. :try_end_40} :catch_40
 
-    .line 1893
+    .line 1892
     :catch_40
     new-array p0, v0, [B
 
@@ -2280,7 +2266,7 @@
 .method public static getContentUri(J)Landroid/net/Uri;
     .registers 3
 
-    .line 1368
+    .line 1367
     sget-object v0, Landroid/provider/MediaStore$Images$Media;->EXTERNAL_CONTENT_URI:Landroid/net/Uri;
 
     invoke-static {v0, p0, p1}, Landroid/content/ContentUris;->withAppendedId(Landroid/net/Uri;J)Landroid/net/Uri;
@@ -2293,12 +2279,12 @@
 .method public static getFileInfoFromContentUri(Landroid/content/ContentResolver;Landroid/net/Uri;)[Ljava/lang/String;
     .registers 14
 
-    .line 1674
+    .line 1673
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v1
 
-    .line 1677
+    .line 1676
     const-string v0, "_data"
 
     const-string v3, "_display_name"
@@ -2319,7 +2305,7 @@
 
     move-object v5, p1
 
-    .line 1681
+    .line 1680
     :try_start_12
     invoke-virtual/range {v4 .. v9}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
 
@@ -2329,7 +2315,7 @@
 
     if-eqz p0, :cond_48
 
-    .line 1682
+    .line 1681
     :try_start_18
     invoke-interface {p0}, Landroid/database/Cursor;->moveToFirst()Z
 
@@ -2337,25 +2323,25 @@
 
     if-eqz p1, :cond_48
 
-    .line 1683
+    .line 1682
     invoke-interface {p0, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
 
     move-result p1
 
-    .line 1684
+    .line 1683
     invoke-interface {p0, p1}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
 
     move-result-object p1
     :try_end_26
     .catchall {:try_start_18 .. :try_end_26} :catchall_35
 
-    .line 1685
+    .line 1684
     :try_start_26
     invoke-interface {p0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
 
     move-result v0
 
-    .line 1686
+    .line 1685
     invoke-interface {p0, v0}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
 
     move-result-object v10
@@ -2384,7 +2370,7 @@
 
     move-object p1, v10
 
-    .line 1681
+    .line 1680
     :goto_38
     :try_start_38
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
@@ -2425,7 +2411,7 @@
     :goto_49
     if-eqz p0, :cond_58
 
-    .line 1688
+    .line 1687
     :try_start_4b
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
     :try_end_4e
@@ -2447,11 +2433,11 @@
 
     move-object p1, v10
 
-    .line 1689
+    .line 1688
     :goto_55
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 1691
+    .line 1690
     :cond_58
     :goto_58
     sget-object p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -2478,7 +2464,7 @@
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1692
+    .line 1691
     filled-new-array {v10, p1}, [Ljava/lang/String;
 
     move-result-object p0
@@ -2489,12 +2475,12 @@
 .method private getHighQualityContentValues(Landroid/content/ContentValues;)Landroid/content/ContentValues;
     .registers 5
 
-    .line 1244
+    .line 1243
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->removeCustomContentValues(Landroid/content/ContentValues;)V
 
     const/4 v0, 0x0
 
-    .line 1245
+    .line 1244
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v0
@@ -2503,7 +2489,7 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    .line 1247
+    .line 1246
     const-string v0, "_display_name"
 
     invoke-virtual {p1, v0}, Landroid/content/ContentValues;->getAsString(Ljava/lang/String;)Ljava/lang/String;
@@ -2514,10 +2500,10 @@
 
     move-result-object v1
 
-    .line 1246
+    .line 1245
     invoke-virtual {p1, v0, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1248
+    .line 1247
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2558,12 +2544,12 @@
 
     if-eqz p4, :cond_1d
 
-    .line 1233
+    .line 1232
     invoke-virtual {p4}, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;->getValues()Landroid/content/ContentValues;
 
     move-result-object p1
 
-    .line 1234
+    .line 1233
     sget-object p4, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -2584,11 +2570,11 @@
 
     goto :goto_42
 
-    .line 1236
+    .line 1235
     :cond_1d
     iget-object p4, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mPhotoHelper:Lcom/transsion/camera/app/common/mode/CommonPhotoHelper;
 
-    .line 1237
+    .line 1236
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getStorageOperator()Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
 
     move-result-object v0
@@ -2599,12 +2585,12 @@
 
     const/4 v1, 0x0
 
-    .line 1236
+    .line 1235
     invoke-virtual {p4, p1, v1, v1, v0}, Lcom/transsion/camera/app/common/mode/CommonPhotoHelper;->createContentValues([BLandroid/graphics/Bitmap;Landroid/location/Location;Ljava/lang/String;)Landroid/content/ContentValues;
 
     move-result-object p1
 
-    .line 1238
+    .line 1237
     sget-object p4, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -2623,7 +2609,7 @@
 
     invoke-static {p4, p2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1240
+    .line 1239
     :goto_42
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getHighQualityContentValues(Landroid/content/ContentValues;)Landroid/content/ContentValues;
 
@@ -2635,7 +2621,7 @@
 .method public static getHighQualityDisplayName(Ljava/lang/String;)Ljava/lang/String;
     .registers 1
 
-    .line 1372
+    .line 1371
     invoke-static {p0}, Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;->getHighQualityDisplayName(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -2648,7 +2634,7 @@
 
     if-eqz p1, :cond_7
 
-    .line 1255
+    .line 1254
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;->getUri()Landroid/net/Uri;
 
     move-result-object p0
@@ -2664,7 +2650,7 @@
 .method private getInfoFromCache(JLjava/util/function/Function;)Ljava/lang/Object;
     .registers 4
 
-    .line 1362
+    .line 1361
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureCache:Ljava/util/Map;
 
     invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -2681,14 +2667,14 @@
 
     move-result-object p0
 
-    .line 1363
+    .line 1362
     invoke-virtual {p0, p3}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object p0
 
     const/4 p1, 0x0
 
-    .line 1364
+    .line 1363
     invoke-virtual {p0, p1}, Ljava/util/Optional;->orElse(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -2703,14 +2689,14 @@
 
     if-eqz p2, :cond_32
 
-    .line 569
+    .line 568
     invoke-virtual {p2, v0}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->isProcessing(Z)Z
 
     move-result v1
 
     if-eqz v1, :cond_32
 
-    .line 570
+    .line 569
     sget-object v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -2733,7 +2719,7 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 571
+    .line 570
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
 
     move-result-wide v1
@@ -2748,7 +2734,7 @@
 
     check-cast p2, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;
 
-    .line 575
+    .line 574
     :cond_32
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
@@ -2756,7 +2742,7 @@
 
     move-result-object p0
 
-    .line 576
+    .line 575
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
@@ -2765,7 +2751,7 @@
 
     if-eqz p2, :cond_77
 
-    .line 577
+    .line 576
     sget-object v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -2784,32 +2770,32 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 578
+    .line 577
     new-instance v1, Lcom/transsion/camera/app/common/livephoto/PhotoTaskData;
 
     invoke-direct {v1}, Lcom/transsion/camera/app/common/livephoto/PhotoTaskData;-><init>()V
 
-    .line 579
+    .line 578
     invoke-virtual {v1, v0}, Lcom/transsion/camera/app/common/livephoto/PhotoTaskData;->setLiveShotTask(Z)V
 
-    .line 580
+    .line 579
     invoke-virtual {v1, p1}, Lcom/transsion/camera/app/common/livephoto/PhotoTaskData;->fillJpegData([B)V
 
-    .line 581
+    .line 580
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->getPresentationTimeUs()J
 
     move-result-wide v2
 
     invoke-virtual {v1, p0, v2, v3}, Lcom/transsion/camera/app/common/livephoto/PhotoTaskData;->fillVideoPath(Ljava/lang/String;J)V
 
-    .line 582
+    .line 581
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->getCamFilePath()Ljava/lang/String;
 
     move-result-object p0
 
     invoke-virtual {v1, p0}, Lcom/transsion/camera/app/common/livephoto/PhotoTaskData;->setCamFilePath(Ljava/lang/String;)V
 
-    .line 583
+    .line 582
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->getGyroFilePath()Ljava/lang/String;
 
     move-result-object p0
@@ -2827,7 +2813,7 @@
 .method public static getLowQualityLiveMediaForProvider(Landroid/content/Context;J)Landroid/content/ContentValues;
     .registers 4
 
-    .line 1574
+    .line 1573
     invoke-static {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getBaseSelection(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
@@ -2836,7 +2822,7 @@
 
     move-result-object v0
 
-    .line 1573
+    .line 1572
     invoke-static {p0, p1, p2, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getLowQualityMediaForProvider(Landroid/content/Context;JLjava/lang/String;)Landroid/content/ContentValues;
 
     move-result-object p0
@@ -2847,7 +2833,7 @@
 .method public static getLowQualityLiveMediaForProvider(Landroid/content/Context;)Ljava/util/List;
     .registers 2
 
-    .line 1534
+    .line 1533
     invoke-static {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getBaseSelection(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
@@ -2856,7 +2842,7 @@
 
     move-result-object v0
 
-    .line 1533
+    .line 1532
     invoke-static {p0, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getLowQualityMediaForProvider(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;
 
     move-result-object p0
@@ -2869,7 +2855,7 @@
 
     const/4 v0, 0x0
 
-    .line 1659
+    .line 1658
     :try_start_1
     invoke-virtual {p0, p1, p2, p3, v0}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/CancellationSignal;)Landroid/database/Cursor;
 
@@ -2879,7 +2865,7 @@
 
     if-nez p0, :cond_c
 
-    .line 1661
+    .line 1660
     :try_start_7
     sget-object p1, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
 
@@ -2890,7 +2876,7 @@
 
     goto :goto_18
 
-    .line 1663
+    .line 1662
     :cond_c
     invoke-interface {p4, p0}, Ljava/util/function/Function;->apply(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -2903,7 +2889,7 @@
     :goto_12
     if-eqz p0, :cond_17
 
-    .line 1665
+    .line 1664
     :try_start_14
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
     :try_end_17
@@ -2915,7 +2901,7 @@
     :goto_18
     if-eqz p0, :cond_22
 
-    .line 1659
+    .line 1658
     :try_start_1a
     invoke-interface {p0}, Landroid/database/Cursor;->close()V
     :try_end_1d
@@ -2938,10 +2924,10 @@
     :catch_23
     move-exception p0
 
-    .line 1666
+    .line 1665
     sget-object p1, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
 
-    .line 1667
+    .line 1666
     sget-object p2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p3, Ljava/lang/StringBuilder;
@@ -2960,7 +2946,7 @@
 
     invoke-static {p2, p3}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1668
+    .line 1667
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-object p1
@@ -2983,7 +2969,7 @@
 
     move-object v5, p5
 
-    .line 1630
+    .line 1629
     invoke-static/range {v0 .. v6}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getLowQualityMedia(Landroid/content/ContentResolver;Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/function/Function;Ljava/util/function/Consumer;)Ljava/util/List;
 
     move-result-object p0
@@ -2994,26 +2980,26 @@
 .method public static getLowQualityMedia(Landroid/content/ContentResolver;Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/function/Function;Ljava/util/function/Consumer;)Ljava/util/List;
     .registers 8
 
-    .line 1641
+    .line 1640
     invoke-static {p3}, Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;->getLowQualityMediaSelection(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p3
 
     const/4 v0, 0x0
 
-    .line 1640
+    .line 1639
     invoke-static {p3, v0, p4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->createSqlQueryBundle(Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/os/Bundle;
 
     move-result-object p3
 
-    .line 1643
+    .line 1642
     const-string p4, "android:query-arg-match-pending"
 
     const/4 v0, 0x1
 
     invoke-virtual {p3, p4, v0}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
 
-    .line 1644
+    .line 1643
     const-string p4, "android:query-arg-match-trashed"
 
     const/4 v0, 0x2
@@ -3022,10 +3008,10 @@
 
     if-eqz p6, :cond_1a
 
-    .line 1647
+    .line 1646
     invoke-interface {p6, p3}, Ljava/util/function/Consumer;->accept(Ljava/lang/Object;)V
 
-    .line 1649
+    .line 1648
     :cond_1a
     invoke-static {p0, p1, p2, p3, p5}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getLowQualityMedia(Landroid/content/ContentResolver;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Ljava/util/function/Function;)Ljava/util/List;
 
@@ -3039,7 +3025,7 @@
 
     const/4 v0, 0x0
 
-    .line 1612
+    .line 1611
     invoke-static {p0, p1, p2, p3, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getLowQualityMedia(Landroid/content/ContentResolver;[Ljava/lang/String;Ljava/lang/String;Ljava/util/function/Function;Ljava/util/function/Consumer;)Ljava/util/List;
 
     move-result-object p0
@@ -3050,7 +3036,7 @@
 .method public static getLowQualityMedia(Landroid/content/ContentResolver;[Ljava/lang/String;Ljava/lang/String;Ljava/util/function/Function;Ljava/util/function/Consumer;)Ljava/util/List;
     .registers 12
 
-    .line 1620
+    .line 1619
     sget-object v1, Landroid/provider/MediaStore$Images$Media;->EXTERNAL_CONTENT_URI:Landroid/net/Uri;
 
     const/4 v4, 0x0
@@ -3075,7 +3061,7 @@
 .method public static getLowQualityMediaForProvider(Landroid/content/Context;J)Landroid/content/ContentValues;
     .registers 4
 
-    .line 1569
+    .line 1568
     invoke-static {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getBaseSelection(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
@@ -3090,7 +3076,7 @@
 .method private static getLowQualityMediaForProvider(Landroid/content/Context;JLjava/lang/String;)Landroid/content/ContentValues;
     .registers 10
 
-    .line 1579
+    .line 1578
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v0
@@ -3113,7 +3099,7 @@
 
     move-result-object p0
 
-    .line 1605
+    .line 1604
     invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
 
     move-result p1
@@ -3139,7 +3125,7 @@
 .method public static getLowQualityMediaForProvider(Landroid/content/Context;)Ljava/util/List;
     .registers 2
 
-    .line 1529
+    .line 1528
     invoke-static {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getBaseSelection(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
@@ -3148,7 +3134,7 @@
 
     move-result-object v0
 
-    .line 1528
+    .line 1527
     invoke-static {p0, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getLowQualityMediaForProvider(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;
 
     move-result-object p0
@@ -3159,7 +3145,7 @@
 .method private static getLowQualityMediaForProvider(Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;
     .registers 4
 
-    .line 1538
+    .line 1537
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p0
@@ -3184,7 +3170,7 @@
 
     const-wide/16 v1, 0x0
 
-    .line 1325
+    .line 1324
     invoke-static {v1, v2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v3
@@ -3193,20 +3179,20 @@
 
     if-eqz v0, :cond_df
 
-    .line 1313
+    .line 1312
     array-length v5, v0
 
     if-nez v5, :cond_10
 
     goto/16 :goto_df
 
-    .line 1316
+    .line 1315
     :cond_10
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v5
 
-    .line 1318
+    .line 1317
     :try_start_14
     new-instance v7, Ljava/io/ByteArrayInputStream;
 
@@ -3214,16 +3200,16 @@
     :try_end_19
     .catch Ljava/io/IOException; {:try_start_14 .. :try_end_19} :catch_3e
 
-    .line 1319
+    .line 1318
     :try_start_19
     new-instance v0, Lcom/transsion/camera/utils/exif/ExifInterface;
 
     invoke-direct {v0}, Lcom/transsion/camera/utils/exif/ExifInterface;-><init>()V
 
-    .line 1320
+    .line 1319
     invoke-virtual {v0, v7}, Lcom/transsion/camera/utils/exif/ExifInterface;->readExif(Ljava/io/InputStream;)V
 
-    .line 1321
+    .line 1320
     sget v8, Lcom/transsion/camera/utils/exif/ExifInterface;->TAG_USER_COMMENT:I
 
     invoke-virtual {v0, v8}, Lcom/transsion/camera/utils/exif/ExifInterface;->getTagStringValue(I)Ljava/lang/String;
@@ -3238,7 +3224,7 @@
     :try_end_2d
     .catchall {:try_start_19 .. :try_end_2d} :catchall_33
 
-    .line 1322
+    .line 1321
     :try_start_2d
     invoke-virtual {v7}, Ljava/io/ByteArrayInputStream;->close()V
     :try_end_30
@@ -3256,7 +3242,7 @@
 
     move-object v8, v0
 
-    .line 1318
+    .line 1317
     :try_start_35
     invoke-virtual {v7}, Ljava/io/ByteArrayInputStream;->close()V
     :try_end_38
@@ -3280,11 +3266,11 @@
 
     move-object v8, v4
 
-    .line 1323
+    .line 1322
     :goto_40
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 1325
+    .line 1324
     :goto_43
     new-instance v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda0;
 
@@ -3302,7 +3288,7 @@
 
     move-result-wide v10
 
-    .line 1326
+    .line 1325
     new-instance v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda0;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda0;-><init>()V
@@ -3319,7 +3305,7 @@
 
     move-result-wide v12
 
-    .line 1327
+    .line 1326
     new-instance v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda1;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda1;-><init>()V
@@ -3342,7 +3328,7 @@
 
     move-result v14
 
-    .line 1328
+    .line 1327
     new-instance v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda1;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda1;-><init>()V
@@ -3365,7 +3351,7 @@
 
     move-result v15
 
-    .line 1329
+    .line 1328
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v7, Ljava/lang/StringBuilder;
@@ -3400,7 +3386,7 @@
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1333
+    .line 1332
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v8
@@ -3417,7 +3403,7 @@
 
     move-result-object v5
 
-    .line 1329
+    .line 1328
     invoke-static {v0, v5}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     cmp-long v0, v10, v1
@@ -3426,7 +3412,7 @@
 
     if-eq v14, v3, :cond_df
 
-    .line 1336
+    .line 1335
     new-instance v9, Lcom/transsion/camera/app/common/taps/entity/QualityInfo;
 
     invoke-direct/range {v9 .. v15}, Lcom/transsion/camera/app/common/taps/entity/QualityInfo;-><init>(JJII)V
@@ -3441,12 +3427,12 @@
 .method private getSystemUserIDFromAMS()I
     .registers 4
 
-    .line 827
+    .line 826
     new-instance p0, Lcom/transsion/hubsdk/api/app/TranActivityManager;
 
     invoke-direct {p0}, Lcom/transsion/hubsdk/api/app/TranActivityManager;-><init>()V
 
-    .line 830
+    .line 829
     :try_start_5
     invoke-virtual {p0}, Lcom/transsion/hubsdk/api/app/TranActivityManager;->getCurrentUser()I
 
@@ -3454,7 +3440,7 @@
     :try_end_9
     .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_9} :catch_20
 
-    .line 835
+    .line 834
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3478,7 +3464,7 @@
     :catch_20
     move-exception p0
 
-    .line 832
+    .line 831
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "getSystemUserID error "
@@ -3493,7 +3479,7 @@
 .method private getThumbnailController()Lcom/transsion/camera/app/common/taps/IThumbnailController;
     .registers 1
 
-    .line 324
+    .line 323
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mThumbnailController:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -3508,7 +3494,7 @@
 .method private static getUserCommentByKey(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Map;
     .registers 9
 
-    .line 1213
+    .line 1212
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -3519,20 +3505,20 @@
 
     goto :goto_3f
 
-    .line 1216
+    .line 1215
     :cond_9
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    .line 1217
+    .line 1216
     const-string v1, ";"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p0
 
-    .line 1218
+    .line 1217
     array-length v1, p0
 
     const/4 v2, 0x0
@@ -3544,28 +3530,28 @@
 
     aget-object v4, p0, v3
 
-    .line 1219
+    .line 1218
     const-string v5, ":"
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v4
 
-    .line 1220
+    .line 1219
     array-length v5, v4
 
     const/4 v6, 0x2
 
     if-ne v5, v6, :cond_3b
 
-    .line 1221
+    .line 1220
     aget-object v5, v4, v2
 
     invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v5
 
-    .line 1222
+    .line 1221
     invoke-interface {p1, v5}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
     move-result v6
@@ -3574,7 +3560,7 @@
 
     const/4 v6, 0x1
 
-    .line 1223
+    .line 1222
     aget-object v4, v4, v6
 
     invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -3591,7 +3577,7 @@
     :cond_3e
     return-object v0
 
-    .line 1214
+    .line 1213
     :cond_3f
     :goto_3f
     sget-object p0, Ljava/util/Collections;->EMPTY_MAP:Ljava/util/Map;
@@ -3602,7 +3588,7 @@
 .method private static getUserCommentMessage(Ljava/util/Map;Ljava/lang/String;Ljava/util/function/Function;Ljava/lang/Object;)Ljava/lang/Object;
     .registers 5
 
-    .line 1344
+    .line 1343
     invoke-static {p0}, Ljava/util/Optional;->ofNullable(Ljava/lang/Object;)Ljava/util/Optional;
 
     move-result-object p0
@@ -3611,7 +3597,7 @@
 
     invoke-direct {v0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda7;-><init>(Ljava/lang/String;)V
 
-    .line 1345
+    .line 1344
     invoke-virtual {p0, v0}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object p0
@@ -3620,17 +3606,17 @@
 
     invoke-direct {p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda8;-><init>()V
 
-    .line 1346
+    .line 1345
     invoke-virtual {p0, p1}, Ljava/util/Optional;->filter(Ljava/util/function/Predicate;)Ljava/util/Optional;
 
     move-result-object p0
 
-    .line 1347
+    .line 1346
     invoke-virtual {p0, p2}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object p0
 
-    .line 1348
+    .line 1347
     invoke-virtual {p0, p3}, Ljava/util/Optional;->orElse(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -3641,12 +3627,12 @@
 .method private isCTSVerifierInstalled(Landroid/content/Context;)Z
     .registers 4
 
-    .line 1294
+    .line 1293
     invoke-virtual {p1}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object p0
 
-    .line 1296
+    .line 1295
     :try_start_4
     const-string p1, "com.android.cts.verifier"
 
@@ -3661,7 +3647,7 @@
     :catch_b
     move-exception p0
 
-    .line 1298
+    .line 1297
     sget-object p1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -3688,7 +3674,7 @@
 .method private synthetic lambda$applyLowQualityPictureCache$12(JLandroid/net/Uri;)V
     .registers 4
 
-    .line 705
+    .line 704
     invoke-direct {p0, p3, p1, p2}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->applyLowQualityPictureTimestampKeyCache(Landroid/net/Uri;J)V
 
     return-void
@@ -3697,7 +3683,7 @@
 .method private synthetic lambda$applyLowQualityPictureCache$7(JLandroid/net/Uri;)V
     .registers 4
 
-    .line 652
+    .line 651
     invoke-direct {p0, p3, p1, p2}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->applyLowQualityPictureTimestampKeyCache(Landroid/net/Uri;J)V
 
     return-void
@@ -3706,7 +3692,7 @@
 .method private synthetic lambda$applyLowQualityPictureCache$8(JLcom/transsion/camera/app/common/taps/entity/CacheInfo;)V
     .registers 5
 
-    .line 649
+    .line 648
     invoke-static {p3}, Ljava/util/Optional;->of(Ljava/lang/Object;)Ljava/util/Optional;
 
     move-result-object p3
@@ -3715,7 +3701,7 @@
 
     invoke-direct {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda12;-><init>()V
 
-    .line 650
+    .line 649
     invoke-virtual {p3, v0}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object p3
@@ -3724,7 +3710,7 @@
 
     invoke-direct {v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda13;-><init>()V
 
-    .line 651
+    .line 650
     invoke-virtual {p3, v0}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object p3
@@ -3733,7 +3719,7 @@
 
     invoke-direct {v0, p0, p1, p2}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda36;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;J)V
 
-    .line 652
+    .line 651
     invoke-virtual {p3, v0}, Ljava/util/Optional;->ifPresent(Ljava/util/function/Consumer;)V
 
     return-void
@@ -3742,7 +3728,7 @@
 .method private synthetic lambda$clearLowQualityPictureCache$14(Landroid/net/Uri;)V
     .registers 4
 
-    .line 724
+    .line 723
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureTimestampKey:Ljava/util/Map;
 
     invoke-static {p1}, Landroid/content/ContentUris;->parseId(Landroid/net/Uri;)J
@@ -3761,10 +3747,10 @@
 .method private synthetic lambda$new$0()V
     .registers 1
 
-    .line 174
+    .line 173
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->checkStorageVolume()V
 
-    .line 175
+    .line 174
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->restoreCache()V
 
     return-void
@@ -3773,7 +3759,7 @@
 .method private synthetic lambda$onActivityResume$17()V
     .registers 2
 
-    .line 1282
+    .line 1281
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mSystemUserID:Ljava/util/concurrent/atomic/AtomicInteger;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getSystemUserIDFromAMS()I
@@ -3788,7 +3774,7 @@
 .method private synthetic lambda$onActivityResume$18(Landroid/content/Context;)V
     .registers 4
 
-    .line 1287
+    .line 1286
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mCTSVerifierInstalled:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->isCTSVerifierInstalled(Landroid/content/Context;)Z
@@ -3797,7 +3783,7 @@
 
     invoke-virtual {v0, p1}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
 
-    .line 1288
+    .line 1287
     sget-object p1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -3828,7 +3814,7 @@
 .method private synthetic lambda$onCaptureStarted$15(Ljava/lang/ref/WeakReference;)Lcom/transsion/camera/app/common/taps/IThumbnailController;
     .registers 2
 
-    .line 998
+    .line 997
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mThumbnailController:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -3843,22 +3829,22 @@
 .method private synthetic lambda$restoreCache$1()V
     .registers 2
 
-    .line 293
+    .line 292
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->restoreCacheFromDB(Landroid/content/Context;)V
 
-    .line 294
+    .line 293
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->restoreLivePhotoCacheFromStorage(Landroid/content/Context;)V
 
-    .line 295
+    .line 294
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundStorageLifecycle:Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;
 
     if-eqz v0, :cond_11
 
-    .line 296
+    .line 295
     invoke-interface {v0, p0}, Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;->onBackgroundStorageReady(Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager;)V
 
     :cond_11
@@ -3868,7 +3854,7 @@
 .method private synthetic lambda$restoreLivePhotoCacheFromStorage$25(J[Ljava/io/File;)V
     .registers 11
 
-    .line 1507
+    .line 1506
     array-length v0, p3
 
     const/4 v1, 0x0
@@ -3882,7 +3868,7 @@
 
     if-eqz v3, :cond_4b
 
-    .line 1508
+    .line 1507
     invoke-virtual {v3}, Ljava/io/File;->exists()Z
 
     move-result v4
@@ -3895,19 +3881,19 @@
 
     if-eqz v4, :cond_4b
 
-    .line 1509
+    .line 1508
     invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 1510
+    .line 1509
     invoke-static {v4}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->isVideoValidName(Ljava/lang/String;)Z
 
     move-result v4
 
     if-eqz v4, :cond_31
 
-    .line 1511
+    .line 1510
     invoke-virtual {v3}, Ljava/io/File;->getPath()Ljava/lang/String;
 
     move-result-object v4
@@ -3922,14 +3908,14 @@
 
     const/4 v3, 0x1
 
-    .line 1513
+    .line 1512
     invoke-direct {p0, v4, v3}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->applyLowQualityPictureCache(Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;Z)Z
 
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_4b
 
-    .line 1518
+    .line 1517
     :cond_31
     sget-object v4, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -3959,7 +3945,7 @@
 
     goto :goto_3
 
-    .line 1521
+    .line 1520
     :cond_4e
     sget-object p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -3977,7 +3963,7 @@
 
     invoke-virtual {p3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1522
+    .line 1521
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -3990,7 +3976,7 @@
 
     move-result-object p1
 
-    .line 1521
+    .line 1520
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
@@ -3999,7 +3985,7 @@
 .method private static mergeSelections(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 1726
+    .line 1725
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -4008,7 +3994,7 @@
 
     return-object p1
 
-    .line 1729
+    .line 1728
     :cond_7
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -4040,10 +4026,10 @@
 .method private onLowQualityJpegSaved(JLjava/lang/String;)V
     .registers 4
 
-    .line 1076
+    .line 1075
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->checkBackgroundService()V
 
-    .line 1077
+    .line 1076
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     invoke-interface {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/taps/IBackgroundController;->onLowQualityJpegSaved(JLjava/lang/String;)V
@@ -4056,19 +4042,19 @@
 
     const/4 v0, 0x0
 
-    .line 535
+    .line 534
     new-array v0, v0, [Ljava/lang/Object;
 
     invoke-interface {p3, p1, p2, v0}, Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;->onBackgroundImageSaveCompleted(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;I[Ljava/lang/Object;)V
 
-    .line 536
+    .line 535
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;->getUri()Landroid/net/Uri;
 
     move-result-object p3
 
     if-eqz p3, :cond_16
 
-    .line 538
+    .line 537
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
@@ -4082,7 +4068,7 @@
     :cond_16
     if-nez p2, :cond_1f
 
-    .line 541
+    .line 540
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
 
     move-result-wide p1
@@ -4102,7 +4088,7 @@
 
     return-void
 
-    .line 1839
+    .line 1838
     :cond_4
     :try_start_4
     invoke-interface {p2, p3}, Landroid/database/Cursor;->getBlob(I)[B
@@ -4118,7 +4104,7 @@
     :catch_c
     const/4 p2, 0x0
 
-    .line 1841
+    .line 1840
     invoke-virtual {p0, p1, p2}, Landroid/content/ContentValues;->put(Ljava/lang/String;[B)V
 
     return-void
@@ -4133,7 +4119,7 @@
 
     return-void
 
-    .line 1872
+    .line 1871
     :cond_4
     :try_start_4
     invoke-interface {p2, p3}, Landroid/database/Cursor;->getDouble(I)D
@@ -4153,7 +4139,7 @@
     :catch_10
     const-wide/16 p2, 0x0
 
-    .line 1874
+    .line 1873
     invoke-static {p2, p3}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object p2
@@ -4172,7 +4158,7 @@
 
     return-void
 
-    .line 1850
+    .line 1849
     :cond_4
     :try_start_4
     invoke-interface {p2, p3}, Landroid/database/Cursor;->getInt(I)I
@@ -4192,7 +4178,7 @@
     :catch_10
     const/4 p2, 0x0
 
-    .line 1852
+    .line 1851
     invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p2
@@ -4211,7 +4197,7 @@
 
     return-void
 
-    .line 1861
+    .line 1860
     :cond_4
     :try_start_4
     invoke-interface {p2, p3}, Landroid/database/Cursor;->getLong(I)J
@@ -4231,7 +4217,7 @@
     :catch_10
     const-wide/16 p2, 0x0
 
-    .line 1863
+    .line 1862
     invoke-static {p2, p3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object p2
@@ -4250,7 +4236,7 @@
 
     return-void
 
-    .line 1828
+    .line 1827
     :cond_4
     :try_start_4
     invoke-interface {p2, p3}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
@@ -4263,7 +4249,7 @@
 
     return-void
 
-    .line 1830
+    .line 1829
     :catch_c
     const-string p2, ""
 
@@ -4277,21 +4263,21 @@
 
     if-eqz p1, :cond_1e
 
-    .line 247
+    .line 246
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "registerContentObserver: "
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 248
+    .line 247
     new-instance v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$3;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mWorkHandler:Landroid/os/Handler;
 
     invoke-direct {v0, p0, v1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$3;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;Landroid/os/Handler;)V
 
-    .line 270
+    .line 269
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object p0
@@ -4315,29 +4301,29 @@
 
     if-eqz p1, :cond_22
 
-    .line 237
+    .line 236
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "registerReceiver: "
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 238
+    .line 237
     new-instance v0, Landroid/content/IntentFilter;
 
     invoke-direct {v0}, Landroid/content/IntentFilter;-><init>()V
 
-    .line 239
+    .line 238
     const-string v1, "android.intent.action.SCREEN_OFF"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 240
+    .line 239
     const-string v1, "android.intent.action.SCREEN_ON"
 
     invoke-virtual {v0, v1}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    .line 241
+    .line 240
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object p1
@@ -4357,7 +4343,7 @@
 
     const/4 v0, 0x0
 
-    .line 775
+    .line 774
     invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->removeCustomContentValues(Landroid/content/ContentValues;Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;)V
 
     return-void
@@ -4366,7 +4352,7 @@
 .method private restoreCache()V
     .registers 5
 
-    .line 291
+    .line 290
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
     if-eqz v0, :cond_1f
@@ -4387,7 +4373,7 @@
 
     if-lez v0, :cond_1f
 
-    .line 292
+    .line 291
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mWorkHandler:Landroid/os/Handler;
 
     new-instance v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda10;
@@ -4398,7 +4384,7 @@
 
     return-void
 
-    .line 300
+    .line 299
     :cond_1f
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mMainHandler:Landroid/os/Handler;
 
@@ -4414,7 +4400,7 @@
 .method private restoreCacheFromDB(Landroid/content/Context;Lcom/transsion/camera/app/common/taps/ILowQualityPicturePolicy;)Ljava/util/List;
     .registers 14
 
-    .line 1396
+    .line 1395
     invoke-static {p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getBaseSelection(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object p0
@@ -4423,7 +4409,7 @@
 
     move-result-object p0
 
-    .line 1397
+    .line 1396
     invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p1
@@ -4442,12 +4428,12 @@
 
     move-result-object p0
 
-    .line 1419
+    .line 1418
     new-instance p1, Ljava/util/ArrayList;
 
     invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1420
+    .line 1419
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -4465,7 +4451,7 @@
 
     check-cast v0, Landroid/content/ContentValues;
 
-    .line 1421
+    .line 1420
     const-string v1, "_id"
 
     invoke-virtual {v0, v1}, Landroid/content/ContentValues;->getAsLong(Ljava/lang/String;)Ljava/lang/Long;
@@ -4476,17 +4462,17 @@
 
     move-result-wide v2
 
-    .line 1422
+    .line 1421
     invoke-virtual {v0, v1}, Landroid/content/ContentValues;->remove(Ljava/lang/String;)V
 
-    .line 1424
+    .line 1423
     invoke-interface {p2, v0}, Lcom/transsion/camera/app/common/taps/ILowQualityPicturePolicy;->getDisplayNameInfo(Landroid/content/ContentValues;)Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;
 
     move-result-object v1
 
     if-nez v1, :cond_60
 
-    .line 1426
+    .line 1425
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -4511,18 +4497,18 @@
 
     goto :goto_25
 
-    .line 1429
+    .line 1428
     :cond_60
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
 
     move-result-wide v5
 
-    .line 1430
+    .line 1429
     new-instance v4, Lcom/transsion/camera/app/common/taps/entity/QualityInfo;
 
     const/4 v9, 0x0
 
-    .line 1431
+    .line 1430
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;->getUserID()I
 
     move-result v10
@@ -4531,7 +4517,7 @@
 
     invoke-direct/range {v4 .. v10}, Lcom/transsion/camera/app/common/taps/entity/QualityInfo;-><init>(JJII)V
 
-    .line 1432
+    .line 1431
     new-instance v7, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;
 
     invoke-static {v2, v3}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getContentUri(J)Landroid/net/Uri;
@@ -4540,32 +4526,32 @@
 
     invoke-direct {v7, v5, v6, v2, v0}, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;-><init>(JLandroid/net/Uri;Landroid/content/ContentValues;)V
 
-    .line 1433
+    .line 1432
     new-instance v0, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;
 
     invoke-direct {v0, v5, v6}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;-><init>(J)V
 
-    .line 1434
+    .line 1433
     invoke-virtual {v0, v7}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;->setImageInfo(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;
 
     move-result-object v0
 
-    .line 1435
+    .line 1434
     invoke-virtual {v0, v4}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;->setQualityInfo(Lcom/transsion/camera/app/common/taps/entity/QualityInfo;)Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;
 
     move-result-object v0
 
-    .line 1436
+    .line 1435
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;->setDisplayNameInfo(Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;)Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;
 
     move-result-object v0
 
-    .line 1437
+    .line 1436
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo$Builder;->build()Lcom/transsion/camera/app/common/taps/entity/CacheInfo;
 
     move-result-object v0
 
-    .line 1438
+    .line 1437
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_25
@@ -4577,17 +4563,17 @@
 .method private restoreCacheFromDB(Landroid/content/Context;)V
     .registers 10
 
-    .line 1384
+    .line 1383
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 1385
+    .line 1384
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1386
+    .line 1385
     new-instance v3, Lcom/transsion/camera/app/common/taps/policy/PrivateLowQualityPicturePolicy;
 
     invoke-direct {v3}, Lcom/transsion/camera/app/common/taps/policy/PrivateLowQualityPicturePolicy;-><init>()V
@@ -4598,7 +4584,7 @@
 
     invoke-interface {v2, v3}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 1387
+    .line 1386
     new-instance v3, Lcom/transsion/camera/app/common/taps/policy/PublicLowQualityPicturePolicy;
 
     invoke-direct {v3}, Lcom/transsion/camera/app/common/taps/policy/PublicLowQualityPicturePolicy;-><init>()V
@@ -4609,7 +4595,7 @@
 
     invoke-interface {v2, p1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 1388
+    .line 1387
     invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
     move-result p1
@@ -4627,10 +4613,10 @@
 
     check-cast v4, Lcom/transsion/camera/app/common/taps/entity/CacheInfo;
 
-    .line 1389
+    .line 1388
     invoke-direct {p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->applyLowQualityPictureCache(Lcom/transsion/camera/app/common/taps/entity/CacheInfo;)V
 
-    .line 1390
+    .line 1389
     sget-object v5, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v6, Ljava/lang/StringBuilder;
@@ -4651,7 +4637,7 @@
 
     goto :goto_26
 
-    .line 1392
+    .line 1391
     :cond_4a
     sget-object p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4695,19 +4681,19 @@
 
     move-object/from16 v0, p0
 
-    .line 1444
+    .line 1443
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v1
 
-    .line 1445
+    .line 1444
     invoke-virtual/range {p1 .. p1}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
 
     move-result-object v3
 
     if-eqz v3, :cond_110
 
-    .line 1446
+    .line 1445
     invoke-virtual {v3}, Ljava/io/File;->exists()Z
 
     move-result v4
@@ -4720,7 +4706,7 @@
 
     if-eqz v4, :cond_110
 
-    .line 1449
+    .line 1448
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v4
@@ -4729,7 +4715,7 @@
 
     if-eqz v4, :cond_ed
 
-    .line 1450
+    .line 1449
     new-instance v4, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda22;
 
     invoke-direct {v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda22;-><init>()V
@@ -4742,7 +4728,7 @@
 
     return-void
 
-    .line 1457
+    .line 1456
     :cond_2c
     array-length v4, v3
 
@@ -4755,7 +4741,7 @@
 
     aget-object v8, v3, v6
 
-    .line 1458
+    .line 1457
     new-instance v9, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda23;
 
     invoke-direct {v9}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda23;-><init>()V
@@ -4768,7 +4754,7 @@
 
     goto/16 :goto_c5
 
-    .line 1462
+    .line 1461
     :cond_40
     array-length v9, v8
 
@@ -4781,14 +4767,14 @@
 
     if-eqz v11, :cond_c1
 
-    .line 1464
+    .line 1463
     invoke-virtual {v11}, Ljava/io/File;->exists()Z
 
     move-result v12
 
     if-eqz v12, :cond_c1
 
-    .line 1465
+    .line 1464
     invoke-virtual {v11}, Ljava/io/File;->isDirectory()Z
 
     move-result v12
@@ -4797,7 +4783,7 @@
 
     goto/16 :goto_c1
 
-    .line 1471
+    .line 1470
     :cond_56
     invoke-virtual {v11}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
@@ -4807,7 +4793,7 @@
 
     goto :goto_c1
 
-    .line 1475
+    .line 1474
     :cond_5d
     array-length v12, v11
 
@@ -4826,7 +4812,7 @@
 
     if-eqz v16, :cond_8c
 
-    .line 1476
+    .line 1475
     invoke-virtual/range {v16 .. v16}, Ljava/io/File;->isFile()Z
 
     move-result v17
@@ -4835,13 +4821,13 @@
 
     goto :goto_8c
 
-    .line 1479
+    .line 1478
     :cond_70
     invoke-virtual/range {v16 .. v16}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v16
 
-    .line 1480
+    .line 1479
     invoke-static/range {v16 .. v16}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->isVideoValidName(Ljava/lang/String;)Z
 
     move-result v17
@@ -4850,7 +4836,7 @@
 
     move-object/from16 v13, v16
 
-    .line 1483
+    .line 1482
     :cond_7c
     invoke-static/range {v16 .. v16}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->isCamValidName(Ljava/lang/String;)Z
 
@@ -4860,7 +4846,7 @@
 
     move-object/from16 v14, v16
 
-    .line 1486
+    .line 1485
     :cond_84
     invoke-static/range {v16 .. v16}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->isGyroValidName(Ljava/lang/String;)Z
 
@@ -4879,7 +4865,7 @@
     :cond_8f
     add-int/lit8 v7, v7, 0x1
 
-    .line 1491
+    .line 1490
     sget-object v5, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v11, Ljava/lang/StringBuilder;
@@ -4910,7 +4896,7 @@
 
     invoke-static {v5, v11}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1493
+    .line 1492
     invoke-static {v13, v14, v15}, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;->getInstance(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;
 
     move-result-object v5
@@ -4919,7 +4905,7 @@
 
     const/4 v11, 0x1
 
-    .line 1495
+    .line 1494
     invoke-direct {v0, v5, v11}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->applyLowQualityPictureCache(Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;Z)Z
 
     :cond_c1
@@ -4934,7 +4920,7 @@
 
     goto/16 :goto_2f
 
-    .line 1499
+    .line 1498
     :cond_c9
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4952,7 +4938,7 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1500
+    .line 1499
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v4
@@ -4965,12 +4951,12 @@
 
     move-result-object v1
 
-    .line 1499
+    .line 1498
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
-    .line 1502
+    .line 1501
     :cond_ed
     invoke-virtual/range {p1 .. p1}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
 
@@ -4984,7 +4970,7 @@
 
     invoke-direct {v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda24;-><init>()V
 
-    .line 1503
+    .line 1502
     invoke-virtual {v3, v4}, Ljava/util/Optional;->filter(Ljava/util/function/Predicate;)Ljava/util/Optional;
 
     move-result-object v3
@@ -4993,7 +4979,7 @@
 
     invoke-direct {v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda25;-><init>()V
 
-    .line 1504
+    .line 1503
     invoke-virtual {v3, v4}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object v3
@@ -5002,12 +4988,12 @@
 
     invoke-direct {v4, v0, v1, v2}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda26;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;J)V
 
-    .line 1505
+    .line 1504
     invoke-virtual {v3, v4}, Ljava/util/Optional;->ifPresent(Ljava/util/function/Consumer;)V
 
     return-void
 
-    .line 1447
+    .line 1446
     :cond_110
     new-instance v0, Ljava/lang/NullPointerException;
 
@@ -5025,7 +5011,7 @@
 
     goto :goto_29
 
-    .line 1107
+    .line 1106
     :cond_3
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;->isAIFrame()Z
 
@@ -5035,7 +5021,7 @@
 
     if-eqz p0, :cond_17
 
-    .line 1108
+    .line 1107
     sget p0, Lcom/transsion/camera/utils/exif/ExifInterface;->TAG_USER_COMMENT:I
 
     const-string p2, ";ai_frame"
@@ -5044,14 +5030,14 @@
 
     move-result-object p0
 
-    .line 1110
+    .line 1109
     array-length p2, p0
 
     invoke-static {p0, v0, p1, v0, p2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
     return-void
 
-    .line 1113
+    .line 1112
     :cond_17
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;->isAIZoomSR()Z
 
@@ -5059,7 +5045,7 @@
 
     if-eqz p0, :cond_29
 
-    .line 1114
+    .line 1113
     sget p0, Lcom/transsion/camera/utils/exif/ExifInterface;->TAG_USER_COMMENT:I
 
     const-string p2, ";ai_zoom"
@@ -5068,7 +5054,7 @@
 
     move-result-object p0
 
-    .line 1116
+    .line 1115
     array-length p2, p0
 
     invoke-static {p0, v0, p1, v0, p2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
@@ -5081,7 +5067,7 @@
 .method private updateJpegToHighQuality(Landroid/content/Context;Landroid/net/Uri;)V
     .registers 6
 
-    .line 1087
+    .line 1086
     const-string p0, "UserComment"
 
     :try_start_2
@@ -5099,30 +5085,30 @@
 
     if-eqz p1, :cond_4b
 
-    .line 1089
+    .line 1088
     :try_start_e
     invoke-virtual {p1}, Landroid/os/ParcelFileDescriptor;->getFileDescriptor()Ljava/io/FileDescriptor;
 
     move-result-object p2
 
-    .line 1090
+    .line 1089
     new-instance v0, Landroid/media/ExifInterface;
 
     invoke-direct {v0, p2}, Landroid/media/ExifInterface;-><init>(Ljava/io/FileDescriptor;)V
 
-    .line 1091
+    .line 1090
     invoke-virtual {v0, p0}, Landroid/media/ExifInterface;->getAttribute(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
-    .line 1092
+    .line 1091
     invoke-static {p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
     if-nez v1, :cond_4b
 
-    .line 1093
+    .line 1092
     const-string v1, "qlty"
 
     const-string v2, "1"
@@ -5131,7 +5117,7 @@
 
     move-result-object p2
 
-    .line 1094
+    .line 1093
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -5148,7 +5134,7 @@
 
     invoke-virtual {v0, p0, p2}, Landroid/media/ExifInterface;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1095
+    .line 1094
     invoke-virtual {v0}, Landroid/media/ExifInterface;->saveAttributes()V
     :try_end_40
     .catchall {:try_start_e .. :try_end_40} :catchall_41
@@ -5158,7 +5144,7 @@
     :catchall_41
     move-exception p0
 
-    .line 1087
+    .line 1086
     :try_start_42
     invoke-virtual {p1}, Landroid/os/ParcelFileDescriptor;->close()V
     :try_end_45
@@ -5179,7 +5165,7 @@
     :goto_4b
     if-eqz p1, :cond_50
 
-    .line 1098
+    .line 1097
     invoke-virtual {p1}, Landroid/os/ParcelFileDescriptor;->close()V
     :try_end_50
     .catch Ljava/io/IOException; {:try_start_47 .. :try_end_50} :catch_51
@@ -5190,7 +5176,7 @@
     :catch_51
     move-exception p0
 
-    .line 1099
+    .line 1098
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -5201,7 +5187,7 @@
 
     monitor-enter p0
 
-    .line 480
+    .line 479
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mPostViewInfo:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;
 
@@ -5215,14 +5201,14 @@
 
     if-eqz v0, :cond_18
 
-    .line 481
+    .line 480
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mPostViewInfo:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;->release()V
 
     const/4 v0, 0x0
 
-    .line 482
+    .line 481
     iput-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mPostViewInfo:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;
 
     goto :goto_18
@@ -5232,14 +5218,14 @@
 
     goto :goto_45
 
-    .line 484
+    .line 483
     :cond_18
     :goto_18
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mPostViewInfo:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;
 
     if-nez v0, :cond_23
 
-    .line 485
+    .line 484
     new-instance v0, Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;
 
     invoke-direct {v0, p1, p2}, Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;-><init>(J)V
@@ -5249,12 +5235,12 @@
     :cond_23
     if-eqz p3, :cond_2a
 
-    .line 488
+    .line 487
     iget-object p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mPostViewInfo:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;
 
     invoke-interface {p3, p1}, Ljava/util/function/Consumer;->accept(Ljava/lang/Object;)V
 
-    .line 490
+    .line 489
     :cond_2a
     sget-object p1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -5278,7 +5264,7 @@
     :try_end_43
     .catchall {:try_start_1 .. :try_end_43} :catchall_16
 
-    .line 491
+    .line 490
     monitor-exit p0
 
     return-void
@@ -5295,7 +5281,7 @@
 .method private static updateUserComment(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 11
 
-    .line 1121
+    .line 1120
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -5310,20 +5296,20 @@
 
     goto :goto_50
 
-    .line 1124
+    .line 1123
     :cond_d
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1125
+    .line 1124
     invoke-virtual {p0, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
     if-eqz v1, :cond_4c
 
-    .line 1126
+    .line 1125
     const-string v1, ";"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -5332,16 +5318,16 @@
 
     const/4 v2, 0x0
 
-    .line 1127
+    .line 1126
     :goto_1f
     array-length v3, p0
 
     if-ge v2, v3, :cond_4c
 
-    .line 1128
+    .line 1127
     aget-object v3, p0, v2
 
-    .line 1129
+    .line 1128
     invoke-virtual {v3, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v4
@@ -5350,21 +5336,21 @@
 
     if-eqz v4, :cond_3f
 
-    .line 1130
+    .line 1129
     const-string v4, ":"
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v4
 
-    .line 1131
+    .line 1130
     array-length v6, v4
 
     const/4 v7, 0x2
 
     if-ne v6, v7, :cond_42
 
-    .line 1132
+    .line 1131
     aget-object v4, v4, v5
 
     invoke-virtual {v3, v4, p2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
@@ -5375,11 +5361,11 @@
 
     goto :goto_42
 
-    .line 1135
+    .line 1134
     :cond_3f
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1137
+    .line 1136
     :cond_42
     :goto_42
     array-length v3, p0
@@ -5388,7 +5374,7 @@
 
     if-eq v2, v3, :cond_49
 
-    .line 1138
+    .line 1137
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     :cond_49
@@ -5396,7 +5382,7 @@
 
     goto :goto_1f
 
-    .line 1142
+    .line 1141
     :cond_4c
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -5412,7 +5398,7 @@
 .method public addCustomContentValues(Landroid/content/ContentValues;Lcom/transsion/camera/app/common/taps/entity/QualityInfo;)V
     .registers 5
 
-    .line 754
+    .line 753
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/BaseInfo;->getTimestampKey()J
 
     move-result-wide v0
@@ -5425,7 +5411,7 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    .line 755
+    .line 754
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -5442,7 +5428,7 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
 
-    .line 756
+    .line 755
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/QualityInfo;->getQuality()I
 
     move-result v0
@@ -5455,7 +5441,7 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    .line 757
+    .line 756
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/taps/entity/QualityInfo;->getUserID()I
 
     move-result v0
@@ -5468,10 +5454,10 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    .line 758
+    .line 757
     invoke-direct {p0, p2}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->applyLowQualityPictureCache(Lcom/transsion/camera/app/common/taps/entity/QualityInfo;)V
 
-    .line 759
+    .line 758
     sget-object p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p1, Ljava/lang/StringBuilder;
@@ -5500,12 +5486,12 @@
 .method public deleteWrongStateLowQualityPictures()V
     .registers 7
 
-    .line 434
+    .line 433
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
     if-nez v0, :cond_c
 
-    .line 435
+    .line 434
     sget-object p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "deleteWrongStateLowQualityPictures: mContext is null"
@@ -5514,53 +5500,53 @@
 
     return-void
 
-    .line 438
+    .line 437
     :cond_c
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 439
+    .line 438
     iget-object v2, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
     invoke-virtual {v2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v2
 
-    .line 441
+    .line 440
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getBaseSelection(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 442
+    .line 441
     invoke-static {p0}, Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;->getLowQualityMediaSelection(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
     const/4 v3, 0x0
 
-    .line 444
+    .line 443
     invoke-static {p0, v3, v3}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->createSqlQueryBundle(Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/os/Bundle;
 
     move-result-object p0
 
-    .line 446
+    .line 445
     const-string v3, "android:query-arg-match-pending"
 
     const/4 v4, 0x1
 
     invoke-virtual {p0, v3, v4}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
 
-    .line 447
+    .line 446
     const-string v3, "android:query-arg-match-trashed"
 
     const/4 v4, 0x2
 
     invoke-virtual {p0, v3, v4}, Landroid/os/BaseBundle;->putInt(Ljava/lang/String;I)V
 
-    .line 452
+    .line 451
     :try_start_31
     sget-object v3, Landroid/provider/MediaStore$Images$Media;->EXTERNAL_CONTENT_URI:Landroid/net/Uri;
 
@@ -5575,7 +5561,7 @@
     :catch_38
     move-exception p0
 
-    .line 454
+    .line 453
     sget-object v2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v3, "deleteWrongStateLowQualityPictures: error deleting low quality pictures"
@@ -5584,7 +5570,7 @@
 
     const/4 p0, 0x0
 
-    .line 457
+    .line 456
     :goto_41
     sget-object v2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -5602,7 +5588,7 @@
 
     invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 458
+    .line 457
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v4
@@ -5619,7 +5605,7 @@
 
     move-result-object p0
 
-    .line 457
+    .line 456
     invoke-static {v2, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
@@ -5628,12 +5614,12 @@
 .method public getAppUserID()I
     .registers 4
 
-    .line 815
+    .line 814
     invoke-static {}, Lcom/transsion/camera/utils/FileUtil;->getUserId()I
 
     move-result p0
 
-    .line 816
+    .line 815
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -5658,7 +5644,7 @@
 .method public getBackgroundServiceType()Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
     .registers 2
 
-    .line 873
+    .line 872
     iget v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mTranssionCameraMode:I
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getBackgroundServiceType(I)Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
@@ -5671,10 +5657,10 @@
 .method public getBackgroundServiceType(I)Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
     .registers 5
 
-    .line 878
+    .line 877
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->checkBackgroundService()V
 
-    .line 879
+    .line 878
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -5693,7 +5679,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 880
+    .line 879
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/taps/IBackgroundController;->getBackgroundServiceType(I)Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
@@ -5706,7 +5692,7 @@
 .method public getBackgroundShot2ShotSkipPolicy()Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;
     .registers 1
 
-    .line 1270
+    .line 1269
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundShot2ShotSkipPolicy:Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;
 
     return-object p0
@@ -5715,7 +5701,7 @@
 .method public getBaseSelection(Ljava/lang/String;)Ljava/lang/String;
     .registers 2
 
-    .line 1275
+    .line 1274
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
     invoke-static {p0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getBaseSelection(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
@@ -5728,7 +5714,7 @@
 .method public getBatteryCapacity()I
     .registers 5
 
-    .line 806
+    .line 805
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
     const-string v0, "batterymanager"
@@ -5741,19 +5727,19 @@
 
     const/4 v0, 0x4
 
-    .line 807
+    .line 806
     invoke-virtual {p0, v0}, Landroid/os/BatteryManager;->getIntProperty(I)I
 
     move-result v0
 
     const/4 v1, 0x6
 
-    .line 808
+    .line 807
     invoke-virtual {p0, v1}, Landroid/os/BatteryManager;->getIntProperty(I)I
 
     move-result p0
 
-    .line 809
+    .line 808
     sget-object v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -5784,10 +5770,10 @@
 .method public getHandler()Landroid/os/Handler;
     .registers 1
 
-    .line 890
+    .line 889
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->checkBackgroundService()V
 
-    .line 891
+    .line 890
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/common/taps/IBackgroundController;->getHandler()Landroid/os/Handler;
@@ -5800,7 +5786,7 @@
 .method public getLastPostViewInfo()Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;
     .registers 4
 
-    .line 916
+    .line 915
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -5821,7 +5807,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 917
+    .line 916
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mPostViewInfo:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;
 
     return-object p0
@@ -5830,7 +5816,7 @@
 .method public getLowQualityMediaForProcessProvider(Landroid/content/Context;)Landroid/content/ContentValues;
     .registers 6
 
-    .line 896
+    .line 895
     iget-wide v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mGoToGalleryMediaStoreId:J
 
     const-wide/16 v2, 0x0
@@ -5839,7 +5825,7 @@
 
     if-lez p0, :cond_d
 
-    .line 897
+    .line 896
     invoke-static {p1, v0, v1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getLowQualityMediaForProvider(Landroid/content/Context;J)Landroid/content/ContentValues;
 
     move-result-object p0
@@ -5855,7 +5841,7 @@
 .method public getLowQualityMediaSaverListener()Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;
     .registers 1
 
-    .line 1264
+    .line 1263
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityMediaSaverListener:Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;
 
     return-object p0
@@ -5864,7 +5850,7 @@
 .method public getPostViewJpeg(J)[B
     .registers 6
 
-    .line 910
+    .line 909
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -5891,7 +5877,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 911
+    .line 910
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mPostViewInfo:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$PostViewInfo;
 
     if-nez p0, :cond_26
@@ -5911,35 +5897,35 @@
 .method public getQualityInfo(Landroid/content/ContentValues;)Lcom/transsion/camera/app/common/taps/entity/QualityInfo;
     .registers 13
 
-    .line 786
+    .line 785
     const-string/jumbo p0, "transsion_quality_timestamp_key"
 
     invoke-virtual {p1, p0}, Landroid/content/ContentValues;->getAsLong(Ljava/lang/String;)Ljava/lang/Long;
 
     move-result-object p0
 
-    .line 787
+    .line 786
     const-string/jumbo v0, "transsion_quality_show_timestamp"
 
     invoke-virtual {p1, v0}, Landroid/content/ContentValues;->getAsLong(Ljava/lang/String;)Ljava/lang/Long;
 
     move-result-object v0
 
-    .line 788
+    .line 787
     const-string/jumbo v1, "transsion_quality_state"
 
     invoke-virtual {p1, v1}, Landroid/content/ContentValues;->getAsInteger(Ljava/lang/String;)Ljava/lang/Integer;
 
     move-result-object v1
 
-    .line 789
+    .line 788
     const-string/jumbo v2, "transsion_user_id"
 
     invoke-virtual {p1, v2}, Landroid/content/ContentValues;->getAsInteger(Ljava/lang/String;)Ljava/lang/Integer;
 
     move-result-object p1
 
-    .line 790
+    .line 789
     sget-object v2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -5962,7 +5948,7 @@
 
     if-eqz v1, :cond_4c
 
-    .line 792
+    .line 791
     new-instance v4, Lcom/transsion/camera/app/common/taps/entity/QualityInfo;
 
     invoke-virtual {p0}, Ljava/lang/Long;->longValue()J
@@ -5994,12 +5980,12 @@
 .method public getStorageOperator()Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
     .registers 4
 
-    .line 306
+    .line 305
     invoke-super {p0}, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->getStorageOperator()Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
 
     move-result-object p0
 
-    .line 307
+    .line 306
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6024,7 +6010,7 @@
 .method public getSystemUserID()I
     .registers 3
 
-    .line 822
+    .line 821
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mSystemUserID:Ljava/util/concurrent/atomic/AtomicInteger;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
@@ -6037,7 +6023,7 @@
 
     return v0
 
-    .line 823
+    .line 822
     :cond_b
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getSystemUserIDFromAMS()I
 
@@ -6049,12 +6035,12 @@
 .method public getTopPackageName()Ljava/lang/String;
     .registers 1
 
-    .line 800
+    .line 799
     new-instance p0, Lcom/transsion/hubsdk/api/app/TranActivityManager;
 
     invoke-direct {p0}, Lcom/transsion/hubsdk/api/app/TranActivityManager;-><init>()V
 
-    .line 801
+    .line 800
     invoke-virtual {p0}, Lcom/transsion/hubsdk/api/app/TranActivityManager;->getTopActivityInfo()Landroid/content/pm/ActivityInfo;
 
     move-result-object p0
@@ -6067,18 +6053,18 @@
 .method public init(Lcom/transsion/camera/app/common/storage/DataStore;Lcom/transsion/camera/app/common/setting/ISettingManager;)V
     .registers 3
 
-    .line 277
+    .line 276
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->init(Lcom/transsion/camera/app/common/storage/DataStore;Lcom/transsion/camera/app/common/setting/ISettingManager;)V
 
-    .line 278
+    .line 277
     iget-object p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundStorageLifecycle:Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;
 
     if-eqz p1, :cond_a
 
-    .line 279
+    .line 278
     invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;->onBackgroundStorageInit(Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager;)V
 
-    .line 281
+    .line 280
     :cond_a
     sget-object p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -6092,7 +6078,7 @@
 .method protected initExternalStorageOperator()Lcom/transsion/camera/app/common/storage/ExternalStorageOperator;
     .registers 1
 
-    .line 225
+    .line 224
     new-instance p0, Lcom/transsion/camera/app/common/storage/BackgroundExternalStorageOperator;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundExternalStorageOperator;-><init>()V
@@ -6103,7 +6089,7 @@
 .method protected initInternalStorageOperator()Lcom/transsion/camera/app/common/storage/InternalStorageOperator;
     .registers 1
 
-    .line 220
+    .line 219
     new-instance p0, Lcom/transsion/camera/app/common/storage/BackgroundInternalStorageOperator;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundInternalStorageOperator;-><init>()V
@@ -6116,7 +6102,7 @@
 
     if-eqz p1, :cond_32
 
-    .line 733
+    .line 732
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureCache:Ljava/util/Map;
 
     invoke-interface {p0}, Ljava/util/Map;->values()Ljava/util/Collection;
@@ -6141,14 +6127,14 @@
 
     check-cast v0, Lcom/transsion/camera/app/common/taps/entity/CacheInfo;
 
-    .line 734
+    .line 733
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/taps/entity/CacheInfo;->getImageInfo()Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;
 
     move-result-object v0
 
     if-nez v0, :cond_26
 
-    .line 736
+    .line 735
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "isLowQualityJpeg: cache state error"
@@ -6157,7 +6143,7 @@
 
     goto :goto_c
 
-    .line 739
+    .line 738
     :cond_26
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;->getUri()Landroid/net/Uri;
 
@@ -6182,7 +6168,7 @@
 .method public isNeedASDShot2ShotSkipPolicy()Z
     .registers 1
 
-    .line 1062
+    .line 1061
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     if-eqz p0, :cond_c
@@ -6206,7 +6192,7 @@
 .method public isNeedMuSlimeBodyShot2ShotSkipPolicy()Z
     .registers 1
 
-    .line 1067
+    .line 1066
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     if-eqz p0, :cond_c
@@ -6230,7 +6216,7 @@
 .method public isNeedPortraitModeEnhanceShot2ShotSkipPolicy()Z
     .registers 1
 
-    .line 1072
+    .line 1071
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     if-eqz p0, :cond_c
@@ -6254,7 +6240,7 @@
 .method public isNeedShotSkipByCTSTest()Z
     .registers 2
 
-    .line 982
+    .line 981
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     if-eqz v0, :cond_14
@@ -6286,7 +6272,7 @@
 .method public isReady()Z
     .registers 2
 
-    .line 947
+    .line 946
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     instance-of v0, p0, Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;
@@ -6295,7 +6281,7 @@
 
     check-cast p0, Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;
 
-    .line 948
+    .line 947
     invoke-interface {p0}, Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;->isReady()Z
 
     move-result p0
@@ -6315,7 +6301,7 @@
 .method public isShutterEnable()Z
     .registers 2
 
-    .line 963
+    .line 962
     iget v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mTranssionCameraMode:I
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->isShutterEnable(I)Z
@@ -6328,7 +6314,7 @@
 .method public isShutterEnable(I)Z
     .registers 2
 
-    .line 977
+    .line 976
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     if-eqz p0, :cond_c
@@ -6352,7 +6338,7 @@
 .method public isSupport()Z
     .registers 2
 
-    .line 941
+    .line 940
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     instance-of v0, p0, Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;
@@ -6361,7 +6347,7 @@
 
     check-cast p0, Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;
 
-    .line 942
+    .line 941
     invoke-interface {p0}, Lcom/transsion/camera/app/common/taps/IBackgroundStorageLifecycleObserver;->isSupport()Z
 
     move-result p0
@@ -6381,7 +6367,7 @@
 .method public isSupportDefer()Z
     .registers 2
 
-    .line 953
+    .line 952
     iget v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mTranssionCameraMode:I
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->isSupportDefer(I)Z
@@ -6394,7 +6380,7 @@
 .method public isSupportDefer(I)Z
     .registers 2
 
-    .line 958
+    .line 957
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     if-eqz p0, :cond_c
@@ -6418,19 +6404,19 @@
 .method public onActivityPause()V
     .registers 3
 
-    .line 1306
+    .line 1305
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mSystemUserID:Ljava/util/concurrent/atomic/AtomicInteger;
 
     const/high16 v1, -0x80000000
 
     invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
 
-    .line 1307
+    .line 1306
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundShot2ShotSkipPolicy:Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;
 
     if-eqz p0, :cond_e
 
-    .line 1308
+    .line 1307
     invoke-interface {p0}, Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;->resetCount()V
 
     :cond_e
@@ -6440,32 +6426,32 @@
 .method public onActivityResume()V
     .registers 4
 
-    .line 1280
+    .line 1279
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getHandler()Landroid/os/Handler;
 
     move-result-object v0
 
     if-eqz v0, :cond_e
 
-    .line 1282
+    .line 1281
     new-instance v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda3;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda3;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 1284
+    .line 1283
     :cond_e
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
     if-eqz v0, :cond_1e
 
-    .line 1285
+    .line 1284
     iget-object v1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mWorkHandler:Landroid/os/Handler;
 
     if-eqz v1, :cond_1e
 
-    .line 1286
+    .line 1285
     new-instance v2, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda4;
 
     invoke-direct {v2, p0, v0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda4;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;Landroid/content/Context;)V
@@ -6479,12 +6465,12 @@
 .method public onAllHighQualityJpegCompleted()V
     .registers 8
 
-    .line 547
+    .line 546
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getSystemUserID()I
 
     move-result v0
 
-    .line 548
+    .line 547
     sget-object v1, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -6503,7 +6489,7 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 549
+    .line 548
     iget-object v1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityPictureCache:Ljava/util/Map;
 
     invoke-interface {v1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
@@ -6528,7 +6514,7 @@
 
     check-cast v2, Ljava/util/Map$Entry;
 
-    .line 550
+    .line 549
     invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v3
@@ -6543,14 +6529,14 @@
 
     invoke-direct {v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda34;-><init>()V
 
-    .line 551
+    .line 550
     invoke-virtual {v3, v4}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object v3
 
     const/4 v4, 0x0
 
-    .line 552
+    .line 551
     invoke-virtual {v3, v4}, Ljava/util/Optional;->orElse(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v3
@@ -6559,7 +6545,7 @@
 
     if-eqz v3, :cond_52
 
-    .line 553
+    .line 552
     invoke-virtual {v3}, Lcom/transsion/camera/app/common/taps/entity/QualityInfo;->getUserID()I
 
     move-result v3
@@ -6571,7 +6557,7 @@
 
     if-eqz v3, :cond_24
 
-    .line 554
+    .line 553
     invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v2
@@ -6582,23 +6568,23 @@
 
     move-result-wide v3
 
-    .line 555
+    .line 554
     iget-object v5, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mFailedLowQualityPicture:Ljava/util/Set;
 
     monitor-enter v5
 
-    .line 556
+    .line 555
     :try_start_63
     iget-object v6, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mFailedLowQualityPicture:Ljava/util/Set;
 
     invoke-interface {v6, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 557
+    .line 556
     monitor-exit v5
     :try_end_69
     .catchall {:try_start_63 .. :try_end_69} :catchall_6f
 
-    .line 558
+    .line 557
     iget-object v2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     invoke-interface {v2, v3, v4}, Lcom/transsion/camera/app/common/taps/IBackgroundController;->onHighQualityJpegFailed(J)V
@@ -6608,7 +6594,7 @@
     :catchall_6f
     move-exception p0
 
-    .line 557
+    .line 556
     :try_start_70
     monitor-exit v5
     :try_end_71
@@ -6616,7 +6602,7 @@
 
     throw p0
 
-    .line 561
+    .line 560
     :cond_72
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mRestoreCacheNeeded:Z
 
@@ -6634,10 +6620,10 @@
 
     const/4 v0, 0x0
 
-    .line 562
+    .line 561
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mRestoreCacheNeeded:Z
 
-    .line 563
+    .line 562
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mMainHandler:Landroid/os/Handler;
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mRestoreCacheTask:Ljava/lang/Runnable;
@@ -6659,7 +6645,7 @@
 
     if-lez v0, :cond_2d
 
-    .line 1018
+    .line 1017
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6678,12 +6664,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1019
+    .line 1018
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mLowQualityMediaSaverListener:Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;
 
     invoke-interface {v0, p1, p2}, Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;->onBackgroundImageFailed(J)V
 
-    .line 1020
+    .line 1019
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->isSupportDefer()Z
 
     move-result v0
@@ -6692,7 +6678,7 @@
 
     goto :goto_2d
 
-    .line 1023
+    .line 1022
     :cond_28
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mCaptureProgressImpl:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;
 
@@ -6706,7 +6692,7 @@
 .method public onCaptureProgressed(Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
     .registers 5
 
-    .line 1005
+    .line 1004
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6725,7 +6711,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1006
+    .line 1005
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->isSupportDefer()Z
 
     move-result v0
@@ -6734,18 +6720,18 @@
 
     goto :goto_29
 
-    .line 1009
+    .line 1008
     :cond_1d
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mCaptureProgressImpl:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;->onCaptureProgressed(Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
 
-    .line 1010
+    .line 1009
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundShot2ShotSkipPolicy:Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;
 
     if-eqz p0, :cond_29
 
-    .line 1011
+    .line 1010
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;->onCaptureCustomDefer(Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
 
     :cond_29
@@ -6756,7 +6742,7 @@
 .method public onCaptureProgressed(Ljava/util/function/UnaryOperator;)V
     .registers 3
 
-    .line 1029
+    .line 1028
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->isSupportDefer()Z
 
     move-result v0
@@ -6765,7 +6751,7 @@
 
     return-void
 
-    .line 1032
+    .line 1031
     :cond_7
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mCurrentCaptureStartState:Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;
 
@@ -6777,16 +6763,16 @@
 
     if-eqz p1, :cond_15
 
-    .line 1036
+    .line 1035
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->onCaptureProgressed(Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
 
     return-void
 
-    .line 1034
+    .line 1033
     :cond_15
     new-instance p0, Ljava/lang/NullPointerException;
 
-    const-string p1, "state is null"
+    const-string/jumbo p1, "state is null"
 
     invoke-direct {p0, p1}, Ljava/lang/NullPointerException;-><init>(Ljava/lang/String;)V
 
@@ -6796,7 +6782,7 @@
 .method public onCaptureStarted(JLcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
     .registers 7
 
-    .line 987
+    .line 986
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6815,7 +6801,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 988
+    .line 987
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->isSupportDefer()Z
 
     move-result v0
@@ -6824,24 +6810,24 @@
 
     goto :goto_3e
 
-    .line 991
+    .line 990
     :cond_1d
     iput-object p3, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mCurrentCaptureStartState:Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;
 
-    .line 992
+    .line 991
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mCaptureProgressImpl:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;
 
     invoke-virtual {v0, p1, p2, p3}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;->onCaptureStarted(JLcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
 
-    .line 993
+    .line 992
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundShot2ShotSkipPolicy:Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;
 
     if-eqz v0, :cond_2b
 
-    .line 994
+    .line 993
     invoke-interface {v0, p1, p2, p3}, Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;->increaseCount(JLcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
 
-    .line 996
+    .line 995
     :cond_2b
     invoke-interface {p3}, Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;->isCusDeferRequestMode()Z
 
@@ -6867,7 +6853,7 @@
     :goto_3e
     return-void
 
-    .line 997
+    .line 996
     :cond_3f
     :goto_3f
     iget-object p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mThumbnailController:Ljava/lang/ref/WeakReference;
@@ -6880,7 +6866,7 @@
 
     invoke-direct {p2, p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda20;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;)V
 
-    .line 998
+    .line 997
     invoke-virtual {p1, p2}, Ljava/util/Optional;->map(Ljava/util/function/Function;)Ljava/util/Optional;
 
     move-result-object p0
@@ -6889,7 +6875,7 @@
 
     invoke-direct {p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda21;-><init>()V
 
-    .line 999
+    .line 998
     invoke-virtual {p0, p1}, Ljava/util/Optional;->ifPresent(Ljava/util/function/Consumer;)V
 
     return-void
@@ -6902,10 +6888,10 @@
 
     move-object/from16 v8, p4
 
-    .line 339
+    .line 338
     invoke-interface {v8, v2, v3}, Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;->onBackgroundImageSaveStarted(J)V
 
-    .line 340
+    .line 339
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getAppUserID()I
 
     move-result v0
@@ -6920,14 +6906,14 @@
 
     if-eq v0, v4, :cond_25
 
-    .line 341
+    .line 340
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "doSaveHighQualityJpeg: ignore by diff user id"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 342
+    .line 341
     new-instance v0, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;
 
     invoke-direct {v0, v2, v3, v6, v6}, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;-><init>(JLandroid/net/Uri;Landroid/content/ContentValues;)V
@@ -6940,7 +6926,7 @@
 
     return-void
 
-    .line 345
+    .line 344
     :cond_25
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -6964,7 +6950,7 @@
 
     invoke-static {v0, v4}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 346
+    .line 345
     new-instance v4, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda12;
 
     invoke-direct {v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda12;-><init>()V
@@ -6975,7 +6961,7 @@
 
     check-cast v4, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;
 
-    .line 347
+    .line 346
     new-instance v7, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda32;
 
     invoke-direct {v7}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda32;-><init>()V
@@ -6986,7 +6972,7 @@
 
     check-cast v7, Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;
 
-    .line 348
+    .line 347
     new-instance v9, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda33;
 
     invoke-direct {v9}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda33;-><init>()V
@@ -6997,7 +6983,7 @@
 
     check-cast v9, Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;
 
-    .line 349
+    .line 348
     new-instance v10, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;
 
     invoke-direct {v10, v2, v3, v6, v6}, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;-><init>(JLandroid/net/Uri;Landroid/content/ContentValues;)V
@@ -7006,7 +6992,7 @@
 
     invoke-interface {v8, v10, v11}, Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;->onBackgroundImageSaveProgressed(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;[Ljava/lang/Object;)V
 
-    .line 351
+    .line 350
     const-string v10, "capture_all_high_quality_end"
 
     const-string v11, "capture_state"
@@ -7015,7 +7001,7 @@
 
     if-eqz v4, :cond_f2
 
-    .line 353
+    .line 352
     :try_start_73
     invoke-virtual {v4}, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;->getUri()Landroid/net/Uri;
 
@@ -7023,12 +7009,12 @@
 
     if-eqz v12, :cond_f2
 
-    .line 355
+    .line 354
     const-string v5, "doSaveHighQualityJpeg: low quality picture without high quality picture"
 
     invoke-static {v0, v5}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 356
+    .line 355
     invoke-virtual {v4}, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;->getValues()Landroid/content/ContentValues;
 
     move-result-object v0
@@ -7037,12 +7023,12 @@
 
     move-result-object v4
 
-    .line 357
+    .line 356
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
     invoke-direct {p0, v0, v12}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->updateJpegToHighQuality(Landroid/content/Context;Landroid/net/Uri;)V
 
-    .line 358
+    .line 357
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -7053,7 +7039,7 @@
 
     if-eqz v0, :cond_b3
 
-    .line 359
+    .line 358
     :try_start_93
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
@@ -7071,7 +7057,7 @@
 
     if-eqz v9, :cond_a4
 
-    .line 362
+    .line 361
     :try_start_a0
     invoke-direct {p0, v5, v9}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getLivePhotoInfo([BLcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;)Lcom/transsion/camera/app/common/livephoto/PhotoTaskData;
 
@@ -7091,7 +7077,7 @@
 
     goto/16 :goto_14a
 
-    .line 366
+    .line 365
     :goto_aa
     :try_start_aa
     invoke-direct/range {v1 .. v8}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->doSaveHighQualityJpeg(JLandroid/content/ContentValues;[BLcom/transsion/camera/app/common/livephoto/PhotoTaskData;Landroid/net/Uri;Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;)V
@@ -7123,12 +7109,12 @@
 
     move-object/from16 v8, p4
 
-    .line 369
+    .line 368
     invoke-direct/range {v1 .. v8}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->doSaveHighQualityJpeg(JLandroid/content/ContentValues;[BLcom/transsion/camera/app/common/livephoto/PhotoTaskData;Landroid/net/Uri;Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;)V
 
     goto :goto_ad
 
-    .line 371
+    .line 370
     :cond_c0
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->mContext:Landroid/content/Context;
 
@@ -7136,7 +7122,7 @@
 
     move-result-object v5
 
-    .line 372
+    .line 371
     invoke-direct {p0, v5, v9}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getLivePhotoInfo([BLcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;)Lcom/transsion/camera/app/common/livephoto/PhotoTaskData;
 
     move-result-object v6
@@ -7149,27 +7135,27 @@
 
     move-object/from16 v8, p4
 
-    .line 373
+    .line 372
     :try_start_ce
     invoke-direct/range {v1 .. v8}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->doSaveHighQualityJpeg(JLandroid/content/ContentValues;[BLcom/transsion/camera/app/common/livephoto/PhotoTaskData;Landroid/net/Uri;Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;)V
     :try_end_d1
     .catchall {:try_start_ce .. :try_end_d1} :catchall_a7
 
-    .line 389
+    .line 388
     :goto_d1
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundShot2ShotSkipPolicy:Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;
 
     if-eqz v0, :cond_149
 
-    .line 390
+    .line 389
     invoke-interface {v0, p1, v2, v3}, Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;->onHighQualityCaptureCompleted([BJ)V
 
-    .line 391
+    .line 390
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     if-eqz v0, :cond_149
 
-    .line 392
+    .line 391
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -7180,21 +7166,21 @@
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundShot2ShotSkipPolicy:Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;
 
-    .line 393
+    .line 392
     invoke-interface {v0}, Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;->isCurrentProcessingCountEmpty()Z
 
     move-result v0
 
     if-eqz v0, :cond_149
 
-    .line 394
+    .line 393
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     invoke-virtual {v0, v11, v10}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     return-void
 
-    .line 379
+    .line 378
     :cond_f2
     :try_start_f2
     new-instance v7, Ljava/lang/StringBuilder;
@@ -7213,7 +7199,7 @@
 
     invoke-static {v0, v4}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 380
+    .line 379
     new-instance v0, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;
 
     invoke-direct {v0, v2, v3, v6, v6}, Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;-><init>(JLandroid/net/Uri;Landroid/content/ContentValues;)V
@@ -7222,26 +7208,26 @@
 
     goto :goto_129
 
-    .line 382
+    .line 381
     :cond_10f
     const-string v5, "doSaveHighQualityJpeg: saveJpegToFile image"
 
     invoke-static {v0, v5}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 383
+    .line 382
     invoke-direct {p0, p1, v2, v3, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getHighQualityContentValues([BJLcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)Landroid/content/ContentValues;
 
     move-result-object v0
 
-    .line 384
+    .line 383
     invoke-direct {p0, p1, v9}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getLivePhotoInfo([BLcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;)Lcom/transsion/camera/app/common/livephoto/PhotoTaskData;
 
     move-result-object v6
 
-    .line 385
+    .line 384
     invoke-direct {p0, p1, v7}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->updateJpegExif([BLcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;)V
 
-    .line 386
+    .line 385
     invoke-direct {p0, v4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->getImageUri(Lcom/transsion/camera/app/common/taps/entity/BackgroundImageInfo;)Landroid/net/Uri;
 
     move-result-object v7
@@ -7256,21 +7242,21 @@
     :try_end_129
     .catchall {:try_start_f2 .. :try_end_129} :catchall_a7
 
-    .line 389
+    .line 388
     :goto_129
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundShot2ShotSkipPolicy:Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;
 
     if-eqz v0, :cond_149
 
-    .line 390
+    .line 389
     invoke-interface {v0, p1, v2, v3}, Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;->onHighQualityCaptureCompleted([BJ)V
 
-    .line 391
+    .line 390
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     if-eqz v0, :cond_149
 
-    .line 392
+    .line 391
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -7281,14 +7267,14 @@
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundShot2ShotSkipPolicy:Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;
 
-    .line 393
+    .line 392
     invoke-interface {v0}, Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;->isCurrentProcessingCountEmpty()Z
 
     move-result v0
 
     if-eqz v0, :cond_149
 
-    .line 394
+    .line 393
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     invoke-virtual {v0, v11, v10}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
@@ -7296,21 +7282,21 @@
     :cond_149
     return-void
 
-    .line 389
+    .line 388
     :goto_14a
     iget-object v4, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundShot2ShotSkipPolicy:Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;
 
     if-eqz v4, :cond_16a
 
-    .line 390
+    .line 389
     invoke-interface {v4, p1, v2, v3}, Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;->onHighQualityCaptureCompleted([BJ)V
 
-    .line 391
+    .line 390
     iget-object v2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     if-eqz v2, :cond_16a
 
-    .line 392
+    .line 391
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v2
@@ -7321,19 +7307,19 @@
 
     iget-object v2, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundShot2ShotSkipPolicy:Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;
 
-    .line 393
+    .line 392
     invoke-interface {v2}, Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;->isCurrentProcessingCountEmpty()Z
 
     move-result v2
 
     if-eqz v2, :cond_16a
 
-    .line 394
+    .line 393
     iget-object v1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     invoke-virtual {v1, v11, v10}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 397
+    .line 396
     :cond_16a
     throw v0
 .end method
@@ -7341,7 +7327,7 @@
 .method public onHighQualityJpegFailed(JLcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;)V
     .registers 7
 
-    .line 402
+    .line 401
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -7360,7 +7346,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 403
+    .line 402
     new-instance v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$4;
 
     invoke-direct {v0, p0, p3}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$4;-><init>(Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;)V
@@ -7375,7 +7361,7 @@
 .method public onLivePhotoStateChanged(Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;)V
     .registers 2
 
-    .line 1757
+    .line 1756
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->applyLowQualityPictureCache(Lcom/transsion/camera/app/common/taps/entity/LivePhotoInfo;)V
 
     return-void
@@ -7384,27 +7370,27 @@
 .method public onThumbnailClicked()V
     .registers 3
 
-    .line 1041
+    .line 1040
     const-string v0, "onThumbnailClicked"
 
     invoke-static {v0}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 1042
+    .line 1041
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onThumbnailClicked: "
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1043
+    .line 1042
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->checkBackgroundService()V
 
-    .line 1044
+    .line 1043
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/common/taps/IBackgroundCommon;->onThumbnailClicked()V
 
-    .line 1045
+    .line 1044
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
     return-void
@@ -7413,7 +7399,7 @@
 .method public onThumbnailPendingClicked(Z)V
     .registers 5
 
-    .line 922
+    .line 921
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -7434,7 +7420,7 @@
 
     if-eqz p1, :cond_30
 
-    .line 924
+    .line 923
     iget-object p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mCaptureProgressImpl:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;->isShot2ShotFinished()Z
@@ -7458,14 +7444,14 @@
     :cond_2b
     return-void
 
-    .line 925
+    .line 924
     :cond_2c
     :goto_2c
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->onThumbnailClicked()V
 
     return-void
 
-    .line 928
+    .line 927
     :cond_30
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mCaptureProgressImpl:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;
 
@@ -7477,32 +7463,32 @@
 .method public removeCustomContentValues(Landroid/content/ContentValues;Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;)V
     .registers 4
 
-    .line 764
+    .line 763
     const-string/jumbo v0, "transsion_quality_show_timestamp"
 
     invoke-virtual {p1, v0}, Landroid/content/ContentValues;->remove(Ljava/lang/String;)V
 
-    .line 765
+    .line 764
     const-string/jumbo v0, "transsion_quality_timestamp_key"
 
     invoke-virtual {p1, v0}, Landroid/content/ContentValues;->remove(Ljava/lang/String;)V
 
-    .line 766
+    .line 765
     const-string/jumbo v0, "transsion_quality_state"
 
     invoke-virtual {p1, v0}, Landroid/content/ContentValues;->remove(Ljava/lang/String;)V
 
-    .line 767
+    .line 766
     const-string/jumbo v0, "transsion_user_id"
 
     invoke-virtual {p1, v0}, Landroid/content/ContentValues;->remove(Ljava/lang/String;)V
 
     if-eqz p2, :cond_1d
 
-    .line 769
+    .line 768
     invoke-direct {p0, p2}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->applyLowQualityPictureCache(Lcom/transsion/camera/app/common/taps/entity/DisplayNameInfo;)V
 
-    .line 771
+    .line 770
     :cond_1d
     sget-object p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -7528,10 +7514,10 @@
 .method public resume()V
     .registers 1
 
-    .line 286
+    .line 285
     invoke-super {p0}, Lcom/transsion/camera/app/common/storage/BaseStorageManager;->resume()V
 
-    .line 287
+    .line 286
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->restoreCache()V
 
     return-void
@@ -7540,10 +7526,10 @@
 .method public setAppIOOperationStart(II)V
     .registers 3
 
-    .line 1056
+    .line 1055
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->checkBackgroundService()V
 
-    .line 1057
+    .line 1056
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     invoke-interface {p0, p1, p2}, Lcom/transsion/camera/app/common/taps/IBackgroundCommon;->setAppIOOperationStart(II)V
@@ -7554,7 +7540,7 @@
 .method public setBackgroundService(Lcom/transsion/camera/app/common/taps/IBackgroundController;)V
     .registers 5
 
-    .line 313
+    .line 312
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -7573,7 +7559,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 314
+    .line 313
     iput-object p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     return-void
@@ -7582,7 +7568,7 @@
 .method public setGoToGalleryMediaStoreId(J)V
     .registers 3
 
-    .line 329
+    .line 328
     iput-wide p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mGoToGalleryMediaStoreId:J
 
     return-void
@@ -7591,7 +7577,7 @@
 .method public setStatusResponder(Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;)V
     .registers 2
 
-    .line 885
+    .line 884
     iput-object p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     return-void
@@ -7600,10 +7586,10 @@
 .method public setTapCapConfig(JII)V
     .registers 5
 
-    .line 1050
+    .line 1049
     invoke-direct {p0}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->checkBackgroundService()V
 
-    .line 1051
+    .line 1050
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundService:Lcom/transsion/camera/app/common/taps/IBackgroundController;
 
     invoke-interface {p0, p1, p2, p3, p4}, Lcom/transsion/camera/app/common/taps/IBackgroundCommon;->setTapCapConfig(JII)V
@@ -7614,7 +7600,7 @@
 .method public setThumbnailController(Lcom/transsion/camera/app/common/taps/IThumbnailController;)V
     .registers 5
 
-    .line 319
+    .line 318
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -7633,7 +7619,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 320
+    .line 319
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -7646,7 +7632,7 @@
 .method public updatePostViewPicture(J[BLandroid/graphics/Bitmap;Z)V
     .registers 9
 
-    .line 464
+    .line 463
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -7667,7 +7653,7 @@
 
     if-eqz p5, :cond_21
 
-    .line 466
+    .line 465
     new-instance v0, Ljava/util/concurrent/CountDownLatch;
 
     const/4 v1, 0x1
@@ -7679,7 +7665,7 @@
     :cond_21
     if-eqz p3, :cond_2b
 
-    .line 469
+    .line 468
     new-instance v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda5;
 
     invoke-direct {v0, p3}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda5;-><init>([B)V
@@ -7689,7 +7675,7 @@
     :cond_2b
     if-eqz p4, :cond_35
 
-    .line 472
+    .line 471
     new-instance p3, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda6;
 
     invoke-direct {p3, p4}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$$ExternalSyntheticLambda6;-><init>(Landroid/graphics/Bitmap;)V
@@ -7699,12 +7685,12 @@
     :cond_35
     if-nez p5, :cond_3e
 
-    .line 474
+    .line 473
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mPostViewBitmapProcessingCount:Ljava/util/concurrent/CountDownLatch;
 
     if-eqz p0, :cond_3e
 
-    .line 475
+    .line 474
     invoke-virtual {p0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
     :cond_3e
@@ -7714,10 +7700,10 @@
 .method public updateThumbnailUri(Landroid/net/Uri;)V
     .registers 4
 
-    .line 867
+    .line 866
     iput-object p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mProcessingThumbUri:Landroid/net/Uri;
 
-    .line 868
+    .line 867
     sget-object p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -7742,12 +7728,12 @@
 .method public updateTranssionCameraMode(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;)V
     .registers 6
 
-    .line 842
+    .line 841
     const-string v0, "key_cam_mode"
 
     if-eqz p2, :cond_17
 
-    .line 844
+    .line 843
     invoke-interface {p2}, Lcom/transsion/camera/app/common/mode/ICameraMode;->getName()Ljava/lang/String;
 
     move-result-object v1
@@ -7760,7 +7746,7 @@
 
     move-result-object v0
 
-    .line 843
+    .line 842
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/TranssionCameraModeUtil;->getTranssionCameraMode(Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v0
@@ -7772,7 +7758,7 @@
     :cond_17
     if-eqz p1, :cond_2c
 
-    .line 847
+    .line 846
     invoke-interface {p1}, Lcom/transsion/camera/app/common/mode/ICameraMode;->getName()Ljava/lang/String;
 
     move-result-object v1
@@ -7785,7 +7771,7 @@
 
     move-result-object v0
 
-    .line 846
+    .line 845
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/TranssionCameraModeUtil;->getTranssionCameraMode(Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v0
@@ -7797,10 +7783,10 @@
     :cond_2c
     const/4 v0, -0x1
 
-    .line 849
+    .line 848
     iput v0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mTranssionCameraMode:I
 
-    .line 851
+    .line 850
     :goto_2f
     sget-object v0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -7834,19 +7820,19 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 853
+    .line 852
     iget-object p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mCaptureProgressImpl:Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager$CaptureProgressImpl;->clearCache()V
 
-    .line 854
+    .line 853
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mBackgroundShot2ShotSkipPolicy:Lcom/transsion/camera/app/common/taps/IBackgroundShot2ShotSkipPolicy;
 
     if-eqz p0, :cond_6d
 
     if-nez p2, :cond_66
 
-    .line 855
+    .line 854
     const-string p1, "empty"
 
     goto :goto_6a
@@ -7866,10 +7852,10 @@
 .method public updateTranssionCameraModeId(I)V
     .registers 4
 
-    .line 861
+    .line 860
     iput p1, p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->mTranssionCameraMode:I
 
-    .line 862
+    .line 861
     sget-object p0, Lcom/transsion/camera/app/common/storage/BackgroundStorageManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;

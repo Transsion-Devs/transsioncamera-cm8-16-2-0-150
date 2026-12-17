@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;)V
     .registers 2
 
-    .line 2245
+    .line 2456
     iput-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$BGOfflineSwitchCallback;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,14 +47,14 @@
 .method public onOfflineSwitchFinish(I)V
     .registers 2
 
-    .line 2248
+    .line 2459
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$BGOfflineSwitchCallback;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity;->mAppUI:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     if-eqz p0, :cond_9
 
-    .line 2249
+    .line 2460
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/BaseAppUI;->onOfflineSwitchFinish(I)V
 
     :cond_9

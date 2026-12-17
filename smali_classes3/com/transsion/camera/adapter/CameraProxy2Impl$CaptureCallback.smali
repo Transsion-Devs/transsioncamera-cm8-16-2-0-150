@@ -24,7 +24,7 @@
 .method private constructor <init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
     .registers 2
 
-    .line 4479
+    .line 4557
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-direct {p0}, Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;-><init>()V
@@ -44,7 +44,7 @@
 .method private getCusDeferRequestMode(Landroid/hardware/camera2/CaptureResult;)[I
     .registers 2
 
-    .line 4549
+    .line 4627
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmParameters(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraParameters2Impl;
@@ -65,14 +65,14 @@
 
     if-eqz p1, :cond_14
 
-    .line 4565
+    .line 4643
     array-length v0, p1
 
     const/4 v1, 0x2
 
     if-le v0, v1, :cond_14
 
-    .line 4566
+    .line 4644
     array-length v0, p1
 
     move v1, p0
@@ -100,7 +100,7 @@
 .method private isNeedUpdateCaptureState([I)Z
     .registers 7
 
-    .line 4553
+    .line 4631
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->isCusDeferRequestModeAvailable([I)Z
 
     move-result v0
@@ -111,7 +111,7 @@
 
     return v1
 
-    .line 4556
+    .line 4634
     :cond_8
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->mCaptureState:Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;
 
@@ -119,21 +119,21 @@
 
     move-result v0
 
-    .line 4557
+    .line 4635
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->mCaptureState:Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;
 
     invoke-interface {v2}, Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;->isSupportLowQualityMode()Z
 
     move-result v2
 
-    .line 4558
+    .line 4636
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->mCaptureState:Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;
 
     invoke-interface {p0}, Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;->isSupportHighQualityMode()Z
 
     move-result p0
 
-    .line 4559
+    .line 4637
     aget v3, p1, v1
 
     const/4 v4, 0x1
@@ -167,7 +167,7 @@
 
     goto :goto_11
 
-    .line 4512
+    .line 4590
     :cond_3
     sget-object v0, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
 
@@ -179,7 +179,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 4513
+    .line 4591
     invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
 
     move-result-wide p3
@@ -194,13 +194,13 @@
 
     goto :goto_1a
 
-    .line 4515
+    .line 4593
     :cond_16
     invoke-direct {p0, p2}, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->getCusDeferRequestMode(Landroid/hardware/camera2/CaptureResult;)[I
 
     move-result-object p2
 
-    .line 4517
+    .line 4595
     :goto_1a
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->mCaptureState:Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;
 
@@ -222,7 +222,7 @@
 
     goto :goto_54
 
-    .line 4528
+    .line 4606
     :cond_2d
     invoke-direct {p0, p2}, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->isNeedUpdateCaptureState([I)Z
 
@@ -230,14 +230,14 @@
 
     if-eqz p1, :cond_9b
 
-    .line 4529
+    .line 4607
     new-instance p1, Lcom/transsion/camera/adapter/CameraCaptureState$Builder;
 
     iget-object p3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->mCaptureState:Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;
 
     invoke-direct {p1, p3}, Lcom/transsion/camera/adapter/CameraCaptureState$Builder;-><init>(Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
 
-    .line 4530
+    .line 4608
     invoke-virtual {p1, p2}, Lcom/transsion/camera/adapter/CameraCaptureState$Builder;->setCusDeferRequestMode([I)Lcom/transsion/camera/adapter/CameraCaptureState$Builder;
 
     move-result-object p1
@@ -256,21 +256,21 @@
 
     move-result-object p2
 
-    .line 4531
+    .line 4609
     invoke-virtual {p1, p2}, Lcom/transsion/camera/adapter/CameraCaptureState$Builder;->setDescription(Ljava/lang/String;)Lcom/transsion/camera/adapter/CameraCaptureState$Builder;
 
     move-result-object v0
 
     goto :goto_9b
 
-    .line 4518
+    .line 4596
     :cond_54
     :goto_54
     new-instance v0, Lcom/transsion/camera/adapter/CameraCaptureState$Builder;
 
     invoke-direct {v0, p3, p4}, Lcom/transsion/camera/adapter/CameraCaptureState$Builder;-><init>(J)V
 
-    .line 4519
+    .line 4597
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getPostAlgoType()I
 
     move-result p3
@@ -279,7 +279,7 @@
 
     move-result-object p3
 
-    .line 4520
+    .line 4598
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getTranssionTurboFusionMode()I
 
     move-result p4
@@ -288,7 +288,7 @@
 
     move-result-object p3
 
-    .line 4521
+    .line 4599
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getBodySlimMode()I
 
     move-result p4
@@ -297,7 +297,7 @@
 
     move-result-object p3
 
-    .line 4522
+    .line 4600
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getAiRawScene()I
 
     move-result p4
@@ -306,7 +306,7 @@
 
     move-result-object p3
 
-    .line 4523
+    .line 4601
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getPortraitModeEnhanceMode()Ljava/lang/String;
 
     move-result-object p1
@@ -329,21 +329,21 @@
 
     move-result-object p3
 
-    .line 4524
+    .line 4602
     invoke-virtual {p1, p3}, Lcom/transsion/camera/adapter/CameraCaptureState$Builder;->setDescription(Ljava/lang/String;)Lcom/transsion/camera/adapter/CameraCaptureState$Builder;
 
     move-result-object v0
 
     if-eqz p2, :cond_9b
 
-    .line 4526
+    .line 4604
     invoke-virtual {v0, p2}, Lcom/transsion/camera/adapter/CameraCaptureState$Builder;->setCusDeferRequestMode([I)Lcom/transsion/camera/adapter/CameraCaptureState$Builder;
 
     :cond_9b
     :goto_9b
     if-eqz v0, :cond_a3
 
-    .line 4536
+    .line 4614
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraCaptureState$Builder;->build()Lcom/transsion/camera/adapter/CameraCaptureState;
 
     move-result-object p1
@@ -359,12 +359,12 @@
 .method public getCaptureState()Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;
     .registers 8
 
-    .line 4542
+    .line 4620
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->mCaptureState:Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;
 
     if-nez v0, :cond_14
 
-    .line 4543
+    .line 4621
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmParameters(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraParameters2Impl;
@@ -386,7 +386,7 @@
     :cond_14
     move-object v1, p0
 
-    .line 4545
+    .line 4623
     :goto_15
     iget-object p0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->mCaptureState:Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;
 
@@ -396,10 +396,10 @@
 .method public onCaptureCompleted(Landroid/hardware/camera2/CameraCaptureSession;Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/TotalCaptureResult;)V
     .registers 10
 
-    .line 4502
+    .line 4580
     invoke-super {p0, p1, p2, p3}, Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;->onCaptureCompleted(Landroid/hardware/camera2/CameraCaptureSession;Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/TotalCaptureResult;)V
 
-    .line 4503
+    .line 4581
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmParameters(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraParameters2Impl;
@@ -422,10 +422,10 @@
 .method public onCaptureProgressed(Landroid/hardware/camera2/CameraCaptureSession;Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CaptureResult;)V
     .registers 10
 
-    .line 4494
+    .line 4572
     invoke-super {p0, p1, p2, p3}, Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;->onCaptureProgressed(Landroid/hardware/camera2/CameraCaptureSession;Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CaptureResult;)V
 
-    .line 4495
+    .line 4573
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmParameters(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraParameters2Impl;
@@ -448,10 +448,10 @@
 .method public onCaptureStarted(Landroid/hardware/camera2/CameraCaptureSession;Landroid/hardware/camera2/CaptureRequest;JJ)V
     .registers 7
 
-    .line 4486
+    .line 4564
     invoke-super/range {p0 .. p6}, Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;->onCaptureStarted(Landroid/hardware/camera2/CameraCaptureSession;Landroid/hardware/camera2/CaptureRequest;JJ)V
 
-    .line 4487
+    .line 4565
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureCallback;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmParameters(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraParameters2Impl;

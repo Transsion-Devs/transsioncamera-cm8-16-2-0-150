@@ -12,6 +12,8 @@
 
 .field private mLastTime:J
 
+.field private mPowerSaveListener:Lcom/transsion/camera/app/common/badge/IBadgeCameraCallback$IPowerSaveListener;
+
 .field private final mScreenOffReceiver:Landroid/content/BroadcastReceiver;
 
 .field private mSecureCamera:Z
@@ -30,7 +32,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 32
+    .line 34
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "SleepCameraActivity"
@@ -45,23 +47,23 @@
 .method public constructor <init>()V
     .registers 3
 
-    .line 30
+    .line 32
     invoke-direct {p0}, Lcom/transsion/camera/app/PermissionActivity;-><init>()V
 
     const-wide/16 v0, 0x0
 
-    .line 36
+    .line 38
     iput-wide v0, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mLastTime:J
 
     const/4 v0, 0x0
 
-    .line 38
+    .line 40
     iput-boolean v0, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mSecureCamera:Z
 
-    .line 132
-    new-instance v0, Lcom/transsion/camera/app/SleepCameraActivity$1;
+    .line 157
+    new-instance v0, Lcom/transsion/camera/app/SleepCameraActivity$2;
 
-    invoke-direct {v0, p0}, Lcom/transsion/camera/app/SleepCameraActivity$1;-><init>(Lcom/transsion/camera/app/SleepCameraActivity;)V
+    invoke-direct {v0, p0}, Lcom/transsion/camera/app/SleepCameraActivity$2;-><init>(Lcom/transsion/camera/app/SleepCameraActivity;)V
 
     iput-object v0, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mScreenOffReceiver:Landroid/content/BroadcastReceiver;
 
@@ -71,21 +73,21 @@
 .method private getFoldFlipSleepActivityProxy()Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;
     .registers 3
 
-    .line 164
+    .line 189
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isSupportFoldUI()Z
 
     move-result v0
 
     if-eqz v0, :cond_1a
 
-    .line 165
+    .line 190
     iget-object v0, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mFoldFlipSleepActivityProxy:Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;
 
     if-nez v0, :cond_17
 
     const/4 v0, 0x0
 
-    .line 167
+    .line 192
     new-array v0, v0, [Ljava/lang/Object;
 
     const-string v1, "com.transsion.camera.app.FoldFlipSleepActivityProxyImpl"
@@ -98,7 +100,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mFoldFlipSleepActivityProxy:Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;
 
-    .line 169
+    .line 194
     :cond_17
     iget-object p0, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mFoldFlipSleepActivityProxy:Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;
 
@@ -113,7 +115,7 @@
 .method private initWindowAttributes()V
     .registers 3
 
-    .line 95
+    .line 113
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v0
@@ -124,20 +126,20 @@
 
     const/4 v1, 0x3
 
-    .line 97
+    .line 115
     iput v1, v0, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
 
-    .line 101
+    .line 119
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object p0
 
-    .line 102
+    .line 120
     invoke-virtual {p0, v0}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
 
     const/4 v0, 0x0
 
-    .line 103
+    .line 121
     invoke-virtual {p0, v0}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
 
     return-void
@@ -146,24 +148,24 @@
 .method private synthetic lambda$onCreateTasks$0(Landroid/view/View;)V
     .registers 6
 
-    .line 72
+    .line 75
     sget-object p1, Lcom/transsion/camera/app/SleepCameraActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "onClick"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 73
+    .line 76
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 74
+    .line 77
     iget-wide v2, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mLastTime:J
 
     sub-long v2, v0, v2
 
-    .line 76
+    .line 79
     iput-wide v0, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mLastTime:J
 
     const-wide/16 v0, 0x0
@@ -178,10 +180,10 @@
 
     if-gez v0, :cond_20
 
-    .line 79
+    .line 82
     invoke-virtual {p0}, Landroid/app/Activity;->finish()V
 
-    .line 82
+    .line 85
     :cond_20
     invoke-virtual {p0}, Landroid/app/Activity;->getApplication()Landroid/app/Application;
 
@@ -195,7 +197,7 @@
 
     if-lez p1, :cond_2f
 
-    .line 84
+    .line 87
     invoke-virtual {p0}, Landroid/app/Activity;->finish()V
 
     :cond_2f
@@ -207,7 +209,7 @@
 .method protected onCreateTasks(Landroid/os/Bundle;)V
     .registers 4
 
-    .line 43
+    .line 46
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object p1
@@ -218,7 +220,7 @@
 
     move-result-object p1
 
-    .line 44
+    .line 47
     const-string v0, "camera"
 
     invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -227,7 +229,7 @@
 
     if-nez p1, :cond_1a
 
-    .line 45
+    .line 48
     sget-object p0, Lcom/transsion/camera/app/SleepCameraActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "not called by camera, return."
@@ -236,7 +238,7 @@
 
     return-void
 
-    .line 49
+    .line 52
     :cond_1a
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
@@ -256,38 +258,38 @@
 
     const/4 p1, 0x1
 
-    .line 51
+    .line 54
     invoke-virtual {p0, p1}, Landroid/app/Activity;->setShowWhenLocked(Z)V
 
-    .line 52
+    .line 55
     new-instance p1, Landroid/content/IntentFilter;
 
     const-string v0, "android.intent.action.SCREEN_OFF"
 
     invoke-direct {p1, v0}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
 
-    .line 53
+    .line 56
     iget-object v0, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mScreenOffReceiver:Landroid/content/BroadcastReceiver;
 
     const/4 v1, 0x2
 
     invoke-virtual {p0, v0, p1, v1}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
 
-    .line 56
+    .line 59
     :cond_3a
     invoke-direct {p0}, Lcom/transsion/camera/app/SleepCameraActivity;->initWindowAttributes()V
 
-    .line 58
+    .line 61
     invoke-direct {p0}, Lcom/transsion/camera/app/SleepCameraActivity;->getFoldFlipSleepActivityProxy()Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;
 
     move-result-object p1
 
     if-eqz p1, :cond_4e
 
-    .line 60
+    .line 63
     invoke-interface {p1, p0}, Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;->onCreateTask(Landroid/app/Activity;)V
 
-    .line 61
+    .line 64
     invoke-interface {p1}, Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;->getContentView()I
 
     move-result v0
@@ -296,7 +298,7 @@
 
     goto :goto_53
 
-    .line 63
+    .line 66
     :cond_4e
     sget v0, Lcom/transsion/camera/R$layout;->sleep_camera_layout:I
 
@@ -305,10 +307,10 @@
     :goto_53
     if-eqz p1, :cond_58
 
-    .line 67
+    .line 70
     invoke-interface {p1, p0}, Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;->initOrientation(Landroid/app/Activity;)V
 
-    .line 70
+    .line 73
     :cond_58
     sget v0, Lcom/transsion/camera/R$id;->sleep_camera_root:I
 
@@ -316,7 +318,7 @@
 
     move-result-object v0
 
-    .line 71
+    .line 74
     new-instance v1, Lcom/transsion/camera/app/SleepCameraActivity$$ExternalSyntheticLambda0;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/SleepCameraActivity$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/app/SleepCameraActivity;)V
@@ -325,10 +327,46 @@
 
     if-eqz p1, :cond_6b
 
-    .line 90
+    .line 93
     invoke-interface {p1, p0}, Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;->updateFlipLayout(Landroid/app/Activity;)V
 
+    .line 95
     :cond_6b
+    sget-boolean p1, Lcom/transsion/camera/app/common/badge/AbstractBadgeServiceController;->sIsFromBadgeCamera:Z
+
+    if-eqz p1, :cond_89
+
+    .line 96
+    iget-object p1, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mPowerSaveListener:Lcom/transsion/camera/app/common/badge/IBadgeCameraCallback$IPowerSaveListener;
+
+    if-nez p1, :cond_7a
+
+    .line 97
+    new-instance p1, Lcom/transsion/camera/app/SleepCameraActivity$1;
+
+    invoke-direct {p1, p0}, Lcom/transsion/camera/app/SleepCameraActivity$1;-><init>(Lcom/transsion/camera/app/SleepCameraActivity;)V
+
+    iput-object p1, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mPowerSaveListener:Lcom/transsion/camera/app/common/badge/IBadgeCameraCallback$IPowerSaveListener;
+
+    .line 104
+    :cond_7a
+    invoke-static {}, Lcom/transsion/camera/app/common/badge/BadgeManager;->getRegistered()Lcom/transsion/camera/app/common/badge/BadgeManager;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_89
+
+    .line 106
+    iget-object p0, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mPowerSaveListener:Lcom/transsion/camera/app/common/badge/IBadgeCameraCallback$IPowerSaveListener;
+
+    invoke-virtual {p1, p0}, Lcom/transsion/camera/app/common/badge/BadgeManager;->setPowerSaveListener(Lcom/transsion/camera/app/common/badge/IBadgeCameraCallback$IPowerSaveListener;)V
+
+    const/4 p0, 0x7
+
+    .line 107
+    invoke-virtual {p1, p0}, Lcom/transsion/camera/app/common/badge/BadgeManager;->notifyCaptureEvent(I)V
+
+    :cond_89
     return-void
 .end method
 
@@ -337,20 +375,43 @@
 
     const-wide/16 v0, 0x0
 
-    .line 126
+    .line 144
     iput-wide v0, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mLastTime:J
 
-    .line 127
+    .line 145
     iget-boolean v0, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mSecureCamera:Z
 
     if-eqz v0, :cond_d
 
-    .line 128
+    .line 146
     iget-object v0, p0, Lcom/transsion/camera/app/SleepCameraActivity;->mScreenOffReceiver:Landroid/content/BroadcastReceiver;
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
 
+    .line 148
     :cond_d
+    sget-boolean p0, Lcom/transsion/camera/app/common/badge/AbstractBadgeServiceController;->sIsFromBadgeCamera:Z
+
+    if-eqz p0, :cond_20
+
+    .line 149
+    invoke-static {}, Lcom/transsion/camera/app/common/badge/BadgeManager;->getRegistered()Lcom/transsion/camera/app/common/badge/BadgeManager;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_20
+
+    const/4 v0, 0x0
+
+    .line 151
+    invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/badge/BadgeManager;->setPowerSaveListener(Lcom/transsion/camera/app/common/badge/IBadgeCameraCallback$IPowerSaveListener;)V
+
+    const/16 v0, 0x8
+
+    .line 152
+    invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/badge/BadgeManager;->notifyCaptureEvent(I)V
+
+    :cond_20
     return-void
 .end method
 
@@ -365,7 +426,7 @@
 
     if-eq p1, v0, :cond_d
 
-    .line 148
+    .line 173
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/QuickActivity;->onKeyDown(ILandroid/view/KeyEvent;)Z
 
     move-result p0
@@ -389,7 +450,7 @@
 
     if-eq p1, v0, :cond_d
 
-    .line 160
+    .line 185
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/QuickActivity;->onKeyUp(ILandroid/view/KeyEvent;)Z
 
     move-result p0
@@ -405,17 +466,17 @@
 .method protected onStartTasks()V
     .registers 2
 
-    .line 108
+    .line 126
     invoke-super {p0}, Lcom/transsion/camera/app/PermissionActivity;->onStartTasks()V
 
-    .line 109
+    .line 127
     invoke-direct {p0}, Lcom/transsion/camera/app/SleepCameraActivity;->getFoldFlipSleepActivityProxy()Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;
 
     move-result-object v0
 
     if-eqz v0, :cond_c
 
-    .line 111
+    .line 129
     invoke-interface {v0, p0}, Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;->onStartTasks(Landroid/app/Activity;)V
 
     :cond_c
@@ -425,24 +486,24 @@
 .method protected onStopTasks()V
     .registers 3
 
-    .line 117
+    .line 135
     sget-object v0, Lcom/transsion/camera/app/SleepCameraActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onStopTasks"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 118
+    .line 136
     invoke-direct {p0}, Lcom/transsion/camera/app/SleepCameraActivity;->getFoldFlipSleepActivityProxy()Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;
 
     move-result-object v0
 
     if-eqz v0, :cond_10
 
-    .line 120
+    .line 138
     invoke-interface {v0, p0}, Lcom/transsion/camera/interfaces/fold_flip/IFoldFlipSleepActivityProxy;->onStopTasks(Landroid/app/Activity;)V
 
-    .line 122
+    .line 140
     :cond_10
     invoke-virtual {p0}, Landroid/app/Activity;->finish()V
 

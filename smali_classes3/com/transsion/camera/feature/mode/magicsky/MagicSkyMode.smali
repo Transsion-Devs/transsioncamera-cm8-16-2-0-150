@@ -1014,12 +1014,12 @@
 
     if-nez p1, :cond_10
 
-    goto/16 :goto_7e
+    goto/16 :goto_81
 
     :cond_10
     if-nez p2, :cond_14
 
-    goto/16 :goto_7e
+    goto/16 :goto_81
 
     .line 271
     :cond_14
@@ -1029,66 +1029,66 @@
 
     const/4 v0, -0x1
 
-    sparse-switch p1, :sswitch_data_80
+    sparse-switch p1, :sswitch_data_82
 
-    goto :goto_3d
+    goto :goto_40
 
     :sswitch_1d
-    const-string p1, "status_self_timer_begin"
+    const-string/jumbo p1, "status_self_timer_begin"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_26
+    if-nez p1, :cond_27
 
-    goto :goto_3d
+    goto :goto_40
 
-    :cond_26
+    :cond_27
     const/4 v0, 0x2
 
-    goto :goto_3d
+    goto :goto_40
 
-    :sswitch_28
-    const-string p1, "status_self_timer_cancel"
+    :sswitch_29
+    const-string/jumbo p1, "status_self_timer_cancel"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_31
+    if-nez p1, :cond_33
 
-    goto :goto_3d
+    goto :goto_40
 
-    :cond_31
+    :cond_33
     const/4 v0, 0x1
 
-    goto :goto_3d
+    goto :goto_40
 
-    :sswitch_33
-    const-string p1, "status_self_timer_end"
+    :sswitch_35
+    const-string/jumbo p1, "status_self_timer_end"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_3c
+    if-nez p1, :cond_3f
 
-    goto :goto_3d
+    goto :goto_40
 
-    :cond_3c
+    :cond_3f
     const/4 v0, 0x0
 
-    :goto_3d
-    packed-switch v0, :pswitch_data_8e
+    :goto_40
+    packed-switch v0, :pswitch_data_90
 
-    goto :goto_7e
+    goto :goto_81
 
     .line 273
-    :pswitch_41
+    :pswitch_44
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/magicsky/MagicSkyMode;->mMagicSkyPanelUI:Lcom/transsion/camera/app/ui/mode/magicsky/MagicSkyPanelUI;
 
-    if-eqz p1, :cond_7e
+    if-eqz p1, :cond_81
 
     .line 274
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -1099,7 +1099,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_55
+    if-eqz p1, :cond_58
 
     .line 275
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/magicsky/MagicSkyMode;->mMagicSkyPanelUI:Lcom/transsion/camera/app/ui/mode/magicsky/MagicSkyPanelUI;
@@ -1109,7 +1109,7 @@
     return-void
 
     .line 277
-    :cond_55
+    :cond_58
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/magicsky/MagicSkyMode;->mMainHandler:Landroid/os/Handler;
 
     new-instance p2, Lcom/transsion/camera/feature/mode/magicsky/MagicSkyMode$$ExternalSyntheticLambda1;
@@ -1121,10 +1121,10 @@
     return-void
 
     .line 283
-    :pswitch_60
+    :pswitch_63
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/magicsky/MagicSkyMode;->mMagicSkyPanelUI:Lcom/transsion/camera/app/ui/mode/magicsky/MagicSkyPanelUI;
 
-    if-eqz p1, :cond_7e
+    if-eqz p1, :cond_81
 
     .line 284
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -1135,7 +1135,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_74
+    if-eqz p1, :cond_77
 
     .line 285
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/magicsky/MagicSkyMode;->mMagicSkyPanelUI:Lcom/transsion/camera/app/ui/mode/magicsky/MagicSkyPanelUI;
@@ -1145,7 +1145,7 @@
     return-void
 
     .line 287
-    :cond_74
+    :cond_77
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/magicsky/MagicSkyMode;->mMainHandler:Landroid/os/Handler;
 
     new-instance p2, Lcom/transsion/camera/feature/mode/magicsky/MagicSkyMode$$ExternalSyntheticLambda2;
@@ -1154,24 +1154,22 @@
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    :cond_7e
-    :goto_7e
+    :cond_81
+    :goto_81
     return-void
 
-    nop
-
-    :sswitch_data_80
+    :sswitch_data_82
     .sparse-switch
-        -0xaded465 -> :sswitch_33
-        -0x5096c46 -> :sswitch_28
+        -0xaded465 -> :sswitch_35
+        -0x5096c46 -> :sswitch_29
         0x31566b69 -> :sswitch_1d
     .end sparse-switch
 
-    :pswitch_data_8e
+    :pswitch_data_90
     .packed-switch 0x0
-        :pswitch_60
-        :pswitch_60
-        :pswitch_41
+        :pswitch_63
+        :pswitch_63
+        :pswitch_44
     .end packed-switch
 .end method
 
@@ -1307,6 +1305,15 @@
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
     :cond_15
+    return-void
+.end method
+
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
+
     return-void
 .end method
 

@@ -29,17 +29,17 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/ModePickerUI;)V
     .registers 4
 
-    .line 2047
+    .line 2061
     iput-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$11;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     const-wide/16 v0, 0x0
 
-    .line 2049
+    .line 2063
     iput-wide v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$11;->mCurrentTime:J
 
-    .line 2050
+    .line 2064
     iput-wide v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$11;->mLastFrameTime:J
 
     return-void
@@ -50,14 +50,14 @@
 .method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .registers 8
 
-    .line 2053
+    .line 2067
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$11;->mCurrentTime:J
 
-    .line 2054
+    .line 2068
     iget-wide v2, p0, Lcom/transsion/camera/app/ui/ModePickerUI$11;->mLastFrameTime:J
 
     sub-long v2, v0, v2
@@ -68,10 +68,10 @@
 
     if-ltz v2, :cond_2e
 
-    .line 2055
+    .line 2069
     iput-wide v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$11;->mLastFrameTime:J
 
-    .line 2056
+    .line 2070
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
     move-result-object p1
@@ -82,7 +82,7 @@
 
     move-result p1
 
-    .line 2057
+    .line 2071
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$11;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMoreModeRightGuide(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/widget/ImageView;
@@ -91,7 +91,7 @@
 
     invoke-virtual {v0, p1}, Landroid/view/View;->setScaleX(F)V
 
-    .line 2058
+    .line 2072
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$11;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMoreModeRightGuide(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/widget/ImageView;

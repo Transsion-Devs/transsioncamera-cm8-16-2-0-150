@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;Ljava/lang/String;)V
     .registers 3
 
-    .line 265
+    .line 275
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$1;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-direct {p0, p2}, Lcom/transsion/camera/utils/threads/WorkTask;-><init>(Ljava/lang/String;)V
@@ -35,12 +35,12 @@
 .method public doProcess()V
     .registers 2
 
-    .line 268
+    .line 278
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$1;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$mdoPollingTask(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)V
 
-    .line 269
+    .line 279
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$1;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     const/4 v0, 0x0

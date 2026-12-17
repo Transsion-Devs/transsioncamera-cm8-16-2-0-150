@@ -1416,9 +1416,9 @@
 
     const-string v2, "lightpainting"
 
-    const-string v3, "star"
+    const-string/jumbo v3, "star"
 
-    const-string v4, "stellartrack"
+    const-string/jumbo v4, "stellartrack"
 
     const-string/jumbo v5, "traffic"
 
@@ -1488,85 +1488,83 @@
 
     .line 3396
     :pswitch_1c
-    const-string p0, "supernight"
+    const-string/jumbo p0, "supernight"
 
     return-object p0
 
     .line 3394
-    :pswitch_1f
+    :pswitch_20
     const-string p0, "mild"
 
     return-object p0
 
     .line 3392
-    :pswitch_22
+    :pswitch_23
     const-string p0, "contrast_on"
 
     return-object p0
 
     .line 3390
-    :pswitch_25
+    :pswitch_26
     const-string p0, "custom"
 
     return-object p0
 
     .line 3388
-    :pswitch_28
+    :pswitch_29
     const-string p0, "pre3"
 
     return-object p0
 
     .line 3386
-    :pswitch_2b
+    :pswitch_2c
     const-string p0, "pre2"
 
     return-object p0
 
     .line 3384
-    :pswitch_2e
+    :pswitch_2f
     const-string p0, "pre1"
 
     return-object p0
 
     .line 3382
-    :pswitch_31
+    :pswitch_32
     const-string p0, "aiv2"
 
     return-object p0
 
     .line 3376
-    :pswitch_34
+    :pswitch_35
     const-string p0, "ai"
 
     return-object p0
 
     .line 3378
-    :pswitch_37
+    :pswitch_38
     const-string p0, "on"
 
     return-object p0
 
     .line 3380
-    :pswitch_3a
+    :pswitch_3b
     const-string p0, "off"
 
     return-object p0
 
-    nop
-
     :pswitch_data_3e
     .packed-switch 0x0
-        :pswitch_3a
-        :pswitch_37
-        :pswitch_34
-        :pswitch_31
-        :pswitch_2e
-        :pswitch_2b
-        :pswitch_28
-        :pswitch_25
+        :pswitch_3b
+        :pswitch_38
+        :pswitch_35
+        :pswitch_32
+        :pswitch_2f
+        :pswitch_2c
+        :pswitch_29
+        :pswitch_26
         :pswitch_3
-        :pswitch_22
-        :pswitch_1f
+        :pswitch_23
+        :pswitch_20
         :pswitch_1c
     .end packed-switch
 .end method
@@ -6752,7 +6750,7 @@
     .line 5905
     iget-object v0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mNewRequestKeyCaptureCustomTuning:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
-    if-eqz v0, :cond_b3
+    if-eqz v0, :cond_b4
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->isExist()Z
 
@@ -6760,7 +6758,7 @@
 
     if-nez v0, :cond_c
 
-    goto/16 :goto_b3
+    goto/16 :goto_b4
 
     :cond_c
     const/4 v0, 0x2
@@ -6788,17 +6786,17 @@
 
     move-result v1
 
-    if-eq v3, v1, :cond_31
+    if-eq v3, v1, :cond_32
 
     :cond_21
-    const-string v1, "stellartrack"
+    const-string/jumbo v1, "stellartrack"
 
     .line 5911
     invoke-static {v1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-nez v1, :cond_31
+    if-nez v1, :cond_32
 
     const-string v1, "idle"
 
@@ -6807,25 +6805,25 @@
 
     move-result v1
 
-    if-eqz v1, :cond_42
+    if-eqz v1, :cond_43
 
     .line 5913
-    :cond_31
+    :cond_32
     invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_3c
+    if-eqz v1, :cond_3d
 
     const/16 v1, 0x20
 
     .line 5914
     aput v1, v0, v2
 
-    goto :goto_42
+    goto :goto_43
 
     .line 5916
-    :cond_3c
+    :cond_3d
     invoke-static {p1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v1
@@ -6833,11 +6831,11 @@
     aput v1, v0, v2
 
     .line 5919
-    :cond_42
-    :goto_42
+    :cond_43
+    :goto_43
     invoke-direct {p0, v0, p4}, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->updateDXOCustomTuningValue([ILcom/transsion/camera/adapter/platformcamera/IPlatformCamera2$DXOScene;)V
 
-    if-eqz p1, :cond_74
+    if-eqz p1, :cond_75
 
     .line 5920
     const-string v1, "null"
@@ -6846,7 +6844,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_74
+    if-nez v1, :cond_75
 
     const-string v1, "\\d+"
 
@@ -6854,7 +6852,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_74
+    if-eqz v1, :cond_75
 
     .line 5921
     invoke-static {p1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -6863,26 +6861,26 @@
 
     const/16 v3, 0xe
 
-    if-eq v1, v3, :cond_6f
+    if-eq v1, v3, :cond_70
 
     const/16 v3, 0x10
 
-    if-eq v1, v3, :cond_6f
+    if-eq v1, v3, :cond_70
 
     const/16 v3, 0x11
 
-    if-eq v1, v3, :cond_6f
+    if-eq v1, v3, :cond_70
 
     const/16 v3, 0x12
 
-    if-eq v1, v3, :cond_6f
+    if-eq v1, v3, :cond_70
 
     const/16 v3, 0x13
 
-    if-ne v1, v3, :cond_74
+    if-ne v1, v3, :cond_75
 
     .line 5927
-    :cond_6f
+    :cond_70
     aput v2, v0, v2
 
     const/4 v2, 0x1
@@ -6891,7 +6889,7 @@
     aput v1, v0, v2
 
     .line 5931
-    :cond_74
+    :cond_75
     sget-object v1, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -6945,8 +6943,8 @@
 
     invoke-virtual {p0, p5, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    :cond_b3
-    :goto_b3
+    :cond_b4
+    :goto_b4
     return-void
 .end method
 
@@ -6956,7 +6954,7 @@
     .line 5885
     iget-object v0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mOldRequestKeyCaptureCustomTuning:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
-    if-eqz v0, :cond_73
+    if-eqz v0, :cond_74
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->isExist()Z
 
@@ -6964,7 +6962,7 @@
 
     if-nez v0, :cond_b
 
-    goto :goto_73
+    goto :goto_74
 
     .line 5888
     :cond_b
@@ -6976,7 +6974,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    if-eqz v0, :cond_73
+    if-eqz v0, :cond_74
 
     const/4 v1, 0x4
 
@@ -6985,16 +6983,16 @@
 
     move-result v0
 
-    if-eq v1, v0, :cond_2d
+    if-eq v1, v0, :cond_2e
 
-    const-string v0, "stellartrack"
+    const-string/jumbo v0, "stellartrack"
 
     .line 5890
     invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2d
+    if-nez v0, :cond_2e
 
     const-string v0, "idle"
 
@@ -7003,12 +7001,12 @@
 
     move-result v0
 
-    if-nez v0, :cond_2d
+    if-nez v0, :cond_2e
 
-    goto :goto_73
+    goto :goto_74
 
     .line 5894
-    :cond_2d
+    :cond_2e
     sget-object v0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -7044,7 +7042,7 @@
 
     move-result p2
 
-    if-eqz p2, :cond_66
+    if-eqz p2, :cond_67
 
     .line 5897
     iget-object p0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mOldRequestKeyCaptureCustomTuning:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -7060,7 +7058,7 @@
     return-void
 
     .line 5899
-    :cond_66
+    :cond_67
     iget-object p0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mOldRequestKeyCaptureCustomTuning:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
     invoke-static {p1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -7073,8 +7071,8 @@
 
     invoke-virtual {p0, p4, p1}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    :cond_73
-    :goto_73
+    :cond_74
+    :goto_74
     return-void
 .end method
 
@@ -13172,19 +13170,19 @@
 
     check-cast p0, [I
 
-    if-nez p0, :cond_1d
+    if-nez p0, :cond_1e
 
     .line 4444
     sget-object p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p1, "supportedModes is null"
+    const-string/jumbo p1, "supportedModes is null"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-object v0
 
     .line 4448
-    :cond_1d
+    :cond_1e
     array-length p1, p0
 
     .line 4449
@@ -13192,8 +13190,8 @@
 
     const/4 v1, 0x0
 
-    :goto_21
-    if-ge v1, p1, :cond_2e
+    :goto_22
+    if-ge v1, p1, :cond_2f
 
     .line 4451
     aget v2, p0, v1
@@ -13206,17 +13204,17 @@
 
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_21
+    goto :goto_22
 
     .line 4453
-    :cond_2e
+    :cond_2f
     sget-object p1, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "supported screen flash modes: "
+    const-string/jumbo v2, "supported screen flash modes: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -19090,9 +19088,9 @@
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeyFaceBeautyMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
-    if-eqz v0, :cond_12c
+    if-eqz v0, :cond_12d
 
-    if-eqz p1, :cond_12c
+    if-eqz p1, :cond_12d
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->isExist()Z
 
@@ -19100,7 +19098,7 @@
 
     if-nez v0, :cond_f
 
-    goto/16 :goto_12c
+    goto/16 :goto_12d
 
     .line 2158
     :cond_f
@@ -19127,9 +19125,9 @@
 
     move-result v0
 
-    sparse-switch v0, :sswitch_data_130
+    sparse-switch v0, :sswitch_data_132
 
-    goto/16 :goto_12a
+    goto/16 :goto_12b
 
     :sswitch_2e
     const-string/jumbo v0, "video_facebeauty_off"
@@ -19138,14 +19136,14 @@
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     goto/16 :goto_bf
 
     :catchall_39
     move-exception p1
 
-    goto/16 :goto_12e
+    goto/16 :goto_12f
 
     :sswitch_3c
     const-string/jumbo v0, "video_facebeauty_on"
@@ -19154,7 +19152,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     .line 2189
     iget-object p1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeyFaceBeautyMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -19167,7 +19165,7 @@
 
     invoke-virtual {p1, p2, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto/16 :goto_12a
+    goto/16 :goto_12b
 
     .line 2159
     :sswitch_52
@@ -19177,7 +19175,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     .line 2183
     iget-object p1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeyFaceBeautyMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -19190,7 +19188,7 @@
 
     invoke-virtual {p1, p2, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto/16 :goto_12a
+    goto/16 :goto_12b
 
     .line 2159
     :sswitch_66
@@ -19200,7 +19198,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     .line 2180
     iget-object p1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeyFaceBeautyMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -19213,7 +19211,7 @@
 
     invoke-virtual {p1, p2, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto/16 :goto_12a
+    goto/16 :goto_12b
 
     .line 2159
     :sswitch_7a
@@ -19223,7 +19221,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     .line 2177
     iget-object p1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeyFaceBeautyMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -19236,7 +19234,7 @@
 
     invoke-virtual {p1, p2, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto/16 :goto_12a
+    goto/16 :goto_12b
 
     .line 2159
     :sswitch_8e
@@ -19246,7 +19244,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     .line 2195
     iget-object p1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeyFaceBeautyMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -19259,7 +19257,7 @@
 
     invoke-virtual {p1, p2, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto/16 :goto_12a
+    goto/16 :goto_12b
 
     .line 2159
     :sswitch_a3
@@ -19269,7 +19267,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     .line 2174
     iget-object p1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeyFaceBeautyMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -19282,7 +19280,7 @@
 
     invoke-virtual {p1, p2, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto/16 :goto_12a
+    goto/16 :goto_12b
 
     .line 2159
     :sswitch_b7
@@ -19292,7 +19290,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     .line 2171
     :goto_bf
@@ -19306,7 +19304,7 @@
 
     invoke-virtual {p1, p2, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto :goto_12a
+    goto :goto_12b
 
     .line 2159
     :sswitch_ca
@@ -19316,7 +19314,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     .line 2167
     iget-object p1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeyFaceBeautyMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -19329,7 +19327,7 @@
 
     invoke-virtual {p1, p2, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto :goto_12a
+    goto :goto_12b
 
     .line 2159
     :sswitch_dd
@@ -19339,7 +19337,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     .line 2161
     iget-object p1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeyFaceBeautyMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -19352,7 +19350,7 @@
 
     invoke-virtual {p1, p2, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto :goto_12a
+    goto :goto_12b
 
     .line 2159
     :sswitch_f0
@@ -19362,7 +19360,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     .line 2186
     iget-object p1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeyFaceBeautyMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -19375,17 +19373,17 @@
 
     invoke-virtual {p1, p2, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto :goto_12a
+    goto :goto_12b
 
     .line 2159
     :sswitch_103
-    const-string v0, "supernight"
+    const-string/jumbo v0, "supernight"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     .line 2164
     iget-object p1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeyFaceBeautyMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -19398,17 +19396,17 @@
 
     invoke-virtual {p1, p2, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto :goto_12a
+    goto :goto_12b
 
     .line 2159
-    :sswitch_117
+    :sswitch_118
     const-string v0, "contrast_on"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_12a
+    if-eqz p1, :cond_12b
 
     .line 2192
     iget-object p1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeyFaceBeautyMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -19420,34 +19418,36 @@
     move-result-object v0
 
     invoke-virtual {p1, p2, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
-    :try_end_12a
-    .catchall {:try_start_1 .. :try_end_12a} :catchall_39
+    :try_end_12b
+    .catchall {:try_start_1 .. :try_end_12b} :catchall_39
 
     .line 2200
-    :cond_12a
-    :goto_12a
+    :cond_12b
+    :goto_12b
     monitor-exit p0
 
     return-void
 
     .line 2156
-    :cond_12c
-    :goto_12c
+    :cond_12d
+    :goto_12d
     monitor-exit p0
 
     return-void
 
-    :goto_12e
-    :try_start_12e
+    :goto_12f
+    :try_start_12f
     monitor-exit p0
-    :try_end_12f
-    .catchall {:try_start_12e .. :try_end_12f} :catchall_39
+    :try_end_130
+    .catchall {:try_start_12f .. :try_end_130} :catchall_39
 
     throw p1
 
-    :sswitch_data_130
+    nop
+
+    :sswitch_data_132
     .sparse-switch
-        -0x7daf97c4 -> :sswitch_117
+        -0x7daf97c4 -> :sswitch_118
         -0x659a9683 -> :sswitch_103
         -0x5069748f -> :sswitch_f0
         0xc28 -> :sswitch_dd
@@ -21111,13 +21111,13 @@
     .line 6022
     iget-object v0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mLongExposureCaptureEndRequestKey:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
-    if-eqz v0, :cond_59
+    if-eqz v0, :cond_5a
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->isExist()Z
 
     move-result v0
 
-    if-eqz v0, :cond_59
+    if-eqz v0, :cond_5a
 
     .line 6024
     invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
@@ -21126,59 +21126,59 @@
 
     const v1, -0x5185d186
 
-    if-eq v0, v1, :cond_45
+    if-eq v0, v1, :cond_46
 
     const v1, -0x21ced359
 
-    if-eq v0, v1, :cond_3e
+    if-eq v0, v1, :cond_3f
 
     const v1, 0x360802
 
     if-eq v0, v1, :cond_34
 
-    goto :goto_4f
+    goto :goto_50
 
     :cond_34
-    const-string v0, "stop"
+    const-string/jumbo v0, "stop"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_4f
+    if-eqz p1, :cond_50
 
     const/4 p1, 0x1
 
-    goto :goto_50
+    goto :goto_51
 
-    :cond_3e
+    :cond_3f
     const-string v0, "continue"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    goto :goto_4f
+    goto :goto_50
 
-    :cond_45
+    :cond_46
     const-string v0, "cancel"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_4f
+    if-eqz p1, :cond_50
 
     const/4 p1, 0x2
 
-    goto :goto_50
+    goto :goto_51
 
-    :cond_4f
-    :goto_4f
+    :cond_50
+    :goto_50
     const/4 p1, 0x0
 
     .line 6038
-    :goto_50
+    :goto_51
     iget-object p0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mLongExposureCaptureEndRequestKey:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
     filled-new-array {p1}, [I
@@ -21187,7 +21187,7 @@
 
     invoke-virtual {p0, p2, p1}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    :cond_59
+    :cond_5a
     return-void
 .end method
 
@@ -21209,9 +21209,9 @@
 
     const/4 v4, -0x1
 
-    sparse-switch v0, :sswitch_data_fc
+    sparse-switch v0, :sswitch_data_fe
 
-    goto :goto_46
+    goto :goto_48
 
     :sswitch_f
     const-string v0, "lightpainting"
@@ -21222,80 +21222,80 @@
 
     if-nez v0, :cond_18
 
-    goto :goto_46
+    goto :goto_48
 
     :cond_18
     move v4, v1
 
-    goto :goto_46
+    goto :goto_48
 
     :sswitch_1a
-    const-string v0, "star"
+    const-string/jumbo v0, "star"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_23
+    if-nez v0, :cond_24
 
-    goto :goto_46
+    goto :goto_48
 
-    :cond_23
+    :cond_24
     const/4 v4, 0x3
 
-    goto :goto_46
+    goto :goto_48
 
-    :sswitch_25
+    :sswitch_26
     const-string v0, "flowingwater"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2e
+    if-nez v0, :cond_2f
 
-    goto :goto_46
+    goto :goto_48
 
-    :cond_2e
+    :cond_2f
     move v4, v2
 
-    goto :goto_46
+    goto :goto_48
 
-    :sswitch_30
+    :sswitch_31
     const-string/jumbo v0, "traffic"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_3a
+    if-nez v0, :cond_3b
 
-    goto :goto_46
+    goto :goto_48
 
-    :cond_3a
+    :cond_3b
     move v4, v3
 
-    goto :goto_46
+    goto :goto_48
 
-    :sswitch_3c
-    const-string v0, "stellartrack"
+    :sswitch_3d
+    const-string/jumbo v0, "stellartrack"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_45
+    if-nez v0, :cond_47
 
-    goto :goto_46
+    goto :goto_48
 
-    :cond_45
+    :cond_47
     const/4 v4, 0x0
 
     .line 6012
-    :goto_46
+    :goto_48
     const-string v0, "on"
 
-    packed-switch v4, :pswitch_data_112
+    packed-switch v4, :pswitch_data_114
 
     sget-object p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -21315,31 +21315,31 @@
 
     invoke-static {p0, p3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    goto/16 :goto_dc
+    goto/16 :goto_de
 
     .line 6006
-    :pswitch_63
+    :pswitch_65
     iget-object v2, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mScenePicTraceRequestKey:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
-    if-eqz v2, :cond_dc
+    if-eqz v2, :cond_de
 
     invoke-virtual {v2}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->isExist()Z
 
     move-result v2
 
-    if-eqz v2, :cond_dc
+    if-eqz v2, :cond_de
 
     .line 6007
     invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_75
+    if-eqz v0, :cond_77
 
     const/16 v1, 0x9
 
     .line 6008
-    :cond_75
+    :cond_77
     iget-object p0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mScenePicTraceRequestKey:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
     filled-new-array {v1}, [I
@@ -21348,19 +21348,19 @@
 
     invoke-virtual {p0, p3, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto :goto_dc
+    goto :goto_de
 
     .line 5980
-    :pswitch_7f
+    :pswitch_81
     iget-object v0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mSceneStarRequestKey:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
-    if-eqz v0, :cond_dc
+    if-eqz v0, :cond_de
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->isExist()Z
 
     move-result v0
 
-    if-eqz v0, :cond_dc
+    if-eqz v0, :cond_de
 
     .line 5981
     iget-object p0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mSceneStarRequestKey:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -21371,31 +21371,31 @@
 
     invoke-virtual {p0, p3, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto :goto_dc
+    goto :goto_de
 
     .line 5992
-    :pswitch_93
+    :pswitch_95
     iget-object v1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mScenePicTraceRequestKey:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
-    if-eqz v1, :cond_dc
+    if-eqz v1, :cond_de
 
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->isExist()Z
 
     move-result v1
 
-    if-eqz v1, :cond_dc
+    if-eqz v1, :cond_de
 
     .line 5993
     invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_a4
+    if-eqz v0, :cond_a6
 
     const/4 v3, 0x6
 
     .line 5994
-    :cond_a4
+    :cond_a6
     iget-object p0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mScenePicTraceRequestKey:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
     filled-new-array {v3}, [I
@@ -21404,31 +21404,31 @@
 
     invoke-virtual {p0, p3, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto :goto_dc
+    goto :goto_de
 
     .line 5999
-    :pswitch_ae
+    :pswitch_b0
     iget-object v1, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mScenePicTraceRequestKey:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
-    if-eqz v1, :cond_dc
+    if-eqz v1, :cond_de
 
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->isExist()Z
 
     move-result v1
 
-    if-eqz v1, :cond_dc
+    if-eqz v1, :cond_de
 
     .line 6000
     invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_bf
+    if-eqz v0, :cond_c1
 
     const/4 v2, 0x7
 
     .line 6001
-    :cond_bf
+    :cond_c1
     iget-object p0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mScenePicTraceRequestKey:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
     filled-new-array {v2}, [I
@@ -21437,19 +21437,19 @@
 
     invoke-virtual {p0, p3, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
-    goto :goto_dc
+    goto :goto_de
 
     .line 5986
-    :pswitch_c9
+    :pswitch_cb
     iget-object v0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mSceneStellarTrackRequestKey:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
-    if-eqz v0, :cond_dc
+    if-eqz v0, :cond_de
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->isExist()Z
 
     move-result v0
 
-    if-eqz v0, :cond_dc
+    if-eqz v0, :cond_de
 
     .line 5987
     iget-object p0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mSceneStellarTrackRequestKey:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
@@ -21461,8 +21461,8 @@
     invoke-virtual {p0, p3, v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->setValue(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/lang/Object;)V
 
     .line 6016
-    :cond_dc
-    :goto_dc
+    :cond_de
+    :goto_de
     sget-object p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p3, Ljava/lang/StringBuilder;
@@ -21491,22 +21491,22 @@
 
     nop
 
-    :sswitch_data_fc
+    :sswitch_data_fe
     .sparse-switch
-        -0x7e5d776a -> :sswitch_3c
-        -0x3f9dde03 -> :sswitch_30
-        -0x3a4e425d -> :sswitch_25
+        -0x7e5d776a -> :sswitch_3d
+        -0x3f9dde03 -> :sswitch_31
+        -0x3a4e425d -> :sswitch_26
         0x360652 -> :sswitch_1a
         0x533119da -> :sswitch_f
     .end sparse-switch
 
-    :pswitch_data_112
+    :pswitch_data_114
     .packed-switch 0x0
-        :pswitch_c9
-        :pswitch_ae
-        :pswitch_93
-        :pswitch_7f
-        :pswitch_63
+        :pswitch_cb
+        :pswitch_b0
+        :pswitch_95
+        :pswitch_81
+        :pswitch_65
     .end packed-switch
 .end method
 
@@ -25137,38 +25137,38 @@
     .line 4183
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mSuperAntiVideoSupport:Z
 
-    if-nez v0, :cond_c
+    if-nez v0, :cond_d
 
     .line 4184
     sget-object p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p1, "super anti video is not support"
+    const-string/jumbo p1, "super anti video is not support"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
-    :cond_c
-    if-nez p1, :cond_f
+    :cond_d
+    if-nez p1, :cond_10
 
     return-void
 
     .line 4190
-    :cond_f
+    :cond_10
     iget-object v0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeySuperAntiVideoMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
-    if-eqz v0, :cond_8f
+    if-eqz v0, :cond_91
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;->isExist()Z
 
     move-result v0
 
-    if-nez v0, :cond_1b
+    if-nez v0, :cond_1c
 
-    goto/16 :goto_8f
+    goto/16 :goto_91
 
     .line 4194
-    :cond_1b
+    :cond_1c
     sget-object v0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -25202,74 +25202,74 @@
 
     const/4 v6, -0x1
 
-    sparse-switch v1, :sswitch_data_98
+    sparse-switch v1, :sswitch_data_9a
 
-    goto :goto_69
+    goto :goto_6b
 
-    :sswitch_3e
-    const-string v1, "super"
+    :sswitch_3f
+    const-string/jumbo v1, "super"
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_47
+    if-nez v1, :cond_49
 
-    goto :goto_69
+    goto :goto_6b
 
-    :cond_47
+    :cond_49
     move v6, v2
 
-    goto :goto_69
+    goto :goto_6b
 
-    :sswitch_49
+    :sswitch_4b
     const-string v1, "off"
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_52
+    if-nez v1, :cond_54
 
-    goto :goto_69
+    goto :goto_6b
 
-    :cond_52
+    :cond_54
     move v6, v3
 
-    goto :goto_69
+    goto :goto_6b
 
-    :sswitch_54
+    :sswitch_56
     const-string v1, "on"
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_5d
+    if-nez v1, :cond_5f
 
-    goto :goto_69
+    goto :goto_6b
 
-    :cond_5d
+    :cond_5f
     move v6, v5
 
-    goto :goto_69
+    goto :goto_6b
 
-    :sswitch_5f
+    :sswitch_61
     const-string v1, "ai"
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_68
+    if-nez v1, :cond_6a
 
-    goto :goto_69
+    goto :goto_6b
 
-    :cond_68
+    :cond_6a
     move v6, v4
 
-    :goto_69
-    packed-switch v6, :pswitch_data_aa
+    :goto_6b
+    packed-switch v6, :pswitch_data_ac
 
     .line 4210
     new-instance v1, Ljava/lang/StringBuilder;
@@ -25288,22 +25288,22 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :pswitch_80
+    :pswitch_82
     move v2, v5
 
-    goto :goto_85
-
-    :pswitch_82
-    move v2, v3
-
-    goto :goto_85
+    goto :goto_87
 
     :pswitch_84
+    move v2, v3
+
+    goto :goto_87
+
+    :pswitch_86
     move v2, v4
 
     .line 4213
-    :goto_85
-    :pswitch_85
+    :goto_87
+    :pswitch_87
     iget-object p0, p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->mRequestKeySuperAntiVideoMode:Lcom/transsion/camera/adapter/platformcamera/CaptureRequestKey;
 
     filled-new-array {v2}, [I
@@ -25315,8 +25315,8 @@
     return-void
 
     .line 4191
-    :cond_8f
-    :goto_8f
+    :cond_91
+    :goto_91
     sget-object p0, Lcom/transsion/camera/adapter/platformcameramtk/PlatformCamera2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "mRequestKeySuperAntiVideoMode is null"
@@ -25327,20 +25327,20 @@
 
     nop
 
-    :sswitch_data_98
+    :sswitch_data_9a
     .sparse-switch
-        0xc28 -> :sswitch_5f
-        0xddf -> :sswitch_54
-        0x1ad6f -> :sswitch_49
-        0x68b6f7b -> :sswitch_3e
+        0xc28 -> :sswitch_61
+        0xddf -> :sswitch_56
+        0x1ad6f -> :sswitch_4b
+        0x68b6f7b -> :sswitch_3f
     .end sparse-switch
 
-    :pswitch_data_aa
+    :pswitch_data_ac
     .packed-switch 0x0
-        :pswitch_85
-        :pswitch_80
-        :pswitch_84
+        :pswitch_87
         :pswitch_82
+        :pswitch_86
+        :pswitch_84
     .end packed-switch
 .end method
 

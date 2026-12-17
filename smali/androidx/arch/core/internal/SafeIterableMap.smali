@@ -11,9 +11,9 @@
     value = {
         Landroidx/arch/core/internal/SafeIterableMap$Entry;,
         Landroidx/arch/core/internal/SafeIterableMap$SupportRemove;,
-        Landroidx/arch/core/internal/SafeIterableMap$IteratorWithAdditions;,
-        Landroidx/arch/core/internal/SafeIterableMap$DescendingIterator;,
         Landroidx/arch/core/internal/SafeIterableMap$AscendingIterator;,
+        Landroidx/arch/core/internal/SafeIterableMap$DescendingIterator;,
+        Landroidx/arch/core/internal/SafeIterableMap$IteratorWithAdditions;,
         Landroidx/arch/core/internal/SafeIterableMap$ListIterator;
     }
 .end annotation
@@ -22,7 +22,7 @@
 # instance fields
 .field private mEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-.field private mIterators:Ljava/util/WeakHashMap;
+.field private final mIterators:Ljava/util/WeakHashMap;
 
 .field private mSize:I
 
@@ -33,10 +33,10 @@
 .method public constructor <init>()V
     .registers 2
 
-    .line 35
+    .line 36
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 42
+    .line 43
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
@@ -45,7 +45,7 @@
 
     const/4 v0, 0x0
 
-    .line 43
+    .line 44
     iput v0, p0, Landroidx/arch/core/internal/SafeIterableMap;->mSize:I
 
     return-void
@@ -56,7 +56,7 @@
 .method public descendingIterator()Ljava/util/Iterator;
     .registers 4
 
-    .line 150
+    .line 154
     new-instance v0, Landroidx/arch/core/internal/SafeIterableMap$DescendingIterator;
 
     iget-object v1, p0, Landroidx/arch/core/internal/SafeIterableMap;->mEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
@@ -65,7 +65,7 @@
 
     invoke-direct {v0, v1, v2}, Landroidx/arch/core/internal/SafeIterableMap$DescendingIterator;-><init>(Landroidx/arch/core/internal/SafeIterableMap$Entry;Landroidx/arch/core/internal/SafeIterableMap$Entry;)V
 
-    .line 151
+    .line 155
     iget-object p0, p0, Landroidx/arch/core/internal/SafeIterableMap;->mIterators:Ljava/util/WeakHashMap;
 
     sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
@@ -78,7 +78,7 @@
 .method public eldest()Ljava/util/Map$Entry;
     .registers 1
 
-    .line 169
+    .line 174
     iget-object p0, p0, Landroidx/arch/core/internal/SafeIterableMap;->mStart:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     return-object p0
@@ -93,7 +93,7 @@
 
     return v0
 
-    .line 184
+    .line 191
     :cond_4
     instance-of v1, p1, Landroidx/arch/core/internal/SafeIterableMap;
 
@@ -103,11 +103,11 @@
 
     return v2
 
-    .line 187
+    .line 194
     :cond_a
     check-cast p1, Landroidx/arch/core/internal/SafeIterableMap;
 
-    .line 188
+    .line 195
     invoke-virtual {p0}, Landroidx/arch/core/internal/SafeIterableMap;->size()I
 
     move-result v1
@@ -120,18 +120,18 @@
 
     return v2
 
-    .line 191
+    .line 198
     :cond_17
     invoke-virtual {p0}, Landroidx/arch/core/internal/SafeIterableMap;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
 
-    .line 192
+    .line 199
     invoke-virtual {p1}, Landroidx/arch/core/internal/SafeIterableMap;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
 
-    .line 193
+    .line 200
     :cond_1f
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
@@ -145,14 +145,14 @@
 
     if-eqz v1, :cond_42
 
-    .line 194
+    .line 201
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/util/Map$Entry;
 
-    .line 195
+    .line 202
     invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v3
@@ -164,7 +164,7 @@
     :cond_39
     if-eqz v1, :cond_1f
 
-    .line 197
+    .line 204
     invoke-interface {v1, v3}, Ljava/util/Map$Entry;->equals(Ljava/lang/Object;)Z
 
     move-result v1
@@ -174,7 +174,7 @@
     :cond_41
     return v2
 
-    .line 201
+    .line 208
     :cond_42
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
@@ -197,13 +197,13 @@
 .method protected get(Ljava/lang/Object;)Landroidx/arch/core/internal/SafeIterableMap$Entry;
     .registers 3
 
-    .line 46
+    .line 49
     iget-object p0, p0, Landroidx/arch/core/internal/SafeIterableMap;->mStart:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     :goto_2
     if-eqz p0, :cond_10
 
-    .line 48
+    .line 51
     iget-object v0, p0, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mKey:Ljava/lang/Object;
 
     invoke-virtual {v0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
@@ -214,7 +214,7 @@
 
     goto :goto_10
 
-    .line 51
+    .line 54
     :cond_d
     iget-object p0, p0, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
@@ -228,14 +228,13 @@
 .method public hashCode()I
     .registers 3
 
-    .line 207
+    .line 214
     invoke-virtual {p0}, Landroidx/arch/core/internal/SafeIterableMap;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
 
     const/4 v0, 0x0
 
-    .line 208
     :goto_5
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
@@ -243,13 +242,13 @@
 
     if-eqz v1, :cond_17
 
-    .line 209
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/util/Map$Entry;
 
+    .line 215
     invoke-interface {v1}, Ljava/util/Map$Entry;->hashCode()I
 
     move-result v1
@@ -265,7 +264,7 @@
 .method public iterator()Ljava/util/Iterator;
     .registers 4
 
-    .line 140
+    .line 143
     new-instance v0, Landroidx/arch/core/internal/SafeIterableMap$AscendingIterator;
 
     iget-object v1, p0, Landroidx/arch/core/internal/SafeIterableMap;->mStart:Landroidx/arch/core/internal/SafeIterableMap$Entry;
@@ -274,7 +273,7 @@
 
     invoke-direct {v0, v1, v2}, Landroidx/arch/core/internal/SafeIterableMap$AscendingIterator;-><init>(Landroidx/arch/core/internal/SafeIterableMap$Entry;Landroidx/arch/core/internal/SafeIterableMap$Entry;)V
 
-    .line 141
+    .line 144
     iget-object p0, p0, Landroidx/arch/core/internal/SafeIterableMap;->mIterators:Ljava/util/WeakHashMap;
 
     sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
@@ -287,12 +286,12 @@
 .method public iteratorWithAdditions()Landroidx/arch/core/internal/SafeIterableMap$IteratorWithAdditions;
     .registers 3
 
-    .line 160
+    .line 164
     new-instance v0, Landroidx/arch/core/internal/SafeIterableMap$IteratorWithAdditions;
 
     invoke-direct {v0, p0}, Landroidx/arch/core/internal/SafeIterableMap$IteratorWithAdditions;-><init>(Landroidx/arch/core/internal/SafeIterableMap;)V
 
-    .line 161
+    .line 165
     iget-object p0, p0, Landroidx/arch/core/internal/SafeIterableMap;->mIterators:Ljava/util/WeakHashMap;
 
     sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
@@ -305,48 +304,48 @@
 .method public newest()Ljava/util/Map$Entry;
     .registers 1
 
-    .line 176
+    .line 182
     iget-object p0, p0, Landroidx/arch/core/internal/SafeIterableMap;->mEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     return-object p0
 .end method
 
-.method protected put(Ljava/lang/Object;Ljava/lang/Object;)Landroidx/arch/core/internal/SafeIterableMap$Entry;
+.method put(Ljava/lang/Object;Ljava/lang/Object;)Landroidx/arch/core/internal/SafeIterableMap$Entry;
     .registers 4
 
-    .line 75
+    .line 78
     new-instance v0, Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     invoke-direct {v0, p1, p2}, Landroidx/arch/core/internal/SafeIterableMap$Entry;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
-    .line 76
+    .line 79
     iget p1, p0, Landroidx/arch/core/internal/SafeIterableMap;->mSize:I
 
     add-int/lit8 p1, p1, 0x1
 
     iput p1, p0, Landroidx/arch/core/internal/SafeIterableMap;->mSize:I
 
-    .line 77
+    .line 80
     iget-object p1, p0, Landroidx/arch/core/internal/SafeIterableMap;->mEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     if-nez p1, :cond_14
 
-    .line 78
+    .line 81
     iput-object v0, p0, Landroidx/arch/core/internal/SafeIterableMap;->mStart:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    .line 79
+    .line 82
     iput-object v0, p0, Landroidx/arch/core/internal/SafeIterableMap;->mEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     return-object v0
 
-    .line 83
+    .line 86
     :cond_14
     iput-object v0, p1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    .line 84
+    .line 87
     iput-object p1, v0, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mPrevious:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    .line 85
+    .line 88
     iput-object v0, p0, Landroidx/arch/core/internal/SafeIterableMap;->mEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     return-object v0
@@ -355,19 +354,19 @@
 .method public putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
     .registers 4
 
-    .line 66
+    .line 69
     invoke-virtual {p0, p1}, Landroidx/arch/core/internal/SafeIterableMap;->get(Ljava/lang/Object;)Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     move-result-object v0
 
     if-eqz v0, :cond_9
 
-    .line 68
+    .line 71
     iget-object p0, v0, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mValue:Ljava/lang/Object;
 
     return-object p0
 
-    .line 70
+    .line 73
     :cond_9
     invoke-virtual {p0, p1, p2}, Landroidx/arch/core/internal/SafeIterableMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
@@ -379,7 +378,7 @@
 .method public remove(Ljava/lang/Object;)Ljava/lang/Object;
     .registers 5
 
-    .line 98
+    .line 101
     invoke-virtual {p0, p1}, Landroidx/arch/core/internal/SafeIterableMap;->get(Ljava/lang/Object;)Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     move-result-object p1
@@ -390,7 +389,7 @@
 
     return-object v0
 
-    .line 102
+    .line 105
     :cond_8
     iget v1, p0, Landroidx/arch/core/internal/SafeIterableMap;->mSize:I
 
@@ -398,7 +397,7 @@
 
     iput v1, p0, Landroidx/arch/core/internal/SafeIterableMap;->mSize:I
 
-    .line 103
+    .line 106
     iget-object v1, p0, Landroidx/arch/core/internal/SafeIterableMap;->mIterators:Ljava/util/WeakHashMap;
 
     invoke-virtual {v1}, Ljava/util/WeakHashMap;->isEmpty()Z
@@ -407,7 +406,7 @@
 
     if-nez v1, :cond_30
 
-    .line 104
+    .line 107
     iget-object v1, p0, Landroidx/arch/core/internal/SafeIterableMap;->mIterators:Ljava/util/WeakHashMap;
 
     invoke-virtual {v1}, Ljava/util/WeakHashMap;->keySet()Ljava/util/Set;
@@ -431,53 +430,53 @@
 
     check-cast v2, Landroidx/arch/core/internal/SafeIterableMap$SupportRemove;
 
-    .line 105
-    invoke-interface {v2, p1}, Landroidx/arch/core/internal/SafeIterableMap$SupportRemove;->supportRemove(Landroidx/arch/core/internal/SafeIterableMap$Entry;)V
+    .line 108
+    invoke-virtual {v2, p1}, Landroidx/arch/core/internal/SafeIterableMap$SupportRemove;->supportRemove(Landroidx/arch/core/internal/SafeIterableMap$Entry;)V
 
     goto :goto_20
 
-    .line 109
+    .line 112
     :cond_30
     iget-object v1, p1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mPrevious:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     if-eqz v1, :cond_39
 
-    .line 110
+    .line 113
     iget-object v2, p1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     iput-object v2, v1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     goto :goto_3d
 
-    .line 112
+    .line 115
     :cond_39
     iget-object v2, p1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     iput-object v2, p0, Landroidx/arch/core/internal/SafeIterableMap;->mStart:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    .line 115
+    .line 118
     :goto_3d
     iget-object v2, p1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     if-eqz v2, :cond_44
 
-    .line 116
+    .line 119
     iput-object v1, v2, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mPrevious:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     goto :goto_46
 
-    .line 118
+    .line 121
     :cond_44
     iput-object v1, p0, Landroidx/arch/core/internal/SafeIterableMap;->mEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    .line 121
+    .line 124
     :goto_46
     iput-object v0, p1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    .line 122
+    .line 125
     iput-object v0, p1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mPrevious:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    .line 123
+    .line 126
     iget-object p0, p1, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mValue:Ljava/lang/Object;
 
     return-object p0
@@ -486,7 +485,7 @@
 .method public size()I
     .registers 1
 
-    .line 130
+    .line 133
     iget p0, p0, Landroidx/arch/core/internal/SafeIterableMap;->mSize:I
 
     return p0
@@ -495,22 +494,22 @@
 .method public toString()Ljava/lang/String;
     .registers 3
 
-    .line 216
+    .line 222
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 217
+    .line 223
     const-string v1, "["
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 218
+    .line 224
     invoke-virtual {p0}, Landroidx/arch/core/internal/SafeIterableMap;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
 
-    .line 219
+    .line 225
     :cond_e
     :goto_e
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
@@ -519,7 +518,7 @@
 
     if-eqz v1, :cond_2d
 
-    .line 220
+    .line 226
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
@@ -532,27 +531,27 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 221
+    .line 227
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
     if-eqz v1, :cond_e
 
-    .line 222
+    .line 228
     const-string v1, ", "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_e
 
-    .line 225
+    .line 231
     :cond_2d
     const-string p0, "]"
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 226
+    .line 232
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0

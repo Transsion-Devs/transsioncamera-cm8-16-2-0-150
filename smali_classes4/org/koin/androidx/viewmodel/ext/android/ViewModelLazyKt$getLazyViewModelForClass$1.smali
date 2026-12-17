@@ -138,18 +138,16 @@
     :goto_15
     move-object v4, v0
 
-    goto :goto_1c
+    goto :goto_1a
 
     :cond_17
     :goto_17
     sget-object v0, Landroidx/lifecycle/viewmodel/CreationExtras$Empty;->INSTANCE:Landroidx/lifecycle/viewmodel/CreationExtras$Empty;
 
-    check-cast v0, Landroidx/lifecycle/viewmodel/CreationExtras;
-
     goto :goto_15
 
     .line 85
-    :goto_1c
+    :goto_1a
     iget-object v1, p0, Lorg/koin/androidx/viewmodel/ext/android/ViewModelLazyKt$getLazyViewModelForClass$1;->$clazz:Lkotlin/reflect/KClass;
 
     .line 86

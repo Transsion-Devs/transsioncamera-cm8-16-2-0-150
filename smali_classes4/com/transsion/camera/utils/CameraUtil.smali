@@ -29,6 +29,8 @@
 
 .field private static mTranLightingManager:Lcom/transsion/hubsdk/api/lighting/TranLightingManager;
 
+.field private static sEllaVersion:Ljava/lang/Double;
+
 .field private static sGooglePhotosVersion:Ljava/lang/Double;
 
 .field private static sParsedVersionName:I
@@ -92,14 +94,17 @@
     .line 130
     sput-object v1, Lcom/transsion/camera/utils/CameraUtil;->sGooglePhotosVersion:Ljava/lang/Double;
 
-    .line 1299
+    .line 132
+    sput-object v1, Lcom/transsion/camera/utils/CameraUtil;->sEllaVersion:Ljava/lang/Double;
+
+    .line 1390
     new-instance v2, Lcom/transsion/camera/utils/CameraUtil$SizeDesComparator;
 
     invoke-direct {v2, v1}, Lcom/transsion/camera/utils/CameraUtil$SizeDesComparator;-><init>(Lcom/transsion/camera/utils/CameraUtil-IA;)V
 
     sput-object v2, Lcom/transsion/camera/utils/CameraUtil;->sSizeDesComparator:Lcom/transsion/camera/utils/CameraUtil$SizeDesComparator;
 
-    .line 1618
+    .line 1739
     sput-boolean v0, Lcom/transsion/camera/utils/CameraUtil;->sVIPSelfie:Z
 
     return-void
@@ -108,7 +113,7 @@
 .method public static cacheAndParseAppVersionName(Landroid/content/Context;)V
     .registers 5
 
-    .line 1421
+    .line 1512
     const-string v0, "8.0"
 
     const/4 v1, 0x0
@@ -118,12 +123,12 @@
 
     move-result-object v2
 
-    .line 1422
+    .line 1513
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v3
 
-    .line 1423
+    .line 1514
     invoke-virtual {v3, v2, v1}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
 
     move-result-object v2
@@ -134,7 +139,7 @@
 
     goto :goto_15
 
-    .line 1424
+    .line 1515
     :cond_13
     iget-object v2, v2, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
 
@@ -145,11 +150,11 @@
 
     goto :goto_1a
 
-    .line 1426
+    .line 1517
     :catch_18
     sput-object v0, Lcom/transsion/camera/utils/CameraUtil;->sVersionName:Ljava/lang/String;
 
-    .line 1429
+    .line 1520
     :goto_1a
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->sVersionName:Ljava/lang/String;
 
@@ -159,7 +164,7 @@
 
     if-nez v0, :cond_36
 
-    .line 1430
+    .line 1521
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->sVersionName:Ljava/lang/String;
 
     const-string v2, "."
@@ -168,7 +173,7 @@
 
     move-result v0
 
-    .line 1431
+    .line 1522
     sget-object v2, Lcom/transsion/camera/utils/CameraUtil;->sVersionName:Ljava/lang/String;
 
     invoke-virtual {v2, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
@@ -181,13 +186,30 @@
 
     sput v0, Lcom/transsion/camera/utils/CameraUtil;->sParsedVersionName:I
 
-    .line 1434
+    .line 1525
     :cond_36
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    const-string v1, "com.google.android.apps.photos"
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/CameraUtil;->getPackageMajorMinorVersion(Landroid/content/pm/PackageManager;Ljava/lang/String;)D
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/transsion/camera/utils/CameraUtil;->sGooglePhotosVersion:Ljava/lang/Double;
+
+    .line 1527
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object p0
 
-    const-string v0, "com.google.android.apps.photos"
+    const-string v0, "com.transsion.aivoiceassistant"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/CameraUtil;->getPackageMajorMinorVersion(Landroid/content/pm/PackageManager;Ljava/lang/String;)D
 
@@ -197,7 +219,36 @@
 
     move-result-object p0
 
-    sput-object p0, Lcom/transsion/camera/utils/CameraUtil;->sGooglePhotosVersion:Ljava/lang/Double;
+    sput-object p0, Lcom/transsion/camera/utils/CameraUtil;->sEllaVersion:Ljava/lang/Double;
+
+    .line 1529
+    sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "sGooglePhotosVersion: "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->sGooglePhotosVersion:Ljava/lang/Double;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", sEllaVersion: "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->sEllaVersion:Ljava/lang/Double;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -205,7 +256,7 @@
 .method public static canDecodeDrawableRes(I)Z
     .registers 2
 
-    .line 2131
+    .line 2255
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/CameraUtil;->canDecodeDrawableRes(Landroid/content/Context;I)Z
@@ -218,19 +269,19 @@
 .method public static canDecodeDrawableRes(Landroid/content/Context;I)Z
     .registers 8
 
-    .line 2135
+    .line 2259
     new-instance v0, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
     const/4 v1, 0x1
 
-    .line 2136
+    .line 2260
     iput-boolean v1, v0, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
     const/4 v2, 0x0
 
-    .line 2138
+    .line 2262
     :try_start_9
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -238,7 +289,7 @@
 
     invoke-static {p0, p1, v0}, Landroid/graphics/BitmapFactory;->decodeResource(Landroid/content/res/Resources;ILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
-    .line 2139
+    .line 2263
     iget p0, v0, Landroid/graphics/BitmapFactory$Options;->outWidth:I
     :try_end_12
     .catch Ljava/lang/Exception; {:try_start_9 .. :try_end_12} :catch_45
@@ -252,7 +303,7 @@
 
     if-lez p0, :cond_47
 
-    .line 2140
+    .line 2264
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -294,7 +345,7 @@
 
     goto :goto_66
 
-    .line 2143
+    .line 2267
     :cond_47
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -324,7 +375,7 @@
 
     return v2
 
-    .line 2147
+    .line 2271
     :goto_66
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -370,7 +421,7 @@
 
     return-void
 
-    .line 419
+    .line 422
     :cond_3
     :try_start_3
     invoke-interface {p0}, Ljava/io/Closeable;->close()V
@@ -382,7 +433,7 @@
     :catch_7
     move-exception p0
 
-    .line 421
+    .line 424
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -391,24 +442,24 @@
 .method public static compareQuality(Ljava/lang/String;Ljava/lang/String;)Z
     .registers 6
 
-    .line 1285
+    .line 1376
     const-string v0, "_"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v1
 
-    .line 1286
+    .line 1377
     invoke-virtual {p1, v0}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v2
 
-    .line 1287
+    .line 1378
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/CameraUtil;->parseVideoQuality(Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p0
 
-    .line 1288
+    .line 1379
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/CameraUtil;->parseVideoQuality(Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p1
@@ -444,21 +495,21 @@
 
     if-eqz p0, :cond_13
 
-    .line 2315
+    .line 2439
     array-length v0, p0
 
     const/4 v1, 0x1
 
     if-le v0, v1, :cond_13
 
-    .line 2316
+    .line 2440
     array-length v0, p0
 
     invoke-static {p0, v0}, Ljava/util/Arrays;->copyOf([II)[I
 
     move-result-object p0
 
-    .line 2317
+    .line 2441
     aget v0, p0, v1
 
     packed-switch v0, :pswitch_data_14
@@ -466,7 +517,7 @@
     :pswitch_10
     const/4 v0, 0x0
 
-    .line 2335
+    .line 2459
     aput v0, p0, v1
 
     :cond_13
@@ -497,28 +548,28 @@
 
     if-eqz p0, :cond_3b
 
-    .line 2264
+    .line 2388
     array-length v0, p0
 
     const/4 v1, 0x1
 
     if-le v0, v1, :cond_3b
 
-    .line 2265
+    .line 2389
     array-length v0, p0
 
     invoke-static {p0, v0}, Ljava/util/Arrays;->copyOf([II)[I
 
     move-result-object p0
 
-    .line 2266
+    .line 2390
     aget v0, p0, v1
 
     packed-switch v0, :pswitch_data_3c
 
     const/4 v0, 0x0
 
-    .line 2303
+    .line 2427
     aput v0, p0, v1
 
     return-object p0
@@ -526,7 +577,7 @@
     :pswitch_14
     const/16 v0, 0x18
 
-    .line 2300
+    .line 2424
     aput v0, p0, v1
 
     return-object p0
@@ -534,7 +585,7 @@
     :pswitch_19
     const/16 v0, 0x17
 
-    .line 2297
+    .line 2421
     aput v0, p0, v1
 
     return-object p0
@@ -542,7 +593,7 @@
     :pswitch_1e
     const/16 v0, 0x12
 
-    .line 2294
+    .line 2418
     aput v0, p0, v1
 
     return-object p0
@@ -550,7 +601,7 @@
     :pswitch_23
     const/16 v0, 0x16
 
-    .line 2291
+    .line 2415
     aput v0, p0, v1
 
     return-object p0
@@ -558,7 +609,7 @@
     :pswitch_28
     const/16 v0, 0x15
 
-    .line 2288
+    .line 2412
     aput v0, p0, v1
 
     return-object p0
@@ -566,7 +617,7 @@
     :pswitch_2d
     const/16 v0, 0xd
 
-    .line 2285
+    .line 2409
     aput v0, p0, v1
 
     return-object p0
@@ -574,7 +625,7 @@
     :pswitch_32
     const/16 v0, 0xc
 
-    .line 2282
+    .line 2406
     aput v0, p0, v1
 
     return-object p0
@@ -582,7 +633,7 @@
     :pswitch_37
     const/16 v0, 0xa
 
-    .line 2279
+    .line 2403
     aput v0, p0, v1
 
     :cond_3b
@@ -616,21 +667,21 @@
 
     if-eqz p0, :cond_61
 
-    .line 2183
+    .line 2307
     array-length v0, p0
 
     const/4 v1, 0x1
 
     if-le v0, v1, :cond_61
 
-    .line 2184
+    .line 2308
     array-length v0, p0
 
     invoke-static {p0, v0}, Ljava/util/Arrays;->copyOf([II)[I
 
     move-result-object p0
 
-    .line 2185
+    .line 2309
     aget v0, p0, v1
 
     const/16 v2, 0x32
@@ -645,7 +696,7 @@
 
     const/4 v0, 0x0
 
-    .line 2252
+    .line 2376
     aput v0, p0, v1
 
     return-object p0
@@ -653,7 +704,7 @@
     :pswitch_1c
     const/16 v0, 0x15
 
-    .line 2248
+    .line 2372
     aput v0, p0, v1
 
     return-object p0
@@ -661,7 +712,7 @@
     :pswitch_21
     const/4 v0, 0x6
 
-    .line 2245
+    .line 2369
     aput v0, p0, v1
 
     return-object p0
@@ -669,7 +720,7 @@
     :pswitch_25
     const/16 v0, 0x1e
 
-    .line 2242
+    .line 2366
     aput v0, p0, v1
 
     return-object p0
@@ -677,7 +728,7 @@
     :pswitch_2a
     const/4 v0, 0x5
 
-    .line 2239
+    .line 2363
     aput v0, p0, v1
 
     return-object p0
@@ -685,7 +736,7 @@
     :pswitch_2e
     const/16 v0, 0x12
 
-    .line 2236
+    .line 2360
     aput v0, p0, v1
 
     return-object p0
@@ -693,7 +744,7 @@
     :pswitch_33
     const/16 v0, 0x16
 
-    .line 2233
+    .line 2357
     aput v0, p0, v1
 
     return-object p0
@@ -701,7 +752,7 @@
     :pswitch_38
     const/16 v0, 0x8
 
-    .line 2230
+    .line 2354
     aput v0, p0, v1
 
     return-object p0
@@ -709,7 +760,7 @@
     :pswitch_3d
     const/4 v0, 0x3
 
-    .line 2227
+    .line 2351
     aput v0, p0, v1
 
     return-object p0
@@ -717,7 +768,7 @@
     :pswitch_41
     const/16 v0, 0x17
 
-    .line 2224
+    .line 2348
     aput v0, p0, v1
 
     return-object p0
@@ -725,7 +776,7 @@
     :pswitch_46
     const/16 v0, 0x1b
 
-    .line 2221
+    .line 2345
     aput v0, p0, v1
 
     return-object p0
@@ -733,7 +784,7 @@
     :pswitch_4b
     const/16 v0, 0x1a
 
-    .line 2218
+    .line 2342
     aput v0, p0, v1
 
     return-object p0
@@ -741,7 +792,7 @@
     :pswitch_50
     const/16 v0, 0xc
 
-    .line 2215
+    .line 2339
     aput v0, p0, v1
 
     return-object p0
@@ -749,7 +800,7 @@
     :pswitch_55
     const/4 v0, 0x2
 
-    .line 2212
+    .line 2336
     aput v0, p0, v1
 
     return-object p0
@@ -757,7 +808,7 @@
     :pswitch_59
     const/16 v0, 0x1c
 
-    .line 2209
+    .line 2333
     aput v0, p0, v1
 
     return-object p0
@@ -765,7 +816,7 @@
     :pswitch_5e
     const/4 v0, 0x4
 
-    .line 2206
+    .line 2330
     aput v0, p0, v1
 
     :cond_61
@@ -811,13 +862,13 @@
 .method public static ensureTranLightingManager()V
     .registers 4
 
-    .line 1773
+    .line 1894
     :try_start_0
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->mTranLightingManager:Lcom/transsion/hubsdk/api/lighting/TranLightingManager;
 
     if-nez v0, :cond_b
 
-    .line 1774
+    .line 1895
     new-instance v0, Lcom/transsion/hubsdk/api/lighting/TranLightingManager;
 
     invoke-direct {v0}, Lcom/transsion/hubsdk/api/lighting/TranLightingManager;-><init>()V
@@ -832,7 +883,7 @@
     :catch_c
     move-exception v0
 
-    .line 1777
+    .line 1898
     sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -861,7 +912,7 @@
 .method private static findBestMatchPanelSize(Ljava/util/List;DIIDZ)Landroid/util/Size;
     .registers 16
 
-    .line 182
+    .line 185
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -888,7 +939,7 @@
 
     check-cast v3, Landroid/util/Size;
 
-    .line 183
+    .line 186
     invoke-virtual {v3}, Landroid/util/Size;->getWidth()I
 
     move-result v4
@@ -905,7 +956,7 @@
 
     sub-double/2addr v4, p1
 
-    .line 185
+    .line 188
     invoke-static {v4, v5}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v4
@@ -914,7 +965,7 @@
 
     if-gtz v4, :cond_c
 
-    .line 187
+    .line 190
     invoke-virtual {v3}, Landroid/util/Size;->getHeight()I
 
     move-result v4
@@ -935,7 +986,7 @@
 
     move-wide v1, v4
 
-    .line 192
+    .line 195
     :cond_3c
     invoke-virtual {v3}, Landroid/util/Size;->getHeight()I
 
@@ -975,7 +1026,7 @@
 
     move/from16 v8, p8
 
-    .line 202
+    .line 205
     invoke-static/range {v0 .. v9}, Lcom/transsion/camera/utils/CameraUtil;->findBestMatchSize(Ljava/util/List;DLandroid/util/Size;DZIZZ)Landroid/util/Size;
 
     move-result-object p0
@@ -988,7 +1039,7 @@
 
     move/from16 v0, p7
 
-    .line 211
+    .line 214
     invoke-virtual/range {p3 .. p3}, Landroid/util/Size;->getWidth()I
 
     move-result v1
@@ -1007,12 +1058,12 @@
 
     double-to-int v3, v1
 
-    .line 216
+    .line 219
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 217
+    .line 220
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
@@ -1023,7 +1074,7 @@
 
     if-eqz p6, :cond_ad
 
-    .line 220
+    .line 223
     invoke-interface/range {p0 .. p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v8
@@ -1048,7 +1099,7 @@
 
     check-cast v11, Landroid/util/Size;
 
-    .line 221
+    .line 224
     invoke-virtual {v11}, Landroid/util/Size;->getWidth()I
 
     move-result v12
@@ -1065,7 +1116,7 @@
 
     sub-double v12, v12, p1
 
-    .line 223
+    .line 226
     invoke-static {v12, v13}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v12
@@ -1074,7 +1125,7 @@
 
     if-gtz v12, :cond_2b
 
-    .line 225
+    .line 228
     invoke-virtual {v11}, Landroid/util/Size;->getHeight()I
 
     move-result v12
@@ -1095,7 +1146,7 @@
 
     move-wide v9, v12
 
-    .line 230
+    .line 233
     :cond_5c
     invoke-virtual {v11}, Landroid/util/Size;->getHeight()I
 
@@ -1108,7 +1159,7 @@
     :cond_63
     if-eqz p8, :cond_70
 
-    .line 234
+    .line 237
     invoke-virtual {v11}, Landroid/util/Size;->getWidth()I
 
     move-result v12
@@ -1117,20 +1168,20 @@
 
     if-nez v12, :cond_70
 
-    .line 235
+    .line 238
     invoke-virtual {v1, v11}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     :cond_70
     if-lez v0, :cond_2b
 
-    .line 238
+    .line 241
     invoke-virtual {v11}, Landroid/util/Size;->getHeight()I
 
     move-result v12
 
     if-gt v12, v0, :cond_2b
 
-    .line 239
+    .line 242
     invoke-virtual {v2, v11}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_2b
@@ -1140,10 +1191,10 @@
 
     if-lez v0, :cond_8d
 
-    .line 245
+    .line 248
     invoke-virtual {v2, v1}, Ljava/util/ArrayList;->retainAll(Ljava/util/Collection;)Z
 
-    .line 246
+    .line 249
     invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
     move-result v0
@@ -1203,7 +1254,7 @@
 
     move/from16 v7, p9
 
-    .line 260
+    .line 263
     invoke-static/range {v0 .. v7}, Lcom/transsion/camera/utils/CameraUtil;->findBestMatchPanelSize(Ljava/util/List;DIIDZ)Landroid/util/Size;
 
     move-result-object v7
@@ -1216,7 +1267,7 @@
     :goto_af
     if-nez v7, :cond_111
 
-    .line 265
+    .line 268
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1239,14 +1290,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 267
+    .line 270
     const-string v0, "1.3333"
 
     invoke-static {v0}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
 
     move-result-wide v0
 
-    .line 268
+    .line 271
     invoke-interface/range {p0 .. p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -1265,7 +1316,7 @@
 
     check-cast v3, Landroid/util/Size;
 
-    .line 269
+    .line 272
     invoke-virtual {v3}, Landroid/util/Size;->getWidth()I
 
     move-result v8
@@ -1282,7 +1333,7 @@
 
     sub-double/2addr v8, v0
 
-    .line 270
+    .line 273
     invoke-static {v8, v9}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v8
@@ -1293,7 +1344,7 @@
 
     goto :goto_d6
 
-    .line 273
+    .line 276
     :cond_f7
     invoke-virtual {v3}, Landroid/util/Size;->getHeight()I
 
@@ -1311,7 +1362,7 @@
 
     if-gez v8, :cond_d6
 
-    .line 275
+    .line 278
     invoke-virtual {v3}, Landroid/util/Size;->getHeight()I
 
     move-result v5
@@ -1337,10 +1388,10 @@
 
     const/4 v0, 0x0
 
-    .line 1409
+    .line 1500
     aget-object v1, p0, v0
 
-    .line 1410
+    .line 1501
     array-length v2, p0
 
     :goto_4
@@ -1348,7 +1399,7 @@
 
     aget-object v3, p0, v0
 
-    .line 1411
+    .line 1502
     invoke-virtual {v1}, Lcom/transsion/camera/utils/SettingInfo$CameraFace;->getOriginalBounds()Landroid/graphics/Rect;
 
     move-result-object v4
@@ -1367,7 +1418,7 @@
 
     mul-int/2addr v4, v5
 
-    .line 1412
+    .line 1503
     invoke-virtual {v3}, Lcom/transsion/camera/utils/SettingInfo$CameraFace;->getOriginalBounds()Landroid/graphics/Rect;
 
     move-result-object v5
@@ -1431,7 +1482,7 @@
     :cond_12
     const/4 v0, 0x1
 
-    .line 1580
+    .line 1701
     :goto_13
     sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1465,7 +1516,7 @@
 
     sub-float/2addr p0, p1
 
-    .line 2177
+    .line 2301
     invoke-static {p0}, Ljava/lang/Math;->abs(F)F
 
     move-result p0
@@ -1487,7 +1538,7 @@
 .method public static floatMultiplication(FI)I
     .registers 3
 
-    .line 1599
+    .line 1720
     new-instance v0, Ljava/math/BigDecimal;
 
     invoke-static {p0}, Ljava/lang/String;->valueOf(F)Ljava/lang/String;
@@ -1496,7 +1547,7 @@
 
     invoke-direct {v0, p0}, Ljava/math/BigDecimal;-><init>(Ljava/lang/String;)V
 
-    .line 1600
+    .line 1721
     new-instance p0, Ljava/math/BigDecimal;
 
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -1505,7 +1556,7 @@
 
     invoke-direct {p0, p1}, Ljava/math/BigDecimal;-><init>(Ljava/lang/String;)V
 
-    .line 1601
+    .line 1722
     invoke-virtual {v0, p0}, Ljava/math/BigDecimal;->multiply(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;
 
     move-result-object p0
@@ -1520,7 +1571,7 @@
 .method public static generateSupportedList(ILjava/util/ArrayList;Ljava/util/List;[I)V
     .registers 8
 
-    .line 1372
+    .line 1463
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1545,7 +1596,7 @@
 
     const/4 v0, 0x0
 
-    .line 1373
+    .line 1464
     :goto_1b
     array-length v1, p3
 
@@ -1559,7 +1610,7 @@
 
     if-ge v1, v2, :cond_60
 
-    .line 1374
+    .line 1465
     aget v1, p3, v0
 
     invoke-static {v1}, Lcom/transsion/camera/utils/VideoQualityUtils;->isSupportCustomVideoQuality(I)Z
@@ -1568,7 +1619,7 @@
 
     if-eqz v1, :cond_37
 
-    .line 1375
+    .line 1466
     aget v1, p3, v0
 
     invoke-static {v1}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
@@ -1579,7 +1630,7 @@
 
     goto :goto_5d
 
-    .line 1378
+    .line 1469
     :cond_37
     aget v1, p3, v0
 
@@ -1589,14 +1640,14 @@
 
     if-eqz v1, :cond_5d
 
-    .line 1379
+    .line 1470
     aget v1, p3, v0
 
     invoke-static {p0, v1}, Landroid/media/CamcorderProfile;->get(II)Landroid/media/CamcorderProfile;
 
     move-result-object v1
 
-    .line 1380
+    .line 1471
     new-instance v2, Landroid/util/Size;
 
     iget v3, v1, Landroid/media/CamcorderProfile;->videoFrameWidth:I
@@ -1605,14 +1656,14 @@
 
     invoke-direct {v2, v3, v1}, Landroid/util/Size;-><init>(II)V
 
-    .line 1381
+    .line 1472
     invoke-interface {p2, v2}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
     move-result v1
 
     if-eqz v1, :cond_5d
 
-    .line 1382
+    .line 1473
     aget v1, p3, v0
 
     invoke-static {v1}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
@@ -1627,7 +1678,7 @@
 
     goto :goto_1b
 
-    .line 1386
+    .line 1477
     :cond_60
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1657,7 +1708,7 @@
 .method public static getAppVersionName()Ljava/lang/String;
     .registers 1
 
-    .line 1468
+    .line 1589
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->sVersionName:Ljava/lang/String;
 
     return-object v0
@@ -1666,7 +1717,7 @@
 .method public static getArrayId(Ljava/lang/String;)I
     .registers 4
 
-    .line 1036
+    .line 1127
     :try_start_0
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
@@ -1699,7 +1750,7 @@
 .method public static getBoolean(I)Z
     .registers 2
 
-    .line 1013
+    .line 1104
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->res:Landroid/content/res/Resources;
 
     invoke-virtual {v0, p0}, Landroid/content/res/Resources;->getBoolean(I)Z
@@ -1712,7 +1763,7 @@
 .method public static getBooleanResource(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Z
     .registers 5
 
-    .line 996
+    .line 1087
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -1724,7 +1775,7 @@
 
     move-result p2
 
-    .line 997
+    .line 1088
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -1737,7 +1788,7 @@
 
     return p0
 
-    .line 999
+    .line 1090
     :catch_13
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1765,7 +1816,7 @@
 .method public static getBooleanResource(Ljava/lang/String;)Z
     .registers 3
 
-    .line 1005
+    .line 1096
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
@@ -1782,7 +1833,7 @@
 .method public static getCameraMemory(Landroid/content/Context;)J
     .registers 5
 
-    .line 1838
+    .line 1959
     const-string v0, "activity"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -1791,7 +1842,7 @@
 
     check-cast p0, Landroid/app/ActivityManager;
 
-    .line 1839
+    .line 1960
     invoke-static {}, Landroid/os/Process;->myPid()I
 
     move-result v0
@@ -1813,7 +1864,7 @@
     :cond_19
     const/4 v0, 0x0
 
-    .line 1844
+    .line 1965
     aget-object p0, p0, v0
 
     invoke-virtual {p0}, Landroid/os/Debug$MemoryInfo;->getTotalPss()I
@@ -1832,7 +1883,7 @@
 .method public static getCameraOrientation()I
     .registers 1
 
-    .line 1590
+    .line 1711
     sget v0, Lcom/transsion/camera/utils/CameraUtil;->mCameraOrientation:I
 
     return v0
@@ -1841,7 +1892,7 @@
 .method public static getCameraRelativePath()Ljava/lang/String;
     .registers 2
 
-    .line 634
+    .line 637
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1874,7 +1925,7 @@
 
     return v0
 
-    .line 890
+    .line 981
     :cond_4
     invoke-static {p0}, Lcom/transsion/camera/utils/CameraUtil;->isGooglePhotosEnabled(Landroid/content/pm/PackageManager;)Z
 
@@ -1886,7 +1937,7 @@
 
     return p0
 
-    .line 892
+    .line 983
     :cond_c
     invoke-static {p0}, Lcom/transsion/camera/utils/CameraUtil;->isGooglePhotosGoEnabled(Landroid/content/pm/PackageManager;)Z
 
@@ -1905,13 +1956,13 @@
 .method public static getColor(Landroid/content/Context;Ljava/lang/String;)I
     .registers 5
 
-    .line 1124
+    .line 1215
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    .line 1125
+    .line 1216
     const-string v1, "color"
 
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
@@ -1934,7 +1985,7 @@
 
     return p0
 
-    .line 1127
+    .line 1218
     :catch_17
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1962,7 +2013,7 @@
 .method public static getDimen(I)I
     .registers 2
 
-    .line 1119
+    .line 1210
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->res:Landroid/content/res/Resources;
 
     invoke-virtual {v0, p0}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
@@ -1975,7 +2026,7 @@
 .method public static getDimen(Landroid/content/Context;Ljava/lang/String;)I
     .registers 3
 
-    .line 1115
+    .line 1206
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v0
@@ -1990,13 +2041,13 @@
 .method public static getDimen(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
     .registers 4
 
-    .line 1106
+    .line 1197
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
 
-    .line 1107
+    .line 1198
     const-string v0, "dimen"
 
     invoke-virtual {p0, p1, v0, p2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
@@ -2011,7 +2062,7 @@
 
     return p0
 
-    .line 1109
+    .line 1200
     :catch_f
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2039,13 +2090,13 @@
 .method public static getDrawableId(Landroid/content/Context;Ljava/lang/String;)I
     .registers 4
 
-    .line 1226
+    .line 1317
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    .line 1227
+    .line 1318
     const-string v1, "drawable"
 
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
@@ -2063,7 +2114,7 @@
     :catch_f
     move-exception p0
 
-    .line 1229
+    .line 1320
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     const/4 p0, -0x1
@@ -2074,7 +2125,7 @@
 .method public static getDrawableId(Ljava/lang/String;)I
     .registers 2
 
-    .line 1177
+    .line 1268
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/CameraUtil;->getDrawableId(Landroid/content/Context;Ljava/lang/String;)I
@@ -2087,12 +2138,12 @@
 .method public static getExternalStoragePublicDirectory()Ljava/lang/String;
     .registers 2
 
-    .line 638
+    .line 641
     const-string v0, "getExternalStoragePublicDirectory"
 
     invoke-static {v0}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 639
+    .line 642
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->externalStoragePublicDirectoryPath:Ljava/lang/String;
 
     if-eqz v0, :cond_11
@@ -2105,15 +2156,15 @@
 
     if-eqz v0, :cond_14
 
-    .line 640
+    .line 643
     :cond_11
     invoke-static {}, Lcom/transsion/camera/utils/CameraUtil;->updateExternalStoragePublicDirectoryPath()V
 
-    .line 642
+    .line 645
     :cond_14
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
-    .line 643
+    .line 646
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->externalStoragePublicDirectoryPath:Ljava/lang/String;
 
     return-object v0
@@ -2122,12 +2173,12 @@
 .method public static getIdByResName(Ljava/lang/String;Landroid/content/Context;Ljava/lang/String;)I
     .registers 6
 
-    .line 1250
+    .line 1341
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    .line 1251
+    .line 1342
     invoke-virtual {p1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object p1
@@ -2136,7 +2187,7 @@
 
     move-result p1
 
-    .line 1252
+    .line 1343
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2173,7 +2224,7 @@
 .method public static getIdByResName(Ljava/lang/String;Ljava/lang/String;)I
     .registers 3
 
-    .line 1246
+    .line 1337
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {p0, v0, p1}, Lcom/transsion/camera/utils/CameraUtil;->getIdByResName(Ljava/lang/String;Landroid/content/Context;Ljava/lang/String;)I
@@ -2188,13 +2239,13 @@
 
     const/4 v0, 0x0
 
-    .line 1335
+    .line 1426
     :try_start_1
     const-string v1, "[MediaProvider]getImageInfoFormUri"
 
     invoke-static {v1}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 1336
+    .line 1427
     invoke-virtual {p0, p1, v0, v0, v0}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/CancellationSignal;)Landroid/database/Cursor;
 
     move-result-object v0
@@ -2202,7 +2253,7 @@
     .catch Ljava/lang/IllegalArgumentException; {:try_start_1 .. :try_end_a} :catch_e
     .catchall {:try_start_1 .. :try_end_a} :catchall_9e
 
-    .line 1340
+    .line 1431
     :goto_a
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
@@ -2211,7 +2262,7 @@
     :catch_e
     move-exception p0
 
-    .line 1338
+    .line 1429
     :try_start_f
     sget-object p1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2223,7 +2274,7 @@
 
     goto :goto_a
 
-    .line 1342
+    .line 1433
     :goto_17
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -2231,14 +2282,14 @@
 
     if-eqz v0, :cond_99
 
-    .line 1344
+    .line 1435
     invoke-interface {v0}, Landroid/database/Cursor;->moveToFirst()Z
 
     move-result p1
 
     if-eqz p1, :cond_96
 
-    .line 1346
+    .line 1437
     :cond_24
     const-string p1, "query success, _data: "
 
@@ -2258,7 +2309,7 @@
 
     const-string p1, ", mime_type: "
 
-    .line 1347
+    .line 1438
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string p1, "mime_type"
@@ -2275,7 +2326,7 @@
 
     const-string p1, ", date_added: "
 
-    .line 1348
+    .line 1439
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string p1, "date_added"
@@ -2292,7 +2343,7 @@
 
     const-string p1, ", date_modified: "
 
-    .line 1349
+    .line 1440
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string p1, "date_modified"
@@ -2309,7 +2360,7 @@
 
     const-string p1, ", datetaken: "
 
-    .line 1350
+    .line 1441
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string p1, "datetaken"
@@ -2326,7 +2377,7 @@
 
     const-string p1, ", _size: "
 
-    .line 1351
+    .line 1442
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string p1, "_size"
@@ -2341,18 +2392,18 @@
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1352
+    .line 1443
     invoke-interface {v0}, Landroid/database/Cursor;->moveToNext()Z
 
     move-result p1
 
     if-nez p1, :cond_24
 
-    .line 1354
+    .line 1445
     :cond_96
     invoke-interface {v0}, Landroid/database/Cursor;->close()V
 
-    .line 1356
+    .line 1447
     :cond_99
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -2363,17 +2414,17 @@
     :catchall_9e
     move-exception p0
 
-    .line 1340
+    .line 1431
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
-    .line 1341
+    .line 1432
     throw p0
 .end method
 
 .method public static getIntArray(I)[I
     .registers 2
 
-    .line 1042
+    .line 1133
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->res:Landroid/content/res/Resources;
 
     invoke-virtual {v0, p0}, Landroid/content/res/Resources;->getIntArray(I)[I
@@ -2386,7 +2437,7 @@
 .method public static getInteger(I)I
     .registers 2
 
-    .line 1101
+    .line 1192
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->res:Landroid/content/res/Resources;
 
     invoke-virtual {v0, p0}, Landroid/content/res/Resources;->getInteger(I)I
@@ -2399,7 +2450,7 @@
 .method public static getInteger(Landroid/content/Context;Ljava/lang/String;)I
     .registers 5
 
-    .line 1088
+    .line 1179
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -2411,7 +2462,7 @@
 
     const-string v2, "integer"
 
-    .line 1089
+    .line 1180
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object p0
@@ -2420,7 +2471,7 @@
 
     move-result p0
 
-    .line 1088
+    .line 1179
     invoke-virtual {v0, p0}, Landroid/content/res/Resources;->getInteger(I)I
 
     move-result p0
@@ -2429,7 +2480,7 @@
 
     return p0
 
-    .line 1091
+    .line 1182
     :catch_17
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2457,7 +2508,7 @@
 .method public static getInteger(Ljava/lang/String;)I
     .registers 2
 
-    .line 1097
+    .line 1188
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/CameraUtil;->getInteger(Landroid/content/Context;Ljava/lang/String;)I
@@ -2470,13 +2521,13 @@
 .method public static getLayoutId(Landroid/content/Context;Ljava/lang/String;)I
     .registers 4
 
-    .line 1138
+    .line 1229
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    .line 1139
+    .line 1230
     const-string v1, "layout"
 
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
@@ -2494,7 +2545,7 @@
     :catch_f
     move-exception p0
 
-    .line 1141
+    .line 1232
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     const/4 p0, 0x0
@@ -2505,7 +2556,7 @@
 .method public static getLayoutId(Ljava/lang/String;)I
     .registers 2
 
-    .line 1133
+    .line 1224
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/CameraUtil;->getLayoutId(Landroid/content/Context;Ljava/lang/String;)I
@@ -2518,14 +2569,14 @@
 .method public static getLayoutIdsFromArrayId(I)Ljava/util/List;
     .registers 7
 
-    .line 1147
+    .line 1238
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     const/4 v1, 0x0
 
-    .line 1151
+    .line 1242
     :try_start_6
     sget-object v2, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
@@ -2541,7 +2592,7 @@
 
     move v2, p0
 
-    .line 1152
+    .line 1243
     :goto_12
     invoke-virtual {v1}, Landroid/content/res/TypedArray;->length()I
 
@@ -2549,7 +2600,7 @@
 
     if-ge v2, v3, :cond_4a
 
-    .line 1153
+    .line 1244
     invoke-virtual {v1, v2, p0}, Landroid/content/res/TypedArray;->getResourceId(II)I
 
     move-result v3
@@ -2562,7 +2613,7 @@
 
     goto :goto_2e
 
-    .line 1163
+    .line 1254
     :cond_22
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -2582,21 +2633,21 @@
 
     goto :goto_4e
 
-    .line 1155
+    .line 1246
     :cond_2e
     :goto_2e
     invoke-virtual {v1, v2}, Landroid/content/res/TypedArray;->getString(I)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 1156
+    .line 1247
     invoke-static {v3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v5
 
     if-nez v5, :cond_47
 
-    .line 1157
+    .line 1248
     invoke-static {v3}, Lcom/transsion/camera/utils/CameraUtil;->getLayoutId(Ljava/lang/String;)I
 
     move-result v3
@@ -2605,7 +2656,7 @@
 
     if-eq v3, v4, :cond_47
 
-    .line 1159
+    .line 1250
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
@@ -2621,13 +2672,13 @@
 
     goto :goto_12
 
-    .line 1170
+    .line 1261
     :cond_4a
     invoke-virtual {v1}, Landroid/content/res/TypedArray;->recycle()V
 
     return-object v0
 
-    .line 1167
+    .line 1258
     :goto_4e
     :try_start_4e
     sget-object v2, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -2652,7 +2703,7 @@
 
     if-eqz v1, :cond_69
 
-    .line 1170
+    .line 1261
     invoke-virtual {v1}, Landroid/content/res/TypedArray;->recycle()V
 
     :cond_69
@@ -2663,7 +2714,7 @@
 
     invoke-virtual {v1}, Landroid/content/res/TypedArray;->recycle()V
 
-    .line 1172
+    .line 1263
     :cond_6f
     throw p0
 .end method
@@ -2671,7 +2722,7 @@
 .method public static getMetadataNative(Landroid/hardware/camera2/TotalCaptureResult;)Ljava/lang/Object;
     .registers 3
 
-    .line 1862
+    .line 1983
     :try_start_0
     const-class v0, Landroid/hardware/camera2/CaptureResult;
 
@@ -2683,24 +2734,24 @@
 
     const/4 v1, 0x1
 
-    .line 1863
+    .line 1984
     invoke-virtual {v0, v1}, Ljava/lang/reflect/AccessibleObject;->setAccessible(Z)V
 
-    .line 1864
+    .line 1985
     invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
     if-eqz p0, :cond_21
 
-    .line 1868
+    .line 1989
     const-string v0, "android.hardware.camera2.impl.CameraMetadataNative"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 1869
+    .line 1990
     filled-new-array {p0}, [Ljava/lang/Object;
 
     move-result-object p0
@@ -2711,7 +2762,7 @@
 
     return-object p0
 
-    .line 1866
+    .line 1987
     :cond_21
     new-instance p0, Ljava/lang/RuntimeException;
 
@@ -2726,10 +2777,10 @@
     :catch_29
     move-exception p0
 
-    .line 1871
+    .line 1992
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 1872
+    .line 1993
     new-instance v0, Ljava/lang/RuntimeException;
 
     const-string v1, "Failed to get metadata pointer"
@@ -2742,7 +2793,7 @@
 .method public static getMicNumber()Ljava/lang/String;
     .registers 1
 
-    .line 1856
+    .line 1977
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->mMicNumber:Ljava/lang/String;
 
     return-object v0
@@ -2757,7 +2808,7 @@
 
     if-eqz p1, :cond_49
 
-    .line 284
+    .line 287
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v1
@@ -2766,7 +2817,7 @@
 
     goto :goto_49
 
-    .line 287
+    .line 290
     :cond_c
     invoke-virtual {p0}, Landroid/util/Size;->getWidth()I
 
@@ -2788,7 +2839,7 @@
 
     float-to-double v3, v1
 
-    .line 288
+    .line 291
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result p0
@@ -2798,14 +2849,14 @@
     :goto_21
     if-ltz p0, :cond_49
 
-    .line 289
+    .line 292
     invoke-interface {p1, p0}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Landroid/util/Size;
 
-    .line 290
+    .line 293
     invoke-virtual {v1}, Landroid/util/Size;->getWidth()I
 
     move-result v5
@@ -2826,7 +2877,7 @@
 
     sub-double v5, v3, v5
 
-    .line 291
+    .line 294
     invoke-static {v5, v6}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v5
@@ -2858,9 +2909,9 @@
 
     if-nez v0, :cond_7
 
-    goto/16 :goto_307
+    goto/16 :goto_315
 
-    .line 1950
+    .line 2071
     :cond_7
     invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
 
@@ -2910,9 +2961,9 @@
 
     const/16 v24, -0x1
 
-    sparse-switch v2, :sswitch_data_37a
+    sparse-switch v2, :sswitch_data_38c
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_3c
     const-string v2, "val_pmaster_portrait"
@@ -2923,12 +2974,12 @@
 
     if-nez v0, :cond_46
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_46
-    const/16 v24, 0x33
+    const/16 v24, 0x34
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_4a
     const-string v2, "val_video_open_anti_with_auto_fps"
@@ -2939,12 +2990,12 @@
 
     if-nez v0, :cond_54
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_54
-    const/16 v24, 0x32
+    const/16 v24, 0x33
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_58
     const-string v2, "val_intent_video"
@@ -2955,12 +3006,12 @@
 
     if-nez v0, :cond_62
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_62
-    const/16 v24, 0x31
+    const/16 v24, 0x32
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_66
     const-string v2, "val_360_video_hdr"
@@ -2971,12 +3022,12 @@
 
     if-nez v0, :cond_70
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_70
-    const/16 v24, 0x30
+    const/16 v24, 0x31
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_74
     const-string v2, "val_stb_blur"
@@ -2987,12 +3038,12 @@
 
     if-nez v0, :cond_7e
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_7e
-    const/16 v24, 0x2f
+    const/16 v24, 0x30
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_82
     const-string v2, "val_celebrity_scene_stage"
@@ -3003,12 +3054,12 @@
 
     if-nez v0, :cond_8c
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_8c
-    const/16 v24, 0x2e
+    const/16 v24, 0x2f
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_90
     const-string v2, "lightpainting"
@@ -3019,12 +3070,12 @@
 
     if-nez v0, :cond_9a
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_9a
-    const/16 v24, 0x2d
+    const/16 v24, 0x2e
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_9e
     const-string v2, "val_super_definition"
@@ -3035,15 +3086,15 @@
 
     if-nez v0, :cond_a8
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_a8
-    const/16 v24, 0x2c
+    const/16 v24, 0x2d
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_ac
-    const-string v2, "val_super_anti_video"
+    const-string v2, "val_ai_document"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3051,15 +3102,15 @@
 
     if-nez v0, :cond_b6
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_b6
-    const/16 v24, 0x2b
+    const/16 v24, 0x2c
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_ba
-    const-string v2, "val_ultrahd"
+    const-string v2, "val_super_anti_video"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3067,15 +3118,15 @@
 
     if-nez v0, :cond_c4
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_c4
-    const/16 v24, 0x2a
+    const/16 v24, 0x2b
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_c8
-    const-string v2, "val_video_close_anti_open_auto_fps"
+    const-string v2, "val_ultrahd"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3083,15 +3134,15 @@
 
     if-nez v0, :cond_d2
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_d2
-    const/16 v24, 0x29
+    const/16 v24, 0x2a
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_d6
-    const-string v2, "val_underwater_video"
+    const-string v2, "val_video_close_anti_open_auto_fps"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3099,15 +3150,15 @@
 
     if-nez v0, :cond_e0
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_e0
-    const/16 v24, 0x28
+    const/16 v24, 0x29
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_e4
-    const-string v2, "val_flash_snap_lite"
+    const-string v2, "val_underwater_video"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3115,15 +3166,15 @@
 
     if-nez v0, :cond_ee
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_ee
-    const/16 v24, 0x27
+    const/16 v24, 0x28
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_f2
-    const-string v2, "val_motion_capture"
+    const-string v2, "val_flash_snap_lite"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3131,15 +3182,15 @@
 
     if-nez v0, :cond_fc
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_fc
-    const/16 v24, 0x26
+    const/16 v24, 0x27
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_100
-    const-string v2, "val_super_night"
+    const-string v2, "val_motion_capture"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3147,15 +3198,15 @@
 
     if-nez v0, :cond_10a
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_10a
-    const/16 v24, 0x25
+    const/16 v24, 0x26
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_10e
-    const-string v2, "val_super_macro"
+    const-string v2, "val_super_night"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3163,15 +3214,15 @@
 
     if-nez v0, :cond_118
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_118
-    const/16 v24, 0x24
+    const/16 v24, 0x25
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_11c
-    const-string v2, "val_video_super_night"
+    const-string v2, "val_super_macro"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3179,15 +3230,15 @@
 
     if-nez v0, :cond_126
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_126
-    const/16 v24, 0x23
+    const/16 v24, 0x24
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_12a
-    const-string v2, "val_pro"
+    const-string v2, "val_video_super_night"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3195,15 +3246,15 @@
 
     if-nez v0, :cond_134
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_134
-    const/16 v24, 0x22
+    const/16 v24, 0x23
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_138
-    const-string v2, "val_pan"
+    const-string v2, "val_pro"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3211,15 +3262,15 @@
 
     if-nez v0, :cond_142
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_142
-    const/16 v24, 0x21
+    const/16 v24, 0x22
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_146
-    const-string v2, "val_fun"
+    const-string v2, "val_pan"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3227,15 +3278,15 @@
 
     if-nez v0, :cond_150
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_150
-    const/16 v24, 0x20
+    const/16 v24, 0x21
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_154
-    const-string v2, "val_doc"
+    const-string v2, "val_fun"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3243,15 +3294,15 @@
 
     if-nez v0, :cond_15e
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_15e
-    const/16 v24, 0x1f
+    const/16 v24, 0x20
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_162
-    const-string v2, "val_def"
+    const-string v2, "val_doc"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3259,15 +3310,15 @@
 
     if-nez v0, :cond_16c
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_16c
-    const/16 v24, 0x1e
+    const/16 v24, 0x1f
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_170
-    const-string v2, "val_video_super_night_4k"
+    const-string v2, "val_def"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3275,15 +3326,15 @@
 
     if-nez v0, :cond_17a
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_17a
-    const/16 v24, 0x1d
+    const/16 v24, 0x1e
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_17e
-    const-string v2, "star"
+    const-string v2, "val_video_super_night_4k"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3291,15 +3342,15 @@
 
     if-nez v0, :cond_188
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_188
-    const/16 v24, 0x1c
+    const/16 v24, 0x1d
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_18c
-    const-string v2, "val_beauty"
+    const-string v2, "star"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3307,15 +3358,15 @@
 
     if-nez v0, :cond_196
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_196
-    move/from16 v24, v23
+    const/16 v24, 0x1c
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_19a
-    const-string v2, "val_intent_capture"
+    const-string v2, "val_beauty"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3323,15 +3374,15 @@
 
     if-nez v0, :cond_1a4
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_1a4
-    const/16 v24, 0x1a
+    move/from16 v24, v23
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_1a8
-    const-string v2, "val_celebrity_scene_sunset"
+    const-string v2, "val_intent_capture"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3339,15 +3390,15 @@
 
     if-nez v0, :cond_1b2
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_1b2
-    const/16 v24, 0x19
+    const/16 v24, 0x1a
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_1b6
-    const-string v2, "val_time_lapse_video_anti_video"
+    const-string v2, "val_celebrity_scene_sunset"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3355,15 +3406,15 @@
 
     if-nez v0, :cond_1c0
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_1c0
-    const/16 v24, 0x18
+    const/16 v24, 0x19
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_1c4
-    const-string v2, "val_magic_sky"
+    const-string v2, "val_time_lapse_video_anti_video"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3371,15 +3422,15 @@
 
     if-nez v0, :cond_1ce
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_1ce
-    const/16 v24, 0x17
+    const/16 v24, 0x18
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_1d2
-    const-string v2, "val_ar"
+    const-string v2, "val_magic_sky"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3387,15 +3438,15 @@
 
     if-nez v0, :cond_1dc
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_1dc
-    move/from16 v24, v3
+    const/16 v24, 0x17
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_1e0
-    const-string v2, "val_video_makeup"
+    const-string v2, "val_ar"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3403,15 +3454,15 @@
 
     if-nez v0, :cond_1ea
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_1ea
-    move/from16 v24, v4
+    move/from16 v24, v3
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_1ee
-    const-string v2, "flowingwater"
+    const-string v2, "val_video_makeup"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3419,15 +3470,15 @@
 
     if-nez v0, :cond_1f8
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_1f8
-    move/from16 v24, v5
+    move/from16 v24, v4
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_1fc
-    const-string v2, "traffic"
+    const-string v2, "flowingwater"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3435,15 +3486,15 @@
 
     if-nez v0, :cond_206
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_206
-    move/from16 v24, v6
+    move/from16 v24, v5
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_20a
-    const-string v2, "val_video_filter"
+    const-string v2, "traffic"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3451,15 +3502,15 @@
 
     if-nez v0, :cond_214
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_214
-    const/16 v24, 0x12
+    move/from16 v24, v6
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_218
-    const-string v2, "val_anti_video"
+    const-string v2, "val_video_filter"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3467,15 +3518,15 @@
 
     if-nez v0, :cond_222
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_222
-    const/16 v24, 0x11
+    const/16 v24, 0x12
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_226
-    const-string v2, "val_video"
+    const-string v2, "val_anti_video"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3483,15 +3534,15 @@
 
     if-nez v0, :cond_230
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_230
-    move/from16 v24, v7
+    const/16 v24, 0x11
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_234
-    const-string v2, "val_movie"
+    const-string v2, "val_video"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3499,15 +3550,15 @@
 
     if-nez v0, :cond_23e
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_23e
-    move/from16 v24, v8
+    move/from16 v24, v7
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_242
-    const-string v2, "val_lapse"
+    const-string v2, "val_movie"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3515,15 +3566,15 @@
 
     if-nez v0, :cond_24c
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_24c
-    move/from16 v24, v9
+    move/from16 v24, v8
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_250
-    const-string v2, "val_vlog"
+    const-string v2, "val_lapse"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3531,15 +3582,15 @@
 
     if-nez v0, :cond_25a
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_25a
-    move/from16 v24, v10
+    move/from16 v24, v9
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_25e
-    const-string v2, "val_slow"
+    const-string v2, "val_vlog"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3547,15 +3598,15 @@
 
     if-nez v0, :cond_268
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_268
-    move/from16 v24, v11
+    move/from16 v24, v10
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_26c
-    const-string v2, "val_sdof"
+    const-string v2, "val_slow"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3563,15 +3614,15 @@
 
     if-nez v0, :cond_276
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_276
-    move/from16 v24, v12
+    move/from16 v24, v11
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_27a
-    const-string v2, "val_aigc"
+    const-string v2, "val_sdof"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3579,15 +3630,15 @@
 
     if-nez v0, :cond_284
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_284
-    move/from16 v24, v13
+    move/from16 v24, v12
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_288
-    const-string v2, "val_dv_video"
+    const-string v2, "val_aigc"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3595,15 +3646,15 @@
 
     if-nez v0, :cond_292
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_292
-    move/from16 v24, v14
+    move/from16 v24, v13
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_296
-    const-string v2, "val_street_photo"
+    const-string v2, "val_dv_video"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3611,15 +3662,15 @@
 
     if-nez v0, :cond_2a0
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_2a0
-    move/from16 v24, v15
+    move/from16 v24, v14
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :sswitch_2a4
-    const-string v2, "val_celebrity_scene_food"
+    const-string v2, "val_street_photo"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -3627,174 +3678,195 @@
 
     if-nez v0, :cond_2ae
 
-    goto/16 :goto_304
+    goto/16 :goto_312
 
     :cond_2ae
+    move/from16 v24, v15
+
+    goto/16 :goto_312
+
+    :sswitch_2b2
+    const-string v2, "val_celebrity_scene_food"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_2bc
+
+    goto/16 :goto_312
+
+    :cond_2bc
     move/from16 v24, v16
 
-    goto :goto_304
+    goto :goto_312
 
-    :sswitch_2b1
+    :sswitch_2bf
     const-string v2, "val_super_night_stable"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2ba
+    if-nez v0, :cond_2c8
 
-    goto :goto_304
+    goto :goto_312
 
-    :cond_2ba
+    :cond_2c8
     move/from16 v24, v17
 
-    goto :goto_304
+    goto :goto_312
 
-    :sswitch_2bd
+    :sswitch_2cb
     const-string v2, "val_pmaster_beauty"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2c6
+    if-nez v0, :cond_2d4
 
-    goto :goto_304
+    goto :goto_312
 
-    :cond_2c6
+    :cond_2d4
     move/from16 v24, v18
 
-    goto :goto_304
+    goto :goto_312
 
-    :sswitch_2c9
+    :sswitch_2d7
     const-string v2, "val_super_moon"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2d2
+    if-nez v0, :cond_2e0
 
-    goto :goto_304
+    goto :goto_312
 
-    :cond_2d2
+    :cond_2e0
     move/from16 v24, v19
 
-    goto :goto_304
+    goto :goto_312
 
-    :sswitch_2d5
+    :sswitch_2e3
     const-string v2, "val_underwater"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2de
+    if-nez v0, :cond_2ec
 
-    goto :goto_304
+    goto :goto_312
 
-    :cond_2de
+    :cond_2ec
     move/from16 v24, v20
 
-    goto :goto_304
+    goto :goto_312
 
-    :sswitch_2e1
+    :sswitch_2ef
     const-string v2, "val_video_facebeauty"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2ea
+    if-nez v0, :cond_2f8
 
-    goto :goto_304
+    goto :goto_312
 
-    :cond_2ea
+    :cond_2f8
     move/from16 v24, v21
 
-    goto :goto_304
+    goto :goto_312
 
-    :sswitch_2ed
+    :sswitch_2fb
     const-string v2, "val_dual_video"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2f6
+    if-nez v0, :cond_304
 
-    goto :goto_304
+    goto :goto_312
 
-    :cond_2f6
+    :cond_304
     move/from16 v24, v22
 
-    goto :goto_304
+    goto :goto_312
 
-    :sswitch_2f9
+    :sswitch_307
     const-string v2, "stellartrack"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_302
+    if-nez v0, :cond_310
 
-    goto :goto_304
+    goto :goto_312
 
-    :cond_302
+    :cond_310
     move/from16 v24, v1
 
-    :goto_304
-    packed-switch v24, :pswitch_data_44c
+    :goto_312
+    packed-switch v24, :pswitch_data_462
 
-    :goto_307
+    :goto_315
     return v1
 
-    :pswitch_308
+    :pswitch_316
     const/16 v0, 0xbbc
 
     return v0
 
-    :pswitch_30b
+    :pswitch_319
     const/16 v0, 0xbc1
 
     return v0
 
-    :pswitch_30e
+    :pswitch_31c
     const/16 v0, 0xfa1
 
     return v0
 
-    :pswitch_311
+    :pswitch_31f
     const/16 v0, 0xbb8
 
     return v0
 
-    :pswitch_314
+    :pswitch_322
     const/16 v0, 0xbcc
 
     return v0
 
-    :pswitch_317
+    :pswitch_325
     const/16 v0, 0x17
 
     return v0
 
-    :pswitch_31a
+    :pswitch_328
+    const/16 v0, 0x1f
+
+    return v0
+
+    :pswitch_32b
     const/16 v0, 0xbc5
 
     return v0
 
-    :pswitch_31d
+    :pswitch_32e
     return v13
 
-    :pswitch_31e
+    :pswitch_32f
     const/16 v0, 0xbc0
 
     return v0
 
-    .line 2088
-    :pswitch_321
+    .line 2209
+    :pswitch_332
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -3803,214 +3875,217 @@
 
     move-result v0
 
-    if-eqz v0, :cond_32c
+    if-eqz v0, :cond_33d
 
     return v23
 
-    :cond_32c
+    :cond_33d
     const/16 v0, 0xbc9
 
     return v0
 
-    :pswitch_32f
+    :pswitch_340
     return v23
 
-    :pswitch_330
+    :pswitch_341
     return v10
 
-    :pswitch_331
+    :pswitch_342
     return v9
 
-    :pswitch_332
+    :pswitch_343
     const/16 v0, 0xbba
 
     return v0
 
-    :pswitch_335
+    :pswitch_346
     return v15
 
-    :pswitch_336
+    :pswitch_347
     return v18
 
-    :pswitch_337
+    :pswitch_348
     return v22
 
-    :pswitch_338
+    :pswitch_349
     return v16
 
-    :pswitch_339
+    :pswitch_34a
     return v1
 
-    :pswitch_33a
+    :pswitch_34b
     const/16 v0, 0xbbb
 
     return v0
 
-    :pswitch_33d
+    :pswitch_34e
     return v6
 
-    :pswitch_33e
+    :pswitch_34f
     return v21
 
-    :pswitch_33f
+    :pswitch_350
     const/16 v0, 0xfa0
 
     return v0
 
-    :pswitch_342
+    :pswitch_353
     const/16 v0, 0xbcb
 
     return v0
 
-    :pswitch_345
+    :pswitch_356
     const/16 v0, 0xbc7
 
     return v0
 
-    :pswitch_348
+    :pswitch_359
     return v11
 
-    :pswitch_349
+    :pswitch_35a
     return v19
 
-    :pswitch_34a
+    :pswitch_35b
     const/16 v0, 0xbbf
 
     return v0
 
-    :pswitch_34d
+    :pswitch_35e
     return v4
 
-    :pswitch_34e
+    :pswitch_35f
     return v3
 
-    :pswitch_34f
+    :pswitch_360
     const/16 v0, 0xbbe
 
     return v0
 
-    :pswitch_352
+    :pswitch_363
     const/16 v0, 0xbb9
 
     return v0
 
-    :pswitch_355
+    :pswitch_366
     return v14
 
-    :pswitch_356
+    :pswitch_367
     return v20
 
-    :pswitch_357
+    :pswitch_368
     return v17
 
-    :pswitch_358
+    :pswitch_369
     const/16 v0, 0x19
 
     return v0
 
-    :pswitch_35b
+    :pswitch_36c
     return v7
 
-    :pswitch_35c
+    :pswitch_36d
     return v12
 
-    :pswitch_35d
+    :pswitch_36e
     const/16 v0, 0x1a
 
     return v0
 
-    :pswitch_360
+    :pswitch_371
     const/16 v0, 0x18
 
     return v0
 
-    :pswitch_363
+    :pswitch_374
     const/16 v0, 0x1c
 
     return v0
 
-    :pswitch_366
+    :pswitch_377
     const/16 v0, 0xbca
 
     return v0
 
-    :pswitch_369
+    :pswitch_37a
     const/16 v0, 0xbc4
 
     return v0
 
-    :pswitch_36c
+    :pswitch_37d
     const/16 v0, 0xbbd
 
     return v0
 
-    :pswitch_36f
+    :pswitch_380
     const/16 v0, 0x1d
 
     return v0
 
-    :pswitch_372
+    :pswitch_383
     const/16 v0, 0xfa2
 
     return v0
 
-    :pswitch_375
+    :pswitch_386
     const/16 v0, 0xbc6
 
     return v0
 
-    :pswitch_378
+    :pswitch_389
     return v8
 
-    :pswitch_379
+    :pswitch_38a
     return v5
 
-    :sswitch_data_37a
+    nop
+
+    :sswitch_data_38c
     .sparse-switch
-        -0x7e5d776a -> :sswitch_2f9
-        -0x7e191d2a -> :sswitch_2ed
-        -0x76bc3b45 -> :sswitch_2e1
-        -0x6d48f6e3 -> :sswitch_2d5
-        -0x6abb86dd -> :sswitch_2c9
-        -0x659b9899 -> :sswitch_2bd
-        -0x64342a9c -> :sswitch_2b1
-        -0x603b4195 -> :sswitch_2a4
-        -0x5dac5cac -> :sswitch_296
-        -0x5633d214 -> :sswitch_288
-        -0x5545129e -> :sswitch_27a
-        -0x553cf5ba -> :sswitch_26c
-        -0x553cd7a1 -> :sswitch_25e
-        -0x553b7a94 -> :sswitch_250
-        -0x52c5bd71 -> :sswitch_242
-        -0x52b1336e -> :sswitch_234
-        -0x52355e23 -> :sswitch_226
-        -0x51d0d6c4 -> :sswitch_218
-        -0x44f53be6 -> :sswitch_20a
-        -0x3f9dde03 -> :sswitch_1fc
-        -0x3a4e425d -> :sswitch_1ee
-        -0x3974b655 -> :sswitch_1e0
-        -0x311ab5f1 -> :sswitch_1d2
-        -0x2eaafc0f -> :sswitch_1c4
-        -0x2849e5f8 -> :sswitch_1b6
-        -0x27edd29d -> :sswitch_1a8
-        -0x2360567f -> :sswitch_19a
-        -0x16d0d0a6 -> :sswitch_18c
-        0x360652 -> :sswitch_17e
-        0x24aa324 -> :sswitch_170
-        0xdc401e7 -> :sswitch_162
-        0xdc4031a -> :sswitch_154
-        0xdc40b61 -> :sswitch_146
-        0xdc42e7f -> :sswitch_138
-        0xdc4308f -> :sswitch_12a
-        0x10e08af2 -> :sswitch_11c
-        0x134421ea -> :sswitch_10e
-        0x1355ea36 -> :sswitch_100
-        0x20db789b -> :sswitch_f2
-        0x217c4156 -> :sswitch_e4
-        0x2c6d76d9 -> :sswitch_d6
-        0x30b8745a -> :sswitch_c8
-        0x36c9268a -> :sswitch_ba
-        0x3fbd4600 -> :sswitch_ac
+        -0x7e5d776a -> :sswitch_307
+        -0x7e191d2a -> :sswitch_2fb
+        -0x76bc3b45 -> :sswitch_2ef
+        -0x6d48f6e3 -> :sswitch_2e3
+        -0x6abb86dd -> :sswitch_2d7
+        -0x659b9899 -> :sswitch_2cb
+        -0x64342a9c -> :sswitch_2bf
+        -0x603b4195 -> :sswitch_2b2
+        -0x5dac5cac -> :sswitch_2a4
+        -0x5633d214 -> :sswitch_296
+        -0x5545129e -> :sswitch_288
+        -0x553cf5ba -> :sswitch_27a
+        -0x553cd7a1 -> :sswitch_26c
+        -0x553b7a94 -> :sswitch_25e
+        -0x52c5bd71 -> :sswitch_250
+        -0x52b1336e -> :sswitch_242
+        -0x52355e23 -> :sswitch_234
+        -0x51d0d6c4 -> :sswitch_226
+        -0x44f53be6 -> :sswitch_218
+        -0x3f9dde03 -> :sswitch_20a
+        -0x3a4e425d -> :sswitch_1fc
+        -0x3974b655 -> :sswitch_1ee
+        -0x311ab5f1 -> :sswitch_1e0
+        -0x2eaafc0f -> :sswitch_1d2
+        -0x2849e5f8 -> :sswitch_1c4
+        -0x27edd29d -> :sswitch_1b6
+        -0x2360567f -> :sswitch_1a8
+        -0x16d0d0a6 -> :sswitch_19a
+        0x360652 -> :sswitch_18c
+        0x24aa324 -> :sswitch_17e
+        0xdc401e7 -> :sswitch_170
+        0xdc4031a -> :sswitch_162
+        0xdc40b61 -> :sswitch_154
+        0xdc42e7f -> :sswitch_146
+        0xdc4308f -> :sswitch_138
+        0x10e08af2 -> :sswitch_12a
+        0x134421ea -> :sswitch_11c
+        0x1355ea36 -> :sswitch_10e
+        0x20db789b -> :sswitch_100
+        0x217c4156 -> :sswitch_f2
+        0x2c6d76d9 -> :sswitch_e4
+        0x30b8745a -> :sswitch_d6
+        0x36c9268a -> :sswitch_c8
+        0x3fbd4600 -> :sswitch_ba
+        0x4fe89f34 -> :sswitch_ac
         0x50c7d1f5 -> :sswitch_9e
         0x533119da -> :sswitch_90
         0x598c5291 -> :sswitch_82
@@ -4021,71 +4096,85 @@
         0x6f2a03c6 -> :sswitch_3c
     .end sparse-switch
 
-    :pswitch_data_44c
+    :pswitch_data_462
     .packed-switch 0x0
-        :pswitch_379
-        :pswitch_378
-        :pswitch_375
-        :pswitch_372
-        :pswitch_36f
+        :pswitch_38a
+        :pswitch_389
+        :pswitch_386
+        :pswitch_383
+        :pswitch_380
+        :pswitch_37d
+        :pswitch_37a
+        :pswitch_377
+        :pswitch_374
+        :pswitch_371
+        :pswitch_36e
+        :pswitch_36d
         :pswitch_36c
         :pswitch_369
+        :pswitch_368
+        :pswitch_367
         :pswitch_366
         :pswitch_363
         :pswitch_360
-        :pswitch_35d
-        :pswitch_35c
+        :pswitch_35f
+        :pswitch_35e
         :pswitch_35b
-        :pswitch_358
-        :pswitch_357
+        :pswitch_35a
+        :pswitch_359
         :pswitch_356
-        :pswitch_355
-        :pswitch_352
+        :pswitch_353
+        :pswitch_350
         :pswitch_34f
         :pswitch_34e
-        :pswitch_34d
+        :pswitch_34b
         :pswitch_34a
         :pswitch_349
         :pswitch_348
-        :pswitch_345
+        :pswitch_347
+        :pswitch_346
+        :pswitch_343
         :pswitch_342
-        :pswitch_33f
-        :pswitch_33e
-        :pswitch_33d
-        :pswitch_33a
-        :pswitch_339
-        :pswitch_338
-        :pswitch_337
-        :pswitch_336
-        :pswitch_335
+        :pswitch_341
+        :pswitch_340
         :pswitch_332
-        :pswitch_331
-        :pswitch_330
+        :pswitch_366
         :pswitch_32f
-        :pswitch_321
-        :pswitch_355
-        :pswitch_31e
-        :pswitch_31d
-        :pswitch_31a
-        :pswitch_31d
-        :pswitch_317
-        :pswitch_314
-        :pswitch_35c
-        :pswitch_311
-        :pswitch_30e
-        :pswitch_30b
-        :pswitch_308
+        :pswitch_32e
+        :pswitch_32b
+        :pswitch_328
+        :pswitch_32e
+        :pswitch_325
+        :pswitch_322
+        :pswitch_36d
+        :pswitch_31f
+        :pswitch_31c
+        :pswitch_319
+        :pswitch_316
     .end packed-switch
 .end method
 
 .method public static getNV21Buffer(Landroid/media/Image;)[B
-    .registers 4
+    .registers 2
+
+    const/4 v0, 0x0
+
+    .line 841
+    invoke-static {p0, v0}, Lcom/transsion/camera/utils/CameraUtil;->getNV21Buffer(Landroid/media/Image;[B)[B
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static getNV21Buffer(Landroid/media/Image;[B)[B
+    .registers 5
 
     const/4 v0, 0x0
 
     if-eqz p0, :cond_2d
 
-    .line 767
+    .line 845
     invoke-static {p0}, Lcom/transsion/camera/utils/CameraUtil;->isImageClosed(Landroid/media/Image;)Z
 
     move-result v1
@@ -4094,7 +4183,7 @@
 
     goto :goto_2d
 
-    .line 772
+    .line 851
     :cond_a
     :try_start_a
     invoke-virtual {p0}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
@@ -4111,8 +4200,8 @@
 
     if-ne v1, v2, :cond_1e
 
-    .line 773
-    invoke-static {p0}, Lcom/transsion/camera/utils/CameraUtil;->parseSemiPlanar(Landroid/media/Image;)[B
+    .line 852
+    invoke-static {p0, p1}, Lcom/transsion/camera/utils/CameraUtil;->parseSemiPlanar(Landroid/media/Image;[B)[B
 
     move-result-object p0
 
@@ -4123,9 +4212,9 @@
 
     goto :goto_23
 
-    .line 775
+    .line 854
     :cond_1e
-    invoke-static {p0}, Lcom/transsion/camera/utils/CameraUtil;->parsePlanar(Landroid/media/Image;)[B
+    invoke-static {p0, p1}, Lcom/transsion/camera/utils/CameraUtil;->parsePlanar(Landroid/media/Image;[B)[B
 
     move-result-object p0
     :try_end_22
@@ -4133,38 +4222,386 @@
 
     return-object p0
 
-    .line 778
+    .line 858
     :goto_23
-    sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+    sget-object p1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v2, "getNV21Buffer failed, drop frame."
+    const-string v1, "getNV21Buffer failed, drop frame."
 
-    invoke-static {v1, v2, p0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-static {p1, v1, p0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 779
+    .line 859
     new-array p0, v0, [B
 
     return-object p0
 
-    .line 768
+    .line 846
     :cond_2d
     :goto_2d
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "Image is null or closed."
+    const-string p1, "Image is null or closed."
 
-    invoke-static {p0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 769
+    .line 847
     new-array p0, v0, [B
 
     return-object p0
 .end method
 
+.method public static getNV21FromImage(Landroid/media/Image;)[B
+    .registers 21
+
+    const/4 v1, 0x0
+
+    if-eqz p0, :cond_106
+
+    .line 767
+    invoke-static/range {p0 .. p0}, Lcom/transsion/camera/utils/CameraUtil;->isImageClosed(Landroid/media/Image;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_b
+
+    goto/16 :goto_106
+
+    .line 772
+    :cond_b
+    :try_start_b
+    invoke-virtual/range {p0 .. p0}, Landroid/media/Image;->getWidth()I
+
+    move-result v0
+
+    .line 773
+    invoke-virtual/range {p0 .. p0}, Landroid/media/Image;->getHeight()I
+
+    move-result v2
+
+    .line 774
+    invoke-virtual/range {p0 .. p0}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
+
+    move-result-object v3
+
+    .line 776
+    aget-object v4, v3, v1
+
+    invoke-virtual {v4}, Landroid/media/Image$Plane;->getRowStride()I
+
+    move-result v4
+
+    .line 777
+    aget-object v5, v3, v1
+
+    invoke-virtual {v5}, Landroid/media/Image$Plane;->getPixelStride()I
+
+    move-result v5
+
+    const/4 v6, 0x1
+
+    .line 778
+    aget-object v7, v3, v6
+
+    invoke-virtual {v7}, Landroid/media/Image$Plane;->getRowStride()I
+
+    move-result v7
+
+    .line 779
+    aget-object v8, v3, v6
+
+    invoke-virtual {v8}, Landroid/media/Image$Plane;->getPixelStride()I
+
+    move-result v8
+
+    const/4 v9, 0x2
+
+    .line 780
+    aget-object v10, v3, v9
+
+    invoke-virtual {v10}, Landroid/media/Image$Plane;->getRowStride()I
+
+    move-result v10
+
+    .line 781
+    aget-object v11, v3, v9
+
+    invoke-virtual {v11}, Landroid/media/Image$Plane;->getPixelStride()I
+
+    move-result v11
+
+    mul-int v12, v0, v2
+
+    mul-int/lit8 v12, v12, 0x3
+
+    .line 782
+    div-int/2addr v12, v9
+
+    new-array v12, v12, [B
+
+    .line 786
+    aget-object v13, v3, v1
+
+    invoke-virtual {v13}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
+
+    move-result-object v13
+
+    add-int/lit8 v14, v0, -0x1
+
+    mul-int/2addr v14, v5
+
+    add-int/2addr v14, v6
+
+    .line 788
+    div-int/lit8 v15, v0, 0x2
+
+    sub-int/2addr v15, v6
+
+    mul-int/2addr v15, v8
+
+    add-int/2addr v15, v6
+
+    div-int/lit8 v16, v0, 0x2
+
+    add-int/lit8 v16, v16, -0x1
+
+    mul-int v16, v16, v11
+
+    add-int v15, v15, v16
+
+    add-int/2addr v15, v6
+
+    .line 789
+    invoke-static {v14, v15}, Ljava/lang/Math;->max(II)I
+
+    move-result v15
+
+    new-array v15, v15, [B
+
+    move/from16 v17, v1
+
+    move/from16 p0, v9
+
+    move/from16 v9, v17
+
+    :goto_68
+    if-ge v9, v2, :cond_a2
+
+    .line 792
+    invoke-virtual {v13, v15, v1, v14}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+
+    if-ne v5, v6, :cond_7c
+
+    move/from16 v16, v6
+
+    move/from16 v6, v17
+
+    .line 794
+    invoke-static {v15, v1, v12, v6, v0}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+
+    add-int v17, v6, v0
+
+    goto :goto_90
+
+    :catch_79
+    move-exception v0
+
+    goto/16 :goto_fc
+
+    :cond_7c
+    move/from16 v16, v6
+
+    move/from16 v6, v17
+
+    move v6, v1
+
+    :goto_81
+    if-ge v6, v0, :cond_90
+
+    add-int/lit8 v18, v17, 0x1
+
+    mul-int v19, v6, v5
+
+    .line 798
+    aget-byte v19, v15, v19
+
+    aput-byte v19, v12, v17
+
+    add-int/lit8 v6, v6, 0x1
+
+    move/from16 v17, v18
+
+    goto :goto_81
+
+    :cond_90
+    :goto_90
+    add-int/lit8 v6, v2, -0x1
+
+    if-ge v9, v6, :cond_9d
+
+    .line 802
+    invoke-virtual {v13}, Ljava/nio/Buffer;->position()I
+
+    move-result v6
+
+    add-int/2addr v6, v4
+
+    sub-int/2addr v6, v14
+
+    invoke-virtual {v13, v6}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/Buffer;
+
+    :cond_9d
+    add-int/lit8 v9, v9, 0x1
+
+    move/from16 v6, v16
+
+    goto :goto_68
+
+    :cond_a2
+    move/from16 v16, v6
+
+    move/from16 v6, v17
+
+    .line 807
+    aget-object v4, v3, v16
+
+    invoke-virtual {v4}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
+
+    move-result-object v4
+
+    .line 808
+    aget-object v3, v3, p0
+
+    invoke-virtual {v3}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
+
+    move-result-object v3
+
+    .line 809
+    div-int/lit8 v2, v2, 0x2
+
+    .line 810
+    div-int/lit8 v0, v0, 0x2
+
+    move v5, v1
+
+    move/from16 v17, v6
+
+    :goto_b9
+    if-ge v5, v2, :cond_fb
+
+    add-int/lit8 v6, v0, -0x1
+
+    mul-int v9, v6, v8
+
+    add-int/lit8 v9, v9, 0x1
+
+    mul-int/2addr v6, v11
+
+    add-int/lit8 v6, v6, 0x1
+
+    .line 814
+    invoke-virtual {v4, v15, v1, v9}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+
+    .line 815
+    invoke-virtual {v3, v15, v9, v6}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+
+    move v13, v1
+
+    :goto_cb
+    if-ge v13, v0, :cond_e2
+
+    add-int/lit8 v14, v17, 0x1
+
+    mul-int v18, v13, v11
+
+    add-int v18, v9, v18
+
+    .line 817
+    aget-byte v18, v15, v18
+
+    aput-byte v18, v12, v17
+
+    add-int/lit8 v17, v17, 0x2
+
+    mul-int v18, v13, v8
+
+    .line 818
+    aget-byte v18, v15, v18
+
+    aput-byte v18, v12, v14
+
+    add-int/lit8 v13, v13, 0x1
+
+    goto :goto_cb
+
+    :cond_e2
+    add-int/lit8 v13, v2, -0x1
+
+    if-ge v5, v13, :cond_f8
+
+    .line 821
+    invoke-virtual {v4}, Ljava/nio/Buffer;->position()I
+
+    move-result v13
+
+    add-int/2addr v13, v7
+
+    sub-int/2addr v13, v9
+
+    invoke-virtual {v4, v13}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/Buffer;
+
+    .line 822
+    invoke-virtual {v3}, Ljava/nio/Buffer;->position()I
+
+    move-result v9
+
+    add-int/2addr v9, v10
+
+    sub-int/2addr v9, v6
+
+    invoke-virtual {v3, v9}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/Buffer;
+    :try_end_f8
+    .catch Ljava/lang/RuntimeException; {:try_start_b .. :try_end_f8} :catch_79
+
+    :cond_f8
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_b9
+
+    :cond_fb
+    return-object v12
+
+    .line 827
+    :goto_fc
+    sget-object v2, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    const-string v3, "getNV21FromImage failed, drop frame."
+
+    invoke-static {v2, v3, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 828
+    new-array v0, v1, [B
+
+    return-object v0
+
+    .line 768
+    :cond_106
+    :goto_106
+    sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    const-string v2, "getNV21FromImage: image is null or closed."
+
+    invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 769
+    new-array v0, v1, [B
+
+    return-object v0
+.end method
+
 .method public static getP3PhotoPreviewSwitch(Landroid/content/Context;)I
     .registers 2
 
-    .line 1612
+    .line 1733
     invoke-static {p0}, Lcom/transsion/camera/utils/ScreenUtils;->isWcgSupported(Landroid/content/Context;)Z
 
     move-result p0
@@ -4175,7 +4612,7 @@
 
     return v0
 
-    .line 1615
+    .line 1736
     :cond_8
     const-string p0, "debug.vendor.camera.photopreview.srgb2p3"
 
@@ -4189,7 +4626,7 @@
 .method public static getP3VideoPreviewSwitch(Landroid/content/Context;)I
     .registers 2
 
-    .line 1605
+    .line 1726
     invoke-static {p0}, Lcom/transsion/camera/utils/ScreenUtils;->isWcgSupported(Landroid/content/Context;)Z
 
     move-result p0
@@ -4200,7 +4637,7 @@
 
     return v0
 
-    .line 1608
+    .line 1729
     :cond_8
     const-string p0, "debug.vendor.camera.videopreview.srgb2p3"
 
@@ -4216,7 +4653,7 @@
 
     const/4 v0, 0x0
 
-    .line 1440
+    .line 1534
     :try_start_1
     invoke-virtual {p0, p1, v0}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
 
@@ -4224,7 +4661,7 @@
 
     if-eqz p0, :cond_58
 
-    .line 1441
+    .line 1535
     iget-object v1, p0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
 
     invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -4233,12 +4670,12 @@
 
     if-nez v1, :cond_58
 
-    .line 1442
+    .line 1536
     iget-object p0, p0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
 
     const/16 v1, 0x2e
 
-    .line 1443
+    .line 1537
     invoke-virtual {p0, v1}, Ljava/lang/String;->indexOf(I)I
 
     move-result v2
@@ -4249,19 +4686,19 @@
 
     add-int/lit8 v2, v2, 0x1
 
-    .line 1445
+    .line 1539
     invoke-virtual {p0, v1, v2}, Ljava/lang/String;->indexOf(II)I
 
     move-result v1
 
     if-eq v1, v3, :cond_26
 
-    .line 1446
+    .line 1540
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 1447
+    .line 1541
     :cond_26
     invoke-static {p0}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
 
@@ -4272,7 +4709,7 @@
 
     return-wide p0
 
-    .line 1453
+    .line 1547
     :catch_2b
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4294,7 +4731,7 @@
 
     goto :goto_58
 
-    .line 1451
+    .line 1545
     :catch_42
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4324,7 +4761,7 @@
 .method public static getParsedAppVersion()I
     .registers 1
 
-    .line 1472
+    .line 1593
     sget v0, Lcom/transsion/camera/utils/CameraUtil;->sParsedVersionName:I
 
     return v0
@@ -4333,7 +4770,7 @@
 .method public static getPhysicalLastClickTime()[J
     .registers 1
 
-    .line 172
+    .line 175
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->sPhysicalLastClickTime:[J
 
     return-object v0
@@ -4342,7 +4779,7 @@
 .method public static getRam()I
     .registers 4
 
-    .line 1914
+    .line 2035
     invoke-static {}, Lcom/transsion/camera/utils/MemoryUtils;->getTotalMemory()J
 
     move-result-wide v0
@@ -4420,7 +4857,7 @@
 
     add-int/lit16 p1, p1, 0x168
 
-    .line 367
+    .line 370
     rem-int/lit16 p1, p1, 0x168
 
     return p1
@@ -4428,7 +4865,7 @@
     :cond_b
     add-int/2addr p1, p0
 
-    .line 369
+    .line 372
     rem-int/lit16 p1, p1, 0x168
 
     :cond_e
@@ -4438,7 +4875,7 @@
 .method public static getScreenPocketSystemOrientation()I
     .registers 5
 
-    .line 1544
+    .line 1665
     const-string v0, "persist.sys.pocket_display.last_rotation"
 
     const/4 v1, -0x1
@@ -4447,7 +4884,7 @@
 
     move-result v0
 
-    .line 1546
+    .line 1667
     sget-object v2, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -4506,7 +4943,7 @@
 .method public static getString(I)Ljava/lang/String;
     .registers 2
 
-    .line 1070
+    .line 1161
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/CameraUtil;->getString(Landroid/content/Context;I)Ljava/lang/String;
@@ -4519,7 +4956,7 @@
 .method public static getString(Landroid/content/Context;I)Ljava/lang/String;
     .registers 4
 
-    .line 1075
+    .line 1166
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -4541,7 +4978,7 @@
 
     return-object p0
 
-    .line 1077
+    .line 1168
     :catch_11
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4569,7 +5006,7 @@
 .method public static getString(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
     .registers 5
 
-    .line 1061
+    .line 1152
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -4581,7 +5018,7 @@
 
     const-string v2, "string"
 
-    .line 1062
+    .line 1153
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object p0
@@ -4590,7 +5027,7 @@
 
     move-result p0
 
-    .line 1061
+    .line 1152
     invoke-virtual {v0, p0}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
 
     move-result-object p0
@@ -4599,7 +5036,7 @@
 
     return-object p0
 
-    .line 1064
+    .line 1155
     :catch_17
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4627,7 +5064,7 @@
 .method public static getStringArray(I)[Ljava/lang/String;
     .registers 2
 
-    .line 1017
+    .line 1108
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->res:Landroid/content/res/Resources;
 
     invoke-virtual {v0, p0}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
@@ -4640,7 +5077,7 @@
 .method public static getStringArray(Landroid/content/Context;Ljava/lang/String;)[Ljava/lang/String;
     .registers 5
 
-    .line 1026
+    .line 1117
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -4652,7 +5089,7 @@
 
     const-string v2, "array"
 
-    .line 1027
+    .line 1118
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object p0
@@ -4661,7 +5098,7 @@
 
     move-result p0
 
-    .line 1026
+    .line 1117
     invoke-virtual {v0, p0}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
 
     move-result-object p0
@@ -4670,7 +5107,7 @@
 
     return-object p0
 
-    .line 1029
+    .line 1120
     :catch_17
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4698,7 +5135,7 @@
 .method public static getStringArray(Ljava/lang/String;)[Ljava/lang/String;
     .registers 2
 
-    .line 1021
+    .line 1112
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/CameraUtil;->getStringArray(Landroid/content/Context;Ljava/lang/String;)[Ljava/lang/String;
@@ -4711,7 +5148,7 @@
 .method public static getStringResource(Ljava/lang/String;)Ljava/lang/String;
     .registers 2
 
-    .line 1009
+    .line 1100
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/CameraUtil;->getString(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
@@ -4724,13 +5161,13 @@
 .method public static getStyleId(Landroid/content/Context;Ljava/lang/String;)I
     .registers 4
 
-    .line 1194
+    .line 1285
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    .line 1195
+    .line 1286
     const-string v1, "style"
 
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
@@ -4745,7 +5182,7 @@
 
     return p0
 
-    .line 1197
+    .line 1288
     :catch_f
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4773,7 +5210,7 @@
 .method public static getStyleId(Ljava/lang/String;)I
     .registers 2
 
-    .line 1189
+    .line 1280
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/CameraUtil;->getStyleId(Landroid/content/Context;Ljava/lang/String;)I
@@ -4786,7 +5223,7 @@
 .method public static getSuperNightLiteCountDownAnimaEnabled()Z
     .registers 1
 
-    .line 2349
+    .line 2473
     sget-boolean v0, Lcom/transsion/camera/utils/CameraUtil;->mIsSuperNightLiteCountDownAnimEnabled:Z
 
     return v0
@@ -4795,12 +5232,12 @@
 .method private static getSystemIntegerRes(Landroid/content/Context;Ljava/lang/String;)I
     .registers 4
 
-    .line 2120
+    .line 2244
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
 
-    .line 2121
+    .line 2245
     const-string v0, "integer"
 
     const-string v1, "android"
@@ -4811,14 +5248,14 @@
 
     if-eqz p1, :cond_13
 
-    .line 2123
+    .line 2247
     invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getInteger(I)I
 
     move-result p0
 
     return p0
 
-    .line 2125
+    .line 2249
     :cond_13
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4834,7 +5271,7 @@
 .method public static getTopMargin(DIIII)I
     .registers 10
 
-    .line 317
+    .line 320
     invoke-static {}, Lcom/transsion/camera/utils/ScreenUtils;->getScreenRatio()D
 
     move-result-wide v0
@@ -4852,7 +5289,7 @@
     :cond_c
     const-wide/high16 v2, 0x3ff8000000000000L    # 1.5
 
-    .line 319
+    .line 322
     invoke-static {p0, p1, v2, v3}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
 
     move-result v0
@@ -4864,7 +5301,7 @@
     :cond_15
     const-wide v2, 0x3ff5555555555555L    # 1.3333333333333333
 
-    .line 321
+    .line 324
     invoke-static {p0, p1, v2, v3}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
 
     move-result v0
@@ -4876,7 +5313,7 @@
     :cond_21
     const-wide/high16 v2, 0x3ff0000000000000L    # 1.0
 
-    .line 323
+    .line 326
     invoke-static {p0, p1, v2, v3}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
 
     move-result v0
@@ -4889,7 +5326,7 @@
 
     sub-int/2addr p2, p5
 
-    .line 324
+    .line 327
     div-int/lit8 p2, p2, 0x2
 
     add-int/2addr p3, p2
@@ -4899,7 +5336,7 @@
     :cond_30
     const-wide p4, 0x3ffc71c71c71c71cL    # 1.7777777777777777
 
-    .line 325
+    .line 328
     invoke-static {p0, p1, p4, p5}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
 
     move-result p2
@@ -4911,7 +5348,7 @@
     :cond_3c
     const-wide/high16 p4, 0x4000000000000000L    # 2.0
 
-    .line 327
+    .line 330
     invoke-static {p0, p1, p4, p5}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
 
     move-result p2
@@ -4923,7 +5360,7 @@
     :cond_45
     const-wide p4, 0x4000aaaaaaaaaaabL    # 2.0833333333333335
 
-    .line 329
+    .line 332
     invoke-static {p0, p1, p4, p5}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
 
     move-result p2
@@ -4935,7 +5372,7 @@
     :cond_51
     const-wide p4, 0x4000e38e38e38e39L    # 2.111111111111111
 
-    .line 331
+    .line 334
     invoke-static {p0, p1, p4, p5}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
 
     move-result p2
@@ -4947,7 +5384,7 @@
     :cond_5d
     const-wide p4, 0x3ff25d4c3b2a1908L    # 1.1477777777777778
 
-    .line 333
+    .line 336
     invoke-static {p0, p1, p4, p5}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
 
     move-result p0
@@ -4964,7 +5401,7 @@
 .method public static getTranLightScenePlayTime(I)I
     .registers 4
 
-    .line 1754
+    .line 1875
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -4983,10 +5420,10 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1755
+    .line 1876
     invoke-static {}, Lcom/transsion/camera/utils/CameraUtil;->ensureTranLightingManager()V
 
-    .line 1756
+    .line 1877
     sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->mTranLightingManager:Lcom/transsion/hubsdk/api/lighting/TranLightingManager;
 
     invoke-virtual {v1, p0}, Lcom/transsion/hubsdk/api/lighting/TranLightingManager;->getSceneConfig(I)Lcom/transsion/hubsdk/api/lighting/TranSceneConfig;
@@ -4997,14 +5434,14 @@
 
     if-nez p0, :cond_28
 
-    .line 1758
+    .line 1879
     const-string p0, "sceneConfig is null"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return v1
 
-    .line 1762
+    .line 1883
     :cond_28
     invoke-virtual {p0}, Lcom/transsion/hubsdk/api/lighting/TranSceneConfig;->getChooseEffect()I
 
@@ -5016,14 +5453,14 @@
 
     if-nez p0, :cond_38
 
-    .line 1764
+    .line 1885
     const-string p0, "effectConfig is null"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return v1
 
-    .line 1768
+    .line 1889
     :cond_38
     invoke-virtual {p0}, Lcom/transsion/hubsdk/api/lighting/TranEffectConfig;->getPlayTime()I
 
@@ -5035,7 +5472,7 @@
 .method public static getWatermarkDrawableId(Ljava/lang/String;)I
     .registers 2
 
-    .line 1185
+    .line 1276
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/CameraUtil;->getDrawableId(Landroid/content/Context;Ljava/lang/String;)I
@@ -5048,14 +5485,14 @@
 .method public static getWatermarkDrawableId(Ljava/lang/String;Ljava/lang/String;)I
     .registers 4
 
-    .line 1209
+    .line 1300
     invoke-static {p0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
     if-eqz v0, :cond_d
 
-    .line 1210
+    .line 1301
     sget-object p0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/CameraUtil;->getDrawableId(Landroid/content/Context;Ljava/lang/String;)I
@@ -5064,7 +5501,7 @@
 
     return p0
 
-    .line 1212
+    .line 1303
     :cond_d
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
@@ -5080,7 +5517,7 @@
 
     goto :goto_42
 
-    .line 1217
+    .line 1308
     :cond_19
     sget-object v1, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
@@ -5090,7 +5527,7 @@
 
     if-nez v1, :cond_41
 
-    .line 1218
+    .line 1309
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -5111,7 +5548,7 @@
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1219
+    .line 1310
     sget-object p0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/CameraUtil;->getDrawableId(Landroid/content/Context;Ljava/lang/String;)I
@@ -5123,7 +5560,7 @@
     :cond_41
     return v0
 
-    .line 1214
+    .line 1305
     :cond_42
     :goto_42
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -5146,7 +5583,7 @@
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1215
+    .line 1306
     sget-object p0, Lcom/transsion/camera/app_info/AppInfo;->app:Landroid/app/Application;
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/CameraUtil;->getDrawableId(Landroid/content/Context;Ljava/lang/String;)I
@@ -5159,14 +5596,14 @@
 .method public static gotoAppDetails(Landroid/content/Context;ZLjava/lang/String;)V
     .registers 5
 
-    .line 727
+    .line 730
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.settings.APPLICATION_DETAILS_SETTINGS"
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 728
+    .line 731
     const-string v1, "packagename"
 
     invoke-virtual {v0, v1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
@@ -5175,10 +5612,10 @@
 
     const p1, 0x10008000
 
-    .line 730
+    .line 733
     invoke-virtual {v0, p1}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
 
-    .line 733
+    .line 736
     :cond_14
     const-string p1, "package"
 
@@ -5188,10 +5625,10 @@
 
     move-result-object p1
 
-    .line 734
+    .line 737
     invoke-virtual {v0, p1}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
 
-    .line 735
+    .line 738
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/CameraUtil;->startActivity(Landroid/content/Context;Landroid/content/Intent;)Z
 
     return-void
@@ -5200,14 +5637,14 @@
 .method public static gotoAppPermissionDetails(Landroid/app/Fragment;ZLjava/lang/String;)V
     .registers 5
 
-    .line 700
+    .line 703
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "com.android.setting.ACTION_GET_PERMISSION_DETAILS"
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 701
+    .line 704
     const-string v1, "packagename"
 
     invoke-virtual {v0, v1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
@@ -5216,10 +5653,10 @@
 
     const p1, 0x10008000
 
-    .line 703
+    .line 706
     invoke-virtual {v0, p1}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
 
-    .line 706
+    .line 709
     :cond_14
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/CameraUtil;->startActivity(Landroid/app/Fragment;Landroid/content/Intent;)Z
 
@@ -5227,12 +5664,12 @@
 
     if-nez p1, :cond_2c
 
-    .line 707
+    .line 710
     const-string p1, "android.settings.APPLICATION_DETAILS_SETTINGS"
 
     invoke-virtual {v0, p1}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 708
+    .line 711
     const-string p1, "package"
 
     const/4 v1, 0x0
@@ -5241,10 +5678,10 @@
 
     move-result-object p1
 
-    .line 709
+    .line 712
     invoke-virtual {v0, p1}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
 
-    .line 710
+    .line 713
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/CameraUtil;->startActivity(Landroid/app/Fragment;Landroid/content/Intent;)Z
 
     :cond_2c
@@ -5254,14 +5691,14 @@
 .method public static gotoAppPermissionDetails(Landroid/content/Context;ZLjava/lang/String;)V
     .registers 5
 
-    .line 715
+    .line 718
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "com.android.setting.ACTION_GET_PERMISSION_DETAILS"
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 716
+    .line 719
     const-string v1, "packagename"
 
     invoke-virtual {v0, v1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
@@ -5270,10 +5707,10 @@
 
     const v1, 0x10008000
 
-    .line 718
+    .line 721
     invoke-virtual {v0, v1}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
 
-    .line 721
+    .line 724
     :cond_14
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/CameraUtil;->startActivity(Landroid/content/Context;Landroid/content/Intent;)Z
 
@@ -5281,7 +5718,7 @@
 
     if-nez v0, :cond_1d
 
-    .line 722
+    .line 725
     invoke-static {p0, p1, p2}, Lcom/transsion/camera/utils/CameraUtil;->gotoAppDetails(Landroid/content/Context;ZLjava/lang/String;)V
 
     :cond_1d
@@ -5297,13 +5734,13 @@
 
     return-void
 
-    .line 1722
+    .line 1843
     :pswitch_6
     invoke-static {v0}, Lcom/transsion/camera/utils/CameraUtil;->stopTranLightScene(I)V
 
     return-void
 
-    .line 1718
+    .line 1839
     :pswitch_a
     invoke-static {v0}, Lcom/transsion/camera/utils/CameraUtil;->startTranLightScene(I)V
 
@@ -5321,20 +5758,20 @@
 .method public static hasVisibleFragment(Landroid/content/Context;)Z
     .registers 2
 
-    .line 1935
+    .line 2056
     check-cast p0, Landroid/app/Activity;
 
-    .line 1936
+    .line 2057
     invoke-virtual {p0}, Landroid/app/Activity;->getFragmentManager()Landroid/app/FragmentManager;
 
     move-result-object p0
 
-    .line 1937
+    .line 2058
     invoke-virtual {p0}, Landroid/app/FragmentManager;->getFragments()Ljava/util/List;
 
     move-result-object p0
 
-    .line 1938
+    .line 2059
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -5354,7 +5791,7 @@
 
     if-eqz v0, :cond_e
 
-    .line 1939
+    .line 2060
     invoke-virtual {v0}, Landroid/app/Fragment;->isVisible()Z
 
     move-result v0
@@ -5376,12 +5813,12 @@
 
     move/from16 v0, p1
 
-    .line 1643
+    .line 1764
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v1
 
-    .line 1644
+    .line 1765
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v3
@@ -5390,12 +5827,12 @@
 
     if-eqz v3, :cond_13
 
-    .line 1645
+    .line 1766
     invoke-static {v0}, Lcom/transsion/camera/utils/CameraUtil;->handleTranLightingV2(I)V
 
     goto/16 :goto_9a
 
-    .line 1646
+    .line 1767
     :cond_13
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -5422,7 +5859,7 @@
 
     move-object/from16 v4, p0
 
-    .line 1672
+    .line 1793
     invoke-static/range {v4 .. v10}, Lcom/transsion/camera/utils/CameraUtil;->setTranLedFlash(Landroid/content/Context;IIIIII)V
 
     goto/16 :goto_9a
@@ -5442,7 +5879,7 @@
 
     move-object/from16 v11, p0
 
-    .line 1669
+    .line 1790
     invoke-static/range {v11 .. v17}, Lcom/transsion/camera/utils/CameraUtil;->setTranLedFlash(Landroid/content/Context;IIIIII)V
 
     goto :goto_9a
@@ -5462,7 +5899,7 @@
 
     move-object/from16 v11, p0
 
-    .line 1666
+    .line 1787
     invoke-static/range {v11 .. v17}, Lcom/transsion/camera/utils/CameraUtil;->setTranLedFlash(Landroid/content/Context;IIIIII)V
 
     goto :goto_9a
@@ -5482,7 +5919,7 @@
 
     move-object/from16 v11, p0
 
-    .line 1662
+    .line 1783
     invoke-static/range {v11 .. v17}, Lcom/transsion/camera/utils/CameraUtil;->setTranLedFlash(Landroid/content/Context;IIIIII)V
 
     goto :goto_9a
@@ -5502,7 +5939,7 @@
 
     move-object/from16 v11, p0
 
-    .line 1655
+    .line 1776
     invoke-static/range {v11 .. v17}, Lcom/transsion/camera/utils/CameraUtil;->setTranLedFlash(Landroid/content/Context;IIIIII)V
 
     goto :goto_9a
@@ -5522,7 +5959,7 @@
 
     move-object/from16 v11, p0
 
-    .line 1650
+    .line 1771
     invoke-static/range {v11 .. v17}, Lcom/transsion/camera/utils/CameraUtil;->setTranLedFlash(Landroid/content/Context;IIIIII)V
 
     goto :goto_9a
@@ -5538,36 +5975,36 @@
 
     goto :goto_8c
 
-    .line 1682
+    .line 1803
     :cond_83
     new-instance v3, Lcom/transsion/hubsdk/api/app/TranActivityManager;
 
     invoke-direct {v3}, Lcom/transsion/hubsdk/api/app/TranActivityManager;-><init>()V
 
-    .line 1683
+    .line 1804
     invoke-virtual {v3, v0}, Lcom/transsion/hubsdk/api/app/TranActivityManager;->hookDisturbStatus(I)V
 
     goto :goto_9a
 
-    .line 1676
+    .line 1797
     :cond_8c
     :goto_8c
     sget v3, Lcom/transsion/camera/utils/CameraUtil;->mLastFlashState:I
 
     if-eq v0, v3, :cond_9a
 
-    .line 1677
+    .line 1798
     sput v0, Lcom/transsion/camera/utils/CameraUtil;->mLastFlashState:I
 
-    .line 1678
+    .line 1799
     new-instance v3, Lcom/transsion/hubsdk/api/app/TranActivityManager;
 
     invoke-direct {v3}, Lcom/transsion/hubsdk/api/app/TranActivityManager;-><init>()V
 
-    .line 1679
+    .line 1800
     invoke-virtual {v3, v0}, Lcom/transsion/hubsdk/api/app/TranActivityManager;->hookDisturbStatus(I)V
 
-    .line 1686
+    .line 1807
     :cond_9a
     :goto_9a
     :pswitch_9a
@@ -5599,7 +6036,7 @@
 
     invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1687
+    .line 1808
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v5
@@ -5616,7 +6053,7 @@
 
     move-result-object v0
 
-    .line 1686
+    .line 1807
     invoke-static {v3, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
@@ -5645,15 +6082,15 @@
 .method public static isAiGallerySupportSharedAnimation(Landroid/content/Context;)Z
     .registers 3
 
-    .line 1594
+    .line 1715
     const-string v0, "support_shared_animation_to_gallery"
 
-    .line 1595
+    .line 1716
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 1594
+    .line 1715
     invoke-static {p0, v0, v1}, Lcom/transsion/camera/utils/CameraUtil;->getBooleanResource(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Z
 
     move-result p0
@@ -5661,15 +6098,87 @@
     return p0
 .end method
 
+.method public static isEllaVoiceCaptureIntentDeprecated(Landroid/content/Context;)Z
+    .registers 5
+
+    .line 1580
+    sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->sEllaVersion:Ljava/lang/Double;
+
+    if-nez v0, :cond_14
+
+    .line 1581
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object p0
+
+    const-string v0, "com.transsion.aivoiceassistant"
+
+    invoke-static {p0, v0}, Lcom/transsion/camera/utils/CameraUtil;->getPackageMajorMinorVersion(Landroid/content/pm/PackageManager;Ljava/lang/String;)D
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object p0
+
+    sput-object p0, Lcom/transsion/camera/utils/CameraUtil;->sEllaVersion:Ljava/lang/Double;
+
+    .line 1584
+    :cond_14
+    sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "sEllaVersion: "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->sEllaVersion:Ljava/lang/Double;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 1585
+    sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->sEllaVersion:Ljava/lang/Double;
+
+    if-eqz p0, :cond_3f
+
+    invoke-virtual {p0}, Ljava/lang/Double;->doubleValue()D
+
+    move-result-wide v0
+
+    const-wide v2, 0x401599999999999aL    # 5.4
+
+    cmpl-double p0, v0, v2
+
+    if-ltz p0, :cond_3f
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_3f
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
 .method public static isFastDoubleClick(J)Z
     .registers 8
 
-    .line 144
+    .line 147
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 145
+    .line 148
     sget-wide v2, Lcom/transsion/camera/utils/CameraUtil;->lastClickTime:J
 
     sub-long v2, v0, v2
@@ -5688,7 +6197,7 @@
 
     return p0
 
-    .line 151
+    .line 154
     :cond_14
     sput-wide v0, Lcom/transsion/camera/utils/CameraUtil;->lastClickTime:J
 
@@ -5700,14 +6209,14 @@
 .method public static isFastDoubleClick(J[J)Z
     .registers 10
 
-    .line 156
+    .line 159
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     const/4 v2, 0x0
 
-    .line 157
+    .line 160
     aget-wide v3, p2, v2
 
     sub-long v3, v0, v3
@@ -5726,7 +6235,7 @@
 
     return p0
 
-    .line 163
+    .line 166
     :cond_15
     aput-wide v0, p2, v2
 
@@ -5736,7 +6245,7 @@
 .method public static isGestureNavigationEnabled(Landroid/content/Context;)Z
     .registers 2
 
-    .line 2116
+    .line 2240
     const-string v0, "config_navBarInteractionMode"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/CameraUtil;->getSystemIntegerRes(Landroid/content/Context;Ljava/lang/String;)I
@@ -5760,12 +6269,12 @@
 .method public static isGooglePhotosDefault(Z[Ljava/lang/String;)Z
     .registers 8
 
-    .line 903
+    .line 994
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getMarket()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 904
+    .line 995
     array-length v1, p1
 
     const/4 v2, 0x0
@@ -5775,7 +6284,7 @@
 
     aget-object v3, p1, v2
 
-    .line 905
+    .line 996
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -5796,7 +6305,7 @@
 
     if-eqz v4, :cond_3f
 
-    .line 906
+    .line 997
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5837,7 +6346,7 @@
 .method private static isGooglePhotosEnabled(Landroid/content/pm/PackageManager;)Z
     .registers 5
 
-    .line 926
+    .line 1017
     const-string v0, "com.google.android.apps.photos"
 
     const/4 v1, 0x0
@@ -5851,7 +6360,7 @@
 
     return v1
 
-    .line 930
+    .line 1021
     :cond_a
     invoke-virtual {p0, v0}, Landroid/content/pm/PackageManager;->getApplicationEnabledSetting(Ljava/lang/String;)I
 
@@ -5878,7 +6387,7 @@
     :catch_16
     move-exception p0
 
-    .line 937
+    .line 1028
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -5903,7 +6412,7 @@
 
     goto :goto_39
 
-    .line 934
+    .line 1025
     :catch_32
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -5918,7 +6427,7 @@
 .method private static isGooglePhotosGoEnabled(Landroid/content/pm/PackageManager;)Z
     .registers 4
 
-    .line 944
+    .line 1035
     const-string v0, "com.google.android.apps.photosgo"
 
     const/4 v1, 0x0
@@ -5932,7 +6441,7 @@
 
     return v1
 
-    .line 948
+    .line 1039
     :cond_a
     invoke-virtual {p0, v0}, Landroid/content/pm/PackageManager;->getApplicationEnabledSetting(Ljava/lang/String;)I
 
@@ -5955,7 +6464,7 @@
     :goto_15
     return v0
 
-    .line 952
+    .line 1043
     :catch_16
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -5967,40 +6476,110 @@
 .end method
 
 .method public static isGooglePhotosSupportSharedAnimation(Landroid/content/Context;)Z
-    .registers 5
+    .registers 8
 
-    .line 1459
-    sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+    .line 1553
+    const-string v0, "com.google.android.apps.photos"
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v2, "isGooglePhotosSupportSharedAnimation+"
 
-    const-string v2, "sGooglePhotosVersion: "
+    invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 1554
+    invoke-static {}, Lcom/transsion/camera/utils/FileUtil;->getUserId()I
 
-    sget-object v2, Lcom/transsion/camera/utils/CameraUtil;->sGooglePhotosVersion:Ljava/lang/Double;
+    move-result v1
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    const/4 v2, 0x0
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    .line 1557
+    :try_start_e
+    invoke-static {v0, v1}, Lcom/transsion/applock/tolauncher/AppLockLiceProxy;->queryAppLockedState(Ljava/lang/String;I)Z
+
+    move-result v3
+    :try_end_12
+    .catch Ljava/lang/Exception; {:try_start_e .. :try_end_12} :catch_13
+
+    goto :goto_2f
+
+    :catch_13
+    move-exception v3
+
+    .line 1561
+    sget-object v4, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "[queryAppLockedState] "
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v4, v3}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    move v3, v2
+
+    .line 1563
+    :goto_2f
+    sget-object v4, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v6, "isGooglePhotosSupportSharedAnimation, userId:"
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, " , locked:"
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v1, " , sGooglePhotosVersion: "
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->sGooglePhotosVersion:Ljava/lang/Double;
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {v4, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1460
-    sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->sGooglePhotosVersion:Ljava/lang/Double;
+    if-eqz v3, :cond_5a
 
-    if-nez v0, :cond_2c
+    return v2
 
-    .line 1461
+    .line 1568
+    :cond_5a
+    sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->sGooglePhotosVersion:Ljava/lang/Double;
+
+    if-nez v1, :cond_6c
+
+    .line 1569
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object p0
-
-    const-string v0, "com.google.android.apps.photos"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/CameraUtil;->getPackageMajorMinorVersion(Landroid/content/pm/PackageManager;Ljava/lang/String;)D
 
@@ -6012,36 +6591,32 @@
 
     sput-object p0, Lcom/transsion/camera/utils/CameraUtil;->sGooglePhotosVersion:Ljava/lang/Double;
 
-    .line 1464
-    :cond_2c
+    .line 1572
+    :cond_6c
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->sGooglePhotosVersion:Ljava/lang/Double;
 
-    if-eqz p0, :cond_3f
+    if-eqz p0, :cond_7e
 
     invoke-virtual {p0}, Ljava/lang/Double;->doubleValue()D
 
     move-result-wide v0
 
-    const-wide v2, 0x401eeb851eb851ecL    # 7.73
+    const-wide v3, 0x401eeb851eb851ecL    # 7.73
 
-    cmpl-double p0, v0, v2
+    cmpl-double p0, v0, v3
 
-    if-ltz p0, :cond_3f
+    if-ltz p0, :cond_7e
 
-    const/4 p0, 0x1
+    const/4 v2, 0x1
 
-    return p0
-
-    :cond_3f
-    const/4 p0, 0x0
-
-    return p0
+    :cond_7e
+    return v2
 .end method
 
 .method private static isImageClosed(Landroid/media/Image;)Z
     .registers 1
 
-    .line 786
+    .line 865
     :try_start_0
     invoke-virtual {p0}, Landroid/media/Image;->getFormat()I
     :try_end_3
@@ -6060,7 +6635,7 @@
 .method public static isInAIGCModeV30(Ljava/lang/String;)Z
     .registers 2
 
-    .line 2172
+    .line 2296
     const-string v0, "com.transsion.camera.feature.mode.aigc.AIGCModeEntry"
 
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -6069,7 +6644,7 @@
 
     if-eqz p0, :cond_12
 
-    .line 2173
+    .line 2297
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p0
@@ -6091,7 +6666,7 @@
 .method public static isInPanoMode(Ljava/lang/String;)Z
     .registers 2
 
-    .line 2164
+    .line 2288
     const-string v0, "com.transsion.camera.feature.burstpmk.BurstPMKModeEntry"
 
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -6104,7 +6679,7 @@
 .method public static isInUltraHDMode(Ljava/lang/String;)Z
     .registers 2
 
-    .line 2168
+    .line 2292
     const-string v0, "com.transsion.camera.feature.mode.ultrahd.UltraHDModeEntry"
 
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -6117,7 +6692,7 @@
 .method public static isInVideoMode(Ljava/lang/String;)Z
     .registers 2
 
-    .line 2153
+    .line 2277
     const-string v0, "com.transsion.camera.feature.mode.video.VideoModeEntry"
 
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -6128,7 +6703,7 @@
 
     const-string v0, "com.transsion.camera.feature.mode.vlog.VlogModeEntry"
 
-    .line 2154
+    .line 2278
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -6137,7 +6712,7 @@
 
     const-string v0, "com.transsion.camera.feature.mode.dualvideo.DualVideoModeEntry"
 
-    .line 2155
+    .line 2279
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -6146,7 +6721,7 @@
 
     const-string v0, "com.transsion.camera.feature.mode.video.SlowMotionModeEntry"
 
-    .line 2156
+    .line 2280
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -6155,7 +6730,7 @@
 
     const-string v0, "com.transsion.camera.feature.mode.video.TimeLapseVideoModeEntry"
 
-    .line 2157
+    .line 2281
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -6164,7 +6739,7 @@
 
     const-string v0, "com.transsion.camera.feature.mode.video.DVVideoModeEntry"
 
-    .line 2158
+    .line 2282
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -6173,7 +6748,7 @@
 
     const-string v0, "com.transsion.camera.feature.funvideo.mode.FunVideoModeEntry"
 
-    .line 2159
+    .line 2283
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -6182,7 +6757,7 @@
 
     const-string v0, "com.transsion.camera.feature.mode.video.IntentVideoModeEntry"
 
-    .line 2160
+    .line 2284
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
@@ -6210,19 +6785,19 @@
 
     if-eqz p0, :cond_53
 
-    .line 1390
+    .line 1481
     array-length v1, p0
 
     if-lez v1, :cond_53
 
     if-eqz p1, :cond_53
 
-    .line 1392
+    .line 1483
     invoke-static {p0}, Lcom/transsion/camera/utils/CameraUtil;->findMaxFace([Lcom/transsion/camera/utils/SettingInfo$CameraFace;)Lcom/transsion/camera/utils/SettingInfo$CameraFace;
 
     move-result-object p0
 
-    .line 1394
+    .line 1485
     invoke-virtual {p0}, Lcom/transsion/camera/utils/SettingInfo$CameraFace;->getBounds()Landroid/graphics/Rect;
 
     move-result-object p0
@@ -6235,12 +6810,12 @@
 
     move-result v2
 
-    .line 1393
+    .line 1484
     invoke-static {p0, v1, v2}, Lcom/transsion/camera/utils/CoordinatesUtil;->referenceToViewSpace(Landroid/graphics/Rect;II)Landroid/graphics/Rect;
 
     move-result-object p0
 
-    .line 1395
+    .line 1486
     invoke-virtual {p0}, Landroid/graphics/Rect;->width()I
 
     move-result v1
@@ -6273,7 +6848,7 @@
 
     if-gtz p1, :cond_53
 
-    .line 1397
+    .line 1488
     invoke-virtual {p0}, Landroid/graphics/Rect;->width()I
 
     move-result p1
@@ -6286,7 +6861,7 @@
 
     if-lt p1, v1, :cond_53
 
-    .line 1398
+    .line 1489
     invoke-virtual {p0}, Landroid/graphics/Rect;->width()I
 
     move-result p1
@@ -6316,7 +6891,7 @@
 
     const/4 v0, 0x0
 
-    .line 971
+    .line 1062
     :try_start_1
     invoke-virtual {p0, p1, v0}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
 
@@ -6324,7 +6899,7 @@
 
     if-eqz p0, :cond_22
 
-    .line 973
+    .line 1064
     iget-object p0, p0, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;
 
     iget-boolean p0, p0, Landroid/content/pm/ApplicationInfo;->enabled:Z
@@ -6333,7 +6908,7 @@
 
     return p0
 
-    .line 976
+    .line 1067
     :catch_c
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -6368,7 +6943,7 @@
 
     goto :goto_44
 
-    .line 689
+    .line 692
     :cond_6
     invoke-virtual {p0}, Landroid/util/Size;->getWidth()I
 
@@ -6384,7 +6959,7 @@
 
     div-float/2addr v1, v2
 
-    .line 690
+    .line 693
     invoke-virtual {p1}, Landroid/util/Size;->getWidth()I
 
     move-result v2
@@ -6401,7 +6976,7 @@
 
     sub-float/2addr v1, v2
 
-    .line 691
+    .line 694
     invoke-static {v1}, Ljava/lang/Math;->abs(F)F
 
     move-result v1
@@ -6438,7 +7013,7 @@
     :goto_3b
     if-eqz v1, :cond_44
 
-    .line 693
+    .line 696
     invoke-virtual {p1, p0}, Landroid/util/Size;->equals(Ljava/lang/Object;)Z
 
     move-result p0
@@ -6455,7 +7030,7 @@
 .method public static isRepairMode(Landroid/content/Context;)Z
     .registers 3
 
-    .line 2111
+    .line 2235
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p0
@@ -6483,7 +7058,7 @@
 
     sub-double/2addr p0, p2
 
-    .line 311
+    .line 314
     invoke-static {p0, p1}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide p0
@@ -6507,7 +7082,7 @@
 .method public static isSameAspectRatio(Landroid/graphics/Rect;D)Z
     .registers 7
 
-    .line 305
+    .line 308
     invoke-virtual {p0}, Landroid/graphics/Rect;->height()I
 
     move-result v0
@@ -6528,7 +7103,7 @@
 
     sub-double/2addr v0, p1
 
-    .line 306
+    .line 309
     invoke-static {v0, v1}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide p0
@@ -6552,7 +7127,7 @@
 .method public static isSameAspectRatio(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z
     .registers 8
 
-    .line 299
+    .line 302
     invoke-virtual {p0}, Landroid/graphics/Rect;->width()I
 
     move-result v0
@@ -6571,7 +7146,7 @@
 
     div-double/2addr v0, v4
 
-    .line 300
+    .line 303
     invoke-virtual {p1}, Landroid/graphics/Rect;->width()I
 
     move-result p0
@@ -6590,7 +7165,7 @@
 
     sub-double/2addr v0, v4
 
-    .line 301
+    .line 304
     invoke-static {v0, v1}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide p0
@@ -6614,7 +7189,7 @@
 .method public static isSatelliteNetworksState(Landroid/content/Context;)Z
     .registers 5
 
-    .line 2368
+    .line 2492
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -6625,7 +7200,7 @@
 
     if-nez v0, :cond_11
 
-    .line 2369
+    .line 2493
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "camera exclusive satellite not support."
@@ -6634,7 +7209,7 @@
 
     return v1
 
-    .line 2372
+    .line 2496
     :cond_11
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
@@ -6646,7 +7221,7 @@
 
     move-result p0
 
-    .line 2373
+    .line 2497
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -6678,7 +7253,7 @@
 .method public static isScreenOn(Landroid/content/Context;)Z
     .registers 2
 
-    .line 1906
+    .line 2027
     const-string v0, "power"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -6689,7 +7264,7 @@
 
     if-eqz p0, :cond_f
 
-    .line 1908
+    .line 2029
     invoke-virtual {p0}, Landroid/os/PowerManager;->isInteractive()Z
 
     move-result p0
@@ -6705,7 +7280,7 @@
 .method public static isTalkBackEnabled(Landroid/content/Context;)Z
     .registers 6
 
-    .line 982
+    .line 1073
     const-string v0, "accessibility"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -6718,7 +7293,7 @@
 
     if-nez p0, :cond_13
 
-    .line 984
+    .line 1075
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[isTalkBackEnabled] accessibilityManager is null"
@@ -6727,18 +7302,18 @@
 
     return v0
 
-    .line 987
+    .line 1078
     :cond_13
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityManager;->isEnabled()Z
 
     move-result v1
 
-    .line 988
+    .line 1079
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityManager;->isTouchExplorationEnabled()Z
 
     move-result p0
 
-    .line 989
+    .line 1080
     sget-object v2, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -6778,7 +7353,7 @@
 .method public static isThunderbackWindow(Landroid/content/Context;)Z
     .registers 4
 
-    .line 1476
+    .line 1597
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -6787,17 +7362,17 @@
 
     move-result-object p0
 
-    .line 1477
+    .line 1598
     new-instance v0, Lcom/transsion/hubsdk/api/app/TranWindowConfiguration;
 
     invoke-direct {v0}, Lcom/transsion/hubsdk/api/app/TranWindowConfiguration;-><init>()V
 
-    .line 1478
+    .line 1599
     invoke-virtual {v0, p0}, Lcom/transsion/hubsdk/api/app/TranWindowConfiguration;->isThunderbackWindow(Landroid/content/res/Configuration;)Z
 
     move-result p0
 
-    .line 1479
+    .line 1600
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6826,7 +7401,7 @@
 
     if-eqz p0, :cond_43
 
-    .line 1321
+    .line 1412
     invoke-virtual {p0}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
 
     move-result-object v1
@@ -6841,7 +7416,7 @@
 
     goto :goto_43
 
-    .line 1324
+    .line 1415
     :cond_10
     invoke-virtual {p0}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
 
@@ -6855,7 +7430,7 @@
 
     if-eqz v1, :cond_43
 
-    .line 1325
+    .line 1416
     invoke-virtual {p0}, Landroid/net/Uri;->getPath()Ljava/lang/String;
 
     move-result-object v1
@@ -6880,7 +7455,7 @@
 
     if-nez v1, :cond_43
 
-    .line 1326
+    .line 1417
     invoke-virtual {p0}, Landroid/net/Uri;->getPath()Ljava/lang/String;
 
     move-result-object p0
@@ -6908,7 +7483,7 @@
 .method public static isVIPSelfieMode()Z
     .registers 2
 
-    .line 1635
+    .line 1756
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getSupportFoldUIType()I
 
     move-result v0
@@ -6917,7 +7492,7 @@
 
     if-eq v0, v1, :cond_10
 
-    .line 1636
+    .line 1757
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getSupportFoldUIType()I
 
     move-result v0
@@ -6930,7 +7505,7 @@
 
     return v0
 
-    .line 1639
+    .line 1760
     :cond_10
     sget-boolean v0, Lcom/transsion/camera/utils/CameraUtil;->sVIPSelfie:Z
 
@@ -6940,7 +7515,7 @@
 .method public static isVIPSelfieMode(Landroid/content/Context;)Z
     .registers 3
 
-    .line 1626
+    .line 1747
     invoke-static {p0}, Lcom/transsion/camera/utils/FeatureSupport;->getSupportFoldUIType(Landroid/content/Context;)I
 
     move-result v0
@@ -6949,7 +7524,7 @@
 
     if-eq v0, v1, :cond_10
 
-    .line 1627
+    .line 1748
     invoke-static {p0}, Lcom/transsion/camera/utils/FeatureSupport;->getSupportFoldUIType(Landroid/content/Context;)I
 
     move-result p0
@@ -6962,7 +7537,7 @@
 
     return p0
 
-    .line 1631
+    .line 1752
     :cond_10
     sget-boolean p0, Lcom/transsion/camera/utils/CameraUtil;->sVIPSelfie:Z
 
@@ -6981,10 +7556,10 @@
     return p0
 .end method
 
-.method private static parsePlanar(Landroid/media/Image;)[B
-    .registers 10
+.method private static parsePlanar(Landroid/media/Image;[B)[B
+    .registers 11
 
-    .line 794
+    .line 873
     invoke-virtual {p0}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
 
     move-result-object v0
@@ -6993,7 +7568,7 @@
 
     aget-object v0, v0, v1
 
-    .line 795
+    .line 874
     invoke-virtual {p0}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
 
     move-result-object v2
@@ -7002,7 +7577,7 @@
 
     aget-object v2, v2, v3
 
-    .line 796
+    .line 875
     invoke-virtual {p0}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
 
     move-result-object p0
@@ -7011,32 +7586,32 @@
 
     aget-object p0, p0, v4
 
-    .line 798
+    .line 877
     invoke-virtual {v0}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
 
     move-result-object v0
 
-    .line 799
+    .line 878
     invoke-virtual {v0}, Ljava/nio/Buffer;->remaining()I
 
     move-result v4
 
-    .line 800
+    .line 879
     invoke-virtual {v2}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
 
     move-result-object v2
 
-    .line 801
+    .line 880
     invoke-virtual {v2}, Ljava/nio/Buffer;->remaining()I
 
     move-result v5
 
-    .line 802
+    .line 881
     invoke-virtual {p0}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
 
     move-result-object p0
 
-    .line 803
+    .line 882
     invoke-virtual {p0}, Ljava/nio/Buffer;->remaining()I
 
     move-result v6
@@ -7045,42 +7620,53 @@
 
     add-int/2addr v7, v6
 
-    .line 805
-    new-array v7, v7, [B
+    if-eqz p1, :cond_36
 
-    .line 806
-    invoke-virtual {v0, v7, v1, v4}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+    .line 886
+    array-length v8, p1
 
-    if-ge v5, v6, :cond_39
+    if-ne v8, v7, :cond_36
+
+    goto :goto_38
+
+    .line 889
+    :cond_36
+    new-array p1, v7, [B
+
+    .line 891
+    :goto_38
+    invoke-virtual {v0, p1, v1, v4}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+
+    if-ge v5, v6, :cond_3f
 
     move v0, v5
 
-    goto :goto_3a
+    goto :goto_40
 
-    :cond_39
+    :cond_3f
     move v0, v6
 
-    :goto_3a
-    if-ge v1, v0, :cond_49
+    :goto_40
+    if-ge v1, v0, :cond_4f
 
-    mul-int/lit8 v8, v1, 0x2
+    mul-int/lit8 v7, v1, 0x2
 
-    add-int/2addr v8, v4
+    add-int/2addr v7, v4
 
-    .line 809
-    invoke-virtual {p0, v7, v8, v3}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+    .line 894
+    invoke-virtual {p0, p1, v7, v3}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
 
-    add-int/2addr v8, v3
+    add-int/2addr v7, v3
 
-    .line 810
-    invoke-virtual {v2, v7, v8, v3}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+    .line 895
+    invoke-virtual {v2, p1, v7, v3}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
 
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_3a
+    goto :goto_40
 
-    :cond_49
-    if-le v6, v0, :cond_52
+    :cond_4f
+    if-le v6, v0, :cond_58
 
     mul-int/lit8 v1, v0, 0x2
 
@@ -7088,11 +7674,11 @@
 
     sub-int/2addr v6, v0
 
-    .line 813
-    invoke-virtual {p0, v7, v1, v6}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+    .line 898
+    invoke-virtual {p0, p1, v1, v6}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
 
-    :cond_52
-    if-le v5, v0, :cond_5b
+    :cond_58
+    if-le v5, v0, :cond_61
 
     mul-int/lit8 p0, v0, 0x2
 
@@ -7100,17 +7686,17 @@
 
     sub-int/2addr v5, v0
 
-    .line 816
-    invoke-virtual {v2, v7, v4, v5}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+    .line 901
+    invoke-virtual {v2, p1, v4, v5}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
 
-    :cond_5b
-    return-object v7
+    :cond_61
+    return-object p1
 .end method
 
-.method private static parseSemiPlanar(Landroid/media/Image;)[B
-    .registers 12
+.method private static parseSemiPlanar(Landroid/media/Image;[B)[B
+    .registers 13
 
-    .line 822
+    .line 907
     invoke-virtual {p0}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
 
     move-result-object v0
@@ -7119,7 +7705,7 @@
 
     aget-object v0, v0, v1
 
-    .line 823
+    .line 908
     invoke-virtual {p0}, Landroid/media/Image;->getPlanes()[Landroid/media/Image$Plane;
 
     move-result-object v2
@@ -7128,44 +7714,44 @@
 
     aget-object v2, v2, v3
 
-    .line 825
+    .line 910
     invoke-virtual {v0}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
 
     move-result-object v3
 
-    .line 826
+    .line 911
     invoke-virtual {v3}, Ljava/nio/Buffer;->remaining()I
 
     move-result v4
 
-    .line 827
+    .line 912
     invoke-virtual {v2}, Landroid/media/Image$Plane;->getBuffer()Ljava/nio/ByteBuffer;
 
     move-result-object v5
 
-    .line 829
+    .line 914
     invoke-virtual {p0}, Landroid/media/Image;->getCropRect()Landroid/graphics/Rect;
 
     move-result-object v6
 
-    .line 830
+    .line 915
     invoke-virtual {v6}, Landroid/graphics/Rect;->width()I
 
     move-result v7
 
-    .line 831
+    .line 916
     invoke-virtual {v6}, Landroid/graphics/Rect;->height()I
 
     move-result v8
 
-    .line 832
+    .line 917
     invoke-virtual {v0}, Landroid/media/Image$Plane;->getRowStride()I
 
     move-result v0
 
     mul-int v9, v7, v8
 
-    .line 833
+    .line 918
     invoke-virtual {p0}, Landroid/media/Image;->getFormat()I
 
     move-result v10
@@ -7178,24 +7764,36 @@
 
     div-int/lit8 v9, v9, 0x8
 
-    new-array v9, v9, [B
+    if-eqz p1, :cond_3d
 
-    if-ne v7, v0, :cond_a9
+    .line 920
+    array-length v10, p1
 
-    .line 839
-    :try_start_3b
+    if-ne v10, v9, :cond_3d
+
+    goto :goto_3f
+
+    .line 923
+    :cond_3d
+    new-array p1, v9, [B
+
+    :goto_3f
+    if-ne v7, v0, :cond_af
+
+    .line 930
+    :try_start_41
     invoke-virtual {p0}, Landroid/media/Image;->getHeight()I
 
     move-result p0
 
-    if-ne v8, p0, :cond_a9
+    if-ne v8, p0, :cond_af
 
-    .line 840
+    .line 931
     invoke-virtual {v5}, Ljava/nio/Buffer;->remaining()I
 
     move-result p0
 
-    .line 841
+    .line 932
     invoke-virtual {v3}, Ljava/nio/Buffer;->limit()I
 
     move-result v0
@@ -7206,20 +7804,20 @@
 
     sub-int/2addr v0, v2
 
-    if-lt v0, v4, :cond_57
+    if-lt v0, v4, :cond_5d
 
-    .line 843
-    invoke-virtual {v3, v9, v1, v4}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+    .line 934
+    invoke-virtual {v3, p1, v1, v4}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
 
-    goto :goto_75
+    goto :goto_7b
 
-    :catch_54
+    :catch_5a
     move-exception p0
 
-    goto/16 :goto_eb
+    goto/16 :goto_f1
 
-    .line 845
-    :cond_57
+    .line 936
+    :cond_5d
     sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -7244,8 +7842,8 @@
 
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 847
-    :goto_75
+    .line 938
+    :goto_7b
     invoke-virtual {v5}, Ljava/nio/Buffer;->limit()I
 
     move-result v0
@@ -7256,15 +7854,15 @@
 
     sub-int/2addr v0, v1
 
-    if-lt v0, p0, :cond_84
+    if-lt v0, p0, :cond_8a
 
-    .line 849
-    invoke-virtual {v5, v9, v4, p0}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+    .line 940
+    invoke-virtual {v5, p1, v4, p0}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
 
-    goto :goto_a2
+    goto :goto_a8
 
-    .line 851
-    :cond_84
+    .line 942
+    :cond_8a
     sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -7289,17 +7887,17 @@
 
     invoke-static {v1, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 853
-    :goto_a2
+    .line 944
+    :goto_a8
     invoke-virtual {v3}, Ljava/nio/ByteBuffer;->rewind()Ljava/nio/Buffer;
 
-    .line 854
+    .line 945
     invoke-virtual {v5}, Ljava/nio/ByteBuffer;->rewind()Ljava/nio/Buffer;
 
-    return-object v9
+    return-object p1
 
-    .line 856
-    :cond_a9
+    .line 947
+    :cond_af
     iget p0, v6, Landroid/graphics/Rect;->top:I
 
     mul-int/2addr p0, v0
@@ -7310,37 +7908,37 @@
 
     move v4, v1
 
-    move v10, v4
+    move v9, v4
 
-    :goto_b1
-    if-ge v4, v8, :cond_be
+    :goto_b7
+    if-ge v4, v8, :cond_c4
 
-    .line 859
+    .line 950
     invoke-virtual {v3, p0}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/Buffer;
 
-    .line 860
-    invoke-virtual {v3, v9, v10, v7}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+    .line 951
+    invoke-virtual {v3, p1, v9, v7}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
 
-    add-int/2addr v10, v7
+    add-int/2addr v9, v7
 
     add-int/2addr p0, v0
 
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_b1
+    goto :goto_b7
 
-    .line 866
-    :cond_be
+    .line 957
+    :cond_c4
     invoke-virtual {v2}, Landroid/media/Image$Plane;->getPixelStride()I
 
     move-result p0
 
-    .line 867
+    .line 958
     invoke-virtual {v2}, Landroid/media/Image$Plane;->getRowStride()I
 
     move-result v0
 
-    .line 868
+    .line 959
     iget v2, v6, Landroid/graphics/Rect;->top:I
 
     shr-int/lit8 v2, v2, 0x1
@@ -7357,40 +7955,40 @@
 
     shr-int/lit8 p0, v8, 0x1
 
-    :goto_d3
+    :goto_d9
     add-int/lit8 v3, p0, -0x1
 
-    if-ge v1, v3, :cond_e2
+    if-ge v1, v3, :cond_e8
 
-    .line 871
+    .line 962
     invoke-virtual {v5, v2}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/Buffer;
 
-    .line 872
-    invoke-virtual {v5, v9, v10, v7}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+    .line 963
+    invoke-virtual {v5, p1, v9, v7}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
 
-    add-int/2addr v10, v7
+    add-int/2addr v9, v7
 
     add-int/2addr v2, v0
 
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_d3
+    goto :goto_d9
 
-    .line 876
-    :cond_e2
+    .line 967
+    :cond_e8
     invoke-virtual {v5, v2}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/Buffer;
 
     add-int/lit8 v7, v7, -0x1
 
-    .line 877
-    invoke-virtual {v5, v9, v10, v7}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
-    :try_end_ea
-    .catch Ljava/lang/IllegalStateException; {:try_start_3b .. :try_end_ea} :catch_54
+    .line 968
+    invoke-virtual {v5, p1, v9, v7}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+    :try_end_f0
+    .catch Ljava/lang/IllegalStateException; {:try_start_41 .. :try_end_f0} :catch_5a
 
-    return-object v9
+    return-object p1
 
-    .line 880
-    :goto_eb
+    .line 971
+    :goto_f1
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -7413,13 +8011,13 @@
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    return-object v9
+    return-object p1
 .end method
 
 .method public static parseVideoFps(Ljava/lang/String;Ljava/lang/String;)I
     .registers 4
 
-    .line 1267
+    .line 1358
     invoke-virtual {p0, p1}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v0
@@ -7428,14 +8026,14 @@
 
     if-eq v0, v1, :cond_17
 
-    .line 1269
+    .line 1360
     invoke-virtual {p0, p1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p0
 
     const/4 p1, 0x1
 
-    .line 1270
+    .line 1361
     aget-object p0, p0, p1
 
     invoke-static {p0}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
@@ -7448,7 +8046,7 @@
 
     return p0
 
-    .line 1272
+    .line 1363
     :cond_17
     invoke-static {p0}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
 
@@ -7470,7 +8068,7 @@
 
     return v0
 
-    .line 1258
+    .line 1349
     :cond_4
     invoke-virtual {p0, p1}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
@@ -7480,12 +8078,12 @@
 
     if-eq v1, v2, :cond_1a
 
-    .line 1260
+    .line 1351
     invoke-virtual {p0, p1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p0
 
-    .line 1261
+    .line 1352
     aget-object p0, p0, v0
 
     invoke-static {p0}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
@@ -7498,7 +8096,7 @@
 
     return p0
 
-    .line 1263
+    .line 1354
     :cond_1a
     invoke-static {p0}, Ljava/lang/Integer;->valueOf(Ljava/lang/String;)Ljava/lang/Integer;
 
@@ -7514,7 +8112,7 @@
 .method public static putFbCameraState(Landroid/content/Context;I)V
     .registers 4
 
-    .line 1825
+    .line 1946
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -7525,7 +8123,7 @@
 
     if-eqz v0, :cond_48
 
-    .line 1827
+    .line 1948
     :try_start_a
     const-string v0, "android.permission.WRITE_SETTINGS"
 
@@ -7535,7 +8133,7 @@
 
     if-nez v0, :cond_48
 
-    .line 1828
+    .line 1949
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p0
@@ -7544,7 +8142,7 @@
 
     invoke-static {p0, v0, p1}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
-    .line 1829
+    .line 1950
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -7567,7 +8165,7 @@
 
     return-void
 
-    .line 1832
+    .line 1953
     :catch_32
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -7594,7 +8192,7 @@
 .method public static randomValueIn(II)I
     .registers 3
 
-    .line 1296
+    .line 1387
     new-instance v0, Ljava/util/Random;
 
     invoke-direct {v0}, Ljava/util/Random;-><init>()V
@@ -7615,7 +8213,7 @@
 .method public static readRawFile(I)Ljava/lang/String;
     .registers 4
 
-    .line 1361
+    .line 1452
     :try_start_0
     sget-object v0, Lcom/transsion/camera/app_info/AppInfo;->res:Landroid/content/res/Resources;
 
@@ -7625,7 +8223,7 @@
     :try_end_6
     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_6} :catch_26
 
-    .line 1362
+    .line 1453
     :try_start_6
     invoke-virtual {p0}, Ljava/io/InputStream;->available()I
 
@@ -7633,10 +8231,10 @@
 
     new-array v0, v0, [B
 
-    .line 1363
+    .line 1454
     invoke-virtual {p0, v0}, Ljava/io/InputStream;->read([B)I
 
-    .line 1364
+    .line 1455
     new-instance v1, Ljava/lang/String;
 
     sget-object v2, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
@@ -7645,7 +8243,7 @@
     :try_end_16
     .catchall {:try_start_6 .. :try_end_16} :catchall_1a
 
-    .line 1365
+    .line 1456
     :try_start_16
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
     :try_end_19
@@ -7658,7 +8256,7 @@
 
     if-eqz p0, :cond_25
 
-    .line 1361
+    .line 1452
     :try_start_1d
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
     :try_end_20
@@ -7678,7 +8276,7 @@
     :try_end_26
     .catch Ljava/io/IOException; {:try_start_22 .. :try_end_26} :catch_26
 
-    .line 1366
+    .line 1457
     :catch_26
     const-string p0, ""
 
@@ -7688,12 +8286,12 @@
 .method public static rectFToRect(Landroid/graphics/RectF;)Landroid/graphics/Rect;
     .registers 3
 
-    .line 402
+    .line 405
     new-instance v0, Landroid/graphics/Rect;
 
     invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
 
-    .line 403
+    .line 406
     iget v1, p0, Landroid/graphics/RectF;->left:F
 
     invoke-static {v1}, Ljava/lang/Math;->round(F)I
@@ -7702,7 +8300,7 @@
 
     iput v1, v0, Landroid/graphics/Rect;->left:I
 
-    .line 404
+    .line 407
     iget v1, p0, Landroid/graphics/RectF;->top:F
 
     invoke-static {v1}, Ljava/lang/Math;->round(F)I
@@ -7711,7 +8309,7 @@
 
     iput v1, v0, Landroid/graphics/Rect;->top:I
 
-    .line 405
+    .line 408
     iget v1, p0, Landroid/graphics/RectF;->right:F
 
     invoke-static {v1}, Ljava/lang/Math;->round(F)I
@@ -7720,7 +8318,7 @@
 
     iput v1, v0, Landroid/graphics/Rect;->right:I
 
-    .line 406
+    .line 409
     iget p0, p0, Landroid/graphics/RectF;->bottom:F
 
     invoke-static {p0}, Ljava/lang/Math;->round(F)I
@@ -7735,7 +8333,7 @@
 .method public static rectToRectF(Landroid/graphics/Rect;)Landroid/graphics/RectF;
     .registers 5
 
-    .line 398
+    .line 401
     new-instance v0, Landroid/graphics/RectF;
 
     iget v1, p0, Landroid/graphics/Rect;->left:I
@@ -7762,7 +8360,7 @@
 .method public static rectToString(Landroid/graphics/Rect;)Ljava/lang/String;
     .registers 4
 
-    .line 411
+    .line 414
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -7801,7 +8399,7 @@
 .method public static setCameraOrientation(I)V
     .registers 1
 
-    .line 1586
+    .line 1707
     sput p0, Lcom/transsion/camera/utils/CameraUtil;->mCameraOrientation:I
 
     return-void
@@ -7810,7 +8408,7 @@
 .method public static setSuperNightLiteCountDownAnimaEnabled(Z)V
     .registers 1
 
-    .line 2345
+    .line 2469
     sput-boolean p0, Lcom/transsion/camera/utils/CameraUtil;->mIsSuperNightLiteCountDownAnimEnabled:Z
 
     return-void
@@ -7821,7 +8419,7 @@
 
     if-eqz p0, :cond_46
 
-    .line 1702
+    .line 1823
     :try_start_2
     const-class v0, Landroid/app/ActivityManager;
 
@@ -7831,14 +8429,14 @@
 
     check-cast p0, Landroid/app/ActivityManager;
 
-    .line 1703
+    .line 1824
     const-string v0, "android.app.ActivityManager"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 1704
+    .line 1825
     const-string v1, "setTranLedFlash"
 
     sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
@@ -7861,7 +8459,7 @@
 
     move-result-object v0
 
-    .line 1706
+    .line 1827
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p1
@@ -7904,7 +8502,7 @@
 
     move-object p0, v0
 
-    .line 1709
+    .line 1830
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     :cond_46
@@ -7914,7 +8512,7 @@
 .method public static sortSizeInDescending(Ljava/util/List;)V
     .registers 2
 
-    .line 1317
+    .line 1408
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->sSizeDesComparator:Lcom/transsion/camera/utils/CameraUtil$SizeDesComparator;
 
     invoke-interface {p0, v0}, Ljava/util/List;->sort(Ljava/util/Comparator;)V
@@ -7931,7 +8529,7 @@
 
     if-gtz v2, :cond_c
 
-    .line 2354
+    .line 2478
     new-instance p0, Ljava/util/ArrayList;
 
     invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
@@ -7941,7 +8539,7 @@
     :cond_c
     long-to-double v2, p0
 
-    .line 2356
+    .line 2480
     invoke-static {v2, v3}, Ljava/lang/Math;->log(D)D
 
     move-result-wide v2
@@ -7962,7 +8560,7 @@
 
     add-int/lit8 v2, v2, 0x1
 
-    .line 2357
+    .line 2481
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
@@ -7982,7 +8580,7 @@
 
     if-eqz v7, :cond_37
 
-    .line 2361
+    .line 2485
     invoke-static {v5, v6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v5
@@ -8001,7 +8599,7 @@
 .method public static startActivity(Landroid/app/Fragment;Landroid/content/Intent;)Z
     .registers 3
 
-    .line 740
+    .line 743
     :try_start_0
     invoke-virtual {p0, p1}, Landroid/app/Fragment;->startActivity(Landroid/content/Intent;)V
     :try_end_3
@@ -8014,7 +8612,7 @@
     :catch_5
     move-exception p0
 
-    .line 742
+    .line 745
     sget-object p1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "startActivity Exception: "
@@ -8029,7 +8627,7 @@
 .method public static startActivity(Landroid/content/Context;Landroid/content/Intent;)Z
     .registers 3
 
-    .line 750
+    .line 753
     :try_start_0
     invoke-virtual {p0, p1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
     :try_end_3
@@ -8042,7 +8640,7 @@
     :catch_5
     move-exception p0
 
-    .line 752
+    .line 755
     sget-object p1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "startActivity Exception: "
@@ -8057,7 +8655,7 @@
 .method public static startTranLightScene(I)V
     .registers 5
 
-    .line 1730
+    .line 1851
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8076,11 +8674,11 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1732
+    .line 1853
     :try_start_16
     invoke-static {}, Lcom/transsion/camera/utils/CameraUtil;->ensureTranLightingManager()V
 
-    .line 1733
+    .line 1854
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->mTranLightingManager:Lcom/transsion/hubsdk/api/lighting/TranLightingManager;
 
     invoke-virtual {v0}, Lcom/transsion/hubsdk/api/lighting/TranLightingManager;->getLightingConfig()Lcom/transsion/hubsdk/api/lighting/TranLightingConfig;
@@ -8089,7 +8687,7 @@
 
     if-eqz v0, :cond_2a
 
-    .line 1734
+    .line 1855
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->mTranLightingManager:Lcom/transsion/hubsdk/api/lighting/TranLightingManager;
 
     const/4 v1, 0x0
@@ -8108,7 +8706,7 @@
     :cond_2a
     return-void
 
-    .line 1737
+    .line 1858
     :goto_2b
     sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -8144,7 +8742,7 @@
 .method public static stopTranLightScene(I)V
     .registers 5
 
-    .line 1742
+    .line 1863
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8163,11 +8761,11 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1744
+    .line 1865
     :try_start_16
     invoke-static {}, Lcom/transsion/camera/utils/CameraUtil;->ensureTranLightingManager()V
 
-    .line 1745
+    .line 1866
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->mTranLightingManager:Lcom/transsion/hubsdk/api/lighting/TranLightingManager;
 
     invoke-virtual {v0}, Lcom/transsion/hubsdk/api/lighting/TranLightingManager;->getLightingConfig()Lcom/transsion/hubsdk/api/lighting/TranLightingConfig;
@@ -8176,7 +8774,7 @@
 
     if-eqz v0, :cond_29
 
-    .line 1746
+    .line 1867
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->mTranLightingManager:Lcom/transsion/hubsdk/api/lighting/TranLightingManager;
 
     invoke-virtual {v0, p0}, Lcom/transsion/hubsdk/api/lighting/TranLightingManager;->stopScene(I)V
@@ -8193,7 +8791,7 @@
     :cond_29
     return-void
 
-    .line 1749
+    .line 1870
     :goto_2a
     sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -8229,7 +8827,7 @@
 .method public static final translateToMultiple2(I)I
     .registers 2
 
-    .line 2407
+    .line 2531
     rem-int/lit8 v0, p0, 0x2
 
     if-nez v0, :cond_5
@@ -8245,7 +8843,7 @@
 .method public static updateExternalStoragePublicDirectoryPath()V
     .registers 3
 
-    .line 647
+    .line 650
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -8272,7 +8870,7 @@
 
     sput-object v0, Lcom/transsion/camera/utils/CameraUtil;->externalStoragePublicDirectoryPath:Ljava/lang/String;
 
-    .line 648
+    .line 651
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8299,7 +8897,7 @@
 .method public static updateLastClickTime()V
     .registers 2
 
-    .line 168
+    .line 171
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -8312,7 +8910,7 @@
 .method public static updateMicNumber(Landroid/content/Context;)V
     .registers 3
 
-    .line 1848
+    .line 1969
     const-string v0, "audio"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -8323,7 +8921,7 @@
 
     if-eqz p0, :cond_2a
 
-    .line 1850
+    .line 1971
     const-string v0, "LVACFS_MIC_NUMBER"
 
     invoke-virtual {p0, v0}, Landroid/media/AudioManager;->getParameters(Ljava/lang/String;)Ljava/lang/String;
@@ -8332,7 +8930,7 @@
 
     sput-object p0, Lcom/transsion/camera/utils/CameraUtil;->mMicNumber:Ljava/lang/String;
 
-    .line 1851
+    .line 1972
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -8360,7 +8958,7 @@
 .method public static writeHeadsetSetting(Landroid/content/Context;I)V
     .registers 4
 
-    .line 1782
+    .line 1903
     const-string v0, "writeHeadsetSetting: "
 
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
@@ -8373,7 +8971,7 @@
 
     if-eqz v1, :cond_43
 
-    .line 1784
+    .line 1905
     :try_start_c
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
@@ -8383,7 +8981,7 @@
 
     invoke-static {p0, v1, p1}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
-    .line 1785
+    .line 1906
     sget-object p0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8407,7 +9005,7 @@
     :catch_2a
     move-exception p0
 
-    .line 1787
+    .line 1908
     sget-object p1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8435,7 +9033,7 @@
 .method public static writeVibrationIntensitySetting(Landroid/content/Context;I)V
     .registers 6
 
-    .line 1793
+    .line 1914
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -8446,7 +9044,7 @@
 
     if-eqz v0, :cond_78
 
-    .line 1795
+    .line 1916
     :try_start_a
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -8466,14 +9064,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1797
+    .line 1918
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v0
 
     const-string v1, "ring_vibration_intensity"
 
-    .line 1796
+    .line 1917
     invoke-static {v0, v1, p1}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     :try_end_29
     .catch Ljava/lang/Exception; {:try_start_a .. :try_end_29} :catch_2a
@@ -8483,7 +9081,7 @@
     :catch_2a
     move-exception v0
 
-    .line 1802
+    .line 1923
     sget-object v1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -8502,7 +9100,7 @@
 
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1806
+    .line 1927
     :goto_41
     :try_start_41
     sget-object v0, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -8523,14 +9121,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1808
+    .line 1929
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p0
 
     const-string v0, "alarm_vibration_intensity"
 
-    .line 1807
+    .line 1928
     invoke-static {p0, v0, p1}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
     :try_end_60
     .catch Ljava/lang/Exception; {:try_start_41 .. :try_end_60} :catch_61
@@ -8540,7 +9138,7 @@
     :catch_61
     move-exception p0
 
-    .line 1813
+    .line 1934
     sget-object p1, Lcom/transsion/camera/utils/CameraUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;

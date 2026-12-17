@@ -691,7 +691,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "switchNeedToHandleActionBegin state:"
+    const-string/jumbo v2, "switchNeedToHandleActionBegin state:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -722,42 +722,42 @@
 
     const/16 v1, -0x65
 
-    if-eq v0, v1, :cond_34
+    if-eq v0, v1, :cond_35
 
-    if-eq p1, v1, :cond_34
+    if-eq p1, v1, :cond_35
 
     const/16 v0, 0xa5
 
-    if-ne p2, v0, :cond_49
+    if-ne p2, v0, :cond_4a
 
     .line 890
-    :cond_34
+    :cond_35
     iget v0, p0, Lcom/transsion/camera/app/common/mode/CameraOperateAction;->mCurrentState:I
 
     const/16 v1, 0x6d
 
-    if-eq v0, v1, :cond_49
+    if-eq v0, v1, :cond_4a
 
     .line 891
     iget v0, p0, Lcom/transsion/camera/app/common/mode/CameraOperateAction;->mCurrentState:I
 
     const/16 v1, 0x64
 
-    if-ne v0, v1, :cond_44
+    if-ne v0, v1, :cond_45
 
     const/16 v0, 0x10
 
-    if-eq p2, v0, :cond_46
+    if-eq p2, v0, :cond_47
 
     .line 892
-    :cond_44
+    :cond_45
     iput p1, p0, Lcom/transsion/camera/app/common/mode/CameraOperateAction;->mCurrentState:I
 
     .line 894
-    :cond_46
+    :cond_47
     invoke-direct {p0, p2}, Lcom/transsion/camera/app/common/mode/CameraOperateAction;->notifyOperateAction(I)V
 
-    :cond_49
+    :cond_4a
     return-void
 .end method
 

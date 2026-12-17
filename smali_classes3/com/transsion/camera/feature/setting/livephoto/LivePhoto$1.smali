@@ -74,7 +74,7 @@
 
     if-nez v0, :cond_27
 
-    goto :goto_40
+    goto :goto_41
 
     .line 291
     :cond_27
@@ -85,7 +85,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_40
+    if-eqz v0, :cond_41
 
     .line 292
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/livephoto/LivePhoto$1;->this$0:Lcom/transsion/camera/feature/setting/livephoto/LivePhoto;
@@ -101,13 +101,13 @@
 
     move-result-object p0
 
-    const-string v1, "start"
+    const-string/jumbo v1, "start"
 
     .line 293
     invoke-virtual {p0, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    :cond_40
-    :goto_40
+    :cond_41
+    :goto_41
     return-void
 .end method
 
@@ -150,7 +150,7 @@
 
     if-nez v0, :cond_27
 
-    goto :goto_40
+    goto :goto_41
 
     .line 279
     :cond_27
@@ -161,7 +161,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_40
+    if-eqz v0, :cond_41
 
     .line 280
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/livephoto/LivePhoto$1;->this$0:Lcom/transsion/camera/feature/setting/livephoto/LivePhoto;
@@ -177,12 +177,12 @@
 
     move-result-object p0
 
-    const-string v1, "stop"
+    const-string/jumbo v1, "stop"
 
     .line 281
     invoke-virtual {p0, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    :cond_40
-    :goto_40
+    :cond_41
+    :goto_41
     return-void
 .end method

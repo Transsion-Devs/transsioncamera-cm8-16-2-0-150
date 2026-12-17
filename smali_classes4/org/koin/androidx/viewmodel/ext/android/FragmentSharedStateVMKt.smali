@@ -54,9 +54,9 @@
 
     move-result-object p2
 
-    if-nez p2, :cond_31
+    if-nez p2, :cond_2e
 
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
+    invoke-interface {p0}, Landroidx/lifecycle/HasDefaultViewModelProviderFactory;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
 
     move-result-object p2
 
@@ -64,11 +64,7 @@
 
     invoke-static {p2, p3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    move-object p3, p2
-
-    check-cast p3, Landroidx/lifecycle/viewmodel/CreationExtras;
-
-    :cond_31
+    :cond_2e
     move-object v3, p2
 
     .line 79
@@ -163,7 +159,7 @@
 
     if-nez p2, :cond_33
 
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
+    invoke-interface {p0}, Landroidx/lifecycle/HasDefaultViewModelProviderFactory;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
 
     move-result-object p2
 
@@ -283,9 +279,9 @@
 
     move-result-object p1
 
-    if-nez p1, :cond_51
+    if-nez p1, :cond_4e
 
-    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
+    invoke-interface {p0}, Landroidx/lifecycle/HasDefaultViewModelProviderFactory;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
 
     move-result-object p1
 
@@ -293,11 +289,7 @@
 
     invoke-static {p1, p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    move-object p2, p1
-
-    check-cast p2, Landroidx/lifecycle/viewmodel/CreationExtras;
-
-    :cond_51
+    :cond_4e
     move-object v5, p1
 
     .line 79

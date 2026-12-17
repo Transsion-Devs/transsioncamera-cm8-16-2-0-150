@@ -22,10 +22,10 @@
 .method private constructor <init>(Lcom/transsion/camera/app/ui/widget/ProEditWatermark;Landroid/os/Looper;)V
     .registers 3
 
-    .line 935
+    .line 940
     iput-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$EditWaterMarkLocationHandler;->this$0:Lcom/transsion/camera/app/ui/widget/ProEditWatermark;
 
-    .line 936
+    .line 941
     invoke-direct {p0, p2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
     return-void
@@ -45,14 +45,14 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 4
 
-    .line 941
+    .line 946
     iget v0, p1, Landroid/os/Message;->what:I
 
     const/16 v1, 0x65
 
     if-ne v0, v1, :cond_32
 
-    .line 943
+    .line 948
     :try_start_6
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$EditWaterMarkLocationHandler;->this$0:Lcom/transsion/camera/app/ui/widget/ProEditWatermark;
 
@@ -66,7 +66,7 @@
 
     if-ne v0, v1, :cond_32
 
-    .line 944
+    .line 949
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$EditWaterMarkLocationHandler;->this$0:Lcom/transsion/camera/app/ui/widget/ProEditWatermark;
 
     iget p1, p1, Landroid/os/Message;->arg1:I
@@ -80,7 +80,7 @@
     :catch_18
     move-exception p0
 
-    .line 947
+    .line 952
     invoke-static {}, Lcom/transsion/camera/app/ui/widget/ProEditWatermark;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1

@@ -40,7 +40,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "template"
+    const-string/jumbo v1, "template"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -345,7 +345,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "template"
+    const-string/jumbo v2, "template"
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -360,10 +360,10 @@
 
     iget-boolean v3, v3, Lcom/transsion/camera/app/common/CommonConfigUtil;->mTonesAssetSupport:Z
 
-    if-eqz v3, :cond_5d
+    if-eqz v3, :cond_5e
 
     .line 67
-    :try_start_22
+    :try_start_23
     invoke-static {}, Lcom/transsion/camera/utils/manager/CamAssetManager;->getInstance()Lcom/transsion/camera/utils/manager/CamAssetManager;
 
     move-result-object v3
@@ -388,18 +388,18 @@
 
     move-result-object v1
 
-    if-eqz v1, :cond_5d
+    if-eqz v1, :cond_5e
 
     .line 69
     invoke-virtual {v1}, Ljava/io/File;->getPath()Ljava/lang/String;
 
     move-result-object v0
-    :try_end_45
-    .catch Ljava/lang/Exception; {:try_start_22 .. :try_end_45} :catch_46
+    :try_end_46
+    .catch Ljava/lang/Exception; {:try_start_23 .. :try_end_46} :catch_47
 
     return-object v0
 
-    :catch_46
+    :catch_47
     move-exception v1
 
     .line 72
@@ -421,7 +421,7 @@
 
     invoke-static {v2, v1}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :cond_5d
+    :cond_5e
     return-object v0
 .end method
 
@@ -462,8 +462,22 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+    if-nez v0, :cond_17
 
+    .line 85
+    sget-object v0, Lcom/transsion/camera/feature/mode/vlog/helper/ResourceHelper;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    const-string v1, "getLocalVlogResRootPath, external files dir is null"
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 86
+    const-string v0, ""
+
+    return-object v0
+
+    .line 88
+    :cond_17
     invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v0

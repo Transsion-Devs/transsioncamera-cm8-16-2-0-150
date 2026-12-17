@@ -1573,7 +1573,7 @@
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/feature/mode/vlog/ui/common/VlogHintInfo;->setHighlight(Z)V
 
-    goto :goto_5f
+    goto :goto_60
 
     .line 866
     :cond_21
@@ -1583,16 +1583,16 @@
 
     move-result p1
 
-    if-eqz p1, :cond_4d
+    if-eqz p1, :cond_4e
 
     .line 867
-    const-string p1, "super"
+    const-string/jumbo p1, "super"
 
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_3a
+    if-eqz p1, :cond_3b
 
     .line 868
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/ui/FreeShot/FreeShot;->mContext:Landroid/content/Context;
@@ -1603,10 +1603,10 @@
 
     move-result-object p1
 
-    goto :goto_42
+    goto :goto_43
 
     .line 869
-    :cond_3a
+    :cond_3b
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/ui/FreeShot/FreeShot;->mContext:Landroid/content/Context;
 
     sget p2, Lcom/transsion/camera/feature/vlog/R$string;->vlog_super_anti_video_normal_value_on_tips:I
@@ -1616,7 +1616,7 @@
     move-result-object p1
 
     .line 870
-    :goto_42
+    :goto_43
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/vlog/ui/FreeShot/FreeShot;->mCommonAutoHintInfo:Lcom/transsion/camera/feature/mode/vlog/ui/common/VlogHintInfo;
 
     invoke-virtual {p2, p1}, Lcom/transsion/camera/feature/mode/vlog/ui/common/VlogHintInfo;->setMessage(Ljava/lang/String;)V
@@ -1626,10 +1626,10 @@
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/feature/mode/vlog/ui/common/VlogHintInfo;->setHighlight(Z)V
 
-    goto :goto_5f
+    goto :goto_60
 
     .line 873
-    :cond_4d
+    :cond_4e
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/vlog/ui/FreeShot/FreeShot;->mCommonAutoHintInfo:Lcom/transsion/camera/feature/mode/vlog/ui/common/VlogHintInfo;
 
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/vlog/ui/FreeShot/FreeShot;->mContext:Landroid/content/Context;
@@ -1648,7 +1648,7 @@
     invoke-virtual {p1, v1}, Lcom/transsion/camera/feature/mode/vlog/ui/common/VlogHintInfo;->setHighlight(Z)V
 
     .line 877
-    :goto_5f
+    :goto_60
     iget-boolean p1, p0, Lcom/transsion/camera/feature/mode/vlog/ui/FreeShot/FreeShot;->mIsZoomScaling:Z
 
     xor-int/2addr p1, v1
@@ -3253,7 +3253,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startToCompose, mItemList size: "
+    const-string/jumbo v2, "startToCompose, mItemList size: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -97,7 +97,7 @@
 .method public final commit(Lbytekn/foundation/task/ITask;)V
     .registers 4
 
-    const-string v0, "task"
+    const-string/jumbo v0, "task"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -119,12 +119,12 @@
 
     move-result v1
 
-    if-nez v1, :cond_2c
+    if-nez v1, :cond_2d
 
     .line 28
     instance-of v0, p1, Lcom/ss/ugc/effectplatform/task/BaseTask;
 
-    if-eqz v0, :cond_21
+    if-eqz v0, :cond_22
 
     .line 29
     move-object v0, p1
@@ -134,7 +134,7 @@
     invoke-virtual {v0}, Lcom/ss/ugc/effectplatform/task/BaseTask;->onPreExecute()V
 
     .line 32
-    :cond_21
+    :cond_22
     iget-object v0, p0, Lcom/ss/ugc/effectplatform/task/TaskManager;->executor:Lbytekn/foundation/concurrent/executor/ExecutorService;
 
     new-instance v1, Lcom/ss/ugc/effectplatform/task/TaskManager$commit$2;
@@ -146,7 +146,7 @@
     return-void
 
     .line 117
-    :cond_2c
+    :cond_2d
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object p0

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)V
     .registers 2
 
-    .line 2281
+    .line 2283
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$10;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public getValue(Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 2291
+    .line 2293
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$10;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     # getter for: Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
@@ -61,7 +61,7 @@
 
     goto :goto_28
 
-    .line 2294
+    .line 2296
     :cond_13
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$10;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
@@ -95,7 +95,7 @@
 .method public saveValue(Ljava/lang/String;Ljava/lang/String;)V
     .registers 5
 
-    .line 2284
+    .line 2286
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$10;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     # getter for: Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
@@ -114,7 +114,7 @@
 
     if-eqz v0, :cond_24
 
-    .line 2285
+    .line 2287
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$10;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     # getter for: Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;

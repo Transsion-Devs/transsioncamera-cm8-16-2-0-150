@@ -151,18 +151,16 @@
     :goto_1f
     move-object v4, v0
 
-    goto :goto_26
+    goto :goto_24
 
     :cond_21
     :goto_21
     sget-object v0, Landroidx/lifecycle/viewmodel/CreationExtras$Empty;->INSTANCE:Landroidx/lifecycle/viewmodel/CreationExtras$Empty;
 
-    check-cast v0, Landroidx/lifecycle/viewmodel/CreationExtras;
-
     goto :goto_1f
 
     .line 65
-    :goto_26
+    :goto_24
     iget-object v0, p0, Lorg/koin/androidx/viewmodel/ext/android/ViewModelLazyKt$viewModelForClass$3;->$this_viewModelForClass:Landroidx/fragment/app/Fragment;
 
     invoke-static {v0}, Lorg/koin/android/ext/android/AndroidKoinScopeExtKt;->getKoinScope(Landroid/content/ComponentCallbacks;)Lorg/koin/core/scope/Scope;

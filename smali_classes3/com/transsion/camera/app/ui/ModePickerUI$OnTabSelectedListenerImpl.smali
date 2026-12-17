@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/ui/ModePickerUI;)V
     .registers 2
 
-    .line 1848
+    .line 1862
     iput-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
 .method public onTabSelected(Lcom/transsion/camera/app/ui/widget/TabLayout$Tab;)V
     .registers 4
 
-    .line 1851
+    .line 1865
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmScreenFormTypeChanged(Lcom/transsion/camera/app/ui/ModePickerUI;)Z
@@ -58,14 +58,14 @@
 
     if-eqz v0, :cond_f
 
-    .line 1852
+    .line 1866
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p0, v1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fputmScreenFormTypeChanged(Lcom/transsion/camera/app/ui/ModePickerUI;Z)V
 
     return-void
 
-    .line 1855
+    .line 1869
     :cond_f
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
@@ -75,14 +75,14 @@
 
     if-eqz v0, :cond_1d
 
-    .line 1856
+    .line 1870
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p0, v1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fputmIsDisableEnterMoreAnimation(Lcom/transsion/camera/app/ui/ModePickerUI;Z)V
 
     return-void
 
-    .line 1859
+    .line 1873
     :cond_1d
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
@@ -96,7 +96,7 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;->-$$Nest$mupdateCurrentMode(Lcom/transsion/camera/app/ui/ModePickerUI$ModeInformation;I)V
 
-    .line 1860
+    .line 1874
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmIsEditMode(Lcom/transsion/camera/app/ui/ModePickerUI;)Z
@@ -107,7 +107,7 @@
 
     goto :goto_61
 
-    .line 1863
+    .line 1877
     :cond_33
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
@@ -119,18 +119,18 @@
 
     goto :goto_61
 
-    .line 1866
+    .line 1880
     :cond_3c
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$mupdateCurrentModeSelector(Lcom/transsion/camera/app/ui/ModePickerUI;)V
 
-    .line 1867
+    .line 1881
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$mupdateCurrentModeUI(Lcom/transsion/camera/app/ui/ModePickerUI;)V
 
-    .line 1868
+    .line 1882
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmScreenFormType(Lcom/transsion/camera/app/ui/ModePickerUI;)I
@@ -141,7 +141,7 @@
 
     if-ne p1, v0, :cond_62
 
-    .line 1869
+    .line 1883
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmNeedSwitchMode(Lcom/transsion/camera/app/ui/ModePickerUI;)Z
@@ -150,12 +150,12 @@
 
     if-eqz p1, :cond_61
 
-    .line 1870
+    .line 1884
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1, v1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fputmNeedSwitchMode(Lcom/transsion/camera/app/ui/ModePickerUI;Z)V
 
-    .line 1871
+    .line 1885
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$mnotifyModeSwitch(Lcom/transsion/camera/app/ui/ModePickerUI;)V
@@ -164,7 +164,7 @@
     :goto_61
     return-void
 
-    .line 1875
+    .line 1889
     :cond_62
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
@@ -176,7 +176,7 @@
 
     move-result-object p1
 
-    .line 1876
+    .line 1890
     const-string v0, "com.transsion.camera.feature.mode.gopro.GoProModeEntry"
 
     invoke-static {v0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -185,7 +185,7 @@
 
     if-eqz p1, :cond_7d
 
-    .line 1877
+    .line 1891
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p1
@@ -194,13 +194,13 @@
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->recordEnterGoProModeOperation(Ljava/lang/String;)V
 
-    .line 1879
+    .line 1893
     :cond_7d
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$mnotifyModeSwitch(Lcom/transsion/camera/app/ui/ModePickerUI;)V
 
-    .line 1880
+    .line 1894
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabSelectedListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p0, v1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fputmIsDisableEnterMoreAnimation(Lcom/transsion/camera/app/ui/ModePickerUI;Z)V

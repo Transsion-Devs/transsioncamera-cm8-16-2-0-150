@@ -57,6 +57,12 @@
 
 .field private mBackgroundSurfaceNeedShow:Z
 
+.field private mBadgePreviewSurface:Landroid/view/Surface;
+
+.field private mBadgeSurfaceModeSupport:Z
+
+.field private final mBypassFrames:Ljava/util/Set;
+
 .field private mCSPictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CSPictureCallback;
 
 .field private mCameraDevice:Landroid/hardware/camera2/CameraDevice;
@@ -131,6 +137,8 @@
 
 .field private mModeThumbnailSource:I
 
+.field private final mNV21PreviewDataCallBack:Ljava/util/concurrent/atomic/AtomicReference;
+
 .field private mNeedCaptureCoverAnimation:Z
 
 .field private mNeedCaptureSound:Z
@@ -165,8 +173,6 @@
 
 .field private mPreviewCoverCallback:Ljava/lang/ref/WeakReference;
 
-.field private final mPreviewDataCallBack:Ljava/util/concurrent/atomic/AtomicReference;
-
 .field private final mPreviewDataListener:Landroid/media/ImageReader$OnImageAvailableListener;
 
 .field private mPreviewFrameCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;
@@ -182,6 +188,8 @@
 .field private mPreviewYUVReader:Landroid/media/ImageReader;
 
 .field private final mPreviewYUVReaderLock:Ljava/util/concurrent/locks/ReentrantLock;
+
+.field private mPreviewYuvBuffer:[B
 
 .field private mQcomJpegSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
@@ -204,6 +212,8 @@
 .field private mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
 .field private final mSessionRepeatCallback:Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;
+
+.field private mSessionSmvrFps:I
 
 .field private mSessionState:I
 
@@ -293,7 +303,7 @@
 .method public static synthetic $r8$lambda$NODAl9inrP-FbPnB3rAjkaj2zVs(Ljava/util/List;Landroid/hardware/camera2/CaptureRequest;)V
     .registers 2
 
-    .line 2923
+    .line 3000
     invoke-virtual {p1}, Landroid/hardware/camera2/CaptureRequest;->hashCode()I
 
     move-result p1
@@ -348,7 +358,7 @@
 
     const/4 v0, 0x0
 
-    .line 4354
+    .line 4430
     invoke-virtual {p0, v0, v0}, Landroid/media/ImageReader;->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
 
     return-void
@@ -357,7 +367,7 @@
 .method public static synthetic $r8$lambda$mXQh-hZeoIX1jjOH6ulEj3gIRME(Z)V
     .registers 4
 
-    .line 1264
+    .line 1282
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -411,6 +421,15 @@
 
     .line 0
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAbortCaptureLock:Lcom/transsion/camera/utils/StateWait;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$fgetmBypassFrames(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Ljava/util/Set;
+    .registers 1
+
+    .line 0
+    iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBypassFrames:Ljava/util/Set;
 
     return-object p0
 .end method
@@ -541,6 +560,15 @@
     return p0
 .end method
 
+.method static bridge synthetic -$$Nest$fgetmNV21PreviewDataCallBack(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Ljava/util/concurrent/atomic/AtomicReference;
+    .registers 1
+
+    .line 0
+    iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mNV21PreviewDataCallBack:Ljava/util/concurrent/atomic/AtomicReference;
+
+    return-object p0
+.end method
+
 .method static bridge synthetic -$$Nest$fgetmNeedCaptureCoverAnimation(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Z
     .registers 1
 
@@ -622,15 +650,6 @@
     return-object p0
 .end method
 
-.method static bridge synthetic -$$Nest$fgetmPreviewDataCallBack(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Ljava/util/concurrent/atomic/AtomicReference;
-    .registers 1
-
-    .line 0
-    iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewDataCallBack:Ljava/util/concurrent/atomic/AtomicReference;
-
-    return-object p0
-.end method
-
 .method static bridge synthetic -$$Nest$fgetmPreviewFrameCallbackTmp(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;
     .registers 1
 
@@ -654,6 +673,15 @@
 
     .line 0
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReaderLock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$fgetmPreviewYuvBuffer(Lcom/transsion/camera/adapter/CameraProxy2Impl;)[B
+    .registers 1
+
+    .line 0
+    iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYuvBuffer:[B
 
     return-object p0
 .end method
@@ -919,6 +947,15 @@
     return-void
 .end method
 
+.method static bridge synthetic -$$Nest$fputmPreviewYuvBuffer(Lcom/transsion/camera/adapter/CameraProxy2Impl;[B)V
+    .registers 2
+
+    .line 0
+    iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYuvBuffer:[B
+
+    return-void
+.end method
+
 .method static bridge synthetic -$$Nest$fputmRawCaptureCount(Lcom/transsion/camera/adapter/CameraProxy2Impl;I)V
     .registers 2
 
@@ -1154,7 +1191,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 86
+    .line 87
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "Proxy"
@@ -1163,7 +1200,7 @@
 
     sput-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    .line 3700
+    .line 3774
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
@@ -1172,7 +1209,7 @@
 
     const-wide/16 v0, 0x0
 
-    .line 3701
+    .line 3775
     sput-wide v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->sLastFastFreezeSuccessTimeMs:J
 
     return-void
@@ -1181,139 +1218,146 @@
 .method constructor <init>(Ljava/lang/String;Landroid/hardware/camera2/CameraDevice;Landroid/os/Handler;Landroid/os/Handler;Landroid/os/Handler;)V
     .registers 13
 
-    .line 226
+    .line 232
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy;-><init>()V
 
     const/4 v0, 0x0
 
-    .line 90
+    .line 91
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionState:I
 
     const-wide/16 v1, 0x0
 
-    .line 93
+    .line 94
     iput-wide v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSetRepeatingRequestTime:J
 
-    .line 117
+    .line 118
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsOfflineSessionSupport:Z
 
     const/4 v1, -0x1
 
-    .line 118
+    .line 119
     iput v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSwitchOfflineType:I
 
-    .line 119
+    .line 120
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsOffLineSessionReady:Z
 
-    .line 120
+    .line 121
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsOfflineSessionError:Z
 
     const/4 v2, 0x1
 
-    .line 121
+    .line 122
     iput-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsSupportOfflineForCapture:Z
 
-    .line 122
+    .line 123
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPictureCount:I
 
     const/4 v3, 0x0
 
-    .line 125
+    .line 126
     iput-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSessionHighSpeed:Landroid/hardware/camera2/CameraConstrainedHighSpeedCaptureSession;
 
     const/4 v4, 0x2
 
-    .line 142
+    .line 144
     iput v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mModeThumbnailSource:I
 
-    .line 146
+    .line 149
     iput-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsPrepareSuccess:Z
 
-    .line 147
+    .line 150
     iput-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isDoStartPreview:Z
 
-    .line 152
+    .line 155
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOutputType:I
 
-    .line 154
+    .line 157
     new-instance v4, Lcom/transsion/camera/utils/StateWait;
 
     invoke-direct {v4}, Lcom/transsion/camera/utils/StateWait;-><init>()V
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStateWait:Lcom/transsion/camera/utils/StateWait;
 
-    .line 155
+    .line 158
     new-instance v4, Lcom/transsion/camera/utils/StateWait;
 
     invoke-direct {v4}, Lcom/transsion/camera/utils/StateWait;-><init>()V
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAbortCaptureLock:Lcom/transsion/camera/utils/StateWait;
 
-    .line 171
+    .line 174
     new-instance v4, Ljava/lang/Object;
 
     invoke-direct {v4}, Ljava/lang/Object;-><init>()V
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayerLock:Ljava/lang/Object;
 
-    .line 172
+    .line 175
     iput-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShutterSoundEnabled:Z
 
-    .line 173
+    .line 176
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShutterSoundLoaded:Z
 
-    .line 182
+    .line 185
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShot2ShotCallbacks:Ljava/util/List;
 
-    .line 183
+    .line 186
     new-instance v4, Ljava/util/concurrent/atomic/AtomicReference;
 
     invoke-direct {v4}, Ljava/util/concurrent/atomic/AtomicReference;-><init>()V
 
-    iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewDataCallBack:Ljava/util/concurrent/atomic/AtomicReference;
+    iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mNV21PreviewDataCallBack:Ljava/util/concurrent/atomic/AtomicReference;
 
-    .line 184
+    .line 187
     new-instance v4, Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-direct {v4}, Ljava/util/concurrent/CopyOnWriteArrayList;-><init>()V
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSettingPreviewDataCallBacks:Ljava/util/concurrent/CopyOnWriteArrayList;
 
-    .line 186
+    .line 189
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewStopFrameNum:I
 
-    .line 189
+    .line 192
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsFinalizeConfigured:Z
 
-    .line 190
+    .line 193
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsCancelCapture:Z
 
-    .line 192
+    .line 195
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mUsePreAECaptureForSprd:Z
 
-    .line 203
+    .line 206
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAuxSurfaceModeSupport:Z
 
-    .line 204
+    .line 207
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlaveSurfaceModeSupport:Z
 
-    .line 211
+    .line 215
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsPause:Z
 
-    .line 213
+    .line 217
     new-instance v4, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;
 
     invoke-direct {v4, p0, v3}, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;Lcom/transsion/camera/adapter/CameraProxy2Impl-IA;)V
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureStateMonitor:Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;
 
+    .line 218
+    invoke-static {}, Ljava/util/concurrent/ConcurrentHashMap;->newKeySet()Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
+
+    move-result-object v4
+
+    iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBypassFrames:Ljava/util/Set;
+
     const/4 v4, 0x4
 
-    .line 215
+    .line 219
     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v4
@@ -1340,115 +1384,118 @@
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIgnoreTriggerAFIspVersions:Ljava/util/List;
 
-    .line 219
+    .line 223
     new-instance v4, Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-direct {v4}, Ljava/util/concurrent/locks/ReentrantLock;-><init>()V
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReaderLock:Ljava/util/concurrent/locks/ReentrantLock;
 
-    .line 220
+    .line 225
+    iput-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYuvBuffer:[B
+
+    .line 226
     iput v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOfflineCaptureStatus:I
 
-    .line 221
+    .line 227
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawCaptureCount:I
 
-    .line 379
+    .line 385
     new-instance v4, Lcom/transsion/camera/adapter/CameraProxy2Impl$1;
 
     invoke-direct {v4, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$1;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOfflineSessionCallback:Landroid/hardware/camera2/CameraOfflineSession$CameraOfflineSessionCallback;
 
-    .line 2225
+    .line 2302
     new-instance v4, Lcom/transsion/camera/adapter/CameraProxy2Impl$2;
 
     invoke-direct {v4, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$2;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mTriggerAFPreCapture:Ljava/lang/Runnable;
 
-    .line 2393
+    .line 2470
     new-instance v4, Lcom/transsion/camera/adapter/CameraProxy2Impl$3;
 
     invoke-direct {v4, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$3;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCheckAeStableForCapturing:Ljava/lang/Runnable;
 
-    .line 2402
+    .line 2479
     new-instance v4, Lcom/transsion/camera/adapter/CameraProxy2Impl$4;
 
     invoke-direct {v4, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$4;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCheckAeAfStableForCapturing:Ljava/lang/Runnable;
 
-    .line 2488
+    .line 2565
     new-instance v4, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda2;
 
     invoke-direct {v4, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda2;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
 
     iput-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAEPreCaptureResultCallback:Lcom/transsion/camera/adapter/CaptureResultMonitor$AEPreCaptureResultCallback;
 
-    .line 3691
+    .line 3765
     iput v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCurShutterPriority:I
 
-    .line 3694
+    .line 3768
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mGroupCaptureCount:I
 
-    .line 3695
+    .line 3769
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsGroupCapture:Z
 
-    .line 3696
+    .line 3770
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsSuperDefinitionCapture:Z
 
-    .line 3697
+    .line 3771
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsCaptureCoverAndSoundPlayed:Z
 
-    .line 3698
+    .line 3772
     iput-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsSupportShutterSound:Z
 
-    .line 3699
+    .line 3773
     iput-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mTranUsfManager:Lcom/transsion/hubsdk/api/tranusf/TranUsfManager;
 
-    .line 4162
+    .line 4241
     new-instance v1, Lcom/transsion/camera/adapter/CameraProxy2Impl$10;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$10;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
 
     iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewDataListener:Landroid/media/ImageReader$OnImageAvailableListener;
 
-    .line 4217
+    .line 4293
     new-instance v1, Lcom/transsion/camera/adapter/CameraProxy2Impl$11;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$11;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
 
     iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionRepeatCallback:Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;
 
-    .line 4272
+    .line 4348
     new-instance v1, Lcom/transsion/camera/adapter/CameraProxy2Impl$12;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$12;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
 
     iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStateCallback:Landroid/hardware/camera2/CameraCaptureSession$StateCallback;
 
-    .line 227
+    .line 233
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
-    .line 228
+    .line 234
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
 
-    .line 229
+    .line 235
     iput-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraDevice:Landroid/hardware/camera2/CameraDevice;
 
-    .line 230
+    .line 236
     iput-object p3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
-    .line 231
+    .line 237
     iput-object p4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mResponseHandler:Landroid/os/Handler;
 
-    .line 232
+    .line 238
     iput-object p5, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOfflineSessionHandler:Landroid/os/Handler;
 
-    .line 233
+    .line 239
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setTagValue(Ljava/lang/String;)V
 
     return-void
@@ -1457,7 +1504,7 @@
 .method private cancelAF()V
     .registers 2
 
-    .line 4151
+    .line 4230
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isQcomCaptureFlow()Z
@@ -1472,10 +1519,10 @@
 
     const/4 v0, 0x0
 
-    .line 4152
+    .line 4231
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsAfTriggerStarted:Z
 
-    .line 4153
+    .line 4232
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->cancelAutoFocus()V
 
     :cond_12
@@ -1485,7 +1532,7 @@
 .method private checkAeAfStableToCapture()V
     .registers 4
 
-    .line 2424
+    .line 2501
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1514,7 +1561,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2427
+    .line 2504
     iget-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAeStable:Z
 
     if-eqz v1, :cond_7d
@@ -1525,7 +1572,7 @@
 
     goto :goto_7d
 
-    .line 2431
+    .line 2508
     :cond_2b
     iget-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
@@ -1533,12 +1580,12 @@
 
     if-eqz v1, :cond_53
 
-    .line 2433
+    .line 2510
     const-string v1, "[CapturePerformance] camera proxy has release"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2434
+    .line 2511
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isOfflineJniSupport()Z
 
     move-result v0
@@ -1549,7 +1596,7 @@
 
     if-eqz v0, :cond_49
 
-    .line 2435
+    .line 2512
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
@@ -1560,7 +1607,7 @@
 
     return-void
 
-    .line 2437
+    .line 2514
     :cond_49
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -1572,7 +1619,7 @@
 
     return-void
 
-    .line 2442
+    .line 2519
     :cond_53
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isAFSupport()Z
 
@@ -1582,18 +1629,18 @@
 
     const/4 v1, 0x1
 
-    .line 2443
+    .line 2520
     invoke-direct {p0, v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doOnPreAfFocused(Z)V
 
     goto :goto_63
 
-    .line 2445
+    .line 2522
     :cond_5e
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     invoke-direct {p0, v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doCapture(Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;)V
 
-    .line 2448
+    .line 2525
     :goto_63
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -1603,18 +1650,18 @@
 
     if-eqz v1, :cond_7d
 
-    .line 2449
+    .line 2526
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v1, v2}, Lcom/transsion/camera/adapter/CameraParameters;->setFocusModeAuto(Z)V
 
-    .line 2451
+    .line 2528
     :try_start_70
     const-string v1, "[CapturePerformance] triggerAFPreCapture end"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2452
+    .line 2529
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
     :try_end_78
     .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_70 .. :try_end_78} :catch_79
@@ -1624,7 +1671,7 @@
     :catch_79
     move-exception p0
 
-    .line 2454
+    .line 2531
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     :cond_7d
@@ -1635,7 +1682,7 @@
 .method private checkAeSearching(Landroid/hardware/camera2/CaptureResult;)V
     .registers 7
 
-    .line 2466
+    .line 2543
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0, p1}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->getAEState(Landroid/hardware/camera2/CaptureResult;)Ljava/lang/Integer;
@@ -1644,7 +1691,7 @@
 
     if-eqz p1, :cond_10
 
-    .line 2467
+    .line 2544
     invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
 
     move-result p1
@@ -1658,7 +1705,7 @@
     :cond_10
     const/4 v0, 0x0
 
-    .line 2468
+    .line 2545
     :goto_11
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
@@ -1670,7 +1717,7 @@
 
     if-eqz v0, :cond_a5
 
-    .line 2469
+    .line 2546
     iget p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAeChangeMinDuration:I
 
     int-to-long v3, p1
@@ -1687,7 +1734,7 @@
 
     if-gez p1, :cond_a5
 
-    .line 2470
+    .line 2547
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->shouldDoTriggerForCapturing()Z
 
     move-result p1
@@ -1696,7 +1743,7 @@
 
     if-eqz p1, :cond_69
 
-    .line 2471
+    .line 2548
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCheckAeStableForCapturing:Ljava/lang/Runnable;
@@ -1707,21 +1754,21 @@
 
     if-eqz p1, :cond_a5
 
-    .line 2472
+    .line 2549
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCheckAeStableForCapturing:Ljava/lang/Runnable;
 
     invoke-virtual {p1, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 2473
+    .line 2550
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAEPreCaptureResultCallback:Lcom/transsion/camera/adapter/CaptureResultMonitor$AEPreCaptureResultCallback;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->triggerAEPreCapturing(Lcom/transsion/camera/adapter/CaptureResultMonitor$AEPreCaptureResultCallback;)V
 
-    .line 2474
+    .line 2551
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1750,7 +1797,7 @@
 
     return-void
 
-    .line 2478
+    .line 2555
     :cond_69
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->shouldTriggerAFBeforeFlashCapture()Z
 
@@ -1768,19 +1815,19 @@
 
     if-eqz p1, :cond_a5
 
-    .line 2479
+    .line 2556
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCheckAeAfStableForCapturing:Ljava/lang/Runnable;
 
     invoke-virtual {p1, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 2480
+    .line 2557
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCheckAeAfStableForCapturing:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 2481
+    .line 2558
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1814,14 +1861,14 @@
 .method private checkFaceAttributeInfo(Landroid/hardware/camera2/CaptureResult;)V
     .registers 3
 
-    .line 4158
+    .line 4237
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0, p1}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->checkFaceAttributeInfo(Landroid/hardware/camera2/CaptureResult;)[I
 
     move-result-object p1
 
-    .line 4159
+    .line 4238
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceAttributeInfo([I)V
@@ -1832,14 +1879,14 @@
 .method private checkShot2ShotResult(Landroid/hardware/camera2/CaptureResult;Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)Z
     .registers 8
 
-    .line 4114
+    .line 4193
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mInContinuousCapture:Z
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_d
 
-    .line 4115
+    .line 4194
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "No need to check shot2shot when it is continuous shot"
@@ -1848,7 +1895,7 @@
 
     return v1
 
-    .line 4119
+    .line 4198
     :cond_d
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -1860,21 +1907,21 @@
 
     if-ne v0, v2, :cond_70
 
-    .line 4120
+    .line 4199
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->checkShot2ShotResult(Landroid/hardware/camera2/CaptureResult;)[I
 
     move-result-object p1
 
-    .line 4121
+    .line 4200
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShot2ShotCallbackHolder:Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;
 
     if-eqz v0, :cond_70
 
     if-eqz p1, :cond_70
 
-    .line 4122
+    .line 4201
     array-length v0, p1
 
     move v3, v1
@@ -1886,19 +1933,19 @@
 
     if-ne v4, v2, :cond_6d
 
-    .line 4124
+    .line 4203
     const-string p1, "Shot2ShotOn"
 
     invoke-static {p1}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 4125
+    .line 4204
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "checkCaptureResult: onNextReady"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4126
+    .line 4205
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mNeedCaptureCoverAnimation:Z
 
     if-eqz v0, :cond_46
@@ -1907,26 +1954,26 @@
 
     if-nez v0, :cond_46
 
-    .line 4127
+    .line 4206
     const-string v0, "onNextReady, play sound and capture animation!"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4128
+    .line 4207
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->playShutterSoundAndRunCaptureAnimation()V
 
-    .line 4130
+    .line 4209
     :cond_46
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShot2ShotCallbackHolder:Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;
 
     invoke-virtual {p1, p2}, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->onNextReady(Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
 
-    .line 4131
+    .line 4210
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureStateMonitor:Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;->-$$Nest$monNextReady(Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;)V
 
-    .line 4132
+    .line 4211
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShot2ShotCallbacks:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1946,16 +1993,16 @@
 
     check-cast v0, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;
 
-    .line 4133
+    .line 4212
     invoke-interface {v0, p2}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->onNextReady(Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
 
     goto :goto_56
 
-    .line 4135
+    .line 4214
     :cond_66
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->cancelAF()V
 
-    .line 4136
+    .line 4215
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
     return v2
@@ -1972,15 +2019,15 @@
 .method private closeSession()V
     .registers 5
 
-    .line 4349
+    .line 4425
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     if-eqz v0, :cond_7
 
-    .line 4350
+    .line 4426
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->onPreviewStopped()V
 
-    .line 4353
+    .line 4429
     :cond_7
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
@@ -1992,38 +2039,38 @@
 
     invoke-direct {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda4;-><init>()V
 
-    .line 4354
+    .line 4430
     invoke-virtual {v0, v1}, Ljava/util/Optional;->ifPresent(Ljava/util/function/Consumer;)V
 
-    .line 4356
+    .line 4432
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSessionHighSpeed:Landroid/hardware/camera2/CameraConstrainedHighSpeedCaptureSession;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_22
 
-    .line 4357
+    .line 4433
     invoke-virtual {v0}, Landroid/hardware/camera2/CameraCaptureSession;->close()V
 
-    .line 4358
+    .line 4434
     iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSessionHighSpeed:Landroid/hardware/camera2/CameraConstrainedHighSpeedCaptureSession;
 
-    .line 4359
+    .line 4435
     invoke-virtual {p0, v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setSession(Landroid/hardware/camera2/CameraCaptureSession;)V
 
-    .line 4362
+    .line 4438
     :cond_22
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-eqz v0, :cond_58
 
-    .line 4364
+    .line 4440
     :try_start_26
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
     if-nez v0, :cond_34
 
-    .line 4365
+    .line 4441
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     invoke-virtual {v0}, Landroid/hardware/camera2/CameraCaptureSession;->abortCaptures()V
@@ -2035,15 +2082,15 @@
     :catch_30
     move-exception v0
 
-    .line 4368
+    .line 4444
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 4372
+    .line 4448
     :cond_34
     :goto_34
     invoke-virtual {p0, v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setSession(Landroid/hardware/camera2/CameraCaptureSession;)V
 
-    .line 4373
+    .line 4449
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -2072,10 +2119,10 @@
 
     const/4 v0, 0x0
 
-    .line 4374
+    .line 4450
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionState:I
 
-    .line 4376
+    .line 4452
     :cond_58
     invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
 
@@ -2087,23 +2134,23 @@
 
     move-result-object v2
 
-    if-ne v0, v2, :cond_81
+    if-ne v0, v2, :cond_85
 
-    .line 4377
+    .line 4453
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReaderLock:Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->lock()V
 
-    .line 4379
+    .line 4455
     :try_start_69
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
     if-eqz v0, :cond_75
 
-    .line 4380
+    .line 4456
     invoke-virtual {v0}, Landroid/media/ImageReader;->close()V
 
-    .line 4381
+    .line 4457
     iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
     :try_end_72
     .catchall {:try_start_69 .. :try_end_72} :catchall_73
@@ -2113,27 +2160,34 @@
     :catchall_73
     move-exception v0
 
-    goto :goto_7b
+    goto :goto_7d
 
-    .line 4384
+    .line 4460
     :cond_75
     :goto_75
-    iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReaderLock:Ljava/util/concurrent/locks/ReentrantLock;
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReaderLock:Ljava/util/concurrent/locks/ReentrantLock;
 
-    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
-    goto :goto_8b
+    .line 4461
+    iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYuvBuffer:[B
 
-    :goto_7b
-    iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReaderLock:Ljava/util/concurrent/locks/ReentrantLock;
+    goto :goto_8f
 
-    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+    .line 4460
+    :goto_7d
+    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReaderLock:Ljava/util/concurrent/locks/ReentrantLock;
 
-    .line 4385
+    invoke-virtual {v2}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+
+    .line 4461
+    iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYuvBuffer:[B
+
+    .line 4462
     throw v0
 
-    .line 4387
-    :cond_81
+    .line 4464
+    :cond_85
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     new-instance v1, Lcom/transsion/camera/adapter/CameraProxy2Impl$13;
@@ -2142,19 +2196,19 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    :goto_8b
+    :goto_8f
     return-void
 .end method
 
 .method private configurationForVideoVideoHDR(Landroid/view/Surface;)Landroid/hardware/camera2/params/OutputConfiguration;
     .registers 7
 
-    .line 1843
+    .line 1906
     new-instance v0, Landroid/hardware/camera2/params/OutputConfiguration;
 
     invoke-direct {v0, p1}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    .line 1844
+    .line 1907
     sget p1, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x21
@@ -2168,18 +2222,18 @@
     :cond_d
     const/4 p1, 0x0
 
-    .line 1845
+    .line 1908
     :goto_e
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isHdr10PlusOn()Z
 
     move-result v1
 
-    .line 1846
+    .line 1909
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isHlgFormat()Z
 
     move-result p0
 
-    .line 1847
+    .line 1910
     sget-object v2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2210,7 +2264,7 @@
 
     const-wide/16 v1, 0x8
 
-    .line 1850
+    .line 1913
     invoke-static {v0, v1, v2}, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticApiModelOutline1;->m(Landroid/hardware/camera2/params/OutputConfiguration;J)V
 
     :cond_3d
@@ -2218,7 +2272,7 @@
 
     const-wide/16 p0, 0x2
 
-    .line 1853
+    .line 1916
     invoke-static {v0, p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticApiModelOutline1;->m(Landroid/hardware/camera2/params/OutputConfiguration;J)V
 
     :cond_44
@@ -2228,12 +2282,12 @@
 .method private createCaptureSessionByConfigurations(ILjava/util/List;Landroid/hardware/camera2/CameraCaptureSession$StateCallback;Landroid/hardware/camera2/CaptureRequest$Builder;)Z
     .registers 8
 
-    .line 1864
+    .line 1927
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStateWait:Lcom/transsion/camera/utils/StateWait;
 
     invoke-virtual {v0}, Lcom/transsion/camera/utils/StateWait;->resetState()V
 
-    .line 1866
+    .line 1929
     :try_start_5
     new-instance v0, Landroid/hardware/camera2/params/SessionConfiguration;
 
@@ -2245,29 +2299,29 @@
 
     invoke-direct {v0, p1, p2, v1, p3}, Landroid/hardware/camera2/params/SessionConfiguration;-><init>(ILjava/util/List;Ljava/util/concurrent/Executor;Landroid/hardware/camera2/CameraCaptureSession$StateCallback;)V
 
-    .line 1868
+    .line 1931
     invoke-direct {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->enableP3forQcomJpegCapture(Landroid/hardware/camera2/params/SessionConfiguration;)V
 
-    .line 1869
+    .line 1932
     invoke-virtual {p4}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
 
     move-result-object p1
 
     invoke-virtual {v0, p1}, Landroid/hardware/camera2/params/SessionConfiguration;->setSessionParameters(Landroid/hardware/camera2/CaptureRequest;)V
 
-    .line 1870
+    .line 1933
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p2, "createCaptureSession start."
 
     invoke-static {p1, p2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1871
+    .line 1934
     iget-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraDevice:Landroid/hardware/camera2/CameraDevice;
 
     invoke-virtual {p2, v0}, Landroid/hardware/camera2/CameraDevice;->createCaptureSession(Landroid/hardware/camera2/params/SessionConfiguration;)V
 
-    .line 1872
+    .line 1935
     const-string p2, "createCaptureSession end."
 
     invoke-static {p1, p2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
@@ -2276,17 +2330,17 @@
     .catch Ljava/lang/SecurityException; {:try_start_5 .. :try_end_2c} :catch_3d
     .catch Ljava/lang/IllegalArgumentException; {:try_start_5 .. :try_end_2c} :catch_3d
 
-    .line 1877
+    .line 1940
     const-string p2, "createCaptureSessionByConfigurations wait"
 
     invoke-static {p1, p2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1878
+    .line 1941
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStateWait:Lcom/transsion/camera/utils/StateWait;
 
     invoke-virtual {p0}, Lcom/transsion/camera/utils/StateWait;->waitState()V
 
-    .line 1879
+    .line 1942
     const-string p0, "createCaptureSessionByConfigurations wait done"
 
     invoke-static {p1, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
@@ -2298,7 +2352,7 @@
     :catch_3d
     move-exception p0
 
-    .line 1874
+    .line 1937
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p2, Ljava/lang/StringBuilder;
@@ -2329,7 +2383,7 @@
 .method private createDeferredSession(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;I)V
     .registers 6
 
-    .line 1438
+    .line 1464
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2356,20 +2410,20 @@
 
     if-eqz p1, :cond_2a
 
-    .line 1441
+    .line 1467
     iput p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOutputType:I
 
     const/4 p2, 0x0
 
-    .line 1442
+    .line 1468
     iput-boolean p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsFinalizeConfigured:Z
 
-    .line 1443
+    .line 1469
     iget-object p2, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->channel:Lcom/transsion/camera/adapter/CameraDataChannel;
 
     invoke-direct {p0, p2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->updateSurface(Lcom/transsion/camera/adapter/CameraDataChannel;)V
 
-    .line 1445
+    .line 1471
     :cond_2a
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->createSession(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;)Z
 
@@ -2377,12 +2431,12 @@
 .end method
 
 .method private createPhotoSession(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;)Z
-    .registers 9
+    .registers 10
 
-    .line 1525
+    .line 1555
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->closeSession()V
 
-    .line 1526
+    .line 1556
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getPhotoOutputConfigurations(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;)Ljava/util/List;
 
     move-result-object v0
@@ -2391,11 +2445,11 @@
 
     const/4 v2, 0x1
 
-    if-eqz p1, :cond_89
+    if-eqz p1, :cond_c0
 
     if-eqz v0, :cond_21
 
-    .line 1528
+    .line 1558
     invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v3
@@ -2421,7 +2475,7 @@
     :cond_21
     move v3, v1
 
-    .line 1529
+    .line 1559
     :goto_22
     sget-object v4, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2459,14 +2513,82 @@
 
     xor-int/lit8 v5, v3, 0x1
 
-    .line 1532
-    iget-boolean p1, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportAuxPreview:Z
+    .line 1562
+    iget-boolean v6, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->mSupportBadgePreview:Z
 
-    if-eqz p1, :cond_85
+    if-eqz v6, :cond_85
 
     if-eqz v0, :cond_68
 
-    .line 1533
+    .line 1563
+    invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/hardware/camera2/params/OutputConfiguration;
+
+    invoke-virtual {v5}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurfaces()Ljava/util/List;
+
+    move-result-object v5
+
+    iget-object v6, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    invoke-interface {v5, v6}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_68
+
+    move v5, v2
+
+    goto :goto_69
+
+    :cond_68
+    move v5, v1
+
+    .line 1564
+    :goto_69
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v7, "createPhotoSession badgeAdded: "
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-static {v4, v6}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    if-eqz v3, :cond_84
+
+    if-nez v5, :cond_82
+
+    goto :goto_84
+
+    :cond_82
+    move v5, v1
+
+    goto :goto_85
+
+    :cond_84
+    :goto_84
+    move v5, v2
+
+    .line 1567
+    :cond_85
+    :goto_85
+    iget-boolean p1, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportAuxPreview:Z
+
+    if-eqz p1, :cond_bc
+
+    if-eqz v0, :cond_9f
+
+    .line 1568
     invoke-interface {v0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p1
@@ -2483,17 +2605,17 @@
 
     move-result p1
 
-    if-eqz p1, :cond_68
+    if-eqz p1, :cond_9f
 
     move p1, v2
 
-    goto :goto_69
+    goto :goto_a0
 
-    :cond_68
+    :cond_9f
     move p1, v1
 
-    .line 1534
-    :goto_69
+    .line 1569
+    :goto_a0
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -2510,47 +2632,47 @@
 
     invoke-static {v4, v5}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-eqz v3, :cond_84
+    if-eqz v3, :cond_bb
 
-    if-nez p1, :cond_82
+    if-nez p1, :cond_b9
 
-    goto :goto_84
+    goto :goto_bb
 
-    :cond_82
+    :cond_b9
     move v5, v1
 
-    goto :goto_85
+    goto :goto_bc
 
-    :cond_84
-    :goto_84
+    :cond_bb
+    :goto_bb
     move v5, v2
 
-    :cond_85
-    :goto_85
-    if-eqz v5, :cond_89
+    :cond_bc
+    :goto_bc
+    if-eqz v5, :cond_c0
 
-    .line 1538
+    .line 1573
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
 
-    :cond_89
-    if-nez v0, :cond_8c
+    :cond_c0
+    if-nez v0, :cond_c3
 
     return v1
 
-    .line 1545
-    :cond_8c
+    .line 1580
+    :cond_c3
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    if-eqz p1, :cond_c1
+    if-eqz p1, :cond_f8
 
-    .line 1546
+    .line 1581
     invoke-interface {p1}, Lcom/transsion/camera/adapter/IBGSurface;->isUserBGService()Z
 
     move-result p1
 
-    if-eqz p1, :cond_a8
+    if-eqz p1, :cond_df
 
-    .line 1547
+    .line 1582
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
@@ -2567,19 +2689,19 @@
 
     invoke-virtual {p1, v3, v4}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->configureBGService(ZI)V
 
-    goto :goto_c1
+    goto :goto_f8
 
-    .line 1548
-    :cond_a8
+    .line 1583
+    :cond_df
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
     invoke-interface {p1}, Lcom/transsion/camera/adapter/IBGSurface;->isUserTZService()Z
 
     move-result p1
 
-    if-eqz p1, :cond_c1
+    if-eqz p1, :cond_f8
 
-    .line 1549
+    .line 1584
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
@@ -2596,29 +2718,29 @@
 
     invoke-virtual {p1, v3, v4}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->configureTZService(ZI)V
 
-    .line 1552
-    :cond_c1
-    :goto_c1
+    .line 1587
+    :cond_f8
+    :goto_f8
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraCapabilities;->isSatModeSupport()Z
 
     move-result p1
 
-    if-eqz p1, :cond_ce
+    if-eqz p1, :cond_105
 
-    .line 1553
+    .line 1588
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->upadetMultiCropZoomRatio()V
 
-    .line 1555
-    :cond_ce
+    .line 1590
+    :cond_105
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    if-eqz p1, :cond_e9
+    if-eqz p1, :cond_120
 
-    .line 1556
+    .line 1591
     invoke-virtual {p0, v2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     move-result-object p1
@@ -2629,7 +2751,7 @@
 
     iget-object v5, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    .line 1557
+    .line 1592
     invoke-virtual {v5}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
 
     move-result-object v5
@@ -2638,15 +2760,15 @@
 
     move-result-object v4
 
-    .line 1556
+    .line 1591
     invoke-virtual {p1, v2, v3, v4}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilderByCustom(IZ[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object p1
 
-    goto :goto_f9
+    goto :goto_130
 
-    .line 1559
-    :cond_e9
+    .line 1594
+    :cond_120
     invoke-virtual {p0, v2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     move-result-object p1
@@ -2663,17 +2785,17 @@
 
     move-result-object p1
 
-    .line 1562
-    :goto_f9
+    .line 1597
+    :goto_130
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAuxPreviewSurface:Landroid/view/Surface;
 
-    if-eqz v2, :cond_100
+    if-eqz v2, :cond_137
 
-    .line 1563
+    .line 1598
     invoke-virtual {p1, v2}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
 
-    .line 1566
-    :cond_100
+    .line 1601
+    :cond_137
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
 
     const-string v3, "58"
@@ -2682,51 +2804,83 @@
 
     move-result v2
 
-    if-eqz v2, :cond_115
+    if-eqz v2, :cond_14c
 
     iget-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlaveSurfaceModeSupport:Z
 
-    if-eqz v2, :cond_115
+    if-eqz v2, :cond_14c
 
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlavePreviewSurface:Landroid/view/Surface;
 
-    if-eqz v2, :cond_115
+    if-eqz v2, :cond_14c
 
-    .line 1567
+    .line 1602
     invoke-virtual {p1, v2}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
 
-    .line 1570
-    :cond_115
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStateCallback:Landroid/hardware/camera2/CameraCaptureSession$StateCallback;
+    .line 1605
+    :cond_14c
+    sget-object v2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    invoke-direct {p0, v1, v0, v2, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->createCaptureSessionByConfigurations(ILjava/util/List;Landroid/hardware/camera2/CameraCaptureSession$StateCallback;Landroid/hardware/camera2/CaptureRequest$Builder;)Z
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "createPhotoSession mBadgeSurfaceModeSupport = "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgeSurfaceModeSupport:Z
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 1606
+    iget-boolean v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgeSurfaceModeSupport:Z
+
+    if-eqz v3, :cond_16f
+
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    if-eqz v3, :cond_16f
+
+    .line 1607
+    invoke-virtual {p1, v3}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
+
+    .line 1610
+    :cond_16f
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStateCallback:Landroid/hardware/camera2/CameraCaptureSession$StateCallback;
+
+    invoke-direct {p0, v1, v0, v3, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->createCaptureSessionByConfigurations(ILjava/util/List;Landroid/hardware/camera2/CameraCaptureSession$StateCallback;Landroid/hardware/camera2/CaptureRequest$Builder;)Z
 
     move-result p0
 
-    .line 1572
-    sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+    .line 1612
+    new-instance p1, Ljava/lang/StringBuilder;
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v1, "[createPhotoSession] result:"
 
-    const-string v2, "[createPhotoSession] result:"
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    const-string v1, ", configurations: "
 
-    const-string v2, ", configurations: "
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object p1
 
-    move-result-object v0
-
-    invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {v2, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return p0
 .end method
@@ -2736,26 +2890,26 @@
 
     const/16 v0, 0x1e
 
-    .line 1491
+    .line 1517
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v0
 
     const/16 v1, 0x3c
 
-    .line 1483
+    .line 1509
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1
 
     const/16 v2, 0x32
 
-    .line 1481
+    .line 1507
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
 
-    .line 1450
+    .line 1476
     sget-object v3, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -2774,7 +2928,7 @@
 
     invoke-static {v3, v4}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1452
+    .line 1478
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -2793,21 +2947,21 @@
 
     invoke-static {v4}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 1454
+    .line 1480
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v5, 0x1
 
     invoke-virtual {v4, v5}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->setSessionCreate(Z)V
 
-    .line 1455
+    .line 1481
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     iget v6, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOutputType:I
 
     invoke-virtual {v4, v6}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->setSessionType(I)V
 
-    .line 1456
+    .line 1482
     iget v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOutputType:I
 
     const/4 v6, 0x2
@@ -2816,7 +2970,7 @@
 
     if-ne v4, v5, :cond_60
 
-    .line 1457
+    .line 1483
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getPhotoRange()Landroid/util/Range;
@@ -2825,29 +2979,29 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setPreviewFPSRange(Landroid/util/Range;)V
 
-    .line 1458
+    .line 1484
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->createPhotoSession(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;)Z
 
     move-result p1
 
-    goto/16 :goto_177
+    goto/16 :goto_18d
 
     :cond_60
     if-ne v4, v6, :cond_123
 
-    .line 1460
+    .line 1486
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v4, v7}, Lcom/transsion/camera/adapter/CameraParameters;->setAutoFpsModeForISP(I)V
 
-    .line 1461
+    .line 1487
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
     invoke-virtual {v4}, Lcom/transsion/camera/adapter/CameraCapabilities2Impl;->isHighFpsSupport()Z
 
     move-result v4
 
-    .line 1462
+    .line 1488
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v8
@@ -2862,14 +3016,14 @@
 
     iget-object v9, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
 
-    .line 1463
+    .line 1489
     invoke-virtual {v8, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v8
 
     if-eqz v8, :cond_8b
 
-    .line 1464
+    .line 1490
     :cond_81
     iget-object v8, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -2886,7 +3040,7 @@
     :cond_8b
     move v8, v7
 
-    .line 1465
+    .line 1491
     :goto_8c
     iget-object v9, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -2904,7 +3058,7 @@
 
     iget-object v9, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 1466
+    .line 1492
     invoke-virtual {v9}, Lcom/transsion/camera/adapter/CameraParameters;->getSuperAntiVideoMode()Ljava/lang/String;
 
     move-result-object v9
@@ -2928,13 +3082,13 @@
     :goto_ab
     move v9, v5
 
-    .line 1467
+    .line 1493
     :goto_ac
     iget-boolean v11, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSupportSuperAntiVideoV2:Z
 
     if-eqz v11, :cond_ba
 
-    .line 1468
+    .line 1494
     iget-object v9, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v9}, Lcom/transsion/camera/adapter/CameraParameters;->getSuperAntiVideoMode()Ljava/lang/String;
@@ -2948,12 +3102,12 @@
     :cond_ba
     if-eqz v8, :cond_c1
 
-    .line 1472
+    .line 1498
     iget-object v10, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v10, v5}, Lcom/transsion/camera/adapter/CameraParameters;->setAutoFpsModeForISP(I)V
 
-    .line 1474
+    .line 1500
     :cond_c1
     iget-object v5, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -2961,7 +3115,7 @@
 
     move-result-object v5
 
-    .line 1475
+    .line 1501
     const-string v10, "1"
 
     if-eqz v4, :cond_f6
@@ -2974,14 +3128,14 @@
 
     if-eqz v8, :cond_df
 
-    .line 1478
+    .line 1504
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraParameters;->getPreviewFPSRange()Landroid/util/Range;
 
     move-result-object v0
 
-    .line 1479
+    .line 1505
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v1, v6}, Lcom/transsion/camera/adapter/CameraParameters;->setAutoFpsModeForISP(I)V
@@ -2991,25 +3145,25 @@
     :cond_df
     if-eqz v9, :cond_eb
 
-    .line 1480
+    .line 1506
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSupportHFPSAntiVideo:Z
 
     if-eqz v0, :cond_eb
 
-    .line 1481
+    .line 1507
     new-instance v0, Landroid/util/Range;
 
     invoke-direct {v0, v2, v2}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
 
     goto :goto_f0
 
-    .line 1483
+    .line 1509
     :cond_eb
     new-instance v0, Landroid/util/Range;
 
     invoke-direct {v0, v1, v1}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
 
-    .line 1485
+    .line 1511
     :goto_f0
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -3017,7 +3171,7 @@
 
     goto :goto_11e
 
-    .line 1487
+    .line 1513
     :cond_f6
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
@@ -3025,28 +3179,28 @@
 
     move-result-object v1
 
-    .line 1488
+    .line 1514
     iget v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
 
     invoke-direct {p0, v1, v2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getSuitableRange(Ljava/util/List;I)Landroid/util/Range;
 
     move-result-object v1
 
-    .line 1489
+    .line 1515
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v2}, Lcom/transsion/camera/adapter/CameraParameters;->getVideoSuperNightScene()I
 
     move-result v2
 
-    .line 1490
+    .line 1516
     invoke-static {v10}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v4
 
     if-ne v2, v4, :cond_119
 
-    .line 1491
+    .line 1517
     new-instance v1, Landroid/util/Range;
 
     const/16 v2, 0x18
@@ -3057,43 +3211,70 @@
 
     invoke-direct {v1, v2, v0}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
 
-    .line 1493
+    .line 1519
     :cond_119
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setPreviewFPSRange(Landroid/util/Range;)V
 
-    .line 1495
+    .line 1521
     :goto_11e
     invoke-direct {p0, p1, v7}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->createVideoSession(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;I)Z
 
     move-result p1
 
-    goto :goto_177
+    goto :goto_18d
 
     :cond_123
     const/4 v1, 0x3
 
-    if-ne v4, v1, :cond_160
+    if-ne v4, v1, :cond_176
 
-    .line 1498
+    .line 1524
     iget v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
 
     invoke-direct {p0, v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isRunSMVRMode(I)Z
 
     move-result v1
 
-    if-eqz v1, :cond_145
+    if-eqz v1, :cond_159
 
-    .line 1499
+    .line 1525
     const-string v1, "VideoHighSpeed:createVideoSession"
 
     invoke-static {v3, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1500
+    .line 1526
+    iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
+
+    invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraParameters;->getSMVRRequestParams()[I
+
+    move-result-object v1
+
+    if-eqz v1, :cond_143
+
+    .line 1527
+    array-length v2, v1
+
+    if-lez v2, :cond_143
+
+    aget v1, v1, v7
+
+    if-lez v1, :cond_143
+
+    goto :goto_145
+
+    .line 1528
+    :cond_143
+    iget v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
+
+    :goto_145
+    iput v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionSmvrFps:I
+
+    .line 1529
     new-instance v1, Landroid/util/Range;
 
-    iget v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
+    iget v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionSmvrFps:I
 
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -3101,17 +3282,20 @@
 
     invoke-direct {v1, v0, v2}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
 
-    .line 1501
+    .line 1530
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setPreviewFPSRange(Landroid/util/Range;)V
 
     move v5, v7
 
-    goto :goto_15b
+    goto :goto_171
 
-    .line 1504
-    :cond_145
+    .line 1532
+    :cond_159
+    iput v7, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionSmvrFps:I
+
+    .line 1534
     new-instance v0, Landroid/util/Range;
 
     iget v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
@@ -3128,21 +3312,21 @@
 
     invoke-direct {v0, v1, v2}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
 
-    .line 1505
+    .line 1535
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v1, v0}, Lcom/transsion/camera/adapter/CameraParameters;->setPreviewFPSRange(Landroid/util/Range;)V
 
-    .line 1507
-    :goto_15b
+    .line 1537
+    :goto_171
     invoke-direct {p0, p1, v5}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->createVideoSession(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;I)Z
 
     move-result p1
 
-    goto :goto_177
+    goto :goto_18d
 
-    .line 1509
-    :cond_160
+    .line 1539
+    :cond_176
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3163,22 +3347,22 @@
 
     move p1, v7
 
-    .line 1511
-    :goto_177
+    .line 1541
+    :goto_18d
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0, v7}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->setSessionCreate(Z)V
 
-    if-eqz p1, :cond_17f
+    if-eqz p1, :cond_195
 
-    goto :goto_181
+    goto :goto_197
 
-    .line 1515
-    :cond_17f
+    .line 1545
+    :cond_195
     iput v6, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionState:I
 
-    .line 1517
-    :goto_181
+    .line 1547
+    :goto_197
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -3203,7 +3387,7 @@
 
     invoke-static {v3, p0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1519
+    .line 1549
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
     return p1
@@ -3212,7 +3396,7 @@
 .method private createVideoSession(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;I)Z
     .registers 11
 
-    .line 1578
+    .line 1618
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3233,23 +3417,23 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1579
+    .line 1619
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->closeSession()V
 
-    .line 1580
+    .line 1620
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getVideoOutputConfigurations(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;)Ljava/util/List;
 
     move-result-object v1
 
     const/4 v2, 0x0
 
-    if-eqz p1, :cond_94
+    if-eqz p1, :cond_9e
 
     const/4 v3, 0x1
 
     if-eqz v1, :cond_39
 
-    .line 1582
+    .line 1622
     invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v4
@@ -3275,7 +3459,7 @@
     :cond_39
     move v4, v2
 
-    .line 1583
+    .line 1623
     :goto_3a
     new-instance v5, Ljava/lang/StringBuilder;
 
@@ -3295,6 +3479,14 @@
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
+    const-string v6, ", supportBadgePreview: "
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v6, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->mSupportBadgePreview:Z
+
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
     invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v5
@@ -3303,14 +3495,14 @@
 
     xor-int/lit8 v5, v4, 0x1
 
-    .line 1586
+    .line 1627
     iget-boolean v6, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportBackgroundPreview:Z
 
-    if-eqz v6, :cond_90
+    if-eqz v6, :cond_9a
 
-    if-eqz v1, :cond_74
+    if-eqz v1, :cond_7e
 
-    .line 1587
+    .line 1628
     invoke-interface {v1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v5
@@ -3327,17 +3519,17 @@
 
     move-result v5
 
-    if-eqz v5, :cond_74
+    if-eqz v5, :cond_7e
 
     move v5, v3
 
-    goto :goto_75
+    goto :goto_7f
 
-    :cond_74
+    :cond_7e
     move v5, v2
 
-    .line 1588
-    :goto_75
+    .line 1629
+    :goto_7f
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -3354,72 +3546,72 @@
 
     invoke-static {v0, v6}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-eqz v4, :cond_8f
+    if-eqz v4, :cond_99
 
-    if-nez v5, :cond_8e
+    if-nez v5, :cond_98
 
-    goto :goto_8f
-
-    :cond_8e
-    move v3, v2
-
-    :cond_8f
-    :goto_8f
-    move v5, v3
-
-    :cond_90
-    if-eqz v5, :cond_94
-
-    .line 1592
-    iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
-
-    :cond_94
-    if-eqz p1, :cond_98
-
-    .line 1596
-    iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
+    goto :goto_99
 
     :cond_98
-    if-nez v1, :cond_9b
+    move v3, v2
+
+    :cond_99
+    :goto_99
+    move v5, v3
+
+    :cond_9a
+    if-eqz v5, :cond_9e
+
+    .line 1633
+    iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
+
+    :cond_9e
+    if-eqz p1, :cond_a2
+
+    .line 1637
+    iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
+
+    :cond_a2
+    if-nez v1, :cond_a5
 
     return v2
 
-    .line 1602
-    :cond_9b
+    .line 1643
+    :cond_a5
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraCapabilities;->isSatModeSupport()Z
 
     move-result p1
 
-    if-eqz p1, :cond_a8
+    if-eqz p1, :cond_b2
 
-    .line 1603
+    .line 1644
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->upadetMultiCropZoomRatio()V
 
-    .line 1605
-    :cond_a8
+    .line 1646
+    :cond_b2
     iget-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsPrepareSuccess:Z
 
     const/4 v2, 0x3
 
-    if-eqz p1, :cond_e1
+    if-eqz p1, :cond_eb
 
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
-    if-eqz p1, :cond_e1
+    if-eqz p1, :cond_eb
 
-    .line 1607
+    .line 1648
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    if-eqz p1, :cond_ce
+    if-eqz p1, :cond_d8
 
-    .line 1608
+    .line 1649
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 1609
+    .line 1650
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isLowPlatform()Z
 
     move-result v3
@@ -3438,18 +3630,18 @@
 
     move-result-object v4
 
-    .line 1608
+    .line 1649
     invoke-virtual {p1, v2, v3, v4}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilderByCustom(IZ[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object p1
 
-    goto :goto_10c
+    goto :goto_116
 
-    .line 1611
-    :cond_ce
+    .line 1652
+    :cond_d8
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 1612
+    .line 1653
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isLowPlatform()Z
 
     move-result v3
@@ -3462,23 +3654,23 @@
 
     move-result-object v4
 
-    .line 1611
+    .line 1652
     invoke-virtual {p1, v2, v3, v4}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilderByCustom(IZ[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object p1
 
-    goto :goto_10c
+    goto :goto_116
 
-    .line 1615
-    :cond_e1
+    .line 1656
+    :cond_eb
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    if-eqz p1, :cond_fc
+    if-eqz p1, :cond_106
 
-    .line 1616
+    .line 1657
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 1617
+    .line 1658
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isLowPlatform()Z
 
     move-result v3
@@ -3495,18 +3687,18 @@
 
     move-result-object v4
 
-    .line 1616
+    .line 1657
     invoke-virtual {p1, v2, v3, v4}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilderByCustom(IZ[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object p1
 
-    goto :goto_10c
+    goto :goto_116
 
-    .line 1619
-    :cond_fc
+    .line 1660
+    :cond_106
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 1620
+    .line 1661
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isLowPlatform()Z
 
     move-result v3
@@ -3517,25 +3709,25 @@
 
     move-result-object v4
 
-    .line 1619
+    .line 1660
     invoke-virtual {p1, v2, v3, v4}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilderByCustom(IZ[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object p1
 
-    .line 1623
-    :goto_10c
+    .line 1664
+    :goto_116
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    if-eqz v2, :cond_13b
+    if-eqz v2, :cond_145
 
-    .line 1624
+    .line 1665
     invoke-interface {v2}, Lcom/transsion/camera/adapter/IBGSurface;->isUserBGService()Z
 
     move-result v2
 
-    if-eqz v2, :cond_128
+    if-eqz v2, :cond_132
 
-    .line 1625
+    .line 1666
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
@@ -3552,19 +3744,19 @@
 
     invoke-virtual {v2, v3, v4}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->configureBGService(ZI)V
 
-    goto :goto_13b
+    goto :goto_145
 
-    .line 1626
-    :cond_128
+    .line 1667
+    :cond_132
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
     invoke-interface {v2}, Lcom/transsion/camera/adapter/IBGSurface;->isUserTZService()Z
 
     move-result v2
 
-    if-eqz v2, :cond_13b
+    if-eqz v2, :cond_145
 
-    .line 1627
+    .line 1668
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
@@ -3575,25 +3767,57 @@
 
     invoke-virtual {v2, v3}, Lcom/transsion/camera/adapter/CameraParameters;->setBGImageReaderId(I)V
 
-    .line 1630
-    :cond_13b
-    :goto_13b
+    .line 1671
+    :cond_145
+    :goto_145
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundPreviewSurface:Landroid/view/Surface;
 
-    if-eqz v2, :cond_142
+    if-eqz v2, :cond_14c
 
-    .line 1631
+    .line 1672
     invoke-virtual {p1, v2}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
 
-    .line 1633
-    :cond_142
+    .line 1674
+    :cond_14c
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "createVideoSession mBadgeSurfaceModeSupport = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgeSurfaceModeSupport:Z
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 1675
+    iget-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgeSurfaceModeSupport:Z
+
+    if-eqz v2, :cond_16d
+
+    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    if-eqz v2, :cond_16d
+
+    .line 1676
+    invoke-virtual {p1, v2}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
+
+    .line 1678
+    :cond_16d
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStateCallback:Landroid/hardware/camera2/CameraCaptureSession$StateCallback;
 
     invoke-direct {p0, p2, v1, v2, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->createCaptureSessionByConfigurations(ILjava/util/List;Landroid/hardware/camera2/CameraCaptureSession$StateCallback;Landroid/hardware/camera2/CaptureRequest$Builder;)Z
 
     move-result p1
 
-    .line 1634
+    .line 1679
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -3636,12 +3860,12 @@
 .method private currentParameter(Lcom/transsion/camera/adapter/CameraParameters;)[I
     .registers 6
 
-    const/16 v0, 0x8
+    const/16 v0, 0xa
 
-    .line 3036
+    .line 3113
     new-array v0, v0, [I
 
-    .line 3037
+    .line 3114
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getTranssionHDR()I
 
     move-result v1
@@ -3650,7 +3874,7 @@
 
     aput v1, v0, v2
 
-    .line 3038
+    .line 3115
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getTranssionLowLightMode()I
 
     move-result v1
@@ -3659,7 +3883,7 @@
 
     aput v1, v0, v3
 
-    .line 3039
+    .line 3116
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {p0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isSupportedMegSuperNight()Z
@@ -3684,14 +3908,14 @@
 
     const/4 p0, 0x3
 
-    .line 3040
+    .line 3117
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getAisMode()I
 
     move-result v1
 
     aput v1, v0, p0
 
-    .line 3041
+    .line 3118
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p0
@@ -3702,7 +3926,7 @@
 
     if-eqz p0, :cond_3a
 
-    .line 3042
+    .line 3119
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getTranssionTurboFusionMode()I
 
     move-result p0
@@ -3711,7 +3935,7 @@
 
     goto :goto_48
 
-    .line 3043
+    .line 3120
     :cond_3a
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -3721,7 +3945,7 @@
 
     if-eqz p0, :cond_48
 
-    .line 3044
+    .line 3121
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getSuperAIRawMode()I
 
     move-result p0
@@ -3732,14 +3956,14 @@
     :goto_48
     const/4 p0, 0x5
 
-    .line 3046
+    .line 3123
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getRawScene()I
 
     move-result v1
 
     aput v1, v0, p0
 
-    .line 3047
+    .line 3124
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getBestMomentDetectMode()I
 
     move-result p0
@@ -3748,14 +3972,14 @@
 
     if-nez p0, :cond_66
 
-    .line 3048
+    .line 3125
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getMotionCaptureMode()I
 
     move-result p0
 
     if-nez p0, :cond_66
 
-    .line 3049
+    .line 3126
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getBestMomentRawHDRMode()I
 
     move-result p0
@@ -3764,13 +3988,13 @@
 
     goto :goto_66
 
-    .line 3052
+    .line 3129
     :cond_63
     aput v2, v0, v1
 
     goto :goto_68
 
-    .line 3050
+    .line 3127
     :cond_66
     :goto_66
     aput v3, v0, v1
@@ -3778,8 +4002,26 @@
     :goto_68
     const/4 p0, 0x7
 
-    .line 3054
+    .line 3131
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getRawSuperResolutionMode()I
+
+    move-result v1
+
+    aput v1, v0, p0
+
+    const/16 p0, 0x8
+
+    .line 3132
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getMiddleNightMode()I
+
+    move-result v1
+
+    aput v1, v0, p0
+
+    const/16 p0, 0x9
+
+    .line 3133
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getTranssionNightMode()I
 
     move-result p1
 
@@ -3791,21 +4033,21 @@
 .method private doAFAndCapture()V
     .registers 5
 
-    .line 3236
+    .line 3315
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[CapturePerformance] doAFAndCapture ++"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3237
+    .line 3316
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setFocusModeAuto(Z)V
 
-    .line 3239
+    .line 3318
     :try_start_d
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
     :try_end_10
@@ -3813,7 +4055,7 @@
     .catch Ljava/lang/IllegalStateException; {:try_start_d .. :try_end_10} :catch_19
     .catch Ljava/lang/IllegalArgumentException; {:try_start_d .. :try_end_10} :catch_19
 
-    .line 3246
+    .line 3325
     new-instance v0, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda13;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda13;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
@@ -3825,14 +4067,14 @@
     :catch_19
     move-exception v0
 
-    .line 3241
+    .line 3320
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Lcom/transsion/camera/adapter/CameraParameters;->setFocusModeAuto(Z)V
 
-    .line 3242
+    .line 3321
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
@@ -3841,44 +4083,8 @@
 
     invoke-interface {p0, v1}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
-    .line 3243
+    .line 3322
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
-
-    return-void
-.end method
-
-.method private doAddPreviewCallBack(Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;)V
-    .registers 4
-
-    .line 3623
-    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewDataCallBack:Ljava/util/concurrent/atomic/AtomicReference;
-
-    invoke-virtual {v0, p1}, Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V
-
-    .line 3624
-    sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "doAddPreviewCallBack, callback:"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewDataCallBack:Ljava/util/concurrent/atomic/AtomicReference;
-
-    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
-
-    move-result-object p0
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-static {p1, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -3886,14 +4092,14 @@
 .method private doAutoFocus(Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusCallback;)V
     .registers 9
 
-    .line 3173
+    .line 3252
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-eqz v0, :cond_af
 
     if-eqz p1, :cond_af
 
-    .line 3174
+    .line 3253
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     if-eqz v1, :cond_af
@@ -3904,7 +4110,7 @@
 
     goto/16 :goto_af
 
-    .line 3179
+    .line 3258
     :cond_10
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
@@ -3914,7 +4120,7 @@
 
     if-nez v1, :cond_24
 
-    .line 3180
+    .line 3259
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "doAutoFocus while preview not started."
@@ -3923,18 +4129,18 @@
 
     const/4 p0, 0x0
 
-    .line 3181
+    .line 3260
     invoke-interface {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusCallback;->onAutoFocus(Z)V
 
     return-void
 
-    .line 3184
+    .line 3263
     :cond_24
     new-instance v1, Lcom/transsion/camera/adapter/CameraProxy2Impl$6;
 
     invoke-direct {v1, p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl$6;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusCallback;)V
 
-    .line 3202
+    .line 3281
     iget-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
 
     const/4 v2, 0x3
@@ -3943,7 +4149,7 @@
 
     if-eqz p1, :cond_36
 
-    .line 3203
+    .line 3282
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p1, v2}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilder(I)Landroid/hardware/camera2/CaptureRequest$Builder;
@@ -3952,24 +4158,24 @@
 
     goto :goto_3e
 
-    .line 3205
+    .line 3284
     :cond_36
     invoke-virtual {p0, v3}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     move-result-object p1
 
-    .line 3206
+    .line 3285
     invoke-virtual {p1, v3}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilder(I)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object p1
 
-    .line 3209
+    .line 3288
     :goto_3e
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
     if-eqz v4, :cond_52
 
-    .line 3210
+    .line 3289
     iget-object v5, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     iget-object v6, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
@@ -3986,7 +4192,7 @@
 
     goto :goto_5d
 
-    .line 3212
+    .line 3291
     :cond_52
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -3998,7 +4204,7 @@
 
     invoke-virtual {v4, p1, v5}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->addSurfaceToBuilder(Landroid/hardware/camera2/CaptureRequest$Builder;[Landroid/view/Surface;)V
 
-    .line 3214
+    .line 3293
     :goto_5d
     iget-boolean v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
 
@@ -4008,7 +4214,7 @@
 
     if-eqz v4, :cond_6e
 
-    .line 3215
+    .line 3294
     iget-object v5, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     filled-new-array {v4}, [Landroid/view/Surface;
@@ -4017,7 +4223,7 @@
 
     invoke-virtual {v5, p1, v4}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->addSurfaceToBuilder(Landroid/hardware/camera2/CaptureRequest$Builder;[Landroid/view/Surface;)V
 
-    .line 3217
+    .line 3296
     :cond_6e
     sget-object v4, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4025,23 +4231,23 @@
 
     invoke-static {v4, v5}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3218
+    .line 3297
     sget-object v5, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AF_TRIGGER:Landroid/hardware/camera2/CaptureRequest$Key;
 
-    .line 3219
+    .line 3298
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
 
-    .line 3218
+    .line 3297
     invoke-virtual {p1, v5, v3}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 3221
+    .line 3300
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->startAF()V
 
-    .line 3222
+    .line 3301
     iget v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOutputType:I
 
     if-ne v3, v2, :cond_a5
@@ -4050,7 +4256,7 @@
 
     if-eqz v2, :cond_a5
 
-    .line 3224
+    .line 3303
     :try_start_8b
     invoke-virtual {p1}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
 
@@ -4060,12 +4266,12 @@
 
     move-result-object p1
 
-    .line 3225
+    .line 3304
     const-string v0, "doAutoFocus: mPreviewSessionHighSpeed.captureBurst()"
 
     invoke-static {v4, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3226
+    .line 3305
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSessionHighSpeed:Landroid/hardware/camera2/CameraConstrainedHighSpeedCaptureSession;
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
@@ -4080,12 +4286,12 @@
     :catch_a0
     move-exception p0
 
-    .line 3228
+    .line 3307
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
 
-    .line 3231
+    .line 3310
     :cond_a5
     invoke-virtual {p1}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
 
@@ -4097,7 +4303,7 @@
 
     return-void
 
-    .line 3176
+    .line 3255
     :cond_af
     :goto_af
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -4134,21 +4340,21 @@
 .method private doAutoFocusPreAFCapture()V
     .registers 5
 
-    .line 3259
+    .line 3338
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[CapturePerformance] doAutoFocusPreAFCapture"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3260
+    .line 3339
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setFocusModeAuto(Z)V
 
-    .line 3262
+    .line 3341
     :try_start_d
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
     :try_end_10
@@ -4156,7 +4362,7 @@
     .catch Ljava/lang/IllegalStateException; {:try_start_d .. :try_end_10} :catch_19
     .catch Ljava/lang/IllegalArgumentException; {:try_start_d .. :try_end_10} :catch_19
 
-    .line 3269
+    .line 3348
     new-instance v0, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda11;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda11;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
@@ -4168,14 +4374,14 @@
     :catch_19
     move-exception v0
 
-    .line 3264
+    .line 3343
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Lcom/transsion/camera/adapter/CameraParameters;->setFocusModeAuto(Z)V
 
-    .line 3265
+    .line 3344
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
@@ -4184,7 +4390,7 @@
 
     invoke-interface {p0, v1}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
-    .line 3266
+    .line 3345
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -4193,7 +4399,7 @@
 .method private doCancelAutoFocus()V
     .registers 6
 
-    .line 3477
+    .line 3556
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-eqz v0, :cond_9a
@@ -4208,7 +4414,7 @@
 
     goto/16 :goto_9a
 
-    .line 3482
+    .line 3561
     :cond_e
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
 
@@ -4216,7 +4422,7 @@
 
     if-eqz v0, :cond_1a
 
-    .line 3483
+    .line 3562
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilder(I)Landroid/hardware/camera2/CaptureRequest$Builder;
@@ -4228,23 +4434,23 @@
     :cond_1a
     const/4 v0, 0x1
 
-    .line 3485
+    .line 3564
     invoke-virtual {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     move-result-object v2
 
-    .line 3486
+    .line 3565
     invoke-virtual {v2, v0}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilder(I)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object v0
 
-    .line 3489
+    .line 3568
     :goto_23
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
     if-eqz v2, :cond_37
 
-    .line 3490
+    .line 3569
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
@@ -4261,7 +4467,7 @@
 
     goto :goto_42
 
-    .line 3492
+    .line 3571
     :cond_37
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -4273,7 +4479,7 @@
 
     invoke-virtual {v2, v0, v3}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->addSurfaceToBuilder(Landroid/hardware/camera2/CaptureRequest$Builder;[Landroid/view/Surface;)V
 
-    .line 3494
+    .line 3573
     :goto_42
     iget-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
 
@@ -4283,7 +4489,7 @@
 
     if-eqz v2, :cond_53
 
-    .line 3495
+    .line 3574
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     filled-new-array {v2}, [Landroid/view/Surface;
@@ -4292,7 +4498,7 @@
 
     invoke-virtual {v3, v0, v2}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->addSurfaceToBuilder(Landroid/hardware/camera2/CaptureRequest$Builder;[Landroid/view/Surface;)V
 
-    .line 3497
+    .line 3576
     :cond_53
     sget-object v2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4300,17 +4506,17 @@
 
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3498
+    .line 3577
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v3, v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->requestCancelFocus(Landroid/hardware/camera2/CaptureRequest$Builder;)V
 
-    .line 3499
+    .line 3578
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->cancelAF()V
 
-    .line 3500
+    .line 3579
     iget v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOutputType:I
 
     const/4 v4, 0x0
@@ -4321,7 +4527,7 @@
 
     if-eqz v1, :cond_87
 
-    .line 3502
+    .line 3581
     :try_start_6d
     invoke-virtual {v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
 
@@ -4331,12 +4537,12 @@
 
     move-result-object v0
 
-    .line 3503
+    .line 3582
     const-string v1, "doCancelAutoFocus: mPreviewSessionHighSpeed.captureBurst()"
 
     invoke-static {v2, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3504
+    .line 3583
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSessionHighSpeed:Landroid/hardware/camera2/CameraConstrainedHighSpeedCaptureSession;
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
@@ -4352,19 +4558,19 @@
     :catch_82
     move-exception p0
 
-    .line 3507
+    .line 3586
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     goto :goto_99
 
-    .line 3511
+    .line 3590
     :cond_87
     :try_start_87
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-eqz v1, :cond_99
 
-    .line 3513
+    .line 3592
     invoke-virtual {v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
 
     move-result-object v0
@@ -4382,14 +4588,14 @@
     :catch_95
     move-exception p0
 
-    .line 3517
+    .line 3596
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     :cond_99
     :goto_99
     return-void
 
-    .line 3478
+    .line 3557
     :cond_9a
     :goto_9a
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -4426,12 +4632,12 @@
 .method private doCancelCapture()V
     .registers 5
 
-    .line 2591
+    .line 2668
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-nez v0, :cond_c
 
-    .line 2592
+    .line 2669
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "doCancelCapture is error, mSession is null"
@@ -4440,7 +4646,7 @@
 
     return-void
 
-    .line 2595
+    .line 2672
     :cond_c
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4450,26 +4656,26 @@
 
     const/4 v0, 0x1
 
-    .line 2596
+    .line 2673
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsCancelCapture:Z
 
-    .line 2598
+    .line 2675
     :try_start_16
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAbortCaptureLock:Lcom/transsion/camera/utils/StateWait;
 
     invoke-virtual {v0}, Lcom/transsion/camera/utils/StateWait;->resetState()V
 
-    .line 2599
+    .line 2676
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     invoke-virtual {v0}, Landroid/hardware/camera2/CameraCaptureSession;->abortCaptures()V
 
-    .line 2600
+    .line 2677
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->onPreviewStopped()V
 
-    .line 2601
+    .line 2678
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAbortCaptureLock:Lcom/transsion/camera/utils/StateWait;
 
     const-wide/16 v1, 0x64
@@ -4485,7 +4691,7 @@
     :catch_2d
     move-exception v0
 
-    .line 2603
+    .line 2680
     sget-object v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -4508,7 +4714,7 @@
 
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2605
+    .line 2682
     :goto_48
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
 
@@ -4518,35 +4724,35 @@
 .method private doCapture(Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;)V
     .registers 5
 
-    .line 2146
+    .line 2223
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     const/4 v1, 0x0
 
     if-nez v0, :cond_1e
 
-    .line 2148
+    .line 2225
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v2, "doCapture is error, mSession is null"
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2149
+    .line 2226
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isQcomCaptureFlow()Z
 
     move-result p0
 
     if-eqz p0, :cond_18
 
-    .line 2150
+    .line 2227
     iget-object p0, p1, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mRawCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
 
     invoke-interface {p0, v1}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
     return-void
 
-    .line 2152
+    .line 2229
     :cond_18
     iget-object p0, p1, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mJpegCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
 
@@ -4554,25 +4760,25 @@
 
     return-void
 
-    .line 2157
+    .line 2234
     :cond_1e
     iput-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsCancelCapture:Z
 
-    .line 2158
+    .line 2235
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->createCapturePictureCallback(Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;)Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
-    .line 2159
+    .line 2236
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     const/4 v0, 0x0
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->triggerFrontFlash(Landroid/hardware/camera2/CaptureRequest$Builder;)V
 
-    .line 2160
+    .line 2237
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {p1}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isMTKCaptureFlow()Z
@@ -4581,7 +4787,7 @@
 
     if-eqz p1, :cond_3d
 
-    .line 2161
+    .line 2238
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->ledFlashRealOn()Z
@@ -4590,7 +4796,7 @@
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->setLedFlashState(Z)V
 
-    .line 2163
+    .line 2240
     :cond_3d
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
@@ -4602,7 +4808,7 @@
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->setFlashFacade(Ljava/lang/String;)V
 
-    .line 2164
+    .line 2241
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     if-eqz p1, :cond_60
@@ -4615,7 +4821,7 @@
 
     if-lez p1, :cond_60
 
-    .line 2165
+    .line 2242
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p1
@@ -4628,7 +4834,7 @@
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setBvValue(I)V
 
-    .line 2167
+    .line 2244
     :cond_60
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
@@ -4638,12 +4844,12 @@
 
     if-eqz p1, :cond_6c
 
-    .line 2168
+    .line 2245
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doCaptureMTK()V
 
     return-void
 
-    .line 2169
+    .line 2246
     :cond_6c
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
@@ -4653,12 +4859,12 @@
 
     if-eqz p1, :cond_78
 
-    .line 2170
+    .line 2247
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doCaptureQcom()V
 
     return-void
 
-    .line 2172
+    .line 2249
     :cond_78
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doCaptureSprd()V
 
@@ -4672,23 +4878,23 @@
 
     move-object/from16 v2, p1
 
-    .line 2813
+    .line 2890
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     const/4 v3, 0x0
 
-    if-eqz v0, :cond_4d3
+    if-eqz v0, :cond_4d4
 
     iget-boolean v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
     if-eqz v0, :cond_f
 
-    goto/16 :goto_4d3
+    goto/16 :goto_4d4
 
     :cond_f
     const/4 v4, 0x1
 
-    .line 2824
+    .line 2901
     :try_start_10
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isQcomCaptureFlow()Z
 
@@ -4696,7 +4902,7 @@
 
     if-eqz v0, :cond_24
 
-    .line 2825
+    .line 2902
     iget-object v0, v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
     iget-object v0, v0, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mRawCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
@@ -4708,14 +4914,14 @@
     :catchall_1e
     move-exception v0
 
-    goto/16 :goto_4cc
+    goto/16 :goto_4cd
 
     :catch_21
     move-exception v0
 
-    goto/16 :goto_4ad
+    goto/16 :goto_4ae
 
-    .line 2827
+    .line 2904
     :cond_24
     iget-object v0, v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
@@ -4723,36 +4929,36 @@
 
     invoke-interface {v0}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onDoCapture()V
 
-    .line 2829
+    .line 2906
     :goto_2b
     iput-boolean v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsSuperDefinitionCapture:Z
 
-    .line 2830
+    .line 2907
     iput-boolean v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsGroupCapture:Z
 
-    .line 2831
+    .line 2908
     iput-boolean v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsCaptureCoverAndSoundPlayed:Z
 
-    .line 2834
+    .line 2911
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0, v4}, Lcom/transsion/camera/adapter/CameraParameters;->setCapturing(Z)V
 
-    .line 2835
+    .line 2912
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraParameters;->algorithmMigrate()Z
 
     move-result v0
 
-    .line 2836
+    .line 2913
     iget-object v5, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v5}, Lcom/transsion/camera/adapter/CameraParameters;->getLongExposureCaptureState()Ljava/lang/String;
 
     move-result-object v5
 
-    .line 2837
+    .line 2914
     sget-object v6, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v7, Ljava/lang/StringBuilder;
@@ -4785,7 +4991,7 @@
 
     iget-object v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 2838
+    .line 2915
     invoke-virtual {v8}, Lcom/transsion/camera/adapter/CameraParameters;->postAlgoOn()Z
 
     move-result v8
@@ -4798,7 +5004,7 @@
 
     iget-object v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawImageSurface:[Landroid/view/Surface;
 
-    .line 2839
+    .line 2916
     invoke-static {v8}, Ljava/util/Arrays;->toString([Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v8
@@ -4817,10 +5023,10 @@
 
     move-result-object v7
 
-    .line 2837
+    .line 2914
     invoke-static {v6, v7}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2841
+    .line 2918
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v7
@@ -4829,17 +5035,17 @@
 
     move-result v7
 
-    .line 2842
+    .line 2919
     iget v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mModeThumbnailSource:I
 
-    .line 2843
+    .line 2920
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
 
     move-result-object v9
 
     iget-object v10, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 2844
+    .line 2921
     invoke-virtual {v10}, Lcom/transsion/camera/adapter/CameraParameters;->getExposureTime()J
 
     move-result-wide v10
@@ -4848,17 +5054,17 @@
 
     move-result v12
 
-    .line 2843
+    .line 2920
     invoke-interface {v9, v7, v10, v11, v12}, Lcom/transsion/camera/adapter/ICameraCapabilities;->getCaptureThumbnailSource(ZJZ)I
 
     move-result v7
 
-    .line 2842
+    .line 2919
     invoke-static {v8, v7}, Ljava/lang/Math;->min(II)I
 
     move-result v7
 
-    .line 2845
+    .line 2922
     iget-object v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     sget v9, Lcom/transsion/camera/adapter/CameraProxy2Impl;->sCaptureID:I
@@ -4869,7 +5075,7 @@
 
     invoke-virtual {v8, v9}, Lcom/transsion/camera/adapter/CameraParameters;->setCaptureId(I)V
 
-    .line 2846
+    .line 2923
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isQcomCaptureFlow()Z
 
     move-result v8
@@ -4884,7 +5090,7 @@
 
     move v7, v4
 
-    .line 2850
+    .line 2927
     :cond_c7
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -4898,7 +5104,7 @@
 
     if-eqz v8, :cond_e3
 
-    .line 2851
+    .line 2928
     iget-object v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v8}, Lcom/transsion/camera/adapter/CameraParameters;->getFlashStyle()Ljava/lang/String;
@@ -4917,7 +5123,7 @@
 
     move v7, v4
 
-    .line 2856
+    .line 2933
     :cond_e3
     iget-object v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -4952,22 +5158,22 @@
 
     if-eqz v8, :cond_1ce
 
-    .line 2857
+    .line 2934
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getStreamId()[I
 
     move-result-object v0
 
-    .line 2858
+    .line 2935
     iget-object v5, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
     aget-object v6, v5, v3
 
-    .line 2859
+    .line 2936
     aget-object v8, v5, v4
 
-    .line 2861
+    .line 2938
     array-length v5, v5
 
     if-le v5, v9, :cond_158
@@ -4982,7 +5188,7 @@
 
     move v14, v5
 
-    .line 2862
+    .line 2939
     :goto_113
     iget-object v15, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSensorIds:[I
 
@@ -4992,7 +5198,7 @@
 
     if-ge v5, v13, :cond_12f
 
-    .line 2863
+    .line 2940
     aget v13, v0, v3
 
     aget v15, v15, v5
@@ -5001,14 +5207,14 @@
 
     if-nez v14, :cond_127
 
-    .line 2865
+    .line 2942
     iget-object v6, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
     aget-object v6, v6, v5
 
     goto :goto_12b
 
-    .line 2867
+    .line 2944
     :cond_127
     iget-object v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
@@ -5022,7 +5228,7 @@
 
     goto :goto_113
 
-    .line 2872
+    .line 2949
     :cond_12f
     sget-object v5, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -5061,7 +5267,7 @@
     :cond_158
     const/16 v16, 0x0
 
-    .line 2875
+    .line 2952
     :goto_15a
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -5071,7 +5277,7 @@
 
     invoke-virtual {v0, v5}, Lcom/transsion/camera/adapter/CameraParameters;->setPreviewFPSRange(Landroid/util/Range;)V
 
-    .line 2877
+    .line 2954
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mThumbnailSurface:Landroid/view/Surface;
 
     if-eqz v0, :cond_171
@@ -5082,12 +5288,12 @@
 
     if-eqz v0, :cond_171
 
-    .line 2878
+    .line 2955
     iget-object v13, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mThumbnailSurface:Landroid/view/Surface;
 
     move-object/from16 v16, v13
 
-    .line 2880
+    .line 2957
     :cond_171
     invoke-virtual {v1, v9}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -5095,7 +5301,7 @@
 
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    .line 2881
+    .line 2958
     invoke-virtual {v0}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
 
     move-result-object v15
@@ -5110,12 +5316,12 @@
 
     move-object/from16 v17, v0
 
-    .line 2880
+    .line 2957
     invoke-virtual/range {v13 .. v18}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createMultiFrameRequest(ILandroid/view/Surface;Landroid/view/Surface;Lcom/transsion/camera/adapter/CameraParameters2Impl;[Landroid/view/Surface;)Ljava/util/ArrayList;
 
     move-result-object v0
 
-    .line 2882
+    .line 2959
     sget-object v5, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v6, Ljava/lang/StringBuilder;
@@ -5132,20 +5338,20 @@
 
     invoke-static {v5, v6}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2883
+    .line 2960
     invoke-static {v10}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 2884
+    .line 2961
     iget-object v6, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     iget-object v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     invoke-virtual {v6, v0, v2, v8}, Landroid/hardware/camera2/CameraCaptureSession;->captureBurst(Ljava/util/List;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
 
-    .line 2885
+    .line 2962
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
-    .line 2886
+    .line 2963
     iget-object v0, v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
     iget-object v0, v0, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mShutterCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraShutterCallback;
@@ -5164,35 +5370,35 @@
 
     invoke-interface {v0, v7, v6, v8, v9}, Lcom/transsion/camera/adapter/CameraProxy$CameraShutterCallback;->onThumbNailTypeConfirmed(I[IJ)V
 
-    .line 2887
+    .line 2964
     iput-boolean v4, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isPostAlgoCapture:Z
 
-    .line 2888
+    .line 2965
     invoke-static {v5, v12}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2889
+    .line 2966
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraParameters;->isHeavyCapturing()Z
 
     move-result v0
 
-    if-eqz v0, :cond_4a6
+    if-eqz v0, :cond_4a7
 
-    .line 2890
+    .line 2967
     invoke-direct {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
 
-    goto/16 :goto_4a6
+    goto/16 :goto_4a7
 
     :cond_1ce
     const/16 v16, 0x0
 
-    .line 2892
+    .line 2969
     iget-object v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawImageSurface:[Landroid/view/Surface;
 
     if-eqz v8, :cond_360
 
-    .line 2893
+    .line 2970
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isOfflineJniSupport()Z
 
     move-result v0
@@ -5207,17 +5413,17 @@
 
     if-nez v0, :cond_1f9
 
-    .line 2894
+    .line 2971
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->initOffline()V
 
-    .line 2895
+    .line 2972
     const-string v0, "[CapturePerformance] offline init failed"
 
     invoke-static {v6, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2896
+    .line 2973
     iget-object v0, v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
     iget-object v0, v0, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mRawCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
@@ -5230,14 +5436,14 @@
     .catch Ljava/lang/SecurityException; {:try_start_f1 .. :try_end_1f3} :catch_21
     .catchall {:try_start_f1 .. :try_end_1f3} :catchall_1e
 
-    .line 3007
+    .line 3084
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0, v3}, Lcom/transsion/camera/adapter/CameraParameters;->setCapturing(Z)V
 
     return-void
 
-    .line 2899
+    .line 2976
     :cond_1f9
     :try_start_1f9
     const-string v0, "[CapturePerformance][doCapture] E "
@@ -5246,10 +5452,10 @@
 
     const/4 v0, -0x1
 
-    .line 2900
+    .line 2977
     iput v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOfflineCaptureStatus:I
 
-    .line 2901
+    .line 2978
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
 
     move-result-object v0
@@ -5258,7 +5464,7 @@
 
     move-result-object v0
 
-    .line 2903
+    .line 2980
     new-array v5, v3, [Ljava/lang/String;
 
     invoke-interface {v0, v5}, Ljava/util/Set;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
@@ -5267,12 +5473,12 @@
 
     check-cast v0, [Ljava/lang/String;
 
-    .line 2904
+    .line 2981
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getOfflineBurstCaptureNumber()I
 
     move-result v5
 
-    .line 2905
+    .line 2982
     iget-object v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v8}, Lcom/transsion/camera/adapter/CameraParameters;->isEVListValid()Z
@@ -5281,7 +5487,7 @@
 
     if-eqz v8, :cond_223
 
-    .line 2906
+    .line 2983
     iget-object v5, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v5}, Lcom/transsion/camera/adapter/CameraParameters;->getFrameNumFromEVList()I
@@ -5291,14 +5497,14 @@
     :cond_223
     move v14, v5
 
-    .line 2908
+    .line 2985
     iget-object v5, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawImageSurface:[Landroid/view/Surface;
 
     aget-object v5, v5, v3
 
     if-eqz v0, :cond_23d
 
-    .line 2909
+    .line 2986
     array-length v8, v0
 
     if-le v8, v4, :cond_23d
@@ -5309,12 +5515,12 @@
 
     if-eqz v8, :cond_23d
 
-    .line 2910
+    .line 2987
     iget-object v5, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawImageSurface:[Landroid/view/Surface;
 
     aget-object v8, v5, v3
 
-    .line 2911
+    .line 2988
     aget-object v5, v5, v4
 
     move-object/from16 v21, v5
@@ -5326,7 +5532,7 @@
     :cond_23d
     move-object/from16 v21, v16
 
-    .line 2913
+    .line 2990
     :goto_23f
     new-instance v8, Ljava/lang/StringBuilder;
 
@@ -5348,7 +5554,7 @@
 
     invoke-static {v6, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2915
+    .line 2992
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mThumbnailSurface:Landroid/view/Surface;
 
     if-eqz v0, :cond_266
@@ -5359,7 +5565,7 @@
 
     if-eqz v0, :cond_266
 
-    .line 2916
+    .line 2993
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mThumbnailSurface:Landroid/view/Surface;
 
     move-object/from16 v23, v0
@@ -5369,13 +5575,13 @@
     :cond_266
     move-object/from16 v23, v16
 
-    .line 2918
+    .line 2995
     :goto_268
     invoke-virtual {v1, v9}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     move-result-object v17
 
-    .line 2920
+    .line 2997
     invoke-direct {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isSatCamera()Z
 
     move-result v19
@@ -5394,22 +5600,22 @@
 
     move-object/from16 v22, v0
 
-    .line 2919
+    .line 2996
     invoke-virtual/range {v17 .. v24}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createMultiFrameRequestQcom(IZZLandroid/view/Surface;Landroid/view/Surface;Landroid/view/Surface;[Landroid/view/Surface;)Ljava/util/ArrayList;
 
     move-result-object v0
 
     move-object/from16 v5, v21
 
-    .line 2921
+    .line 2998
     new-instance v8, Ljava/util/ArrayList;
 
     invoke-direct {v8}, Ljava/util/ArrayList;-><init>()V
 
-    .line 2922
+    .line 2999
     invoke-interface {v8}, Ljava/util/List;->clear()V
 
-    .line 2923
+    .line 3000
     invoke-interface {v0}, Ljava/util/Collection;->stream()Ljava/util/stream/Stream;
 
     move-result-object v13
@@ -5420,19 +5626,19 @@
 
     invoke-interface {v13, v15}, Ljava/util/stream/Stream;->forEach(Ljava/util/function/Consumer;)V
 
-    .line 2924
+    .line 3001
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isOfflineJniSupport()Z
 
     move-result v13
 
     if-eqz v13, :cond_30b
 
-    .line 2925
+    .line 3002
     invoke-direct {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getOfflineOpMode()I
 
     move-result v17
 
-    .line 2926
+    .line 3003
     invoke-direct {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isSatCamera()Z
 
     move-result v13
@@ -5454,7 +5660,7 @@
 
     move-result-object v13
 
-    .line 2927
+    .line 3004
     :goto_2b5
     iget-object v15, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -5466,10 +5672,10 @@
 
     const/4 v9, 0x4
 
-    .line 2929
+    .line 3006
     new-array v9, v9, [Landroid/util/Size;
 
-    .line 2930
+    .line 3007
     invoke-interface {v15, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v19
@@ -5478,17 +5684,17 @@
 
     aput-object v19, v9, v3
 
-    .line 2931
+    .line 3008
     invoke-direct {v1, v13}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getOfflineOutSize(Landroid/util/Size;)Landroid/util/Size;
 
     move-result-object v19
 
     aput-object v19, v9, v4
 
-    .line 2932
+    .line 3009
     aput-object v13, v9, v18
 
-    .line 2933
+    .line 3010
     invoke-interface {v15}, Ljava/util/List;->size()I
 
     move-result v13
@@ -5497,7 +5703,7 @@
 
     if-le v13, v4, :cond_2ea
 
-    .line 2934
+    .line 3011
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isMultiCamera()Z
 
     move-result v13
@@ -5520,11 +5726,11 @@
 
     goto :goto_2ec
 
-    .line 2936
+    .line 3013
     :cond_2ea
     aput-object v16, v9, v18
 
-    .line 2938
+    .line 3015
     :goto_2ec
     iget-object v13, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
@@ -5536,7 +5742,7 @@
 
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
 
-    .line 2939
+    .line 3016
     invoke-direct {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isSatCamera()Z
 
     move-result v19
@@ -5555,14 +5761,14 @@
 
     move-object/from16 v18, v9
 
-    .line 2938
+    .line 3015
     invoke-interface/range {v13 .. v22}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->onCaptureStarted(IILjava/lang/String;I[Landroid/util/Size;ZZLjava/util/List;Z)V
 
-    .line 2941
+    .line 3018
     :cond_30b
     iput v14, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawCaptureCount:I
 
-    .line 2942
+    .line 3019
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -5587,7 +5793,7 @@
 
     invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 2943
+    .line 3020
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isMultiCamera()Z
 
     move-result v5
@@ -5598,23 +5804,23 @@
 
     move-result-object v3
 
-    .line 2942
+    .line 3019
     invoke-static {v6, v3}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2944
+    .line 3021
     invoke-static {v10}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 2945
+    .line 3022
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     iget-object v5, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     invoke-virtual {v3, v0, v2, v5}, Landroid/hardware/camera2/CameraCaptureSession;->captureBurst(Ljava/util/List;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
 
-    .line 2946
+    .line 3023
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
-    .line 2948
+    .line 3025
     iget-object v0, v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
     iget-object v0, v0, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mShutterCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraShutterCallback;
@@ -5633,50 +5839,50 @@
 
     invoke-interface {v0, v7, v3, v8, v9}, Lcom/transsion/camera/adapter/CameraProxy$CameraShutterCallback;->onThumbNailTypeConfirmed(I[IJ)V
 
-    .line 2949
+    .line 3026
     invoke-static {v6, v12}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    goto/16 :goto_4a6
+    goto/16 :goto_4a7
 
     :cond_360
     move/from16 v18, v9
 
-    .line 2951
+    .line 3028
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mYuvImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    if-eqz v3, :cond_3a3
+    if-eqz v3, :cond_3a4
 
     const-string v3, "continue"
 
-    .line 2952
+    .line 3029
     invoke-static {v3, v5}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v3
 
     if-nez v3, :cond_370
 
-    if-eqz v0, :cond_3a3
+    if-eqz v0, :cond_3a4
 
     :cond_370
-    const-string v0, "stop"
+    const-string/jumbo v0, "stop"
 
-    .line 2953
+    .line 3030
     invoke-static {v0, v5}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_3a3
+    if-nez v0, :cond_3a4
 
     const-string v0, "cancel"
 
-    .line 2954
+    .line 3031
     invoke-static {v0, v5}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_3a3
+    if-nez v0, :cond_3a4
 
-    .line 2955
+    .line 3032
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5699,20 +5905,20 @@
 
     invoke-static {v6, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2956
+    .line 3033
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mYuvImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
     invoke-interface {v0}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
 
     move-result-object v0
 
-    :goto_3a0
+    :goto_3a1
     move/from16 v3, v18
 
-    goto :goto_3c0
+    goto :goto_3c1
 
-    .line 2958
-    :cond_3a3
+    .line 3035
+    :cond_3a4
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5731,17 +5937,17 @@
 
     invoke-static {v6, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2959
+    .line 3036
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
     invoke-interface {v0}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
 
     move-result-object v0
 
-    goto :goto_3a0
+    goto :goto_3a1
 
-    .line 2961
-    :goto_3c0
+    .line 3038
+    :goto_3c1
     invoke-virtual {v1, v3}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     move-result-object v5
@@ -5750,32 +5956,32 @@
 
     move-result-object v8
 
-    .line 2962
+    .line 3039
     invoke-virtual {v5, v3, v8}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilder(I[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object v5
 
-    .line 2964
+    .line 3041
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mThumbnailSurface:Landroid/view/Surface;
 
-    if-eqz v3, :cond_3db
+    if-eqz v3, :cond_3dc
 
     invoke-direct {v1, v7}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->needThumbnailSurface(I)Z
 
     move-result v3
 
-    if-eqz v3, :cond_3db
+    if-eqz v3, :cond_3dc
 
-    .line 2965
+    .line 3042
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mThumbnailSurface:Landroid/view/Surface;
 
     invoke-virtual {v5, v3}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
 
-    .line 2967
-    :cond_3db
+    .line 3044
+    :cond_3dc
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mFastThumbSurface:Landroid/view/Surface;
 
-    if-eqz v3, :cond_3f0
+    if-eqz v3, :cond_3f1
 
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -5787,27 +5993,27 @@
 
     move-result v3
 
-    if-eqz v3, :cond_3f0
+    if-eqz v3, :cond_3f1
 
-    .line 2968
+    .line 3045
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mFastThumbSurface:Landroid/view/Surface;
 
     invoke-virtual {v5, v3}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
 
-    .line 2971
-    :cond_3f0
+    .line 3048
+    :cond_3f1
     const-string v3, "capture"
 
     invoke-static {v3}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 2973
+    .line 3050
     invoke-direct {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isLongExposureMode()Z
 
     move-result v3
 
-    if-nez v3, :cond_406
+    if-nez v3, :cond_407
 
-    .line 2974
+    .line 3051
     invoke-static {}, Lcom/transsion/camera/utils/dfx/mgr/ExManager;->get()Lcom/transsion/camera/utils/dfx/inter/IExDetection;
 
     move-result-object v3
@@ -5818,26 +6024,26 @@
 
     invoke-interface {v3, v9, v8}, Lcom/transsion/camera/utils/dfx/inter/IPerformanceDfx;->onActionStart(ILjava/lang/String;)V
 
-    .line 2976
-    :cond_406
+    .line 3053
+    :cond_407
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CameraParameters;->getExtraCaptureCount()I
 
     move-result v3
 
-    if-lez v3, :cond_452
+    if-lez v3, :cond_453
 
     const/4 v3, 0x2
 
-    .line 2977
+    .line 3054
     invoke-virtual {v1, v3}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     move-result-object v8
 
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 2979
+    .line 3056
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CameraParameters;->getExtraCaptureCount()I
 
     move-result v3
@@ -5856,19 +6062,19 @@
 
     const/4 v10, 0x2
 
-    .line 2978
+    .line 3055
     invoke-virtual {v8, v10, v3, v9, v0}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createBurstRequest(IIZ[Landroid/view/Surface;)Ljava/util/ArrayList;
 
     move-result-object v0
 
-    .line 2980
+    .line 3057
     invoke-virtual {v5}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
 
     move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 2981
+    .line 3058
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -5891,17 +6097,17 @@
 
     invoke-static {v6, v3}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2982
+    .line 3059
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     iget-object v5, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     invoke-virtual {v3, v0, v2, v5}, Landroid/hardware/camera2/CameraCaptureSession;->captureBurst(Ljava/util/List;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
 
-    goto :goto_471
+    goto :goto_472
 
-    .line 2984
-    :cond_452
+    .line 3061
+    :cond_453
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5918,7 +6124,7 @@
 
     invoke-static {v6, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2985
+    .line 3062
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     invoke-virtual {v5}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
@@ -5929,11 +6135,11 @@
 
     invoke-virtual {v0, v3, v2, v5}, Landroid/hardware/camera2/CameraCaptureSession;->capture(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
 
-    .line 2987
-    :goto_471
+    .line 3064
+    :goto_472
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
-    .line 2989
+    .line 3066
     iget-object v0, v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
     iget-object v0, v0, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mShutterCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraShutterCallback;
@@ -5952,50 +6158,50 @@
 
     invoke-interface {v0, v7, v3, v8, v9}, Lcom/transsion/camera/adapter/CameraProxy$CameraShutterCallback;->onThumbNailTypeConfirmed(I[IJ)V
 
-    .line 2990
+    .line 3067
     invoke-static {v6, v12}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2991
+    .line 3068
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraParameters;->getSuperDefinitionMode()I
 
     move-result v0
 
-    if-ne v0, v4, :cond_49b
+    if-ne v0, v4, :cond_49c
 
     iget-boolean v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mNeedCaptureCoverAnimation:Z
 
-    if-eqz v0, :cond_49b
+    if-eqz v0, :cond_49c
 
-    .line 2992
+    .line 3069
     iput-boolean v4, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsSuperDefinitionCapture:Z
 
-    .line 2993
+    .line 3070
     invoke-direct {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->playShutterSoundAndRunCaptureAnimation()V
 
-    .line 2995
-    :cond_49b
+    .line 3072
+    :cond_49c
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraParameters;->isHeavyCapturing()Z
 
     move-result v0
 
-    if-eqz v0, :cond_4a6
+    if-eqz v0, :cond_4a7
 
-    .line 2996
+    .line 3073
     invoke-direct {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
-    :try_end_4a6
-    .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_1f9 .. :try_end_4a6} :catch_21
-    .catch Ljava/lang/IllegalStateException; {:try_start_1f9 .. :try_end_4a6} :catch_21
-    .catch Ljava/lang/NullPointerException; {:try_start_1f9 .. :try_end_4a6} :catch_21
-    .catch Ljava/lang/SecurityException; {:try_start_1f9 .. :try_end_4a6} :catch_21
-    .catchall {:try_start_1f9 .. :try_end_4a6} :catchall_1e
+    :try_end_4a7
+    .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_1f9 .. :try_end_4a7} :catch_21
+    .catch Ljava/lang/IllegalStateException; {:try_start_1f9 .. :try_end_4a7} :catch_21
+    .catch Ljava/lang/NullPointerException; {:try_start_1f9 .. :try_end_4a7} :catch_21
+    .catch Ljava/lang/SecurityException; {:try_start_1f9 .. :try_end_4a7} :catch_21
+    .catchall {:try_start_1f9 .. :try_end_4a7} :catchall_1e
 
-    .line 3007
-    :cond_4a6
-    :goto_4a6
+    .line 3084
+    :cond_4a7
+    :goto_4a7
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v1, 0x0
@@ -6004,39 +6210,39 @@
 
     return-void
 
-    .line 3000
-    :goto_4ad
-    :try_start_4ad
+    .line 3077
+    :goto_4ae
+    :try_start_4ae
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isQcomCaptureFlow()Z
 
     move-result v3
 
-    if-eqz v3, :cond_4bb
+    if-eqz v3, :cond_4bc
 
-    .line 3001
+    .line 3078
     iget-object v2, v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
     iget-object v2, v2, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mRawCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
 
     invoke-interface {v2, v4}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
-    goto :goto_4c2
+    goto :goto_4c3
 
-    .line 3003
-    :cond_4bb
+    .line 3080
+    :cond_4bc
     iget-object v2, v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
     iget-object v2, v2, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mJpegCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
 
     invoke-interface {v2, v4}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
-    .line 3005
-    :goto_4c2
+    .line 3082
+    :goto_4c3
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
-    :try_end_4c5
-    .catchall {:try_start_4ad .. :try_end_4c5} :catchall_1e
+    :try_end_4c6
+    .catchall {:try_start_4ae .. :try_end_4c6} :catchall_1e
 
-    .line 3007
+    .line 3084
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v1, 0x0
@@ -6045,33 +6251,33 @@
 
     return-void
 
-    :goto_4cc
+    :goto_4cd
     iget-object v1, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v3, 0x0
 
     invoke-virtual {v1, v3}, Lcom/transsion/camera/adapter/CameraParameters;->setCapturing(Z)V
 
-    .line 3008
+    .line 3085
     throw v0
 
-    .line 2815
-    :cond_4d3
-    :goto_4d3
+    .line 2892
+    :cond_4d4
+    :goto_4d4
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v4, "doCapture is error, mSession is null"
 
     invoke-static {v0, v4}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2816
+    .line 2893
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isQcomCaptureFlow()Z
 
     move-result v0
 
-    if-eqz v0, :cond_4e8
+    if-eqz v0, :cond_4e9
 
-    .line 2817
+    .line 2894
     iget-object v0, v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
     iget-object v0, v0, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mRawCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
@@ -6080,8 +6286,8 @@
 
     return-void
 
-    .line 2819
-    :cond_4e8
+    .line 2896
+    :cond_4e9
     iget-object v0, v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
     iget-object v0, v0, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mJpegCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
@@ -6094,14 +6300,14 @@
 .method private doCaptureMTK()V
     .registers 2
 
-    .line 2519
+    .line 2596
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->needTriggerPreCapture()Z
 
     move-result v0
 
     if-eqz v0, :cond_20
 
-    .line 2520
+    .line 2597
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->flashStyleOneStage()Z
 
     move-result v0
@@ -6110,12 +6316,12 @@
 
     const/4 v0, 0x1
 
-    .line 2521
+    .line 2598
     invoke-direct {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreFlashCapture(Z)V
 
     return-void
 
-    .line 2522
+    .line 2599
     :cond_11
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->preScreenFlashCapture()Z
 
@@ -6125,18 +6331,18 @@
 
     const/4 v0, 0x0
 
-    .line 2523
+    .line 2600
     invoke-direct {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreFlashCapture(Z)V
 
     return-void
 
-    .line 2525
+    .line 2602
     :cond_1c
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreCaptureMTK()V
 
     return-void
 
-    .line 2528
+    .line 2605
     :cond_20
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -6148,14 +6354,14 @@
 .method private doCaptureQcom()V
     .registers 2
 
-    .line 2505
+    .line 2582
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->needTriggerPreCapture()Z
 
     move-result v0
 
     if-eqz v0, :cond_20
 
-    .line 2506
+    .line 2583
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->flashStyleOneStage()Z
 
     move-result v0
@@ -6164,12 +6370,12 @@
 
     const/4 v0, 0x1
 
-    .line 2507
+    .line 2584
     invoke-direct {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreFlashCapture(Z)V
 
     return-void
 
-    .line 2508
+    .line 2585
     :cond_11
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->preScreenFlashCapture()Z
 
@@ -6179,18 +6385,18 @@
 
     const/4 v0, 0x0
 
-    .line 2509
+    .line 2586
     invoke-direct {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreFlashCapture(Z)V
 
     return-void
 
-    .line 2511
+    .line 2588
     :cond_1c
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreCaptureQcom()V
 
     return-void
 
-    .line 2514
+    .line 2591
     :cond_20
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -6202,7 +6408,7 @@
 .method private doCaptureSprd()V
     .registers 4
 
-    .line 2547
+    .line 2624
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6243,7 +6449,7 @@
 
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
-    .line 2548
+    .line 2625
     invoke-virtual {v2}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->isAFTriggered()Z
 
     move-result v2
@@ -6256,7 +6462,7 @@
 
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
-    .line 2549
+    .line 2626
     invoke-virtual {v2}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->aeStateFlashRequired()Z
 
     move-result v2
@@ -6279,17 +6485,17 @@
 
     move-result-object v1
 
-    .line 2547
+    .line 2624
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2550
+    .line 2627
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->needTriggerPreCapture()Z
 
     move-result v0
 
     if-eqz v0, :cond_94
 
-    .line 2551
+    .line 2628
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->flashStyleOneStage()Z
 
     move-result v0
@@ -6306,7 +6512,7 @@
 
     goto :goto_8f
 
-    .line 2554
+    .line 2631
     :cond_6f
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->usePreAECaptureFlow()Z
 
@@ -6314,12 +6520,12 @@
 
     if-eqz v0, :cond_79
 
-    .line 2555
+    .line 2632
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doUsePreAECaptureSprd()V
 
     return-void
 
-    .line 2557
+    .line 2634
     :cond_79
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isAFSupport()Z
 
@@ -6335,12 +6541,12 @@
 
     if-nez v0, :cond_8b
 
-    .line 2558
+    .line 2635
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doAFAndCapture()V
 
     return-void
 
-    .line 2560
+    .line 2637
     :cond_8b
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreAECapture()V
 
@@ -6350,12 +6556,12 @@
     :goto_8f
     const/4 v0, 0x1
 
-    .line 2552
+    .line 2629
     invoke-direct {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreFlashCapture(Z)V
 
     return-void
 
-    .line 2565
+    .line 2642
     :cond_94
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->usePreAECaptureFlow()Z
 
@@ -6363,12 +6569,12 @@
 
     if-eqz v0, :cond_9e
 
-    .line 2566
+    .line 2643
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doUsePreAECaptureSprd()V
 
     return-void
 
-    .line 2568
+    .line 2645
     :cond_9e
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -6380,7 +6586,7 @@
 .method private doClearFrameResultCallback()V
     .registers 1
 
-    .line 3619
+    .line 3698
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->clearFrameResultCallback()V
@@ -6391,12 +6597,13 @@
 .method private doContinuousCapture(Lcom/transsion/camera/adapter/CameraProxy2Impl$CSPictureCallback;I)V
     .registers 8
 
-    .line 3061
+    .line 3140
     :try_start_0
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mQcomJpegSurface:Lcom/transsion/camera/adapter/IBGSurface;
     :try_end_2
     .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_0 .. :try_end_2} :catch_53
     .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_2} :catch_53
+    .catch Ljava/lang/SecurityException; {:try_start_0 .. :try_end_2} :catch_53
 
     const-string v1, "doContinuousCapture captureBurst"
 
@@ -6406,13 +6613,13 @@
 
     if-eqz v0, :cond_29
 
-    .line 3062
+    .line 3141
     :try_start_8
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3063
+    .line 3142
     invoke-virtual {p0, v3}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     move-result-object v0
@@ -6421,7 +6628,7 @@
 
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mQcomJpegSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    .line 3064
+    .line 3143
     invoke-interface {v4}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
 
     move-result-object v4
@@ -6430,12 +6637,12 @@
 
     move-result-object v1
 
-    .line 3063
+    .line 3142
     invoke-virtual {v0, v3, p2, v2, v1}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createBurstRequest(IIZ[Landroid/view/Surface;)Ljava/util/ArrayList;
 
     move-result-object p2
 
-    .line 3065
+    .line 3144
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
@@ -6444,23 +6651,23 @@
 
     return-void
 
-    .line 3066
+    .line 3145
     :cond_29
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
     if-eqz v0, :cond_52
 
-    .line 3067
+    .line 3146
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3068
+    .line 3147
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0, v2}, Lcom/transsion/camera/adapter/CameraParameters;->setIsBurstCapturing(Z)V
 
-    .line 3069
+    .line 3148
     invoke-virtual {p0, v3}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     move-result-object v0
@@ -6469,7 +6676,7 @@
 
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    .line 3070
+    .line 3149
     invoke-interface {v4}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
 
     move-result-object v4
@@ -6478,12 +6685,12 @@
 
     move-result-object v1
 
-    .line 3069
+    .line 3148
     invoke-virtual {v0, v3, p2, v2, v1}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createBurstRequest(IIZ[Landroid/view/Surface;)Ljava/util/ArrayList;
 
     move-result-object p2
 
-    .line 3071
+    .line 3150
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
@@ -6492,6 +6699,7 @@
     :try_end_52
     .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_8 .. :try_end_52} :catch_53
     .catch Ljava/lang/IllegalStateException; {:try_start_8 .. :try_end_52} :catch_53
+    .catch Ljava/lang/SecurityException; {:try_start_8 .. :try_end_52} :catch_53
 
     :cond_52
     return-void
@@ -6499,7 +6707,7 @@
     :catch_53
     move-exception p0
 
-    .line 3074
+    .line 3153
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p2, Ljava/lang/StringBuilder;
@@ -6528,14 +6736,14 @@
 .method private doEnableVideoAutoFlash(ZZ)V
     .registers 4
 
-    .line 3628
+    .line 3702
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/adapter/CameraParameters;->setRecordingHint(Z)V
 
     if-eqz p1, :cond_21
 
-    .line 3630
+    .line 3704
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getFlashMode()Ljava/lang/String;
@@ -6550,7 +6758,7 @@
 
     if-eqz p1, :cond_27
 
-    .line 3631
+    .line 3705
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
@@ -6563,7 +6771,7 @@
 
     goto :goto_27
 
-    .line 3634
+    .line 3708
     :cond_21
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -6575,7 +6783,7 @@
     :goto_27
     if-eqz p2, :cond_2c
 
-    .line 3638
+    .line 3712
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
 
     :cond_2c
@@ -6585,7 +6793,7 @@
 .method private doOnPreAfFocused(Z)V
     .registers 5
 
-    .line 3277
+    .line 3356
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6612,13 +6820,13 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3279
+    .line 3358
     :try_start_20
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-eqz p1, :cond_2a
 
-    .line 3280
+    .line 3359
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doCancelAutoFocus()V
 
     goto :goto_2a
@@ -6628,7 +6836,7 @@
 
     goto :goto_35
 
-    .line 3282
+    .line 3361
     :cond_2a
     :goto_2a
     iget-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsCancelCapture:Z
@@ -6637,7 +6845,7 @@
 
     return-void
 
-    .line 3285
+    .line 3364
     :cond_2f
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -6649,7 +6857,7 @@
 
     return-void
 
-    .line 3287
+    .line 3366
     :goto_35
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -6661,7 +6869,7 @@
 
     invoke-interface {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
-    .line 3288
+    .line 3367
     invoke-virtual {p1}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -6670,7 +6878,7 @@
 .method private doParameterRepeatingRequest()V
     .registers 4
 
-    .line 1926
+    .line 1989
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6691,7 +6899,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1927
+    .line 1990
     iget v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionState:I
 
     const/4 v1, 0x1
@@ -6704,7 +6912,7 @@
 
     if-nez v0, :cond_26
 
-    .line 1928
+    .line 1991
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
 
     :cond_26
@@ -6716,12 +6924,12 @@
 
     const/4 v0, 0x1
 
-    .line 3464
+    .line 3543
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1
 
-    .line 3342
+    .line 3421
     :try_start_5
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
@@ -6733,28 +6941,28 @@
 
     goto :goto_5f
 
-    .line 3348
+    .line 3427
     :cond_e
     new-instance v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;
 
     invoke-direct {v2, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
 
-    .line 3419
+    .line 3498
     new-instance v3, Lcom/transsion/camera/adapter/CameraProxy2Impl$9;
 
     invoke-direct {v3, p0, v2}, Lcom/transsion/camera/adapter/CameraProxy2Impl$9;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;Lcom/transsion/camera/adapter/CameraProxy2Impl$IPreCaptureResultCallback;)V
 
-    .line 3455
+    .line 3534
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
     if-eqz v2, :cond_2f
 
-    .line 3456
+    .line 3535
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     iget-object v5, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
-    .line 3457
+    .line 3536
     invoke-virtual {v2}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
 
     move-result-object v2
@@ -6763,7 +6971,7 @@
 
     move-result-object v2
 
-    .line 3456
+    .line 3535
     invoke-virtual {v4, v0, v2}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilder(I[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object v2
@@ -6775,7 +6983,7 @@
 
     goto :goto_8c
 
-    .line 3459
+    .line 3538
     :cond_2f
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -6789,7 +6997,7 @@
 
     move-result-object v2
 
-    .line 3462
+    .line 3541
     :goto_3b
     sget-object v4, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -6797,25 +7005,25 @@
 
     invoke-static {v4, v5}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3463
+    .line 3542
     sget-object v4, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_PRECAPTURE_TRIGGER:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-virtual {v2, v4, v1}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 3465
+    .line 3544
     sget-object v4, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AF_TRIGGER:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-virtual {v2, v4, v1}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 3467
+    .line 3546
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsAfTriggerStarted:Z
 
-    .line 3468
+    .line 3547
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v1, v2}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->triggerFrontFlash(Landroid/hardware/camera2/CaptureRequest$Builder;)V
 
-    .line 3469
+    .line 3548
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     invoke-virtual {v2}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
@@ -6828,7 +7036,7 @@
 
     return-void
 
-    .line 3343
+    .line 3422
     :cond_5f
     :goto_5f
     sget-object v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -6859,7 +7067,7 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3344
+    .line 3423
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     iget-object v1, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
@@ -6875,7 +7083,7 @@
 
     return-void
 
-    .line 3471
+    .line 3550
     :goto_8c
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -6885,7 +7093,7 @@
 
     invoke-interface {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
-    .line 3472
+    .line 3551
     invoke-virtual {v1}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -6896,7 +7104,7 @@
 
     const/4 v0, 0x1
 
-    .line 2741
+    .line 2818
     :try_start_1
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
@@ -6908,23 +7116,23 @@
 
     goto :goto_5e
 
-    .line 2747
+    .line 2824
     :cond_a
     new-instance v1, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda10;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda10;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
 
-    .line 2768
+    .line 2845
     new-instance v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$5;
 
     invoke-direct {v2, p0, v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl$5;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;Lcom/transsion/camera/adapter/CaptureResultMonitor$AEPreCaptureResultCallback;)V
 
-    .line 2794
+    .line 2871
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
     if-eqz v1, :cond_2f
 
-    .line 2795
+    .line 2872
     invoke-virtual {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     move-result-object v1
@@ -6933,7 +7141,7 @@
 
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    .line 2796
+    .line 2873
     invoke-virtual {v4}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
 
     move-result-object v4
@@ -6942,7 +7150,7 @@
 
     move-result-object v3
 
-    .line 2795
+    .line 2872
     invoke-virtual {v1, v0, v3}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilder(I[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object v1
@@ -6954,7 +7162,7 @@
 
     goto :goto_70
 
-    .line 2798
+    .line 2875
     :cond_2f
     invoke-virtual {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -6970,7 +7178,7 @@
 
     move-result-object v1
 
-    .line 2801
+    .line 2878
     :goto_3d
     sget-object v3, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -6978,23 +7186,23 @@
 
     invoke-static {v3, v4}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2802
+    .line 2879
     sget-object v3, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_PRECAPTURE_TRIGGER:Landroid/hardware/camera2/CaptureRequest$Key;
 
-    .line 2803
+    .line 2880
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v4
 
-    .line 2802
+    .line 2879
     invoke-virtual {v1, v3, v4}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 2804
+    .line 2881
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v3, v1}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->triggerFrontFlash(Landroid/hardware/camera2/CaptureRequest$Builder;)V
 
-    .line 2805
+    .line 2882
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     invoke-virtual {v1}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
@@ -7007,7 +7215,7 @@
 
     return-void
 
-    .line 2743
+    .line 2820
     :cond_5e
     :goto_5e
     sget-object v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -7016,7 +7224,7 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2744
+    .line 2821
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     iget-object v1, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
@@ -7032,7 +7240,7 @@
 
     return-void
 
-    .line 2807
+    .line 2884
     :goto_70
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -7042,7 +7250,7 @@
 
     invoke-interface {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
-    .line 2808
+    .line 2885
     invoke-virtual {v1}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -7053,20 +7261,20 @@
 
     const/4 v0, 0x1
 
-    .line 2265
+    .line 2342
     :try_start_1
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-nez v1, :cond_21
 
-    .line 2266
+    .line 2343
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setFocusModeAuto(Z)V
 
-    .line 2267
+    .line 2344
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     iget-object p1, p1, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
@@ -7075,7 +7283,7 @@
 
     if-eqz p1, :cond_19
 
-    .line 2268
+    .line 2345
     invoke-interface {p1, v1}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
     goto :goto_19
@@ -7085,7 +7293,7 @@
 
     goto :goto_6e
 
-    .line 2270
+    .line 2347
     :cond_19
     :goto_19
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -7096,13 +7304,13 @@
 
     return-void
 
-    .line 2275
+    .line 2352
     :cond_21
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
     if-eqz v1, :cond_3a
 
-    .line 2276
+    .line 2353
     invoke-virtual {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     move-result-object v1
@@ -7111,7 +7319,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    .line 2277
+    .line 2354
     invoke-virtual {v3}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
 
     move-result-object v3
@@ -7120,14 +7328,14 @@
 
     move-result-object v2
 
-    .line 2276
+    .line 2353
     invoke-virtual {v1, v0, v2}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilder(I[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object v1
 
     goto :goto_48
 
-    .line 2279
+    .line 2356
     :cond_3a
     invoke-virtual {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -7143,7 +7351,7 @@
 
     move-result-object v1
 
-    .line 2282
+    .line 2359
     :goto_48
     sget-object v2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -7151,29 +7359,29 @@
 
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2283
+    .line 2360
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsAfTriggerStarted:Z
 
-    .line 2284
+    .line 2361
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->cancelAF()V
 
-    .line 2285
+    .line 2362
     sget-object v2, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AF_TRIGGER:Landroid/hardware/camera2/CaptureRequest$Key;
 
-    .line 2286
+    .line 2363
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
 
-    .line 2285
+    .line 2362
     invoke-virtual {v1, v2, v3}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 2287
+    .line 2364
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v2, v1}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->triggerFrontFlash(Landroid/hardware/camera2/CaptureRequest$Builder;)V
 
-    .line 2288
+    .line 2365
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     invoke-virtual {v1}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
@@ -7189,7 +7397,7 @@
 
     return-void
 
-    .line 2290
+    .line 2367
     :goto_6e
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -7199,10 +7407,10 @@
 
     if-eqz p0, :cond_79
 
-    .line 2291
+    .line 2368
     invoke-interface {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
-    .line 2293
+    .line 2370
     :cond_79
     invoke-virtual {p1}, Ljava/lang/Throwable;->printStackTrace()V
 
@@ -7214,13 +7422,13 @@
 
     const/4 v0, 0x1
 
-    .line 3294
+    .line 3373
     :try_start_1
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-nez v1, :cond_19
 
-    .line 3296
+    .line 3375
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     iget-object p1, p1, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
@@ -7231,7 +7439,7 @@
 
     invoke-interface {p1, v1}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
-    .line 3297
+    .line 3376
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "doPreAF is error, mSession is null"
@@ -7245,23 +7453,23 @@
 
     goto :goto_60
 
-    .line 3300
+    .line 3379
     :cond_19
     new-instance v1, Lcom/transsion/camera/adapter/CameraProxy2Impl$7;
 
     invoke-direct {v1, p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl$7;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusCallback;)V
 
-    .line 3317
+    .line 3396
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
     if-eqz p1, :cond_33
 
-    .line 3318
+    .line 3397
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
-    .line 3319
+    .line 3398
     invoke-virtual {p1}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
 
     move-result-object p1
@@ -7270,14 +7478,14 @@
 
     move-result-object p1
 
-    .line 3318
+    .line 3397
     invoke-virtual {v2, v0, p1}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilder(I[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object p1
 
     goto :goto_3f
 
-    .line 3321
+    .line 3400
     :cond_33
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -7291,7 +7499,7 @@
 
     move-result-object p1
 
-    .line 3324
+    .line 3403
     :goto_3f
     sget-object v2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -7299,23 +7507,23 @@
 
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3325
+    .line 3404
     sget-object v2, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AF_TRIGGER:Landroid/hardware/camera2/CaptureRequest$Key;
 
-    .line 3326
+    .line 3405
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
 
-    .line 3325
+    .line 3404
     invoke-virtual {p1, v2, v3}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 3327
+    .line 3406
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v2, p1}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->triggerFrontFlash(Landroid/hardware/camera2/CaptureRequest$Builder;)V
 
-    .line 3328
+    .line 3407
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     invoke-virtual {p1}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
@@ -7331,7 +7539,7 @@
 
     return-void
 
-    .line 3330
+    .line 3409
     :goto_60
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -7341,7 +7549,7 @@
 
     invoke-interface {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
-    .line 3331
+    .line 3410
     invoke-virtual {p1}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -7350,7 +7558,7 @@
 .method private doPreAFCapture()V
     .registers 2
 
-    .line 3273
+    .line 3352
     new-instance v0, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda11;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda11;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
@@ -7363,26 +7571,26 @@
 .method private doPreCaptureMTK()V
     .registers 2
 
-    .line 2533
+    .line 2610
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isAFSupport()Z
 
     move-result v0
 
     if-eqz v0, :cond_1e
 
-    .line 2534
+    .line 2611
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->usePreAEAFCaptureFlow()Z
 
     move-result v0
 
     if-eqz v0, :cond_10
 
-    .line 2535
+    .line 2612
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreAEAFCapture()V
 
     return-void
 
-    .line 2536
+    .line 2613
     :cond_10
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->usePreAECaptureFlow()Z
 
@@ -7390,18 +7598,18 @@
 
     if-eqz v0, :cond_1a
 
-    .line 2537
+    .line 2614
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreAECapture()V
 
     return-void
 
-    .line 2539
+    .line 2616
     :cond_1a
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreAFCapture()V
 
     return-void
 
-    .line 2542
+    .line 2619
     :cond_1e
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreAECapture()V
 
@@ -7411,26 +7619,26 @@
 .method private doPreCaptureQcom()V
     .registers 3
 
-    .line 2574
+    .line 2651
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[CapturePerformance] doPreCaptureQcom"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2575
+    .line 2652
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isAFSupport()Z
 
     move-result v0
 
     if-eqz v0, :cond_11
 
-    .line 2576
+    .line 2653
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreAEAFCapture()V
 
     return-void
 
-    .line 2578
+    .line 2655
     :cond_11
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doPreAECapture()V
 
@@ -7440,7 +7648,7 @@
 .method private doPreFlashCapture(Z)V
     .registers 5
 
-    .line 2182
+    .line 2259
     :try_start_0
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
@@ -7455,7 +7663,7 @@
     :cond_9
     if-eqz p1, :cond_11
 
-    .line 2189
+    .line 2266
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
 
     goto :goto_11
@@ -7465,7 +7673,7 @@
 
     goto :goto_89
 
-    .line 2192
+    .line 2269
     :cond_11
     :goto_11
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -7502,19 +7710,19 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2195
+    .line 2272
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v1
 
     iput-wide v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreFlashStartTime:J
 
-    .line 2196
+    .line 2273
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->shouldTriggerAFBeforeFlashCapture()Z
 
     move-result p1
 
-    .line 2197
+    .line 2274
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -7533,7 +7741,7 @@
 
     if-eqz p1, :cond_63
 
-    .line 2199
+    .line 2276
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mTriggerAFPreCapture:Ljava/lang/Runnable;
@@ -7542,7 +7750,7 @@
 
     return-void
 
-    .line 2201
+    .line 2278
     :cond_63
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
@@ -7552,7 +7760,7 @@
 
     if-eqz v0, :cond_6e
 
-    .line 2202
+    .line 2279
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCheckAeStableForCapturing:Ljava/lang/Runnable;
 
     goto :goto_70
@@ -7565,12 +7773,12 @@
 
     int-to-long v1, v1
 
-    .line 2201
+    .line 2278
     invoke-virtual {p1, v0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
     return-void
 
-    .line 2183
+    .line 2260
     :cond_77
     :goto_77
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -7579,7 +7787,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2184
+    .line 2261
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     iget-object p1, p1, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
@@ -7595,7 +7803,7 @@
 
     return-void
 
-    .line 2205
+    .line 2282
     :goto_89
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -7607,7 +7815,7 @@
 
     invoke-interface {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
-    .line 2206
+    .line 2283
     invoke-virtual {p1}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -7616,7 +7824,7 @@
 .method private doRegisterDualLensCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraDualLensCallback;I)V
     .registers 3
 
-    .line 3571
+    .line 3650
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->registerDualLensCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraDualLensCallback;I)V
@@ -7627,7 +7835,7 @@
 .method private doRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
     .registers 2
 
-    .line 3587
+    .line 3666
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->registerFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
@@ -7635,11 +7843,11 @@
     return-void
 .end method
 
-.method private doRegisterSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+.method private doRegisterSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
     .registers 2
 
-    .line 3595
-    invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->registerSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+    .line 3674
+    invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->registerSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 .end method
@@ -7647,7 +7855,7 @@
 .method private doSetAnimalEyeDetectCallback(Lcom/transsion/camera/adapter/CameraProxy$AnimalEyeDetectionCallback;)V
     .registers 2
 
-    .line 3563
+    .line 3642
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->setAnimalEyeDetectionCallback(Lcom/transsion/camera/adapter/CameraProxy$AnimalEyeDetectionCallback;)V
@@ -7658,7 +7866,7 @@
 .method private doSetAutoFocusMoveCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusMoveCallback;)V
     .registers 2
 
-    .line 3523
+    .line 3602
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->setAutoFocusMoveResultCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusMoveCallback;)V
@@ -7669,7 +7877,7 @@
 .method private doSetBVCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraBVCallback;)V
     .registers 2
 
-    .line 3575
+    .line 3654
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->setBrightnessCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraBVCallback;)V
@@ -7680,26 +7888,26 @@
 .method private doSetDataChannel(Lcom/transsion/camera/adapter/CameraDataChannel;)V
     .registers 2
 
-    .line 1365
+    .line 1384
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->updateSurface(Lcom/transsion/camera/adapter/CameraDataChannel;)V
 
-    .line 1366
+    .line 1385
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
     if-nez p1, :cond_b
 
-    .line 1367
+    .line 1386
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->closeSession()V
 
     return-void
 
-    .line 1371
+    .line 1390
     :cond_b
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
 
     if-eqz p1, :cond_13
 
-    .line 1372
+    .line 1391
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->finalizeConfigSession()V
 
     return-void
@@ -7707,12 +7915,12 @@
     :cond_13
     const/4 p1, 0x1
 
-    .line 1375
+    .line 1394
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsFinalizeConfigured:Z
 
     const/4 p1, 0x0
 
-    .line 1376
+    .line 1395
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->createSession(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;)Z
 
     return-void
@@ -7721,7 +7929,7 @@
 .method private doSetEyeDetectionCallback(Lcom/transsion/camera/adapter/CameraProxy$EyeDetectionCallback;)V
     .registers 2
 
-    .line 3567
+    .line 3646
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->setEyeDetectionCallback(Lcom/transsion/camera/adapter/CameraProxy$EyeDetectionCallback;)V
@@ -7732,7 +7940,7 @@
 .method private doSetFaceDetectionCallback(Lcom/transsion/camera/adapter/CameraProxy$FaceDetectionCallback;)V
     .registers 2
 
-    .line 3527
+    .line 3606
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mFaceDetectionCallback:Lcom/transsion/camera/adapter/CameraProxy$FaceDetectionCallback;
 
     return-void
@@ -7741,7 +7949,7 @@
 .method private doSetHumanDetCallback(Lcom/transsion/camera/adapter/CameraProxy$HumanDetectionCallback;)V
     .registers 2
 
-    .line 3559
+    .line 3638
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->setHumanDetCallback(Lcom/transsion/camera/adapter/CameraProxy$HumanDetectionCallback;)V
@@ -7752,7 +7960,7 @@
 .method private doSetVideoHDRInfoCallback(Lcom/transsion/camera/adapter/CameraProxy$VideoHDRInfoCallback;)V
     .registers 2
 
-    .line 3531
+    .line 3610
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoHDRInfoCallback:Lcom/transsion/camera/adapter/CameraProxy$VideoHDRInfoCallback;
 
     return-void
@@ -7761,7 +7969,7 @@
 .method private doShutterSoundPlay(Ljava/lang/String;)V
     .registers 3
 
-    .line 1263
+    .line 1281
     new-instance v0, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda3;
 
     invoke-direct {v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda3;-><init>()V
@@ -7774,7 +7982,7 @@
 .method private doShutterSoundPlay(Ljava/lang/String;Lcom/transsion/camera/utils/sound/IActionSound$IPlayCallback;)V
     .registers 6
 
-    .line 1268
+    .line 1286
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShutterSoundEnabled:Z
 
     const/4 v1, 0x0
@@ -7787,7 +7995,7 @@
 
     goto/16 :goto_94
 
-    .line 1275
+    .line 1293
     :cond_b
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsSupportShutterSound:Z
 
@@ -7795,13 +8003,13 @@
 
     if-eqz p2, :cond_17
 
-    .line 1277
+    .line 1295
     invoke-interface {p2, v1}, Lcom/transsion/camera/utils/sound/IActionSound$IPlayCallback;->onPlayDone(Z)V
 
-    .line 1278
+    .line 1296
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->hookDisturbStatus()V
 
-    .line 1280
+    .line 1298
     :cond_17
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -7811,7 +8019,7 @@
 
     return-void
 
-    .line 1283
+    .line 1301
     :cond_1f
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -7890,7 +8098,7 @@
     :goto_56
     packed-switch v2, :pswitch_data_b0
 
-    .line 1301
+    .line 1319
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p2, Ljava/lang/StringBuilder;
@@ -7911,7 +8119,7 @@
 
     return-void
 
-    .line 1289
+    .line 1307
     :pswitch_70
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
@@ -7924,15 +8132,15 @@
     :pswitch_78
     if-eqz p2, :cond_9c
 
-    .line 1296
+    .line 1314
     invoke-interface {p2, v1}, Lcom/transsion/camera/utils/sound/IActionSound$IPlayCallback;->onPlayDone(Z)V
 
-    .line 1297
+    .line 1315
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->hookDisturbStatus()V
 
     return-void
 
-    .line 1285
+    .line 1303
     :pswitch_81
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
@@ -7940,12 +8148,12 @@
 
     invoke-interface {p1, v0, p2}, Lcom/transsion/camera/utils/sound/IActionSound;->play(ILcom/transsion/camera/utils/sound/IActionSound$IPlayCallback;)V
 
-    .line 1286
+    .line 1304
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->hookDisturbStatus()V
 
     return-void
 
-    .line 1292
+    .line 1310
     :pswitch_8c
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
@@ -7959,10 +8167,10 @@
     :goto_94
     if-eqz p2, :cond_9c
 
-    .line 1270
+    .line 1288
     invoke-interface {p2, v1}, Lcom/transsion/camera/utils/sound/IActionSound$IPlayCallback;->onPlayDone(Z)V
 
-    .line 1271
+    .line 1289
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->hookDisturbStatus()V
 
     :cond_9c
@@ -7990,19 +8198,19 @@
 .method private doStartContinuousCapture(Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;I)V
     .registers 5
 
-    .line 2626
+    .line 2703
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-nez v0, :cond_1e
 
-    .line 2627
+    .line 2704
     sget-object p2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "doStartContinuousCapture error, mSession is null"
 
     invoke-static {p2, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2628
+    .line 2705
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isQcomCaptureFlow()Z
 
     move-result p0
@@ -8011,14 +8219,14 @@
 
     if-eqz p0, :cond_18
 
-    .line 2629
+    .line 2706
     iget-object p0, p1, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mRawCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
 
     invoke-interface {p0, p2}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
     return-void
 
-    .line 2631
+    .line 2708
     :cond_18
     iget-object p0, p1, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mJpegCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
 
@@ -8029,22 +8237,22 @@
     :cond_1e
     const/4 v0, 0x1
 
-    .line 2635
+    .line 2712
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mInContinuousCapture:Z
 
-    .line 2636
+    .line 2713
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v1, v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->setContinuousCapture(Z)V
 
-    .line 2637
+    .line 2714
     new-instance v0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CSPictureCallback;
 
     invoke-direct {v0, p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl$CSPictureCallback;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;)V
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCSPictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CSPictureCallback;
 
-    .line 2639
+    .line 2716
     invoke-direct {p0, v0, p2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doContinuousCapture(Lcom/transsion/camera/adapter/CameraProxy2Impl$CSPictureCallback;I)V
 
     return-void
@@ -8053,21 +8261,21 @@
 .method private doStartFaceDetection()V
     .registers 3
 
-    .line 3535
+    .line 3614
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceDetectionEnable(Z)V
 
-    .line 3536
+    .line 3615
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mFaceDetectionCallback:Lcom/transsion/camera/adapter/CameraProxy$FaceDetectionCallback;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->setFaceDetectionCallback(Lcom/transsion/camera/adapter/CameraProxy$FaceDetectionCallback;)V
 
-    .line 3538
+    .line 3617
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doParameterRepeatingRequest()V
 
     return-void
@@ -8076,28 +8284,28 @@
 .method private doStartPreview(Lcom/transsion/camera/adapter/CameraProxy$CameraStartPreviewCallback;Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;)V
     .registers 5
 
-    .line 1916
+    .line 1979
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSetRepeatingRequestTime:J
 
-    .line 1917
+    .line 1980
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraStartPreviewCallback;
 
-    .line 1918
+    .line 1981
     iput-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewFrameCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;
 
-    .line 1919
+    .line 1982
     iput-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewFrameCallbackTmp:Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;
 
     const/4 p1, 0x1
 
-    .line 1920
+    .line 1983
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isDoStartPreview:Z
 
-    .line 1921
+    .line 1984
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
 
     return-void
@@ -8106,7 +8314,7 @@
 .method private doStartVideoHDRInfoDetect()V
     .registers 2
 
-    .line 3551
+    .line 3630
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoHDRInfoCallback:Lcom/transsion/camera/adapter/CameraProxy$VideoHDRInfoCallback;
@@ -8119,12 +8327,12 @@
 .method private doStopContinuousCapture()V
     .registers 4
 
-    .line 2643
+    .line 2720
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-nez v0, :cond_c
 
-    .line 2644
+    .line 2721
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "doStopContinuousCapture is error, mSession is null"
@@ -8133,13 +8341,13 @@
 
     return-void
 
-    .line 2647
+    .line 2724
     :cond_c
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mInContinuousCapture:Z
 
     if-nez v0, :cond_18
 
-    .line 2648
+    .line 2725
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "do nothing if it isn\'t in continuous capture"
@@ -8148,7 +8356,7 @@
 
     return-void
 
-    .line 2651
+    .line 2728
     :cond_18
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -8158,7 +8366,7 @@
 
     if-nez v0, :cond_28
 
-    .line 2652
+    .line 2729
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "doStopContinuousCapture continous shot don\'t need abortCaptures!"
@@ -8167,7 +8375,7 @@
 
     return-void
 
-    .line 2657
+    .line 2734
     :cond_28
     :try_start_28
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -8176,17 +8384,17 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2658
+    .line 2735
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAbortCaptureLock:Lcom/transsion/camera/utils/StateWait;
 
     invoke-virtual {v0}, Lcom/transsion/camera/utils/StateWait;->resetState()V
 
-    .line 2659
+    .line 2736
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     invoke-virtual {v0}, Landroid/hardware/camera2/CameraCaptureSession;->abortCaptures()V
 
-    .line 2660
+    .line 2737
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isMTKCaptureFlow()Z
@@ -8195,16 +8403,16 @@
 
     if-nez v0, :cond_44
 
-    .line 2661
+    .line 2738
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
 
-    .line 2663
+    .line 2740
     :cond_44
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->onPreviewStopped()V
 
-    .line 2664
+    .line 2741
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAbortCaptureLock:Lcom/transsion/camera/utils/StateWait;
 
     const-wide/16 v0, 0x64
@@ -8221,7 +8429,7 @@
     :catch_51
     move-exception p0
 
-    .line 2666
+    .line 2743
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8250,14 +8458,14 @@
 .method private doStopContinuousCount()V
     .registers 3
 
-    .line 2671
+    .line 2748
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "doStopContinuousCount"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2672
+    .line 2749
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     const/4 v0, 0x0
@@ -8270,14 +8478,14 @@
 .method private doStopFaceDetection(Z)V
     .registers 4
 
-    .line 3542
+    .line 3621
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceDetectionEnable(Z)V
 
-    .line 3543
+    .line 3622
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     const/4 v1, 0x0
@@ -8286,7 +8494,7 @@
 
     if-eqz p1, :cond_11
 
-    .line 3546
+    .line 3625
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doParameterRepeatingRequest()V
 
     :cond_11
@@ -8296,7 +8504,7 @@
 .method private doStopPreview()V
     .registers 3
 
-    .line 2136
+    .line 2213
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-eqz v0, :cond_1f
@@ -8307,23 +8515,23 @@
 
     goto :goto_1f
 
-    .line 2139
+    .line 2216
     :cond_9
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAbortCaptureLock:Lcom/transsion/camera/utils/StateWait;
 
     invoke-virtual {v0}, Lcom/transsion/camera/utils/StateWait;->resetState()V
 
-    .line 2140
+    .line 2217
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     invoke-virtual {v0}, Landroid/hardware/camera2/CameraCaptureSession;->abortCaptures()V
 
-    .line 2141
+    .line 2218
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->onPreviewStopped()V
 
-    .line 2142
+    .line 2219
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAbortCaptureLock:Lcom/transsion/camera/utils/StateWait;
 
     const-wide/16 v0, 0x64
@@ -8338,7 +8546,7 @@
 .method private doStopVideoHDRInfoDetect()V
     .registers 2
 
-    .line 3555
+    .line 3634
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     const/4 v0, 0x0
@@ -8351,7 +8559,7 @@
 .method private doUnRegisterDualLensCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraDualLensCallback;)V
     .registers 2
 
-    .line 3583
+    .line 3662
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->unRegisterDualLensCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraDualLensCallback;)V
@@ -8362,7 +8570,7 @@
 .method private doUnRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
     .registers 2
 
-    .line 3591
+    .line 3670
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->unRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
@@ -8370,11 +8578,11 @@
     return-void
 .end method
 
-.method private doUnRegisterSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+.method private doUnRegisterSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
     .registers 2
 
-    .line 3599
-    invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->unRegisterSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+    .line 3678
+    invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->unRegisterSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 .end method
@@ -8382,12 +8590,12 @@
 .method private doUpdateFocusMode(Ljava/lang/String;)V
     .registers 3
 
-    .line 3653
+    .line 3727
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/adapter/CameraParameters;->setFocusMode(Ljava/lang/String;)V
 
-    .line 3654
+    .line 3728
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
 
     return-void
@@ -8398,10 +8606,10 @@
 
     const/4 v0, 0x0
 
-    .line 2583
+    .line 2660
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mUsePreAECaptureForSprd:Z
 
-    .line 2584
+    .line 2661
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->aeStateFlashRequired()Z
@@ -8434,10 +8642,10 @@
 
     const/4 v0, 0x1
 
-    .line 2585
+    .line 2662
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mUsePreAECaptureForSprd:Z
 
-    .line 2587
+    .line 2664
     :cond_24
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -8449,12 +8657,12 @@
 .method private doVideoSnapShot(Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;)V
     .registers 6
 
-    .line 3079
+    .line 3158
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-nez v0, :cond_c
 
-    .line 3081
+    .line 3160
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "doVideoSnapShot is error, mSession is null"
@@ -8463,7 +8671,7 @@
 
     return-void
 
-    .line 3084
+    .line 3163
     :cond_c
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -8471,7 +8679,7 @@
 
     move-result-object v0
 
-    .line 3085
+    .line 3164
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraParameters;->getPreviewSize()Landroid/util/Size;
 
     move-result-object v1
@@ -8484,7 +8692,7 @@
 
     goto/16 :goto_e8
 
-    .line 3089
+    .line 3168
     :cond_1e
     new-instance v1, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -8492,21 +8700,21 @@
 
     iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
-    .line 3091
+    .line 3170
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraCapabilities2Impl;->isHighFpsSupport()Z
 
     move-result p1
 
-    .line 3092
+    .line 3171
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraParameters;->getOpenAutoFps()Z
 
     move-result v1
 
-    .line 3093
+    .line 3172
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v2}, Lcom/transsion/camera/adapter/CameraParameters;->getHighFpsMode()Ljava/lang/String;
@@ -8525,14 +8733,14 @@
 
     if-eqz v1, :cond_48
 
-    .line 3096
+    .line 3175
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraParameters;->getPreviewFPSRange()Landroid/util/Range;
 
     move-result-object p1
 
     goto :goto_54
 
-    .line 3098
+    .line 3177
     :cond_48
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
@@ -8540,18 +8748,18 @@
 
     move-result-object p1
 
-    .line 3099
+    .line 3178
     iget v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
 
     invoke-direct {p0, p1, v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getSuitableRange(Ljava/util/List;I)Landroid/util/Range;
 
     move-result-object p1
 
-    .line 3101
+    .line 3180
     :goto_54
     invoke-virtual {v0, p1}, Lcom/transsion/camera/adapter/CameraParameters;->setPreviewFPSRange(Landroid/util/Range;)V
 
-    .line 3103
+    .line 3182
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraCapabilities;->isSatModeSupport()Z
@@ -8560,7 +8768,7 @@
 
     if-eqz p1, :cond_6b
 
-    .line 3104
+    .line 3183
     new-instance p1, Landroid/util/Size;
 
     iget v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameWidth:I
@@ -8571,7 +8779,7 @@
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/adapter/CameraParameters;->setSatPictureSize(Landroid/util/Size;)V
 
-    .line 3107
+    .line 3186
     :cond_6b
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -8585,14 +8793,14 @@
 
     if-eqz p1, :cond_85
 
-    .line 3108
+    .line 3187
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "doCapture use YUV Surface"
 
     invoke-static {p1, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3109
+    .line 3188
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mYuvImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
     invoke-interface {p1}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
@@ -8601,7 +8809,7 @@
 
     goto :goto_92
 
-    .line 3111
+    .line 3190
     :cond_85
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -8609,7 +8817,7 @@
 
     invoke-static {p1, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3112
+    .line 3191
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
     invoke-interface {p1}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
@@ -8619,7 +8827,7 @@
     :goto_92
     const/4 v1, 0x4
 
-    .line 3114
+    .line 3193
     filled-new-array {p1}, [Landroid/view/Surface;
 
     move-result-object p1
@@ -8628,7 +8836,7 @@
 
     move-result-object p1
 
-    .line 3116
+    .line 3195
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
     if-eqz v0, :cond_b0
@@ -8639,7 +8847,7 @@
 
     if-nez v0, :cond_b0
 
-    .line 3117
+    .line 3196
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
@@ -8650,7 +8858,7 @@
 
     invoke-virtual {v0, p1, v1}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->addSurfaceToBuilder(Landroid/hardware/camera2/CaptureRequest$Builder;[Landroid/view/Surface;)V
 
-    .line 3119
+    .line 3198
     :cond_b0
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
@@ -8662,7 +8870,7 @@
 
     if-eqz v0, :cond_c5
 
-    .line 3120
+    .line 3199
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
@@ -8673,7 +8881,7 @@
 
     invoke-virtual {v0, p1, v1}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->addSurfaceToBuilder(Landroid/hardware/camera2/CaptureRequest$Builder;[Landroid/view/Surface;)V
 
-    .line 3122
+    .line 3201
     :cond_c5
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
@@ -8687,7 +8895,7 @@
 
     invoke-virtual {v0, p1, v1, v2}, Landroid/hardware/camera2/CameraCaptureSession;->capture(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
 
-    .line 3123
+    .line 3202
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     iget-object p1, p1, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
@@ -8698,7 +8906,7 @@
 
     if-eqz p1, :cond_e7
 
-    .line 3124
+    .line 3203
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getCaptureTime()J
@@ -8714,7 +8922,7 @@
     :cond_e7
     return-void
 
-    .line 3086
+    .line 3165
     :cond_e8
     :goto_e8
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -8729,7 +8937,7 @@
 .method private enableP3forQcomJpegCapture(Landroid/hardware/camera2/params/SessionConfiguration;)V
     .registers 5
 
-    .line 1884
+    .line 1947
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isQcomCaptureFlow()Z
@@ -8746,14 +8954,14 @@
 
     if-nez v0, :cond_55
 
-    .line 1885
+    .line 1948
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x22
 
     if-lt v0, v1, :cond_55
 
-    .line 1886
+    .line 1949
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isDisplayP3Support()Z
@@ -8772,14 +8980,14 @@
 
     if-eqz v0, :cond_55
 
-    .line 1887
+    .line 1950
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isForceCloseP3Support()Z
 
     move-result v0
 
     if-nez v0, :cond_55
 
-    .line 1888
+    .line 1951
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8804,14 +9012,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1889
+    .line 1952
     iget p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOutputType:I
 
     const/4 v0, 0x1
 
     if-ne p0, v0, :cond_55
 
-    .line 1890
+    .line 1953
     sget-object p0, Landroid/graphics/ColorSpace$Named;->DISPLAY_P3:Landroid/graphics/ColorSpace$Named;
 
     invoke-static {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticApiModelOutline0;->m(Landroid/hardware/camera2/params/SessionConfiguration;Landroid/graphics/ColorSpace$Named;)V
@@ -8823,25 +9031,25 @@
 .method private fastFreeze()V
     .registers 9
 
-    .line 3705
+    .line 3779
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->FAST_FREEZE_LOCK:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 3706
+    .line 3780
     :try_start_3
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v1
 
-    .line 3707
+    .line 3781
     sget-object v3, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v4, "fastFreeze"
 
     invoke-static {v3, v4}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3708
+    .line 3782
     sget-wide v4, Lcom/transsion/camera/adapter/CameraProxy2Impl;->sLastFastFreezeSuccessTimeMs:J
 
     const-wide/16 v6, 0x0
@@ -8858,7 +9066,7 @@
 
     if-gez v4, :cond_3a
 
-    .line 3711
+    .line 3785
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -8879,7 +9087,7 @@
 
     invoke-static {v3, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3712
+    .line 3786
     monitor-exit v0
 
     return-void
@@ -8889,13 +9097,13 @@
 
     goto :goto_5f
 
-    .line 3715
+    .line 3789
     :cond_3a
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mTranUsfManager:Lcom/transsion/hubsdk/api/tranusf/TranUsfManager;
 
     if-nez v1, :cond_45
 
-    .line 3716
+    .line 3790
     new-instance v1, Lcom/transsion/hubsdk/api/tranusf/TranUsfManager;
 
     invoke-direct {v1}, Lcom/transsion/hubsdk/api/tranusf/TranUsfManager;-><init>()V
@@ -8904,7 +9112,7 @@
     :try_end_45
     .catchall {:try_start_3 .. :try_end_45} :catchall_38
 
-    .line 3719
+    .line 3793
     :cond_45
     :try_start_45
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mTranUsfManager:Lcom/transsion/hubsdk/api/tranusf/TranUsfManager;
@@ -8915,7 +9123,7 @@
 
     invoke-virtual {p0, v1, v2, v3}, Lcom/transsion/hubsdk/api/tranusf/TranUsfManager;->fastFreezeTemporarily(Ljava/lang/String;J)V
 
-    .line 3720
+    .line 3794
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v1
@@ -8929,7 +9137,7 @@
     :catchall_55
     move-exception p0
 
-    .line 3722
+    .line 3796
     :try_start_56
     sget-object v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -8937,7 +9145,7 @@
 
     invoke-static {v1, v2, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 3724
+    .line 3798
     :goto_5d
     monitor-exit v0
 
@@ -8954,7 +9162,7 @@
 .method private finalizeConfigSession()V
     .registers 6
 
-    .line 1381
+    .line 1400
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -9007,24 +9215,24 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1388
+    .line 1407
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
-    if-eqz v1, :cond_12b
+    if-eqz v1, :cond_15e
 
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     if-nez v1, :cond_4a
 
-    goto/16 :goto_12b
+    goto/16 :goto_15e
 
-    .line 1391
+    .line 1410
     :cond_4a
     iget-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsFinalizeConfigured:Z
 
-    if-nez v1, :cond_12b
+    if-nez v1, :cond_15e
 
-    .line 1392
+    .line 1411
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
 
     const/4 v2, 0x0
@@ -9035,21 +9243,21 @@
 
     check-cast v1, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    .line 1393
+    .line 1412
     invoke-virtual {v1}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
 
     move-result-object v2
 
     if-nez v2, :cond_63
 
-    .line 1394
+    .line 1413
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
     invoke-virtual {v1, v2}, Landroid/hardware/camera2/params/OutputConfiguration;->addSurface(Landroid/view/Surface;)V
 
     goto :goto_7b
 
-    .line 1396
+    .line 1415
     :cond_63
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -9071,7 +9279,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1398
+    .line 1417
     :goto_7b
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
 
@@ -9081,14 +9289,14 @@
 
     const/4 v2, 0x1
 
-    if-le v1, v2, :cond_11d
+    if-le v1, v2, :cond_150
 
-    .line 1399
+    .line 1418
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAuxPreviewSurface:Landroid/view/Surface;
 
-    if-eqz v1, :cond_b6
+    if-eqz v1, :cond_b7
 
-    .line 1400
+    .line 1419
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
 
     invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -9097,21 +9305,21 @@
 
     check-cast v1, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    .line 1401
+    .line 1420
     invoke-virtual {v1}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
 
     move-result-object v3
 
     if-nez v3, :cond_9d
 
-    .line 1402
+    .line 1421
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAuxPreviewSurface:Landroid/view/Surface;
 
     invoke-virtual {v1, v0}, Landroid/hardware/camera2/params/OutputConfiguration;->addSurface(Landroid/view/Surface;)V
 
-    goto/16 :goto_11d
+    goto/16 :goto_150
 
-    .line 1404
+    .line 1423
     :cond_9d
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -9133,15 +9341,15 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    goto :goto_11d
+    goto/16 :goto_150
 
-    .line 1406
-    :cond_b6
+    .line 1425
+    :cond_b7
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundPreviewSurface:Landroid/view/Surface;
 
-    if-eqz v1, :cond_e7
+    if-eqz v1, :cond_e9
 
-    .line 1407
+    .line 1426
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
 
     invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -9150,22 +9358,22 @@
 
     check-cast v1, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    .line 1408
+    .line 1427
     invoke-virtual {v1}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
 
     move-result-object v3
 
-    if-nez v3, :cond_ce
+    if-nez v3, :cond_d0
 
-    .line 1409
+    .line 1428
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundPreviewSurface:Landroid/view/Surface;
 
     invoke-virtual {v1, v0}, Landroid/hardware/camera2/params/OutputConfiguration;->addSurface(Landroid/view/Surface;)V
 
-    goto :goto_11d
+    goto/16 :goto_150
 
-    .line 1411
-    :cond_ce
+    .line 1430
+    :cond_d0
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -9186,15 +9394,15 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    goto :goto_11d
+    goto :goto_150
 
-    .line 1413
-    :cond_e7
+    .line 1432
+    :cond_e9
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlavePreviewSurface:Landroid/view/Surface;
 
-    if-eqz v1, :cond_118
+    if-eqz v1, :cond_11a
 
-    .line 1414
+    .line 1433
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
 
     invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -9203,22 +9411,22 @@
 
     check-cast v1, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    .line 1415
+    .line 1434
     invoke-virtual {v1}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
 
     move-result-object v3
 
-    if-nez v3, :cond_ff
+    if-nez v3, :cond_101
 
-    .line 1416
+    .line 1435
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlavePreviewSurface:Landroid/view/Surface;
 
     invoke-virtual {v1, v0}, Landroid/hardware/camera2/params/OutputConfiguration;->addSurface(Landroid/view/Surface;)V
 
-    goto :goto_11d
+    goto :goto_150
 
-    .line 1418
-    :cond_ff
+    .line 1437
+    :cond_101
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -9239,44 +9447,97 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    goto :goto_11d
+    goto :goto_150
 
-    .line 1421
-    :cond_118
+    .line 1439
+    :cond_11a
+    iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    if-eqz v1, :cond_14b
+
+    .line 1440
+    iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
+
+    invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/hardware/camera2/params/OutputConfiguration;
+
+    .line 1441
+    invoke-virtual {v1}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
+
+    move-result-object v3
+
+    if-nez v3, :cond_132
+
+    .line 1442
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    invoke-virtual {v1, v0}, Landroid/hardware/camera2/params/OutputConfiguration;->addSurface(Landroid/view/Surface;)V
+
+    goto :goto_150
+
+    .line 1444
+    :cond_132
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "finalizeConfigSession badgeConfig already has surface: "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Landroid/hardware/camera2/params/OutputConfiguration;->getSurface()Landroid/view/Surface;
+
+    move-result-object v1
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    goto :goto_150
+
+    .line 1447
+    :cond_14b
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
 
     invoke-interface {v0, v2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 1424
-    :cond_11d
-    :goto_11d
+    .line 1450
+    :cond_150
+    :goto_150
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
-    if-eqz v0, :cond_126
+    if-eqz v0, :cond_159
 
-    .line 1426
+    .line 1452
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
 
     invoke-virtual {v0, v1}, Landroid/hardware/camera2/CameraCaptureSession;->finalizeOutputConfigurations(Ljava/util/List;)V
 
-    .line 1428
-    :cond_126
+    .line 1454
+    :cond_159
     iput-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsFinalizeConfigured:Z
 
     const/4 v0, 0x0
 
-    .line 1429
+    .line 1455
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mDeferredOutputConfigs:Ljava/util/List;
 
-    :cond_12b
-    :goto_12b
+    :cond_15e
+    :goto_15e
     return-void
 .end method
 
 .method private flashStyleOneStage()Z
     .registers 2
 
-    .line 2712
+    .line 2789
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getFlashStyle()Ljava/lang/String;
@@ -9295,7 +9556,7 @@
 .method private getOfflineOpMode()I
     .registers 3
 
-    .line 3032
+    .line 3109
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isSatCamera()Z
@@ -9316,19 +9577,19 @@
 .method private getOfflineOutSize(Landroid/util/Size;)Landroid/util/Size;
     .registers 7
 
-    .line 3016
+    .line 3093
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getJpegMaxSize()I
 
     move-result v0
 
-    .line 3017
+    .line 3094
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {p0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->getTranssionMaxSuperJpegSize()I
 
     move-result p0
 
-    .line 3018
+    .line 3095
     invoke-virtual {p1}, Landroid/util/Size;->getWidth()I
 
     move-result v1
@@ -9345,7 +9606,7 @@
 
     if-le v1, v0, :cond_1d
 
-    .line 3021
+    .line 3098
     new-instance p1, Landroid/util/Size;
 
     invoke-direct {p1, p0, v2}, Landroid/util/Size;-><init>(II)V
@@ -9355,12 +9616,12 @@
 
     if-ge v1, v0, :cond_26
 
-    .line 3024
+    .line 3101
     new-instance p1, Landroid/util/Size;
 
     invoke-direct {p1, v0, v2}, Landroid/util/Size;-><init>(II)V
 
-    .line 3026
+    .line 3103
     :cond_26
     sget-object v2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -9396,9 +9657,9 @@
 .end method
 
 .method private getPhotoOutputConfigurations(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;)Ljava/util/List;
-    .registers 8
+    .registers 9
 
-    .line 1645
+    .line 1690
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraParameters;->getDataFlowType()I
@@ -9417,7 +9678,7 @@
 
     if-nez v0, :cond_64
 
-    .line 1646
+    .line 1691
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraParameters;->getPreviewSize()Landroid/util/Size;
@@ -9426,7 +9687,7 @@
 
     if-eqz v0, :cond_64
 
-    .line 1647
+    .line 1692
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
@@ -9437,7 +9698,7 @@
 
     if-eqz v1, :cond_64
 
-    .line 1648
+    .line 1693
     sget-object v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -9470,14 +9731,14 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1649
+    .line 1694
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
     const/16 v2, 0x23
 
     if-eqz v1, :cond_5c
 
-    .line 1650
+    .line 1695
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const-wide/16 v3, 0x103
@@ -9490,7 +9751,7 @@
 
     goto :goto_64
 
-    .line 1652
+    .line 1697
     :cond_5c
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -9500,7 +9761,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    .line 1656
+    .line 1701
     :cond_64
     :goto_64
     invoke-static {}, Lcom/transsion/camera/utils/MonkeyUtils;->closeAllForFinalMonkeyTest()Z
@@ -9511,10 +9772,10 @@
 
     if-eqz v0, :cond_6d
 
-    .line 1657
+    .line 1702
     iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    .line 1659
+    .line 1704
     :cond_6d
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -9527,6 +9788,14 @@
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v3, ", mBadgePreviewSurface: "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -9544,7 +9813,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawImageSurface:[Landroid/view/Surface;
 
-    .line 1660
+    .line 1707
     invoke-static {v3}, Ljava/util/Arrays;->toString([Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v3
@@ -9577,193 +9846,273 @@
 
     move-result-object v2
 
-    .line 1659
+    .line 1704
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1662
-    new-instance v0, Ljava/util/ArrayList;
+    .line 1709
+    new-instance v2, Ljava/util/ArrayList;
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1663
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
+    .line 1710
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
-    const-class v3, Landroid/graphics/SurfaceTexture;
+    const-class v4, Landroid/graphics/SurfaceTexture;
 
-    if-eqz v2, :cond_cf
+    if-eqz v3, :cond_d9
 
-    .line 1664
-    new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
+    .line 1711
+    new-instance v3, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
+    iget-object v5, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
-    invoke-direct {v2, v4}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+    invoke-direct {v3, v5}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_ea
+    goto :goto_f4
 
-    :cond_cf
-    if-eqz p1, :cond_ea
+    :cond_d9
+    if-eqz p1, :cond_f4
 
-    .line 1666
-    iget-object v2, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->previewSize:Landroid/util/Size;
+    .line 1713
+    iget-object v3, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->previewSize:Landroid/util/Size;
 
-    .line 1667
-    iget v4, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->previewSurfaceType:I
+    .line 1714
+    iget v5, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->previewSurfaceType:I
 
-    if-nez v4, :cond_e2
+    if-nez v5, :cond_ec
 
-    .line 1669
-    new-instance v4, Landroid/hardware/camera2/params/OutputConfiguration;
+    .line 1716
+    new-instance v5, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    const-class v5, Landroid/view/SurfaceHolder;
+    const-class v6, Landroid/view/SurfaceHolder;
 
-    invoke-direct {v4, v2, v5}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
+    invoke-direct {v5, v3, v6}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
 
-    invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_ea
+    goto :goto_f4
 
-    .line 1671
-    :cond_e2
-    new-instance v4, Landroid/hardware/camera2/params/OutputConfiguration;
+    .line 1718
+    :cond_ec
+    new-instance v5, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    invoke-direct {v4, v2, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
+    invoke-direct {v5, v3, v4}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
 
-    invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1675
-    :cond_ea
-    :goto_ea
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAuxPreviewSurface:Landroid/view/Surface;
+    .line 1722
+    :cond_f4
+    :goto_f4
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
 
-    if-eqz v2, :cond_f9
+    if-eqz v3, :cond_11f
 
-    .line 1676
-    new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
+    invoke-virtual {v3}, Landroid/view/Surface;->isValid()Z
 
-    iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAuxPreviewSurface:Landroid/view/Surface;
+    move-result v3
 
-    invoke-direct {v2, v4}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+    if-eqz v3, :cond_11f
 
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    .line 1723
+    new-instance v3, Ljava/lang/StringBuilder;
 
-    goto :goto_10b
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    :cond_f9
-    if-eqz p1, :cond_10b
+    const-string v5, "getPhotoOutputConfigurations mBadgePreviewSurface = "
 
-    .line 1677
-    iget-boolean v2, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportAuxPreview:Z
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    if-eqz v2, :cond_10b
+    iget-object v5, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
 
-    iget-object v2, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->auxPreviewSize:Landroid/util/Size;
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    if-eqz v2, :cond_10b
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    .line 1679
-    new-instance v4, Landroid/hardware/camera2/params/OutputConfiguration;
+    move-result-object v3
 
-    invoke-direct {v4, v2, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
+    invoke-static {v0, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    .line 1724
+    new-instance v0, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    .line 1682
-    :cond_10b
-    :goto_10b
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
 
-    const-string v4, "58"
+    invoke-direct {v0, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-static {v2, v4}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    move-result v2
+    goto :goto_145
 
-    if-eqz v2, :cond_138
+    :cond_11f
+    if-eqz p1, :cond_145
 
-    .line 1683
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlavePreviewSurface:Landroid/view/Surface;
+    .line 1725
+    iget-boolean v3, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->mSupportBadgePreview:Z
 
-    if-eqz v2, :cond_128
+    if-eqz v3, :cond_145
 
-    iget-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlaveSurfaceModeSupport:Z
+    .line 1726
+    new-instance v3, Ljava/lang/StringBuilder;
 
-    if-eqz v2, :cond_128
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 1684
+    const-string v5, "getPhotoOutputConfigurations deferredData.badgePreviewSize = "
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v5, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->mBadgePreviewSize:Landroid/util/Size;
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v0, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 1727
+    iget-object v0, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->mBadgePreviewSize:Landroid/util/Size;
+
+    .line 1728
+    new-instance v3, Landroid/hardware/camera2/params/OutputConfiguration;
+
+    invoke-direct {v3, v0, v4}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
+
+    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1731
+    :cond_145
+    :goto_145
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAuxPreviewSurface:Landroid/view/Surface;
+
+    if-eqz v0, :cond_154
+
+    .line 1732
+    new-instance v0, Landroid/hardware/camera2/params/OutputConfiguration;
+
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAuxPreviewSurface:Landroid/view/Surface;
+
+    invoke-direct {v0, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+
+    invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_166
+
+    :cond_154
+    if-eqz p1, :cond_166
+
+    .line 1733
+    iget-boolean v0, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportAuxPreview:Z
+
+    if-eqz v0, :cond_166
+
+    iget-object v0, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->auxPreviewSize:Landroid/util/Size;
+
+    if-eqz v0, :cond_166
+
+    .line 1735
+    new-instance v3, Landroid/hardware/camera2/params/OutputConfiguration;
+
+    invoke-direct {v3, v0, v4}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
+
+    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1738
+    :cond_166
+    :goto_166
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
+
+    const-string v3, "58"
+
+    invoke-static {v0, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_193
+
+    .line 1739
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlavePreviewSurface:Landroid/view/Surface;
+
+    if-eqz v0, :cond_183
+
+    iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlaveSurfaceModeSupport:Z
+
+    if-eqz v0, :cond_183
+
+    .line 1740
     new-instance p1, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlavePreviewSurface:Landroid/view/Surface;
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlavePreviewSurface:Landroid/view/Surface;
 
-    invoke-direct {p1, v2}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+    invoke-direct {p1, v0}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_138
+    goto :goto_193
 
-    :cond_128
-    if-eqz p1, :cond_138
+    :cond_183
+    if-eqz p1, :cond_193
 
-    .line 1685
-    iget-boolean v2, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportSlavePreview:Z
+    .line 1741
+    iget-boolean v0, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportSlavePreview:Z
 
-    if-eqz v2, :cond_138
+    if-eqz v0, :cond_193
 
-    .line 1686
+    .line 1742
     iget-object p1, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->previewSize:Landroid/util/Size;
 
-    .line 1687
-    new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
+    .line 1743
+    new-instance v0, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    invoke-direct {v2, p1, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
+    invoke-direct {v0, p1, v4}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
 
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1691
-    :cond_138
-    :goto_138
+    .line 1747
+    :cond_193
+    :goto_193
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    if-eqz p1, :cond_14a
+    if-eqz p1, :cond_1a5
 
-    .line 1692
+    .line 1748
     new-instance p1, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    invoke-interface {v2}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
+    invoke-interface {v0}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-direct {p1, v2}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+    invoke-direct {p1, v0}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1695
-    :cond_14a
+    .line 1751
+    :cond_1a5
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
-    const/4 v2, 0x0
+    const/4 v0, 0x0
 
-    if-eqz p1, :cond_17d
+    if-eqz p1, :cond_1d8
 
     array-length p1, p1
 
-    if-lez p1, :cond_17d
+    if-lez p1, :cond_1d8
 
-    move p1, v2
+    move p1, v0
 
-    .line 1696
-    :goto_153
+    .line 1752
+    :goto_1ae
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
     array-length v3, v3
 
-    if-ge p1, v3, :cond_17d
+    if-ge p1, v3, :cond_1d8
 
-    .line 1697
+    .line 1753
     new-instance v3, Landroid/hardware/camera2/params/OutputConfiguration;
 
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSurfaces:[Landroid/view/Surface;
@@ -9772,24 +10121,24 @@
 
     invoke-direct {v3, v4}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    .line 1698
+    .line 1754
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
     array-length v4, v4
 
     const/4 v5, 0x2
 
-    if-le v4, v5, :cond_177
+    if-le v4, v5, :cond_1d2
 
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSensorIds:[I
 
-    if-eqz v4, :cond_177
+    if-eqz v4, :cond_1d2
 
     array-length v5, v4
 
-    if-le v5, p1, :cond_177
+    if-le v5, p1, :cond_1d2
 
-    .line 1699
+    .line 1755
     aget v4, v4, p1
 
     invoke-static {v4}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
@@ -9798,34 +10147,34 @@
 
     invoke-virtual {v3, v4}, Landroid/hardware/camera2/params/OutputConfiguration;->setPhysicalCameraId(Ljava/lang/String;)V
 
-    .line 1701
-    :cond_177
-    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    .line 1757
+    :cond_1d2
+    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     add-int/lit8 p1, p1, 0x1
 
-    goto :goto_153
+    goto :goto_1ae
 
-    .line 1704
-    :cond_17d
+    .line 1760
+    :cond_1d8
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
-    if-nez p1, :cond_1a9
+    if-nez p1, :cond_204
 
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mYuvImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    if-eqz p1, :cond_1a9
+    if-eqz p1, :cond_204
 
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
 
-    .line 1705
+    .line 1761
     invoke-interface {p1, v3}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isSupportMultichannelFlow(Ljava/lang/String;)Z
 
     move-result p1
 
-    if-nez p1, :cond_19b
+    if-nez p1, :cond_1f6
 
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -9837,10 +10186,10 @@
 
     move-result p1
 
-    if-eqz p1, :cond_1a9
+    if-eqz p1, :cond_204
 
-    .line 1706
-    :cond_19b
+    .line 1762
+    :cond_1f6
     new-instance p1, Landroid/hardware/camera2/params/OutputConfiguration;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mYuvImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
@@ -9851,15 +10200,15 @@
 
     invoke-direct {p1, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1709
-    :cond_1a9
+    .line 1765
+    :cond_204
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mQcomJpegSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    if-eqz p1, :cond_1bb
+    if-eqz p1, :cond_216
 
-    .line 1710
+    .line 1766
     new-instance p1, Landroid/hardware/camera2/params/OutputConfiguration;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mQcomJpegSurface:Lcom/transsion/camera/adapter/IBGSurface;
@@ -9870,19 +10219,19 @@
 
     invoke-direct {p1, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1713
-    :cond_1bb
+    .line 1769
+    :cond_216
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawImageSurface:[Landroid/view/Surface;
 
-    if-eqz p1, :cond_240
+    if-eqz p1, :cond_29b
 
     array-length p1, p1
 
-    if-lez p1, :cond_240
+    if-lez p1, :cond_29b
 
-    .line 1714
+    .line 1770
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
 
     move-result-object p1
@@ -9891,17 +10240,17 @@
 
     move-result-object p1
 
-    if-eqz p1, :cond_21a
+    if-eqz p1, :cond_275
 
-    .line 1715
+    .line 1771
     invoke-interface {p1}, Ljava/util/Set;->isEmpty()Z
 
     move-result v3
 
-    if-nez v3, :cond_21a
+    if-nez v3, :cond_275
 
-    .line 1716
-    new-array v3, v2, [Ljava/lang/String;
+    .line 1772
+    new-array v3, v0, [Ljava/lang/String;
 
     invoke-interface {p1, v3}, Ljava/util/Set;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
 
@@ -9909,20 +10258,20 @@
 
     check-cast p1, [Ljava/lang/String;
 
-    .line 1717
-    :goto_1da
+    .line 1773
+    :goto_235
     array-length v3, p1
 
-    if-ge v2, v3, :cond_240
+    if-ge v0, v3, :cond_29b
 
-    .line 1718
+    .line 1774
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawImageSurface:[Landroid/view/Surface;
 
     array-length v3, v3
 
-    if-ge v2, v3, :cond_217
+    if-ge v0, v3, :cond_272
 
-    .line 1719
+    .line 1775
     sget-object v3, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -9935,7 +10284,7 @@
 
     iget-object v5, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawImageSurface:[Landroid/view/Surface;
 
-    aget-object v5, v5, v2
+    aget-object v5, v5, v0
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -9943,7 +10292,7 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    aget-object v5, p1, v2
+    aget-object v5, p1, v0
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -9953,30 +10302,30 @@
 
     invoke-static {v3, v4}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1720
+    .line 1776
     new-instance v3, Landroid/hardware/camera2/params/OutputConfiguration;
 
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawImageSurface:[Landroid/view/Surface;
 
-    aget-object v4, v4, v2
+    aget-object v4, v4, v0
 
     invoke-direct {v3, v4}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    .line 1721
-    aget-object v4, p1, v2
+    .line 1777
+    aget-object v4, p1, v0
 
     invoke-virtual {v3, v4}, Landroid/hardware/camera2/params/OutputConfiguration;->setPhysicalCameraId(Ljava/lang/String;)V
 
-    .line 1722
-    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    .line 1778
+    invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    :cond_217
-    add-int/lit8 v2, v2, 0x1
+    :cond_272
+    add-int/lit8 v0, v0, 0x1
 
-    goto :goto_1da
+    goto :goto_235
 
-    .line 1726
-    :cond_21a
+    .line 1782
+    :cond_275
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -9989,7 +10338,7 @@
 
     iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawImageSurface:[Landroid/view/Surface;
 
-    aget-object v4, v4, v2
+    aget-object v4, v4, v0
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
@@ -9999,148 +10348,148 @@
 
     invoke-static {p1, v3}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1727
+    .line 1783
     new-instance p1, Landroid/hardware/camera2/params/OutputConfiguration;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawImageSurface:[Landroid/view/Surface;
 
-    aget-object v2, v3, v2
+    aget-object v0, v3, v0
 
-    invoke-direct {p1, v2}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+    invoke-direct {p1, v0}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    .line 1728
-    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    .line 1784
+    invoke-interface {v2, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1732
-    :cond_240
+    .line 1788
+    :cond_29b
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    if-eqz p1, :cond_259
+    if-eqz p1, :cond_2b4
 
-    .line 1733
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewDataListener:Landroid/media/ImageReader$OnImageAvailableListener;
+    .line 1789
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewDataListener:Landroid/media/ImageReader$OnImageAvailableListener;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mResponseHandler:Landroid/os/Handler;
 
-    invoke-virtual {p1, v2, v3}, Landroid/media/ImageReader;->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
+    invoke-virtual {p1, v0, v3}, Landroid/media/ImageReader;->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
 
-    .line 1734
+    .line 1790
     new-instance p1, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    invoke-virtual {v2}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
+    invoke-virtual {v0}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-direct {p1, v2}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+    invoke-direct {p1, v0}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1737
-    :cond_259
+    .line 1793
+    :cond_2b4
     iget p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mModeThumbnailSource:I
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-interface {v2}, Lcom/transsion/camera/adapter/ICameraCapabilities;->getCreateSessionThumbnailSource()I
+    invoke-interface {v0}, Lcom/transsion/camera/adapter/ICameraCapabilities;->getCreateSessionThumbnailSource()I
 
-    move-result v2
+    move-result v0
 
-    invoke-static {p1, v2}, Ljava/lang/Math;->min(II)I
+    invoke-static {p1, v0}, Ljava/lang/Math;->min(II)I
 
     move-result p1
 
-    .line 1740
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mThumbnailSurface:Landroid/view/Surface;
+    .line 1796
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mThumbnailSurface:Landroid/view/Surface;
 
-    if-eqz v2, :cond_27b
+    if-eqz v0, :cond_2d6
 
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->needThumbnailSurface(I)Z
 
-    move-result v2
+    move-result v0
 
-    if-eqz v2, :cond_27b
+    if-eqz v0, :cond_2d6
 
-    .line 1741
-    new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
+    .line 1797
+    new-instance v0, Landroid/hardware/camera2/params/OutputConfiguration;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mThumbnailSurface:Landroid/view/Surface;
 
-    invoke-direct {v2, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+    invoke-direct {v0, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1745
-    :cond_27b
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mFastThumbSurface:Landroid/view/Surface;
+    .line 1801
+    :cond_2d6
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mFastThumbSurface:Landroid/view/Surface;
 
-    if-eqz v2, :cond_295
+    if-eqz v0, :cond_2f0
 
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    invoke-virtual {v2}, Lcom/transsion/camera/adapter/CameraParameters;->getAppModeId()Ljava/lang/String;
+    invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraParameters;->getAppModeId()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-direct {p0, p1, v2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->needFastThumbSurface(ILjava/lang/String;)Z
+    invoke-direct {p0, p1, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->needFastThumbSurface(ILjava/lang/String;)Z
 
-    move-result v2
+    move-result v0
 
-    if-eqz v2, :cond_295
+    if-eqz v0, :cond_2f0
 
-    .line 1746
-    new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
+    .line 1802
+    new-instance v0, Landroid/hardware/camera2/params/OutputConfiguration;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mFastThumbSurface:Landroid/view/Surface;
 
-    invoke-direct {v2, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+    invoke-direct {v0, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1748
-    :cond_295
-    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+    .line 1804
+    :cond_2f0
+    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
 
-    move-result v2
+    move-result v0
 
-    if-eqz v2, :cond_29c
+    if-eqz v0, :cond_2f7
 
     return-object v1
 
-    .line 1751
-    :cond_29c
-    sget-object v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+    .line 1807
+    :cond_2f7
+    sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    new-instance v2, Ljava/lang/StringBuilder;
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v3, "[getPhotoOutputConfigurations] use source: "
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     const-string v3, ", needThumbnail: "
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->needThumbnailSurface(I)Z
 
     move-result v3
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
     const-string v3, ", needFastThumb: "
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 1752
+    .line 1808
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CameraParameters;->getAppModeId()Ljava/lang/String;
 
     move-result-object v3
@@ -10149,41 +10498,41 @@
 
     move-result p1
 
-    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
     const-string p1, " , mFastThumbSurface:"
 
-    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mFastThumbSurface:Landroid/view/Surface;
 
-    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     const-string p0, ", configurations.size="
 
-    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1753
-    invoke-interface {v0}, Ljava/util/List;->size()I
+    .line 1809
+    invoke-interface {v2}, Ljava/util/List;->size()I
 
     move-result p0
 
-    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 1751
-    invoke-static {v1, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    .line 1807
+    invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    return-object v0
+    return-object v2
 .end method
 
 .method private getPhotoRange()Landroid/util/Range;
     .registers 1
 
-    .line 4337
+    .line 4413
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getLimitFpsRange()Landroid/util/Range;
@@ -10196,14 +10545,14 @@
 .method private getSuitableRange(Ljava/util/List;I)Landroid/util/Range;
     .registers 4
 
-    .line 4319
+    .line 4395
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0, p1, p2}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->getSuitableVideoFrameRange(Ljava/util/List;I)Landroid/util/Range;
 
     move-result-object p1
 
-    .line 4320
+    .line 4396
     iget-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p2}, Lcom/transsion/camera/adapter/CameraParameters;->getOpenAutoFps()Z
@@ -10212,7 +10561,7 @@
 
     if-nez p2, :cond_4c
 
-    .line 4321
+    .line 4397
     iget-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p2}, Lcom/transsion/camera/adapter/CameraParameters;->getLimitFpsRange()Landroid/util/Range;
@@ -10221,7 +10570,7 @@
 
     if-nez p2, :cond_4c
 
-    .line 4322
+    .line 4398
     iget-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p2}, Lcom/transsion/camera/adapter/CameraParameters;->getRegularRange()Landroid/util/Range;
@@ -10242,7 +10591,7 @@
 
     if-eqz p2, :cond_4c
 
-    .line 4323
+    .line 4399
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p2, Ljava/lang/StringBuilder;
@@ -10267,14 +10616,14 @@
 
     invoke-static {p1, p2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4324
+    .line 4400
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getRegularRange()Landroid/util/Range;
 
     move-result-object p1
 
-    .line 4328
+    .line 4404
     :cond_4c
     iget-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -10296,7 +10645,7 @@
 
     if-eqz p2, :cond_83
 
-    .line 4329
+    .line 4405
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p2, Ljava/lang/StringBuilder;
@@ -10321,7 +10670,7 @@
 
     invoke-static {p1, p2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4330
+    .line 4406
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getLimitFpsRange()Landroid/util/Range;
@@ -10337,7 +10686,7 @@
 .method private getVideoOutputConfigurations(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;)Ljava/util/List;
     .registers 8
 
-    .line 1767
+    .line 1823
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -10404,112 +10753,112 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    const/4 v0, 0x0
+    const/4 v1, 0x0
 
-    .line 1772
+    .line 1828
     :try_start_53
-    iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
+    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraParameters;->getDataFlowType()I
+    invoke-virtual {v2}, Lcom/transsion/camera/adapter/CameraParameters;->getDataFlowType()I
 
-    move-result v1
+    move-result v2
 
-    invoke-static {v1}, Lcom/transsion/camera/adapter/DataFlowSpec;->yuvPreview(I)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_86
-
-    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isSprdDumpRawSupport()Z
-
-    move-result v1
-
-    if-nez v1, :cond_86
-
-    .line 1773
-    iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
-
-    invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraParameters;->getPreviewSize()Landroid/util/Size;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_86
-
-    .line 1774
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
-
-    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
-
-    invoke-interface {v2, v3}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isSupportMultichannelFlow(Ljava/lang/String;)Z
+    invoke-static {v2}, Lcom/transsion/camera/adapter/DataFlowSpec;->yuvPreview(I)Z
 
     move-result v2
 
     if-eqz v2, :cond_86
 
-    .line 1775
+    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isSprdDumpRawSupport()Z
+
+    move-result v2
+
+    if-nez v2, :cond_86
+
+    .line 1829
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    const/16 v3, 0x23
+    invoke-virtual {v2}, Lcom/transsion/camera/adapter/CameraParameters;->getPreviewSize()Landroid/util/Size;
 
-    invoke-virtual {v2, v1, v3}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createImageReader(Landroid/util/Size;I)Landroid/media/ImageReader;
+    move-result-object v2
 
-    move-result-object v1
+    if-eqz v2, :cond_86
 
-    iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
+    .line 1830
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
+
+    iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
+
+    invoke-interface {v3, v4}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isSupportMultichannelFlow(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_86
+
+    .line 1831
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
+
+    const/16 v4, 0x23
+
+    invoke-virtual {v3, v2, v4}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createImageReader(Landroid/util/Size;I)Landroid/media/ImageReader;
+
+    move-result-object v2
+
+    iput-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
     goto :goto_86
 
     :catch_82
     move-exception p0
 
-    move-object v1, v0
+    move-object v0, v1
 
-    goto/16 :goto_19e
+    goto/16 :goto_1dc
 
-    .line 1778
+    .line 1834
     :cond_86
     :goto_86
     invoke-static {}, Lcom/transsion/camera/utils/MonkeyUtils;->closeAllForFinalMonkeyTest()Z
 
-    move-result v1
+    move-result v2
 
-    if-eqz v1, :cond_8e
+    if-eqz v2, :cond_8e
 
-    .line 1779
-    iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
+    .line 1835
+    iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
     :cond_8e
-    if-eqz p1, :cond_11e
+    if-eqz p1, :cond_12c
 
-    .line 1782
-    iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
+    .line 1838
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
-    if-eqz v1, :cond_19d
+    if-eqz v0, :cond_1db
 
-    .line 1783
-    new-instance v1, Ljava/util/ArrayList;
+    .line 1839
+    new-instance v0, Ljava/util/ArrayList;
 
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
     :try_end_99
     .catch Ljava/lang/IllegalArgumentException; {:try_start_53 .. :try_end_99} :catch_82
-    .catchall {:try_start_53 .. :try_end_99} :catchall_1bb
+    .catchall {:try_start_53 .. :try_end_99} :catchall_1f9
 
-    .line 1784
+    .line 1840
     :try_start_99
     iget-object v2, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->previewSize:Landroid/util/Size;
 
-    .line 1785
+    .line 1841
     iget v3, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->previewSurfaceType:I
     :try_end_9d
     .catch Ljava/lang/IllegalArgumentException; {:try_start_99 .. :try_end_9d} :catch_af
     .catchall {:try_start_99 .. :try_end_9d} :catchall_ac
 
-    .line 1786
+    .line 1842
     const-class v4, Landroid/graphics/SurfaceTexture;
 
     if-nez v3, :cond_b2
 
-    .line 1787
+    .line 1843
     :try_start_a1
     new-instance v3, Landroid/hardware/camera2/params/OutputConfiguration;
 
@@ -10517,50 +10866,50 @@
 
     invoke-direct {v3, v2, v5}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
 
-    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     goto :goto_ba
 
     :catchall_ac
-    move-object v0, v1
+    move-object v1, v0
 
-    goto/16 :goto_1bb
+    goto/16 :goto_1f9
 
     :catch_af
     move-exception p0
 
-    goto/16 :goto_19e
+    goto/16 :goto_1dc
 
-    .line 1789
+    .line 1845
     :cond_b2
     new-instance v3, Landroid/hardware/camera2/params/OutputConfiguration;
 
     invoke-direct {v3, v2, v4}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
 
-    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1791
+    .line 1847
     :goto_ba
     iget-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsPrepareSuccess:Z
 
     if-eqz v2, :cond_c8
 
-    .line 1792
+    .line 1848
     new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
     invoke-direct {v2, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1794
+    .line 1850
     :cond_c8
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
     if-eqz v2, :cond_da
 
-    .line 1795
+    .line 1851
     new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
@@ -10571,9 +10920,9 @@
 
     invoke-direct {v2, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1797
+    .line 1853
     :cond_da
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mYuvImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
@@ -10589,7 +10938,7 @@
 
     if-eqz v2, :cond_f6
 
-    .line 1798
+    .line 1854
     new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mYuvImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
@@ -10600,208 +10949,276 @@
 
     invoke-direct {v2, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1800
+    .line 1856
     :cond_f6
     iget-boolean v2, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->supportBackgroundPreview:Z
 
     if-eqz v2, :cond_104
 
-    .line 1801
-    iget-object p1, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->backgroundPreviewSize:Landroid/util/Size;
+    .line 1857
+    iget-object v2, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->backgroundPreviewSize:Landroid/util/Size;
 
-    .line 1802
+    .line 1858
+    new-instance v3, Landroid/hardware/camera2/params/OutputConfiguration;
+
+    invoke-direct {v3, v2, v4}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
+
+    invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1860
+    :cond_104
+    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
+
+    if-eqz v2, :cond_11d
+
+    .line 1861
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewDataListener:Landroid/media/ImageReader$OnImageAvailableListener;
+
+    iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mResponseHandler:Landroid/os/Handler;
+
+    invoke-virtual {v2, v3, v4}, Landroid/media/ImageReader;->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
+
+    .line 1862
     new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    invoke-direct {v2, p1, v4}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/util/Size;Ljava/lang/Class;)V
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v3}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
 
-    .line 1804
-    :cond_104
-    iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
+    move-result-object v3
 
-    if-eqz p1, :cond_11d
+    invoke-direct {v2, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    .line 1805
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewDataListener:Landroid/media/ImageReader$OnImageAvailableListener;
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mResponseHandler:Landroid/os/Handler;
+    .line 1864
+    :cond_11d
+    iget-boolean p1, p1, Lcom/transsion/camera/adapter/CameraProxy$DeferredData;->mSupportBadgePreview:Z
 
-    invoke-virtual {p1, v2, v3}, Landroid/media/ImageReader;->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
+    if-eqz p1, :cond_12b
 
-    .line 1806
+    .line 1865
     new-instance p1, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
-
-    invoke-virtual {p0}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
-
-    move-result-object p0
+    iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
 
     invoke-direct {p1, p0}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    invoke-interface {v1, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-    :try_end_11d
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_a1 .. :try_end_11d} :catch_af
-    .catchall {:try_start_a1 .. :try_end_11d} :catchall_ac
+    invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :try_end_12b
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_a1 .. :try_end_12b} :catch_af
+    .catchall {:try_start_a1 .. :try_end_12b} :catchall_ac
 
-    :cond_11d
-    return-object v1
+    :cond_12b
+    return-object v0
 
-    .line 1810
-    :cond_11e
-    :try_start_11e
+    .line 1869
+    :cond_12c
+    :try_start_12c
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
-    if-eqz p1, :cond_19d
+    if-eqz p1, :cond_1db
 
     invoke-virtual {p1}, Landroid/view/Surface;->isValid()Z
 
     move-result p1
 
-    if-eqz p1, :cond_19d
+    if-eqz p1, :cond_1db
 
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
-    if-eqz p1, :cond_19d
+    if-eqz p1, :cond_1db
 
-    .line 1811
-    new-instance v1, Ljava/util/ArrayList;
+    .line 1870
+    new-instance p1, Ljava/util/ArrayList;
 
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
-    :try_end_131
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_11e .. :try_end_131} :catch_82
-    .catchall {:try_start_11e .. :try_end_131} :catchall_1bb
+    invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
+    :try_end_13f
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_12c .. :try_end_13f} :catch_82
+    .catchall {:try_start_12c .. :try_end_13f} :catchall_1f9
 
-    .line 1812
-    :try_start_131
-    iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
+    .line 1871
+    :try_start_13f
+    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
-    invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->configurationForVideoVideoHDR(Landroid/view/Surface;)Landroid/hardware/camera2/params/OutputConfiguration;
+    invoke-direct {p0, v2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->configurationForVideoVideoHDR(Landroid/view/Surface;)Landroid/hardware/camera2/params/OutputConfiguration;
 
-    move-result-object p1
+    move-result-object v2
 
-    .line 1813
-    invoke-interface {v1, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    .line 1872
+    invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1814
-    iget-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsPrepareSuccess:Z
+    .line 1873
+    iget-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsPrepareSuccess:Z
 
-    if-eqz p1, :cond_147
+    if-eqz v2, :cond_15d
 
-    .line 1815
-    iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
+    .line 1874
+    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
-    invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->configurationForVideoVideoHDR(Landroid/view/Surface;)Landroid/hardware/camera2/params/OutputConfiguration;
+    invoke-direct {p0, v2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->configurationForVideoVideoHDR(Landroid/view/Surface;)Landroid/hardware/camera2/params/OutputConfiguration;
 
-    move-result-object p1
+    move-result-object v2
 
-    .line 1816
-    invoke-interface {v1, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    .line 1875
+    invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1818
-    :cond_147
-    iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
+    goto :goto_15d
 
-    if-eqz p1, :cond_159
+    :catchall_156
+    move-object v1, p1
 
-    .line 1819
-    new-instance p1, Landroid/hardware/camera2/params/OutputConfiguration;
+    goto/16 :goto_1f9
 
+    :catch_159
+    move-exception p0
+
+    move-object v0, p1
+
+    goto/16 :goto_1dc
+
+    .line 1877
+    :cond_15d
+    :goto_15d
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    invoke-interface {v2}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
+    if-eqz v2, :cond_16f
 
-    move-result-object v2
+    .line 1878
+    new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    invoke-direct {p1, v2}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    invoke-interface {v1, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-interface {v3}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
 
-    .line 1821
-    :cond_159
-    iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mYuvImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
+    move-result-object v3
 
-    if-eqz p1, :cond_175
+    invoke-direct {v2, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
+    invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
-
-    invoke-interface {p1, v2}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isSupportMultichannelFlow(Ljava/lang/String;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_175
-
-    .line 1822
-    new-instance p1, Landroid/hardware/camera2/params/OutputConfiguration;
-
+    .line 1880
+    :cond_16f
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mYuvImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    invoke-interface {v2}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
+    if-eqz v2, :cond_18b
+
+    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
+
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
+
+    invoke-interface {v2, v3}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isSupportMultichannelFlow(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_18b
+
+    .line 1881
+    new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
+
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mYuvImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
+
+    invoke-interface {v3}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
+
+    move-result-object v3
+
+    invoke-direct {v2, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+
+    invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1883
+    :cond_18b
+    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundPreviewSurface:Landroid/view/Surface;
+
+    if-eqz v2, :cond_199
+
+    .line 1884
+    new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
+
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundPreviewSurface:Landroid/view/Surface;
+
+    invoke-direct {v2, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+
+    invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1886
+    :cond_199
+    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
+
+    if-eqz v2, :cond_1b2
+
+    .line 1887
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewDataListener:Landroid/media/ImageReader$OnImageAvailableListener;
+
+    iget-object v4, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mResponseHandler:Landroid/os/Handler;
+
+    invoke-virtual {v2, v3, v4}, Landroid/media/ImageReader;->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
+
+    .line 1888
+    new-instance v2, Landroid/hardware/camera2/params/OutputConfiguration;
+
+    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
+
+    invoke-virtual {v3}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
+
+    move-result-object v3
+
+    invoke-direct {v2, v3}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+
+    invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 1890
+    :cond_1b2
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "getVideoOutputConfigurations mBadgeSurfaceModeSupport = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgeSurfaceModeSupport:Z
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
 
-    invoke-direct {p1, v2}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+    invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    invoke-interface {v1, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    .line 1891
+    iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgeSurfaceModeSupport:Z
 
-    .line 1824
-    :cond_175
-    iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundPreviewSurface:Landroid/view/Surface;
+    if-eqz v0, :cond_1da
 
-    if-eqz p1, :cond_183
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
 
-    .line 1825
-    new-instance p1, Landroid/hardware/camera2/params/OutputConfiguration;
+    if-eqz v0, :cond_1da
 
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundPreviewSurface:Landroid/view/Surface;
+    .line 1892
+    new-instance v0, Landroid/hardware/camera2/params/OutputConfiguration;
 
-    invoke-direct {p1, v2}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
+    iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
 
-    invoke-interface {v1, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    invoke-direct {v0, p0}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
 
-    .line 1827
-    :cond_183
-    iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
+    invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :try_end_1da
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_13f .. :try_end_1da} :catch_159
+    .catchall {:try_start_13f .. :try_end_1da} :catchall_156
 
-    if-eqz p1, :cond_19c
+    :cond_1da
+    return-object p1
 
-    .line 1828
-    iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewDataListener:Landroid/media/ImageReader$OnImageAvailableListener;
-
-    iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mResponseHandler:Landroid/os/Handler;
-
-    invoke-virtual {p1, v2, v3}, Landroid/media/ImageReader;->setOnImageAvailableListener(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V
-
-    .line 1829
-    new-instance p1, Landroid/hardware/camera2/params/OutputConfiguration;
-
-    iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
-
-    invoke-virtual {p0}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
-
-    move-result-object p0
-
-    invoke-direct {p1, p0}, Landroid/hardware/camera2/params/OutputConfiguration;-><init>(Landroid/view/Surface;)V
-
-    invoke-interface {v1, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-    :try_end_19c
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_131 .. :try_end_19c} :catch_af
-    .catchall {:try_start_131 .. :try_end_19c} :catchall_ac
-
-    :cond_19c
+    :cond_1db
     return-object v1
 
-    :cond_19d
-    return-object v0
-
-    .line 1834
-    :goto_19e
-    :try_start_19e
+    .line 1897
+    :goto_1dc
+    :try_start_1dc
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -10824,32 +11241,32 @@
 
     invoke-static {p1, v2}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1835
+    .line 1898
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
-    :try_end_1bb
-    .catchall {:try_start_19e .. :try_end_1bb} :catchall_ac
+    :try_end_1f9
+    .catchall {:try_start_1dc .. :try_end_1f9} :catchall_ac
 
-    :catchall_1bb
-    :goto_1bb
-    return-object v0
+    :catchall_1f9
+    :goto_1f9
+    return-object v1
 .end method
 
 .method private hookDisturbStatus()V
     .registers 4
 
-    .line 4418
+    .line 4496
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewFrameCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;
 
     if-eqz p0, :cond_2e
 
-    .line 4419
+    .line 4497
     const-string v0, "key_self_timer"
 
     invoke-interface {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;->getSettingValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 4420
+    .line 4498
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -10868,7 +11285,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4421
+    .line 4499
     const-string v0, "off"
 
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -10881,7 +11298,7 @@
 
     const/16 v0, 0x6c
 
-    .line 4422
+    .line 4500
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/CameraUtil;->hookDisturbStatus(Landroid/content/Context;I)V
 
     :cond_2e
@@ -10891,14 +11308,14 @@
 .method private isAFSupport()Z
     .registers 2
 
-    .line 2609
+    .line 2686
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getFocusMode()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 2610
+    .line 2687
     const-string v0, "auto"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -10917,7 +11334,7 @@
 
     const-string v0, "continuous-video"
 
-    .line 2611
+    .line 2688
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
@@ -10941,7 +11358,7 @@
 .method private isAutoWatermarkOn()Z
     .registers 2
 
-    .line 3165
+    .line 3244
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isAutoWaterMarkSupport()Z
@@ -10952,7 +11369,7 @@
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 3166
+    .line 3245
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getAutoWatermarkMode()Ljava/lang/String;
 
     move-result-object p0
@@ -10978,7 +11395,7 @@
 .method private isBlurCamera()Z
     .registers 4
 
-    .line 3666
+    .line 3740
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
     move-result-object v0
@@ -10987,7 +11404,7 @@
 
     move-result-object v0
 
-    .line 3667
+    .line 3741
     invoke-interface {v0}, Lcom/transsion/camera/adapter/ICameraDeviceInfo;->getSecondLogicalCameraId()Ljava/lang/String;
 
     move-result-object v1
@@ -11000,7 +11417,7 @@
 
     if-nez v1, :cond_23
 
-    .line 3668
+    .line 3742
     invoke-interface {v0}, Lcom/transsion/camera/adapter/ICameraDeviceInfo;->getLogicalCameraId()Ljava/lang/String;
 
     move-result-object v0
@@ -11030,12 +11447,12 @@
 .method private isHdr10PlusOn()Z
     .registers 2
 
-    .line 2216
+    .line 2293
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     if-eqz p0, :cond_c
 
-    .line 2217
+    .line 2294
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getHdr10PlusMode()I
 
     move-result p0
@@ -11055,14 +11472,14 @@
 .method private isHlgFormat()Z
     .registers 2
 
-    .line 2221
+    .line 2298
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     if-eqz p0, :cond_13
 
     const-string/jumbo v0, "value_hdr_hlg"
 
-    .line 2222
+    .line 2299
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getVideoHdrFormat()Ljava/lang/String;
 
     move-result-object p0
@@ -11086,7 +11503,7 @@
 .method private isImageClosed(Landroid/media/Image;)Z
     .registers 2
 
-    .line 4209
+    .line 4285
     :try_start_0
     invoke-virtual {p1}, Landroid/media/Image;->getFormat()I
     :try_end_3
@@ -11105,7 +11522,7 @@
 .method private isLongExposureMode()Z
     .registers 3
 
-    .line 4448
+    .line 4526
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     if-eqz v0, :cond_18
@@ -11116,13 +11533,13 @@
 
     goto :goto_18
 
-    .line 4451
+    .line 4529
     :cond_9
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraParameters;->getAppModeId()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 4452
+    .line 4530
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraCapabilities;->getSupportedLongExposureScene()Ljava/util/List;
@@ -11145,7 +11562,7 @@
 .method private isLongExposureModeCapturing()Z
     .registers 4
 
-    .line 4439
+    .line 4517
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     if-nez p0, :cond_6
@@ -11154,13 +11571,13 @@
 
     return p0
 
-    .line 4442
+    .line 4520
     :cond_6
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getLongExposureCaptureState()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 4443
+    .line 4521
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -11179,7 +11596,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4444
+    .line 4522
     const-string v0, "continue"
 
     invoke-static {v0, p0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -11192,7 +11609,7 @@
 .method private isRunSMVRMode(I)Z
     .registers 2
 
-    .line 4341
+    .line 4417
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CameraCapabilities;->getSupportedSMVRRequestParams(I)[I
@@ -11214,7 +11631,7 @@
 .method private isSatCamera()Z
     .registers 3
 
-    .line 3660
+    .line 3734
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
     move-result-object v0
@@ -11223,14 +11640,14 @@
 
     move-result-object v0
 
-    .line 3661
+    .line 3735
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraParameters;->getZoomRatio()I
 
     move-result v1
 
-    .line 3662
+    .line 3736
     invoke-interface {v0}, Lcom/transsion/camera/adapter/ICameraDeviceInfo;->getSatCameraLogicId()Ljava/lang/String;
 
     move-result-object v0
@@ -11260,7 +11677,7 @@
 .method private isSatCameraForVideoMode()Z
     .registers 6
 
-    .line 3677
+    .line 3751
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
     move-result-object v0
@@ -11269,14 +11686,14 @@
 
     move-result-object v0
 
-    .line 3678
+    .line 3752
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v1}, Lcom/transsion/camera/adapter/CameraParameters;->getZoomRatio()I
 
     move-result v1
 
-    .line 3679
+    .line 3753
     invoke-interface {v0}, Lcom/transsion/camera/adapter/ICameraDeviceInfo;->getSatCameraLogicId()Ljava/lang/String;
 
     move-result-object v0
@@ -11295,7 +11712,7 @@
 
     if-eqz v0, :cond_27
 
-    .line 3680
+    .line 3754
     iget p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOutputType:I
 
     if-ne v4, p0, :cond_26
@@ -11309,7 +11726,7 @@
     :cond_26
     return v2
 
-    .line 3682
+    .line 3756
     :cond_27
     iget p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOutputType:I
 
@@ -11324,7 +11741,7 @@
 .method private isTfAlgo()Z
     .registers 1
 
-    .line 3012
+    .line 3089
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getTranssionTurboFusionMode()I
@@ -11346,7 +11763,7 @@
 .method private isZoomBelow1X()Z
     .registers 2
 
-    .line 3687
+    .line 3761
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     if-eqz p0, :cond_e
@@ -11372,7 +11789,7 @@
 .method private judgeOfflineSessionSupport()V
     .registers 4
 
-    .line 371
+    .line 377
     :try_start_0
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
@@ -11388,7 +11805,7 @@
 
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsOfflineSessionSupport:Z
 
-    .line 372
+    .line 378
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -11418,10 +11835,10 @@
 
     const/4 v1, 0x0
 
-    .line 374
+    .line 380
     iput-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsOfflineSessionSupport:Z
 
-    .line 375
+    .line 381
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -11446,17 +11863,17 @@
 .method private synthetic lambda$doAFAndCapture$8(Z)V
     .registers 3
 
-    .line 3247
+    .line 3326
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doOnPreAfFocused(Z)V
 
-    .line 3248
+    .line 3327
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/adapter/CameraParameters;->setFocusModeAuto(Z)V
 
-    .line 3250
+    .line 3329
     :try_start_9
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -11464,7 +11881,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3251
+    .line 3330
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
     :try_end_13
     .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_9 .. :try_end_13} :catch_14
@@ -11474,7 +11891,7 @@
     :catch_14
     move-exception p0
 
-    .line 3253
+    .line 3332
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -11483,24 +11900,24 @@
 .method private synthetic lambda$doPreAECapture$5()V
     .registers 4
 
-    .line 2748
+    .line 2825
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[CapturePerformance] PreAE done"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2749
+    .line 2826
     iget-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
     if-eqz v1, :cond_1b
 
-    .line 2751
+    .line 2828
     const-string v1, "[onAEPreCaptureDone] camera proxy has release"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2752
+    .line 2829
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
@@ -11513,7 +11930,7 @@
 
     return-void
 
-    .line 2755
+    .line 2832
     :cond_1b
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -11537,14 +11954,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2756
+    .line 2833
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isFlashCalibrationOn()Z
 
     move-result v0
 
     if-nez v0, :cond_4f
 
-    .line 2758
+    .line 2835
     :try_start_3b
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
@@ -11558,7 +11975,7 @@
 
     if-eqz v0, :cond_4f
 
-    .line 2759
+    .line 2836
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doCancelAutoFocus()V
     :try_end_4a
     .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_3b .. :try_end_4a} :catch_4b
@@ -11570,10 +11987,10 @@
     :catch_4b
     move-exception v0
 
-    .line 2762
+    .line 2839
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 2765
+    .line 2842
     :cond_4f
     :goto_4f
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
@@ -11586,18 +12003,18 @@
 .method private synthetic lambda$loadSoundEffectSource$0(Lcom/transsion/camera/utils/sound/IActionSound;I)V
     .registers 5
 
-    .line 1213
+    .line 1231
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayerLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 1214
+    .line 1232
     :try_start_3
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-nez v1, :cond_d
 
-    .line 1215
+    .line 1233
     invoke-interface {p1, p2}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
     goto :goto_f
@@ -11607,11 +12024,11 @@
 
     goto :goto_11
 
-    .line 1217
+    .line 1235
     :cond_d
     iput p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShutterClickSampleId:I
 
-    .line 1219
+    .line 1237
     :goto_f
     monitor-exit v0
 
@@ -11628,18 +12045,18 @@
 .method private synthetic lambda$loadSoundEffectSource$1(Lcom/transsion/camera/utils/sound/IActionSound;I)V
     .registers 5
 
-    .line 1223
+    .line 1241
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayerLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 1224
+    .line 1242
     :try_start_3
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-nez v1, :cond_d
 
-    .line 1225
+    .line 1243
     invoke-interface {p1, p2}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
     goto :goto_f
@@ -11649,11 +12066,11 @@
 
     goto :goto_11
 
-    .line 1227
+    .line 1245
     :cond_d
     iput p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStartVideoRecordingSampleId:I
 
-    .line 1229
+    .line 1247
     :goto_f
     monitor-exit v0
 
@@ -11670,18 +12087,18 @@
 .method private synthetic lambda$loadSoundEffectSource$2(Lcom/transsion/camera/utils/sound/IActionSound;I)V
     .registers 5
 
-    .line 1232
+    .line 1250
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayerLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 1233
+    .line 1251
     :try_start_3
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-nez v1, :cond_d
 
-    .line 1234
+    .line 1252
     invoke-interface {p1, p2}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
     goto :goto_f
@@ -11691,11 +12108,11 @@
 
     goto :goto_11
 
-    .line 1236
+    .line 1254
     :cond_d
     iput p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStopVideoRecordingSampleId:I
 
-    .line 1238
+    .line 1256
     :goto_f
     monitor-exit v0
 
@@ -11712,24 +12129,24 @@
 .method private synthetic lambda$new$4()V
     .registers 3
 
-    .line 2489
+    .line 2566
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[CapturePerformance] triggerAEPreCapturing done"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2490
+    .line 2567
     iget-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
     if-eqz v1, :cond_1b
 
-    .line 2492
+    .line 2569
     const-string v1, "[CapturePerformance] camera proxy has release"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2493
+    .line 2570
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;->mCallback:Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
@@ -11742,7 +12159,7 @@
 
     return-void
 
-    .line 2497
+    .line 2574
     :cond_1b
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isAFSupport()Z
 
@@ -11750,12 +12167,12 @@
 
     if-eqz v0, :cond_25
 
-    .line 2498
+    .line 2575
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doAutoFocusPreAFCapture()V
 
     return-void
 
-    .line 2500
+    .line 2577
     :cond_25
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapturePictureCallback:Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
@@ -11767,14 +12184,14 @@
 .method private synthetic lambda$startRecordingRequest$7(Lcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;Z)V
     .registers 6
 
-    .line 3153
+    .line 3232
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startRecordingRequest, onPlayDone, success: "
+    const-string/jumbo v2, "startRecordingRequest, onPlayDone, success: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -11786,16 +12203,16 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-nez p2, :cond_2e
+    if-nez p2, :cond_2f
 
-    .line 3156
+    .line 3235
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isAutoWatermarkOn()Z
 
     move-result p2
 
-    if-eqz p2, :cond_2e
+    if-eqz p2, :cond_2f
 
-    .line 3157
+    .line 3236
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mResponseHandler:Landroid/os/Handler;
 
     invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
@@ -11810,8 +12227,8 @@
 
     return-void
 
-    .line 3159
-    :cond_2e
+    .line 3238
+    :cond_2f
     invoke-interface {p1}, Lcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;->onStart()V
 
     return-void
@@ -11820,14 +12237,14 @@
 .method private ledFlashOff()Z
     .registers 2
 
-    .line 2720
+    .line 2797
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getFlashMode()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 2721
+    .line 2798
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -11836,7 +12253,7 @@
 
     const-string v0, "off"
 
-    .line 2722
+    .line 2799
     invoke-static {v0, p0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
@@ -11860,7 +12277,7 @@
 .method private ledFlashOn()Z
     .registers 2
 
-    .line 2716
+    .line 2793
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getFlashMode()Ljava/lang/String;
@@ -11879,14 +12296,14 @@
 .method private ledFlashRealOn()Z
     .registers 2
 
-    .line 2726
+    .line 2803
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getFlashMode()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 2727
+    .line 2804
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -11895,7 +12312,7 @@
 
     const-string v0, "on"
 
-    .line 2728
+    .line 2805
     invoke-static {v0, p0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -11904,7 +12321,7 @@
 
     const-string/jumbo v0, "torch"
 
-    .line 2729
+    .line 2806
     invoke-static {v0, p0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
@@ -11928,12 +12345,12 @@
 .method private loadSoundEffectSource(ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .registers 9
 
-    .line 1209
+    .line 1227
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayerLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 1210
+    .line 1228
     :try_start_3
     sget-object v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -11963,24 +12380,24 @@
 
     if-eqz p1, :cond_4f
 
-    .line 1211
+    .line 1229
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
     if-eqz v2, :cond_4f
 
-    .line 1212
+    .line 1230
     new-instance v3, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda5;
 
     invoke-direct {v3, p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda5;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
 
     invoke-interface {v2, p2, v3}, Lcom/transsion/camera/utils/sound/IActionSound;->load(Ljava/lang/String;Lcom/transsion/camera/utils/sound/IActionSound$SoundCallback;)V
 
-    .line 1221
+    .line 1239
     iget-boolean p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShutterSoundLoaded:Z
 
     if-nez p2, :cond_4f
 
-    .line 1222
+    .line 1240
     iget-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
     new-instance v2, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda6;
@@ -11989,7 +12406,7 @@
 
     invoke-interface {p2, p3, v2}, Lcom/transsion/camera/utils/sound/IActionSound;->load(Ljava/lang/String;Lcom/transsion/camera/utils/sound/IActionSound$SoundCallback;)V
 
-    .line 1231
+    .line 1249
     iget-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
     new-instance p3, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda7;
@@ -12000,7 +12417,7 @@
 
     const/4 p2, 0x1
 
-    .line 1240
+    .line 1258
     iput-boolean p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShutterSoundLoaded:Z
 
     goto :goto_4f
@@ -12010,17 +12427,17 @@
 
     goto :goto_58
 
-    .line 1243
+    .line 1261
     :cond_4f
     :goto_4f
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShutterSoundEnabled:Z
 
-    .line 1244
+    .line 1262
     const-string p0, "[loadSoundEffectSource] -- [SoundPoolDebug]"
 
     invoke-static {v1, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1245
+    .line 1263
     monitor-exit v0
 
     return-void
@@ -12036,7 +12453,7 @@
 .method private needFastThumbSurface(ILjava/lang/String;)Z
     .registers 4
 
-    .line 1763
+    .line 1819
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
@@ -12051,7 +12468,7 @@
 .method private needThumbnailSurface(I)Z
     .registers 2
 
-    .line 1759
+    .line 1815
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->needThumbnailSurface(I)Z
@@ -12064,7 +12481,7 @@
 .method private needTriggerPreCapture()Z
     .registers 5
 
-    .line 2677
+    .line 2754
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsLegacyDevice:Z
 
     const/4 v1, 0x0
@@ -12073,7 +12490,7 @@
 
     return v1
 
-    .line 2680
+    .line 2757
     :cond_6
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->shouldTriggerPreCaptureAccordingFlashFacade()Z
 
@@ -12083,14 +12500,14 @@
 
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
-    .line 2681
+    .line 2758
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->needTriggerPreCapture()Z
 
     move-result v0
 
     if-eqz v0, :cond_1b
 
-    .line 2682
+    .line 2759
     :cond_14
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isLongExposureModeCapturing()Z
 
@@ -12100,7 +12517,7 @@
 
     const/4 v1, 0x1
 
-    .line 2683
+    .line 2760
     :cond_1b
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -12114,7 +12531,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 2684
+    .line 2761
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CameraParameters;->getFlashFacade()Ljava/lang/String;
 
     move-result-object v3
@@ -12127,7 +12544,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 2685
+    .line 2762
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CameraParameters;->getFlashStyle()Ljava/lang/String;
 
     move-result-object v3
@@ -12140,7 +12557,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 2686
+    .line 2763
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CameraParameters;->getSuperFlashValue()Ljava/lang/String;
 
     move-result-object v3
@@ -12153,7 +12570,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 2687
+    .line 2764
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CameraParameters;->getScreenFlashStatus()Ljava/lang/String;
 
     move-result-object v3
@@ -12166,7 +12583,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 2688
+    .line 2765
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CameraParameters;->getFlashMode()Ljava/lang/String;
 
     move-result-object v3
@@ -12177,7 +12594,7 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 2689
+    .line 2766
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->ringScreenLightOpeningStatus()Z
 
     move-result v3
@@ -12190,7 +12607,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
-    .line 2690
+    .line 2767
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getLastAeResult()I
 
     move-result v3
@@ -12203,7 +12620,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
-    .line 2691
+    .line 2768
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getLastAfState()I
 
     move-result v3
@@ -12214,7 +12631,7 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 2692
+    .line 2769
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isLongExposureModeCapturing()Z
 
     move-result p0
@@ -12231,7 +12648,7 @@
 
     move-result-object p0
 
-    .line 2683
+    .line 2760
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return v1
@@ -12240,15 +12657,15 @@
 .method private notifySession(Landroid/hardware/camera2/CameraCaptureSession;)V
     .registers 4
 
-    .line 1898
+    .line 1961
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setSession(Landroid/hardware/camera2/CameraCaptureSession;)V
 
     const/4 p1, 0x0
 
-    .line 1899
+    .line 1962
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
-    .line 1900
+    .line 1963
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -12285,18 +12702,18 @@
 
     const/4 p1, 0x1
 
-    .line 1901
+    .line 1964
     iput p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionState:I
 
-    .line 1902
+    .line 1965
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
     if-eqz p1, :cond_38
 
-    .line 1903
+    .line 1966
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->judgeOfflineSessionSupport()V
 
-    .line 1906
+    .line 1969
     :cond_38
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStateWait:Lcom/transsion/camera/utils/StateWait;
 
@@ -12310,10 +12727,10 @@
 
     const/4 v0, 0x2
 
-    .line 1910
+    .line 1973
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionState:I
 
-    .line 1911
+    .line 1974
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStateWait:Lcom/transsion/camera/utils/StateWait;
 
     invoke-virtual {p0}, Lcom/transsion/camera/utils/StateWait;->notifyState()V
@@ -12324,27 +12741,27 @@
 .method private playShutterSoundAndRunCaptureAnimation()V
     .registers 2
 
-    .line 4102
+    .line 4181
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsCaptureCoverAndSoundPlayed:Z
 
     if-nez v0, :cond_25
 
     const/4 v0, 0x1
 
-    .line 4103
+    .line 4182
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsCaptureCoverAndSoundPlayed:Z
 
-    .line 4104
+    .line 4183
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mNeedCaptureCoverAnimation:Z
 
     if-eqz v0, :cond_10
 
-    .line 4105
+    .line 4184
     const-string v0, "camera_click.ogg"
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doShutterSoundPlay(Ljava/lang/String;)V
 
-    .line 4107
+    .line 4186
     :cond_10
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewCoverCallback:Ljava/lang/ref/WeakReference;
 
@@ -12356,7 +12773,7 @@
 
     if-eqz v0, :cond_25
 
-    .line 4108
+    .line 4187
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewCoverCallback:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -12374,7 +12791,7 @@
 .method private preScreenFlashCapture()Z
     .registers 2
 
-    .line 2177
+    .line 2254
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->screenFlashOn()Z
 
     move-result v0
@@ -12400,7 +12817,7 @@
 .method private reachThermThreshold(I)Z
     .registers 2
 
-    .line 2132
+    .line 2209
     iget p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReduceFpsThermalThreshold:I
 
     if-lt p1, p0, :cond_6
@@ -12418,19 +12835,19 @@
 .method private ringScreenLightOpeningStatus()Z
     .registers 4
 
-    .line 4428
+    .line 4506
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewFrameCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;
 
     if-eqz p0, :cond_2a
 
-    .line 4429
+    .line 4507
     const-string v0, "ringscreenlightopening"
 
     invoke-interface {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;->getDataStoreValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 4430
+    .line 4508
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -12449,7 +12866,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4431
+    .line 4509
     const-string v0, "on"
 
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -12471,7 +12888,7 @@
 .method private screenFlashOn()Z
     .registers 2
 
-    .line 2733
+    .line 2810
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraParameters;->getScreenFlashStatus()Ljava/lang/String;
@@ -12494,26 +12911,26 @@
 
     const/16 v0, 0x1e
 
-    .line 2025
+    .line 2093
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v0
 
     const/16 v2, 0x3c
 
-    .line 2017
+    .line 2085
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
 
     const/16 v3, 0x32
 
-    .line 2015
+    .line 2083
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
 
-    .line 1944
+    .line 2007
     sget-object v4, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -12558,7 +12975,7 @@
 
     invoke-static {v4, v5}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1945
+    .line 2008
     iget-object v5, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     const/4 v6, 0x0
@@ -12567,20 +12984,20 @@
 
     if-nez v5, :cond_61
 
-    .line 1946
+    .line 2009
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraStartPreviewCallback;
 
     if-eqz v0, :cond_5b
 
-    .line 1947
+    .line 2010
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
 
     invoke-interface {v0, v2, v7}, Lcom/transsion/camera/adapter/CameraProxy$CameraStartPreviewCallback;->onPreview(Ljava/lang/String;I)V
 
-    .line 1948
+    .line 2011
     iput-object v6, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraStartPreviewCallback;
 
-    .line 1950
+    .line 2013
     :cond_5b
     const-string v0, "mSession is null in setRepeatingRequest"
 
@@ -12588,7 +13005,7 @@
 
     return-void
 
-    .line 1953
+    .line 2016
     :cond_61
     invoke-virtual {v1, v7}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -12598,28 +13015,28 @@
 
     move-result-object v5
 
-    .line 1954
+    .line 2017
     invoke-virtual {v5}, Lcom/transsion/camera/adapter/CameraParameters;->getPreviewSize()Landroid/util/Size;
 
     move-result-object v8
 
-    if-eqz v8, :cond_410
+    if-eqz v8, :cond_46f
 
     iget-boolean v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
     if-eqz v8, :cond_75
 
-    goto/16 :goto_410
+    goto/16 :goto_46f
 
-    .line 1958
+    .line 2021
     :cond_75
     iget v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOutputType:I
 
     const-string v9, "[setRepeatingRequest] error:"
 
-    if-ne v8, v7, :cond_13f
+    if-ne v8, v7, :cond_16a
 
-    .line 1960
+    .line 2023
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-direct {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getPhotoRange()Landroid/util/Range;
@@ -12628,17 +13045,17 @@
 
     invoke-virtual {v0, v2}, Lcom/transsion/camera/adapter/CameraParameters;->setPreviewFPSRange(Landroid/util/Range;)V
 
-    .line 1961
+    .line 2024
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
     if-eqz v0, :cond_99
 
-    .line 1962
+    .line 2025
     iget-boolean v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isDoStartPreview:Z
 
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
-    .line 1963
+    .line 2026
     invoke-virtual {v0}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
 
     move-result-object v0
@@ -12647,14 +13064,14 @@
 
     move-result-object v0
 
-    .line 1962
+    .line 2025
     invoke-virtual {v5, v7, v2, v0}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilderByCustom(IZ[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object v0
 
     goto :goto_a5
 
-    .line 1965
+    .line 2028
     :cond_99
     iget-boolean v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isDoStartPreview:Z
 
@@ -12668,7 +13085,7 @@
 
     move-result-object v0
 
-    .line 1968
+    .line 2031
     :goto_a5
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAuxPreviewSurface:Landroid/view/Surface;
 
@@ -12678,11 +13095,51 @@
 
     if-eqz v3, :cond_b0
 
-    .line 1969
+    .line 2032
     invoke-virtual {v0, v2}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
 
-    .line 1972
+    .line 2034
     :cond_b0
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "setRepeatingRequest OUTPUT_TYPE_PHOTO mBadgeSurfaceModeSupport = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgeSurfaceModeSupport:Z
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v3, ",mBadgePreviewSurface = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v4, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 2036
+    iget-boolean v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgeSurfaceModeSupport:Z
+
+    if-eqz v2, :cond_db
+
+    iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    if-eqz v2, :cond_db
+
+    .line 2037
+    invoke-virtual {v0, v2}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
+
+    .line 2040
+    :cond_db
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -12717,7 +13174,7 @@
 
     invoke-static {v4, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1973
+    .line 2041
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
 
     const-string v3, "58"
@@ -12726,27 +13183,27 @@
 
     move-result v2
 
-    if-eqz v2, :cond_117
+    if-eqz v2, :cond_142
 
-    .line 1974
+    .line 2042
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlavePreviewSurface:Landroid/view/Surface;
 
-    if-eqz v2, :cond_3f7
+    if-eqz v2, :cond_456
 
     iget-boolean v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlaveSurfaceModeSupport:Z
 
-    if-eqz v3, :cond_3f7
+    if-eqz v3, :cond_456
 
-    .line 1975
+    .line 2043
     invoke-virtual {v0, v2}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
 
-    .line 1976
+    .line 2044
     invoke-virtual {v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
 
     move-result-object v0
 
-    .line 1978
-    :try_start_f3
+    .line 2046
+    :try_start_11e
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionRepeatCallback:Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;
@@ -12754,15 +13211,15 @@
     iget-object v4, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     invoke-virtual {v2, v0, v3, v4}, Landroid/hardware/camera2/CameraCaptureSession;->setRepeatingRequest(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
-    :try_end_fc
-    .catchall {:try_start_f3 .. :try_end_fc} :catchall_fe
+    :try_end_127
+    .catchall {:try_start_11e .. :try_end_127} :catchall_129
 
-    goto/16 :goto_3f7
+    goto/16 :goto_456
 
-    :catchall_fe
+    :catchall_129
     move-exception v0
 
-    .line 1980
+    .line 2048
     sget-object v2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -12781,16 +13238,16 @@
 
     invoke-static {v2, v3, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto/16 :goto_3f7
+    goto/16 :goto_456
 
-    .line 1984
-    :cond_117
+    .line 2052
+    :cond_142
     invoke-virtual {v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
 
     move-result-object v0
 
-    .line 1987
-    :try_start_11b
+    .line 2055
+    :try_start_146
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionRepeatCallback:Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;
@@ -12798,15 +13255,15 @@
     iget-object v4, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     invoke-virtual {v2, v0, v3, v4}, Landroid/hardware/camera2/CameraCaptureSession;->setRepeatingRequest(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
-    :try_end_124
-    .catchall {:try_start_11b .. :try_end_124} :catchall_126
+    :try_end_14f
+    .catchall {:try_start_146 .. :try_end_14f} :catchall_151
 
-    goto/16 :goto_3f7
+    goto/16 :goto_456
 
-    :catchall_126
+    :catchall_151
     move-exception v0
 
-    .line 1989
+    .line 2057
     sget-object v2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -12825,30 +13282,30 @@
 
     invoke-static {v2, v3, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto/16 :goto_3f7
+    goto/16 :goto_456
 
-    :cond_13f
+    :cond_16a
     const/4 v10, 0x2
 
     const/4 v11, 0x3
 
-    if-ne v8, v10, :cond_32b
+    if-ne v8, v10, :cond_38b
 
-    .line 1994
+    .line 2062
     iget-object v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     const/4 v12, 0x0
 
     invoke-virtual {v8, v12}, Lcom/transsion/camera/adapter/CameraParameters;->setAutoFpsModeForISP(I)V
 
-    .line 1995
+    .line 2063
     iget-object v8, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
     invoke-virtual {v8}, Lcom/transsion/camera/adapter/CameraCapabilities2Impl;->isHighFpsSupport()Z
 
     move-result v8
 
-    .line 1996
+    .line 2064
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v13
@@ -12857,38 +13314,38 @@
 
     move-result v13
 
-    if-eqz v13, :cond_163
+    if-eqz v13, :cond_18e
 
     const-string v13, "0"
 
     iget-object v14, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
 
-    .line 1997
+    .line 2065
     invoke-virtual {v13, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v13
 
-    if-eqz v13, :cond_16d
+    if-eqz v13, :cond_198
 
-    .line 1998
-    :cond_163
+    .line 2066
+    :cond_18e
     iget-object v13, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v13}, Lcom/transsion/camera/adapter/CameraParameters;->getOpenAutoFps()Z
 
     move-result v13
 
-    if-eqz v13, :cond_16d
+    if-eqz v13, :cond_198
 
     move v13, v7
 
-    goto :goto_16e
+    goto :goto_199
 
-    :cond_16d
+    :cond_198
     move v13, v12
 
-    .line 1999
-    :goto_16e
+    .line 2067
+    :goto_199
     iget-object v14, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v14}, Lcom/transsion/camera/adapter/CameraParameters;->getAntiVideoMode()Ljava/lang/String;
@@ -12901,12 +13358,12 @@
 
     move-result v14
 
-    .line 2001
+    .line 2069
     iget-boolean v6, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSupportSuperAntiVideoV2:Z
 
-    if-eqz v6, :cond_188
+    if-eqz v6, :cond_1b3
 
-    .line 2002
+    .line 2070
     iget-object v6, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v6}, Lcom/transsion/camera/adapter/CameraParameters;->getSuperAntiVideoMode()Ljava/lang/String;
@@ -12917,104 +13374,104 @@
 
     move-result v14
 
-    :cond_188
-    if-eqz v13, :cond_18f
+    :cond_1b3
+    if-eqz v13, :cond_1ba
 
-    .line 2006
+    .line 2074
     iget-object v6, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v6, v7}, Lcom/transsion/camera/adapter/CameraParameters;->setAutoFpsModeForISP(I)V
 
-    .line 2008
-    :cond_18f
+    .line 2076
+    :cond_1ba
     invoke-virtual {v5}, Lcom/transsion/camera/adapter/CameraParameters;->getHighFpsMode()Ljava/lang/String;
 
     move-result-object v6
 
-    .line 2009
+    .line 2077
     const-string v15, "1"
 
-    if-eqz v8, :cond_1c0
+    if-eqz v8, :cond_1eb
 
     invoke-virtual {v15, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v8
 
-    if-eqz v8, :cond_1c0
+    if-eqz v8, :cond_1eb
 
-    if-eqz v13, :cond_1ab
+    if-eqz v13, :cond_1d6
 
-    .line 2012
+    .line 2080
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraParameters;->getPreviewFPSRange()Landroid/util/Range;
 
     move-result-object v0
 
-    .line 2013
+    .line 2081
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v2, v10}, Lcom/transsion/camera/adapter/CameraParameters;->setAutoFpsModeForISP(I)V
 
-    goto :goto_1bc
+    goto :goto_1e7
 
-    :cond_1ab
-    if-eqz v14, :cond_1b7
+    :cond_1d6
+    if-eqz v14, :cond_1e2
 
-    .line 2014
+    .line 2082
     iget-boolean v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSupportHFPSAntiVideo:Z
 
-    if-eqz v0, :cond_1b7
+    if-eqz v0, :cond_1e2
 
-    .line 2015
+    .line 2083
     new-instance v0, Landroid/util/Range;
 
     invoke-direct {v0, v3, v3}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
 
-    goto :goto_1bc
+    goto :goto_1e7
 
-    .line 2017
-    :cond_1b7
+    .line 2085
+    :cond_1e2
     new-instance v0, Landroid/util/Range;
 
     invoke-direct {v0, v2, v2}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
 
-    .line 2019
-    :goto_1bc
+    .line 2087
+    :goto_1e7
     invoke-virtual {v5, v0}, Lcom/transsion/camera/adapter/CameraParameters;->setPreviewFPSRange(Landroid/util/Range;)V
 
-    goto :goto_1e6
+    goto :goto_211
 
-    .line 2021
-    :cond_1c0
+    .line 2089
+    :cond_1eb
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
     invoke-virtual {v2}, Lcom/transsion/camera/adapter/CameraCapabilities;->getSupportedPreviewFPSRanges()Ljava/util/List;
 
     move-result-object v2
 
-    .line 2022
+    .line 2090
     iget v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
 
     invoke-direct {v1, v2, v3}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->getSuitableRange(Ljava/util/List;I)Landroid/util/Range;
 
     move-result-object v2
 
-    .line 2023
+    .line 2091
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CameraParameters;->getVideoSuperNightScene()I
 
     move-result v3
 
-    .line 2024
+    .line 2092
     invoke-static {v15}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v8
 
-    if-ne v3, v8, :cond_1e3
+    if-ne v3, v8, :cond_20e
 
-    .line 2025
+    .line 2093
     new-instance v2, Landroid/util/Range;
 
     const/16 v3, 0x18
@@ -13025,42 +13482,42 @@
 
     invoke-direct {v2, v3, v0}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
 
-    .line 2027
-    :cond_1e3
+    .line 2095
+    :cond_20e
     invoke-virtual {v5, v2}, Lcom/transsion/camera/adapter/CameraParameters;->setPreviewFPSRange(Landroid/util/Range;)V
 
-    .line 2031
-    :goto_1e6
+    .line 2099
+    :goto_211
     iget-boolean v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
 
-    if-eqz v0, :cond_27a
+    if-eqz v0, :cond_2a5
 
-    .line 2032
+    .line 2100
     iget-boolean v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsPrepareSuccess:Z
 
-    if-eqz v0, :cond_257
+    if-eqz v0, :cond_282
 
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
-    if-eqz v0, :cond_257
+    if-eqz v0, :cond_282
 
-    .line 2033
+    .line 2101
     invoke-virtual {v5}, Lcom/transsion/camera/adapter/CameraParameters;->supportYUVDataWhenRecording()Z
 
     move-result v0
 
-    if-eqz v0, :cond_223
+    if-eqz v0, :cond_24e
 
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    if-eqz v0, :cond_223
+    if-eqz v0, :cond_24e
 
-    .line 2034
+    .line 2102
     invoke-virtual {v0}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
 
     move-result-object v0
 
-    if-eqz v0, :cond_223
+    if-eqz v0, :cond_24e
 
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
@@ -13072,16 +13529,16 @@
 
     move-result v0
 
-    if-eqz v0, :cond_223
+    if-eqz v0, :cond_24e
 
-    .line 2035
+    .line 2103
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    .line 2036
+    .line 2104
     invoke-virtual {v3}, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;
 
     move-result-object v3
@@ -13090,26 +13547,26 @@
 
     move-result-object v0
 
-    .line 2035
+    .line 2103
     invoke-virtual {v5, v11, v0}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilder(I[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object v0
 
-    :cond_220
-    :goto_220
+    :cond_24b
+    :goto_24b
     const/4 v6, 0x0
 
-    goto/16 :goto_2a7
+    goto/16 :goto_2d2
 
-    .line 2039
-    :cond_223
+    .line 2107
+    :cond_24e
     invoke-virtual {v5}, Lcom/transsion/camera/adapter/CameraParameters;->isPreviewStreamEnabled()Z
 
     move-result v0
 
-    if-eqz v0, :cond_234
+    if-eqz v0, :cond_25f
 
-    .line 2040
+    .line 2108
     new-array v0, v10, [Landroid/view/Surface;
 
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
@@ -13120,38 +13577,38 @@
 
     aput-object v2, v0, v7
 
-    goto :goto_23a
+    goto :goto_265
 
-    .line 2041
-    :cond_234
+    .line 2109
+    :cond_25f
     new-array v0, v7, [Landroid/view/Surface;
 
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
     aput-object v2, v0, v12
 
-    .line 2038
-    :goto_23a
+    .line 2106
+    :goto_265
     invoke-virtual {v5, v11, v0}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilder(I[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object v0
 
-    .line 2042
+    .line 2110
     iget v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCurrentThermal:I
 
     invoke-direct {v1, v2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->reachThermThreshold(I)Z
 
     move-result v2
 
-    if-eqz v2, :cond_220
+    if-eqz v2, :cond_24b
 
     invoke-virtual {v15, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_220
+    if-eqz v2, :cond_24b
 
-    .line 2043
+    .line 2111
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
     filled-new-array {v2}, [Landroid/view/Surface;
@@ -13162,10 +13619,10 @@
 
     move-result-object v6
 
-    goto :goto_2a7
+    goto :goto_2d2
 
-    .line 2048
-    :cond_257
+    .line 2116
+    :cond_282
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
     filled-new-array {v0}, [Landroid/view/Surface;
@@ -13176,22 +13633,22 @@
 
     move-result-object v0
 
-    .line 2050
+    .line 2118
     iget v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCurrentThermal:I
 
     invoke-direct {v1, v2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->reachThermThreshold(I)Z
 
     move-result v2
 
-    if-eqz v2, :cond_220
+    if-eqz v2, :cond_24b
 
     invoke-virtual {v15, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_220
+    if-eqz v2, :cond_24b
 
-    .line 2051
+    .line 2119
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
     filled-new-array {v2}, [Landroid/view/Surface;
@@ -13202,15 +13659,15 @@
 
     move-result-object v6
 
-    goto :goto_2a7
+    goto :goto_2d2
 
-    .line 2055
-    :cond_27a
+    .line 2123
+    :cond_2a5
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
 
-    if-eqz v0, :cond_29b
+    if-eqz v0, :cond_2c6
 
-    .line 2057
+    .line 2125
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -13219,15 +13676,15 @@
 
     move-result v0
 
-    if-eqz v0, :cond_289
+    if-eqz v0, :cond_2b4
 
-    goto :goto_28a
+    goto :goto_2b5
 
-    :cond_289
+    :cond_2b4
     move v7, v11
 
-    .line 2058
-    :goto_28a
+    .line 2126
+    :goto_2b5
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewYUVReader:Landroid/media/ImageReader;
@@ -13240,15 +13697,15 @@
 
     move-result-object v0
 
-    .line 2056
+    .line 2124
     invoke-virtual {v5, v7, v0}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->createRequestBuilder(I[Landroid/view/Surface;)Landroid/hardware/camera2/CaptureRequest$Builder;
 
     move-result-object v0
 
-    goto :goto_220
+    goto :goto_24b
 
-    .line 2060
-    :cond_29b
+    .line 2128
+    :cond_2c6
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
     filled-new-array {v0}, [Landroid/view/Surface;
@@ -13259,10 +13716,10 @@
 
     move-result-object v0
 
-    goto/16 :goto_220
+    goto/16 :goto_24b
 
-    .line 2065
-    :goto_2a7
+    .line 2133
+    :goto_2d2
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -13291,55 +13748,103 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
+    const-string v3, ", mBadgeSurfaceModeSupport: "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgeSurfaceModeSupport:Z
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
 
     invoke-static {v4, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2068
+    .line 2138
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundPreviewSurface:Landroid/view/Surface;
 
-    if-eqz v2, :cond_2e0
+    if-eqz v2, :cond_315
 
     iget-boolean v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundSurfaceNeedShow:Z
 
-    if-eqz v3, :cond_2e0
+    if-eqz v3, :cond_315
 
     iget-boolean v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundSurfaceModeSupport:Z
 
-    if-eqz v3, :cond_2e0
+    if-eqz v3, :cond_315
 
-    .line 2069
+    .line 2139
     invoke-virtual {v0, v2}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
 
-    .line 2072
-    :cond_2e0
+    .line 2142
+    :cond_315
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "setRepeatingRequest OUTPUT_TYPE_VIDEO mBadgeSurfaceModeSupport = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgeSurfaceModeSupport:Z
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v3, ", mBadgePreviewSurface = "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v4, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 2144
+    iget-boolean v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgeSurfaceModeSupport:Z
+
+    if-eqz v2, :cond_340
+
+    iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    if-eqz v2, :cond_340
+
+    .line 2145
+    invoke-virtual {v0, v2}, Landroid/hardware/camera2/CaptureRequest$Builder;->addTarget(Landroid/view/Surface;)V
+
+    .line 2148
+    :cond_340
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 2073
+    .line 2149
     invoke-virtual {v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
 
     move-result-object v3
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    if-eqz v6, :cond_2f5
+    if-eqz v6, :cond_355
 
-    .line 2075
+    .line 2151
     invoke-virtual {v6}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
 
     move-result-object v3
 
     invoke-interface {v2, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    :cond_2f5
-    if-eqz v6, :cond_304
+    :cond_355
+    if-eqz v6, :cond_364
 
-    .line 2080
-    :try_start_2f7
+    .line 2156
+    :try_start_357
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionRepeatCallback:Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;
@@ -13348,15 +13853,15 @@
 
     invoke-virtual {v0, v2, v3, v4}, Landroid/hardware/camera2/CameraCaptureSession;->setRepeatingBurst(Ljava/util/List;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
 
-    goto/16 :goto_3f7
+    goto/16 :goto_456
 
-    :catchall_302
+    :catchall_362
     move-exception v0
 
-    goto :goto_313
+    goto :goto_373
 
-    .line 2082
-    :cond_304
+    .line 2158
+    :cond_364
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     invoke-virtual {v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
@@ -13368,13 +13873,13 @@
     iget-object v4, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     invoke-virtual {v2, v0, v3, v4}, Landroid/hardware/camera2/CameraCaptureSession;->setRepeatingRequest(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
-    :try_end_311
-    .catchall {:try_start_2f7 .. :try_end_311} :catchall_302
+    :try_end_371
+    .catchall {:try_start_357 .. :try_end_371} :catchall_362
 
-    goto/16 :goto_3f7
+    goto/16 :goto_456
 
-    .line 2085
-    :goto_313
+    .line 2161
+    :goto_373
     sget-object v2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -13393,87 +13898,90 @@
 
     invoke-static {v2, v3, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto/16 :goto_3f7
+    goto/16 :goto_456
 
-    :cond_32b
-    if-ne v8, v11, :cond_3e1
+    :cond_38b
+    if-ne v8, v11, :cond_440
 
-    .line 2089
+    .line 2165
+    iget v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionSmvrFps:I
+
+    if-lez v2, :cond_392
+
+    goto :goto_394
+
+    :cond_392
     iget v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
 
+    .line 2166
+    :goto_394
     invoke-direct {v1, v2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isRunSMVRMode(I)Z
 
-    move-result v2
+    move-result v3
 
-    if-eqz v2, :cond_345
+    if-eqz v3, :cond_3a8
 
-    .line 2090
-    iget-boolean v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
+    .line 2167
+    iget-boolean v4, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
 
-    if-nez v3, :cond_345
+    if-nez v4, :cond_3a8
 
-    .line 2091
-    new-instance v3, Landroid/util/Range;
+    .line 2168
+    new-instance v4, Landroid/util/Range;
 
-    iget v4, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object v2
 
-    move-result-object v4
+    invoke-direct {v4, v0, v2}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
 
-    invoke-direct {v3, v0, v4}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
+    goto :goto_3b5
 
-    goto :goto_356
+    .line 2170
+    :cond_3a8
+    new-instance v4, Landroid/util/Range;
 
-    .line 2093
-    :cond_345
-    new-instance v3, Landroid/util/Range;
-
-    iget v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
-
-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v0
 
-    iget v4, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    move-result-object v2
 
-    move-result-object v4
+    invoke-direct {v4, v0, v2}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
 
-    invoke-direct {v3, v0, v4}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
+    .line 2172
+    :goto_3b5
+    invoke-virtual {v5, v4}, Lcom/transsion/camera/adapter/CameraParameters;->setPreviewFPSRange(Landroid/util/Range;)V
 
-    .line 2095
-    :goto_356
-    invoke-virtual {v5, v3}, Lcom/transsion/camera/adapter/CameraParameters;->setPreviewFPSRange(Landroid/util/Range;)V
-
-    .line 2098
+    .line 2175
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isSMVRModeSupport()Z
 
     move-result v0
 
-    if-eqz v0, :cond_365
+    if-eqz v0, :cond_3c4
 
     iget-boolean v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
 
-    if-eqz v0, :cond_378
+    if-eqz v0, :cond_3d7
 
-    .line 2099
-    :cond_365
+    .line 2176
+    :cond_3c4
     iget-boolean v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsPrepareSuccess:Z
 
-    if-eqz v0, :cond_378
+    if-eqz v0, :cond_3d7
 
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
-    if-eqz v0, :cond_378
+    if-eqz v0, :cond_3d7
 
-    .line 2100
-    iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
+    .line 2177
+    iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
-    filled-new-array {v3, v0}, [Landroid/view/Surface;
+    filled-new-array {v2, v0}, [Landroid/view/Surface;
 
     move-result-object v0
 
@@ -13481,10 +13989,10 @@
 
     move-result-object v0
 
-    goto :goto_382
+    goto :goto_3e1
 
-    .line 2103
-    :cond_378
+    .line 2180
+    :cond_3d7
     iget-object v0, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
     filled-new-array {v0}, [Landroid/view/Surface;
@@ -13495,11 +14003,11 @@
 
     move-result-object v0
 
-    :goto_382
-    if-eqz v2, :cond_3aa
+    :goto_3e1
+    if-eqz v3, :cond_409
 
-    .line 2108
-    :try_start_384
+    .line 2185
+    :try_start_3e3
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     invoke-virtual {v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
@@ -13511,15 +14019,15 @@
     iget-object v4, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     invoke-virtual {v2, v0, v3, v4}, Landroid/hardware/camera2/CameraCaptureSession;->setRepeatingRequest(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
-    :try_end_391
-    .catchall {:try_start_384 .. :try_end_391} :catchall_392
+    :try_end_3f0
+    .catchall {:try_start_3e3 .. :try_end_3f0} :catchall_3f1
 
-    goto :goto_3f7
+    goto :goto_456
 
-    :catchall_392
+    :catchall_3f1
     move-exception v0
 
-    .line 2110
+    .line 2187
     sget-object v2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -13538,18 +14046,18 @@
 
     invoke-static {v2, v3, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto :goto_3f7
+    goto :goto_456
 
-    .line 2113
-    :cond_3aa
+    .line 2190
+    :cond_409
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     check-cast v2, Landroid/hardware/camera2/CameraConstrainedHighSpeedCaptureSession;
 
     iput-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSessionHighSpeed:Landroid/hardware/camera2/CameraConstrainedHighSpeedCaptureSession;
 
-    .line 2115
-    :try_start_3b0
+    .line 2192
+    :try_start_40f
     invoke-virtual {v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->build()Landroid/hardware/camera2/CaptureRequest;
 
     move-result-object v0
@@ -13557,12 +14065,12 @@
     invoke-virtual {v2, v0}, Landroid/hardware/camera2/CameraConstrainedHighSpeedCaptureSession;->createHighSpeedRequestList(Landroid/hardware/camera2/CaptureRequest;)Ljava/util/List;
 
     move-result-object v0
-    :try_end_3b8
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_3b0 .. :try_end_3b8} :catch_3dc
-    .catch Ljava/lang/UnsupportedOperationException; {:try_start_3b0 .. :try_end_3b8} :catch_3dc
+    :try_end_417
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_40f .. :try_end_417} :catch_43b
+    .catch Ljava/lang/UnsupportedOperationException; {:try_start_40f .. :try_end_417} :catch_43b
 
-    .line 2117
-    :try_start_3b8
+    .line 2194
+    :try_start_417
     iget-object v2, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSessionHighSpeed:Landroid/hardware/camera2/CameraConstrainedHighSpeedCaptureSession;
 
     iget-object v3, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSessionRepeatCallback:Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;
@@ -13570,16 +14078,16 @@
     iget-object v4, v1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     invoke-virtual {v2, v0, v3, v4}, Landroid/hardware/camera2/CameraCaptureSession;->setRepeatingBurst(Ljava/util/List;Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;Landroid/os/Handler;)I
-    :try_end_3c1
-    .catchall {:try_start_3b8 .. :try_end_3c1} :catchall_3c2
+    :try_end_420
+    .catchall {:try_start_417 .. :try_end_420} :catchall_421
 
-    goto :goto_3f7
+    goto :goto_456
 
-    :catchall_3c2
+    :catchall_421
     move-exception v0
 
-    .line 2119
-    :try_start_3c3
+    .line 2196
+    :try_start_422
     sget-object v2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -13599,22 +14107,22 @@
     move-result-object v3
 
     invoke-static {v2, v3, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
-    :try_end_3db
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_3c3 .. :try_end_3db} :catch_3dc
-    .catch Ljava/lang/UnsupportedOperationException; {:try_start_3c3 .. :try_end_3db} :catch_3dc
+    :try_end_43a
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_422 .. :try_end_43a} :catch_43b
+    .catch Ljava/lang/UnsupportedOperationException; {:try_start_422 .. :try_end_43a} :catch_43b
 
-    goto :goto_3f7
+    goto :goto_456
 
-    :catch_3dc
+    :catch_43b
     move-exception v0
 
-    .line 2122
+    .line 2199
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    goto :goto_3f7
+    goto :goto_456
 
-    .line 2126
-    :cond_3e1
+    .line 2203
+    :cond_440
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -13633,9 +14141,9 @@
 
     invoke-static {v4, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2128
-    :cond_3f7
-    :goto_3f7
+    .line 2205
+    :cond_456
+    :goto_456
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -13658,9 +14166,9 @@
 
     return-void
 
-    .line 1955
-    :cond_410
-    :goto_410
+    .line 2018
+    :cond_46f
+    :goto_46f
     const-string v0, "params not ready, do not config now"
 
     invoke-static {v4, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
@@ -13671,7 +14179,7 @@
 .method private setTagValue(Ljava/lang/String;)V
     .registers 4
 
-    .line 1330
+    .line 1348
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -13696,14 +14204,14 @@
 .method private shouldDoTriggerForCapturing()Z
     .registers 2
 
-    .line 2298
+    .line 2375
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->afSearchStateAvailable()Z
 
     move-result v0
 
-    .line 2299
+    .line 2376
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isAFSupport()Z
 
     move-result p0
@@ -13725,14 +14233,14 @@
 .method private shouldTriggerAFBeforeFlashCapture()Z
     .registers 3
 
-    .line 2211
+    .line 2288
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->getIspVersion()I
 
     move-result v0
 
-    .line 2212
+    .line 2289
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIgnoreTriggerAFIspVersions:Ljava/util/List;
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -13769,28 +14277,28 @@
 .method private shouldTriggerPreCaptureAccordingFlashFacade()Z
     .registers 2
 
-    .line 2705
+    .line 2782
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->flashStyleOneStage()Z
 
     move-result v0
 
     if-nez v0, :cond_1b
 
-    .line 2706
+    .line 2783
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->ledFlashOn()Z
 
     move-result v0
 
     if-nez v0, :cond_1b
 
-    .line 2707
+    .line 2784
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->screenFlashOn()Z
 
     move-result v0
 
     if-nez v0, :cond_1b
 
-    .line 2708
+    .line 2785
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->ringScreenLightOpeningStatus()Z
 
     move-result p0
@@ -13814,14 +14322,14 @@
 .method private startRecordingRequest(Lcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;Z)V
     .registers 5
 
-    .line 3136
+    .line 3215
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
-    if-eqz v0, :cond_3a
+    if-eqz v0, :cond_3b
 
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
-    if-eqz v0, :cond_3a
+    if-eqz v0, :cond_3b
 
     const/4 v0, 0x2
 
@@ -13833,13 +14341,13 @@
 
     if-nez v0, :cond_12
 
-    goto :goto_3a
+    goto :goto_3b
 
-    .line 3143
+    .line 3222
     :cond_12
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startRecordingRequest"
+    const-string/jumbo v1, "startRecordingRequest"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -13847,36 +14355,36 @@
 
     const/4 v1, 0x1
 
-    .line 3144
+    .line 3223
     invoke-direct {p0, v1, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doEnableVideoAutoFlash(ZZ)V
 
     const/4 v0, 0x0
 
-    .line 3146
+    .line 3225
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewFrameCallbackTmp:Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;
 
-    .line 3147
+    .line 3226
     iput-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
 
-    .line 3148
+    .line 3227
     iput-boolean p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsSupportShutterSound:Z
 
-    .line 3150
+    .line 3229
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
 
-    .line 3152
+    .line 3231
     iget-boolean p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsSupportShutterSound:Z
 
-    if-eqz p2, :cond_2f
+    if-eqz p2, :cond_30
 
     const-string p2, "VideoRecord.ogg"
 
-    goto :goto_31
+    goto :goto_32
 
-    :cond_2f
+    :cond_30
     const-string p2, "SOUND_NONE"
 
-    :goto_31
+    :goto_32
     new-instance v0, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda8;
 
     invoke-direct {v0, p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl$$ExternalSyntheticLambda8;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;Lcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;)V
@@ -13885,16 +14393,16 @@
 
     return-void
 
-    .line 3139
-    :cond_3a
-    :goto_3a
+    .line 3218
+    :cond_3b
+    :goto_3b
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p2, "startRecordingRequest is error, mSession or surface is null"
+    const-string/jumbo p2, "startRecordingRequest is error, mSession or surface is null"
 
     invoke-static {p0, p2}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3140
+    .line 3219
     const-string p0, "no surface or session"
 
     invoke-interface {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;->onError(Ljava/lang/String;)V
@@ -13905,34 +14413,34 @@
 .method private stopRecordingRequest()V
     .registers 3
 
-    .line 3129
+    .line 3208
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopRecordingRequest"
+    const-string/jumbo v1, "stopRecordingRequest"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     const/4 v0, 0x0
 
-    .line 3130
+    .line 3209
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
 
-    .line 3131
+    .line 3210
     invoke-direct {p0, v0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doEnableVideoAutoFlash(ZZ)V
 
-    .line 3132
+    .line 3211
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsSupportShutterSound:Z
 
-    if-eqz v0, :cond_14
+    if-eqz v0, :cond_15
 
     const-string v0, "VideoStop.ogg"
 
-    goto :goto_16
+    goto :goto_17
 
-    :cond_14
+    :cond_15
     const-string v0, "SOUND_NONE"
 
-    :goto_16
+    :goto_17
     invoke-direct {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doShutterSoundPlay(Ljava/lang/String;)V
 
     return-void
@@ -13941,19 +14449,19 @@
 .method private unloadSoundEffectSource()V
     .registers 5
 
-    .line 1249
+    .line 1267
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[unloadSoundEffectSource] ++ "
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1250
+    .line 1268
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayerLock:Ljava/lang/Object;
 
     monitor-enter v1
 
-    .line 1251
+    .line 1269
     :try_start_a
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
@@ -13963,19 +14471,19 @@
 
     if-eqz v3, :cond_28
 
-    .line 1252
+    .line 1270
     iget v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShutterClickSampleId:I
 
     invoke-interface {v2, v3}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
-    .line 1253
+    .line 1271
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
     iget v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStartVideoRecordingSampleId:I
 
     invoke-interface {v2, v3}, Lcom/transsion/camera/utils/sound/IActionSound;->unload(I)V
 
-    .line 1254
+    .line 1272
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
     iget v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mStopVideoRecordingSampleId:I
@@ -13993,20 +14501,20 @@
     :goto_28
     const/4 v2, 0x0
 
-    .line 1256
+    .line 1274
     iput-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShutterSoundLoaded:Z
 
     const/4 v2, 0x0
 
-    .line 1257
+    .line 1275
     iput-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
-    .line 1258
+    .line 1276
     const-string p0, "[unloadSoundEffectSource] -- "
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1259
+    .line 1277
     monitor-exit v1
 
     return-void
@@ -14022,7 +14530,7 @@
 .method private updateOnePeriodFlashTime(Landroid/hardware/camera2/CaptureResult;)V
     .registers 3
 
-    .line 2460
+    .line 2537
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0, p1}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->updateOnePeriodFlashTime(Landroid/hardware/camera2/CaptureResult;)[I
@@ -14031,14 +14539,14 @@
 
     const/4 v0, 0x0
 
-    .line 2461
+    .line 2538
     aget v0, p1, v0
 
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAeChangeMinDuration:I
 
     const/4 v0, 0x1
 
-    .line 2462
+    .line 2539
     aget p1, p1, v0
 
     iput p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAeChangeTimeOut:I
@@ -14049,165 +14557,172 @@
 .method private updateSurface(Lcom/transsion/camera/adapter/CameraDataChannel;)V
     .registers 4
 
-    .line 1334
+    .line 1352
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getCameraDataType()I
 
     move-result v0
 
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOutputType:I
 
-    .line 1335
+    .line 1353
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getPreviewSurface()Landroid/view/Surface;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewSurface:Landroid/view/Surface;
 
-    .line 1336
+    .line 1354
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getSlavePreviewSurface()Landroid/view/Surface;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlavePreviewSurface:Landroid/view/Surface;
 
-    .line 1337
+    .line 1355
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getAuxPreviewSurface()Landroid/view/Surface;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAuxPreviewSurface:Landroid/view/Surface;
 
-    .line 1338
+    .line 1356
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getBackgroundPreviewSurface()Landroid/view/Surface;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundPreviewSurface:Landroid/view/Surface;
 
-    .line 1339
+    .line 1357
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getImageSurface()Lcom/transsion/camera/adapter/IBGSurface;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    .line 1340
+    .line 1358
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getQcomJpegSurface()Lcom/transsion/camera/adapter/IBGSurface;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mQcomJpegSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    .line 1341
+    .line 1359
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getRawImageSurface()[Landroid/view/Surface;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRawImageSurface:[Landroid/view/Surface;
 
-    .line 1342
+    .line 1360
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getPostAlgoSurface()[Landroid/view/Surface;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
-    .line 1343
+    .line 1361
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getPostAlgoSensorIds()[I
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPostAlgoSensorIds:[I
 
-    .line 1344
+    .line 1362
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getYuvImageSurface()Lcom/transsion/camera/adapter/IBGSurface;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mYuvImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    .line 1345
+    .line 1363
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getThumbnailSurface()Landroid/view/Surface;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mThumbnailSurface:Landroid/view/Surface;
 
-    .line 1346
+    .line 1364
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getFastThumbSurface()Landroid/view/Surface;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mFastThumbSurface:Landroid/view/Surface;
 
-    .line 1348
+    .line 1365
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getBadgePreviewSurface()Landroid/view/Surface;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    .line 1367
     iget v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOutputType:I
 
     const/4 v1, 0x2
 
-    if-eq v1, v0, :cond_65
+    if-eq v1, v0, :cond_6b
 
     const/4 v1, 0x3
 
-    if-ne v1, v0, :cond_57
+    if-ne v1, v0, :cond_5d
 
-    goto :goto_65
+    goto :goto_6b
 
-    :cond_57
+    :cond_5d
     const/4 p1, 0x0
 
-    .line 1355
+    .line 1374
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
     const/4 p1, 0x0
 
-    .line 1356
+    .line 1375
     iput p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
 
-    .line 1357
+    .line 1376
     iput p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameHeight:I
 
-    .line 1358
+    .line 1377
     iput p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameWidth:I
 
     const/4 p1, 0x1
 
-    .line 1359
+    .line 1378
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsPrepareSuccess:Z
 
     return-void
 
-    .line 1349
-    :cond_65
-    :goto_65
+    .line 1368
+    :cond_6b
+    :goto_6b
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getVideoSurface()Landroid/view/Surface;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecordSurface:Landroid/view/Surface;
 
-    .line 1350
+    .line 1369
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getVideoFrameRate()I
 
     move-result v0
 
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameRate:I
 
-    .line 1351
+    .line 1370
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getVideoFrameHeight()I
 
     move-result v0
 
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameHeight:I
 
-    .line 1352
+    .line 1371
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->getVideoFrameWidth()I
 
     move-result v0
 
     iput v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mVideoFrameWidth:I
 
-    .line 1353
+    .line 1372
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraDataChannel;->isPrepareSuccess()Z
 
     move-result p1
@@ -14220,7 +14735,7 @@
 .method private usePreAEAFCaptureFlow()Z
     .registers 2
 
-    .line 2618
+    .line 2695
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {p0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->getIspVersion()I
@@ -14244,7 +14759,7 @@
 .method private usePreAECaptureFlow()Z
     .registers 1
 
-    .line 2622
+    .line 2699
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraCapabilities;->usePreAECaptureFlow()Z
@@ -14256,11 +14771,38 @@
 
 
 # virtual methods
-.method public addDevicePreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;)V
-    .registers 2
+.method public addDeviceNV21PreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
+    .registers 4
 
-    .line 640
-    invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doAddPreviewCallBack(Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;)V
+    .line 646
+    iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mNV21PreviewDataCallBack:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v0, p1}, Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V
+
+    .line 647
+    sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "addDeviceNV21PreviewDataCallback, callback:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mNV21PreviewDataCallBack:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p1, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -14268,7 +14810,7 @@
 .method public addGenderAttributeCallback(Lcom/transsion/camera/adapter/CameraProxy$GenderAttributeCallback;)V
     .registers 2
 
-    .line 710
+    .line 722
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->addGenderAttributeCallback(Lcom/transsion/camera/adapter/CameraProxy$GenderAttributeCallback;)V
@@ -14279,20 +14821,21 @@
 .method public autoFocus(Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusCallback;)V
     .registers 2
 
-    .line 575
+    .line 581
     :try_start_0
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doAutoFocus(Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusCallback;)V
     :try_end_3
     .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_0 .. :try_end_3} :catch_4
     .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_3} :catch_4
     .catch Ljava/lang/IllegalStateException; {:try_start_0 .. :try_end_3} :catch_4
+    .catch Ljava/lang/SecurityException; {:try_start_0 .. :try_end_3} :catch_4
 
     return-void
 
     :catch_4
     move-exception p0
 
-    .line 577
+    .line 583
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -14301,7 +14844,7 @@
 .method public cancelAutoFocus()V
     .registers 1
 
-    .line 584
+    .line 590
     :try_start_0
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doCancelAutoFocus()V
     :try_end_3
@@ -14314,7 +14857,7 @@
     :catch_4
     move-exception p0
 
-    .line 586
+    .line 592
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -14323,7 +14866,7 @@
 .method public cancelTakePicture()V
     .registers 1
 
-    .line 542
+    .line 548
     :try_start_0
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doCancelCapture()V
     :try_end_3
@@ -14336,7 +14879,7 @@
     :catch_4
     move-exception p0
 
-    .line 544
+    .line 550
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -14345,12 +14888,12 @@
 .method protected checkCaptureResult(Landroid/hardware/camera2/CaptureResult;)V
     .registers 5
 
-    .line 4035
+    .line 4114
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mInContinuousCapture:Z
 
     if-eqz v0, :cond_c
 
-    .line 4036
+    .line 4115
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "No need to check shot2shot when it is continuous shot"
@@ -14359,7 +14902,7 @@
 
     return-void
 
-    .line 4040
+    .line 4119
     :cond_c
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mNeedCaptureSound:Z
 
@@ -14385,7 +14928,7 @@
 
     if-nez v0, :cond_41
 
-    .line 4041
+    .line 4120
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -14406,12 +14949,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4042
+    .line 4121
     const-string v0, "camera_click.ogg"
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doShutterSoundPlay(Ljava/lang/String;)V
 
-    .line 4045
+    .line 4124
     :cond_41
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
@@ -14423,7 +14966,7 @@
 
     if-ne v0, v1, :cond_6f
 
-    .line 4046
+    .line 4125
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/adapter/CameraParameters2Impl;->checkShutterDone(Landroid/hardware/camera2/CaptureResult;)Z
@@ -14432,15 +14975,15 @@
 
     if-eqz v0, :cond_6f
 
-    .line 4047
+    .line 4126
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShot2ShotCallbackHolder:Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;
 
     if-eqz v0, :cond_59
 
-    .line 4048
+    .line 4127
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->onShutterDone()V
 
-    .line 4050
+    .line 4129
     :cond_59
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShot2ShotCallbacks:Ljava/util/List;
 
@@ -14461,12 +15004,12 @@
 
     check-cast v2, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;
 
-    .line 4051
+    .line 4130
     invoke-interface {v2}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->onShutterDone()V
 
     goto :goto_5f
 
-    .line 4056
+    .line 4135
     :cond_6f
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
@@ -14478,7 +15021,7 @@
 
     if-eqz v0, :cond_8b
 
-    .line 4057
+    .line 4136
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {v0, p1}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->checkOfflineSessionSupportResult(Landroid/hardware/camera2/CaptureResult;)Ljava/lang/Integer;
@@ -14487,7 +15030,7 @@
 
     if-eqz p1, :cond_8b
 
-    .line 4059
+    .line 4138
     invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
 
     move-result p1
@@ -14509,7 +15052,7 @@
 .method public clearFrameResultCallback()V
     .registers 1
 
-    .line 994
+    .line 1012
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doClearFrameResultCallback()V
 
     return-void
@@ -14518,7 +15061,7 @@
 .method public clearGenderAttributeCallback()V
     .registers 1
 
-    .line 720
+    .line 732
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->clearGenderAttributeCallback()V
@@ -14529,7 +15072,7 @@
 .method public clearStreamIdResultCallback()V
     .registers 1
 
-    .line 999
+    .line 1017
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->clearStreamIdCallback()V
@@ -14540,7 +15083,7 @@
 .method createCameraParameters(Landroid/hardware/camera2/CameraDevice;Landroid/hardware/camera2/CameraCharacteristics;Lcom/transsion/camera/adapter/CameraCapabilities2Impl;Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;)Lcom/transsion/camera/adapter/CameraParameters2Impl;
     .registers 5
 
-    .line 4464
+    .line 4542
     new-instance p0, Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/transsion/camera/adapter/CameraParameters2Impl;-><init>(Landroid/hardware/camera2/CameraDevice;Landroid/hardware/camera2/CameraCharacteristics;Lcom/transsion/camera/adapter/CameraCapabilities2Impl;Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;)V
@@ -14551,7 +15094,7 @@
 .method createCapturePictureCallback(Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;)Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
     .registers 3
 
-    .line 4468
+    .line 4546
     new-instance v0, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
 
     invoke-direct {v0, p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;-><init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;)V
@@ -14570,7 +15113,7 @@
 
     const/4 v0, 0x1
 
-    .line 1314
+    .line 1332
     :try_start_1
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doEnableVideoAutoFlash(ZZ)V
     :try_end_4
@@ -14583,7 +15126,7 @@
     :catch_5
     move-exception p0
 
-    .line 1316
+    .line 1334
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -14592,12 +15135,12 @@
 .method public getAIRawLiteMotionDetection()I
     .registers 1
 
-    .line 902
+    .line 920
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     if-eqz p0, :cond_9
 
-    .line 903
+    .line 921
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getAIRawLiteMotionDetection()I
 
     move-result p0
@@ -14613,12 +15156,12 @@
 .method public getAeExpoInfo()[I
     .registers 1
 
-    .line 848
+    .line 866
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     if-eqz p0, :cond_9
 
-    .line 849
+    .line 867
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getAeeExpoInfoResult()[I
 
     move-result-object p0
@@ -14628,7 +15171,7 @@
     :cond_9
     const/4 p0, 0x0
 
-    .line 851
+    .line 869
     new-array p0, p0, [I
 
     return-object p0
@@ -14637,12 +15180,12 @@
 .method public getAeStateResult()I
     .registers 1
 
-    .line 909
+    .line 927
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     if-eqz p0, :cond_9
 
-    .line 910
+    .line 928
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getLastAeResult()I
 
     move-result p0
@@ -14658,12 +15201,12 @@
 .method public getBrightnessResult()[I
     .registers 1
 
-    .line 894
+    .line 912
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     if-eqz p0, :cond_9
 
-    .line 895
+    .line 913
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getBrightnessResult()[I
 
     move-result-object p0
@@ -14673,7 +15216,7 @@
     :cond_9
     const/4 p0, 0x0
 
-    .line 897
+    .line 915
     new-array p0, p0, [I
 
     return-object p0
@@ -14682,7 +15225,7 @@
 .method public getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
     .registers 1
 
-    .line 672
+    .line 684
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
     return-object p0
@@ -14691,14 +15234,14 @@
 .method public getCameraId()[I
     .registers 3
 
-    .line 927
+    .line 945
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {v0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getStreamId()[I
 
     move-result-object v0
 
-    .line 928
+    .line 946
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraId:Ljava/lang/String;
 
     invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -14707,14 +15250,14 @@
 
     if-eqz v0, :cond_15
 
-    .line 930
+    .line 948
     array-length v1, v0
 
     if-lez v1, :cond_15
 
     const/4 v1, 0x0
 
-    .line 931
+    .line 949
     aget v0, v0, v1
 
     goto :goto_16
@@ -14722,7 +15265,7 @@
     :cond_15
     move v0, p0
 
-    .line 935
+    .line 953
     :goto_16
     filled-new-array {p0, v0}, [I
 
@@ -14734,7 +15277,7 @@
 .method public getCameraParameters()Lcom/transsion/camera/adapter/CameraParameters;
     .registers 1
 
-    .line 667
+    .line 679
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     return-object p0
@@ -14743,7 +15286,7 @@
 .method public getCaptureResult()Landroid/hardware/camera2/CaptureResult;
     .registers 1
 
-    .line 922
+    .line 940
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResult:Landroid/hardware/camera2/CaptureResult;
 
     return-object p0
@@ -14752,12 +15295,12 @@
 .method public getEVList()[I
     .registers 1
 
-    .line 887
+    .line 905
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     if-eqz p0, :cond_9
 
-    .line 888
+    .line 906
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getEVList()[I
 
     move-result-object p0
@@ -14767,7 +15310,7 @@
     :cond_9
     const/4 p0, 0x0
 
-    .line 890
+    .line 908
     new-array p0, p0, [I
 
     return-object p0
@@ -14776,12 +15319,12 @@
 .method public getHDRAeExpoInfo()[I
     .registers 1
 
-    .line 856
+    .line 874
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     if-eqz p0, :cond_9
 
-    .line 857
+    .line 875
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getHDRAeExpoInfoResult()[I
 
     move-result-object p0
@@ -14791,7 +15334,7 @@
     :cond_9
     const/4 p0, 0x0
 
-    .line 859
+    .line 877
     new-array p0, p0, [I
 
     return-object p0
@@ -14800,7 +15343,7 @@
 .method getInnerCameraParameters(I)Lcom/transsion/camera/adapter/CameraParameters2Impl;
     .registers 2
 
-    .line 4472
+    .line 4550
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     return-object p0
@@ -14809,7 +15352,7 @@
 .method public getJpegMaxSize()I
     .registers 1
 
-    .line 917
+    .line 935
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {p0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->getJpegMaxSize()I
@@ -14822,12 +15365,12 @@
 .method public getLlsAeExpoInfo()[I
     .registers 1
 
-    .line 880
+    .line 898
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     if-eqz p0, :cond_9
 
-    .line 881
+    .line 899
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getLlsInfoResult()[I
 
     move-result-object p0
@@ -14837,7 +15380,7 @@
     :cond_9
     const/4 p0, 0x0
 
-    .line 883
+    .line 901
     new-array p0, p0, [I
 
     return-object p0
@@ -14846,12 +15389,12 @@
 .method public getMFNRAeExpoInfo()[I
     .registers 1
 
-    .line 864
+    .line 882
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     if-eqz p0, :cond_9
 
-    .line 865
+    .line 883
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getMFNRAeExpoInfoResult()[I
 
     move-result-object p0
@@ -14861,7 +15404,7 @@
     :cond_9
     const/4 p0, 0x0
 
-    .line 867
+    .line 885
     new-array p0, p0, [I
 
     return-object p0
@@ -14870,12 +15413,12 @@
 .method public getNightAeExpoInfo()[I
     .registers 1
 
-    .line 872
+    .line 890
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     if-eqz p0, :cond_9
 
-    .line 873
+    .line 891
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->getNightAeExpoInfoResult()[I
 
     move-result-object p0
@@ -14885,7 +15428,7 @@
     :cond_9
     const/4 p0, 0x0
 
-    .line 875
+    .line 893
     new-array p0, p0, [I
 
     return-object p0
@@ -14894,7 +15437,7 @@
 .method getRequestHandler()Landroid/os/Handler;
     .registers 1
 
-    .line 4476
+    .line 4554
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     return-object p0
@@ -14903,7 +15446,7 @@
 .method public init(Landroid/hardware/camera2/CameraCharacteristics;Lcom/transsion/camera/adapter/CameraCapabilities2Impl;Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;)V
     .registers 7
 
-    .line 238
+    .line 244
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -14922,10 +15465,10 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 239
+    .line 245
     iput-object p3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
-    .line 240
+    .line 246
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCameraDevice:Landroid/hardware/camera2/CameraDevice;
 
     invoke-virtual {p0, v0, p1, p2, p3}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->createCameraParameters(Landroid/hardware/camera2/CameraDevice;Landroid/hardware/camera2/CameraCharacteristics;Lcom/transsion/camera/adapter/CameraCapabilities2Impl;Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;)Lcom/transsion/camera/adapter/CameraParameters2Impl;
@@ -14934,10 +15477,10 @@
 
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
-    .line 241
+    .line 247
     iput-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCapabilities:Lcom/transsion/camera/adapter/CameraCapabilities2Impl;
 
-    .line 243
+    .line 249
     sget-object p2, Landroid/hardware/camera2/CameraCharacteristics;->INFO_SUPPORTED_HARDWARE_LEVEL:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {p1, p2}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -14964,7 +15507,7 @@
     :goto_34
     iput-boolean p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsLegacyDevice:Z
 
-    .line 245
+    .line 251
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p2
@@ -14973,7 +15516,7 @@
 
     iput-boolean p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSupportSuperAntiVideoV2:Z
 
-    .line 246
+    .line 252
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p2
@@ -14982,12 +15525,12 @@
 
     iput-boolean p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSupportHFPSAntiVideo:Z
 
-    .line 247
+    .line 253
     sget-boolean p2, Lcom/transsion/camera/utils/FeatureSupport;->sDbgReduceRecorderPreviewTempThresh:Z
 
     if-eqz p2, :cond_4d
 
-    .line 248
+    .line 254
     sget p2, Lcom/transsion/camera/utils/FeatureSupport;->sReduceRecorderPreviewTempThresh:I
 
     goto :goto_53
@@ -15002,7 +15545,7 @@
     :goto_53
     iput p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReduceFpsThermalThreshold:I
 
-    .line 249
+    .line 255
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p2
@@ -15011,14 +15554,14 @@
 
     iput-boolean p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mForceAfTrigger:Z
 
-    .line 250
+    .line 256
     new-instance p2, Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-direct {p2, p1, p3}, Lcom/transsion/camera/adapter/CaptureResultMonitor;-><init>(Landroid/hardware/camera2/CameraCharacteristics;Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;)V
 
     iput-object p2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
-    .line 251
+    .line 257
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p1
@@ -15033,7 +15576,7 @@
 .method public isMTKCaptureFlow()Z
     .registers 1
 
-    .line 1159
+    .line 1177
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {p0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isMTKCaptureFlow()Z
@@ -15046,7 +15589,7 @@
 .method public isMultiCamera()Z
     .registers 2
 
-    .line 3673
+    .line 3747
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isSatCamera()Z
 
     move-result v0
@@ -15076,7 +15619,7 @@
 .method public isOfflineJniSupport()Z
     .registers 1
 
-    .line 1169
+    .line 1187
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {p0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isOfflineJniSupport()Z
@@ -15089,7 +15632,7 @@
 .method public isQcomCaptureFlow()Z
     .registers 1
 
-    .line 1164
+    .line 1182
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {p0}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->isQcomCaptureFlow()Z
@@ -15102,7 +15645,7 @@
 .method public isReleased()Z
     .registers 1
 
-    .line 1154
+    .line 1172
     iget-boolean p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
     return p0
@@ -15111,7 +15654,7 @@
 .method public isVssSupported()Z
     .registers 1
 
-    .line 1122
+    .line 1140
     iget-boolean p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsLegacyDevice:Z
 
     xor-int/lit8 p0, p0, 0x1
@@ -15122,7 +15665,7 @@
 .method public offlineJniMetadata(Ljava/lang/Object;ZZ)V
     .registers 4
 
-    .line 1174
+    .line 1192
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {p0, p1, p2, p3}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->offlineJniMetadata(Ljava/lang/Object;ZZ)V
@@ -15133,7 +15676,7 @@
 .method public onTemperatureChanged(I)V
     .registers 5
 
-    .line 829
+    .line 847
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -15152,7 +15695,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 831
+    .line 849
     iget v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReduceFpsThermalThreshold:I
 
     if-lt p1, v0, :cond_1e
@@ -15168,23 +15711,23 @@
 
     if-ge v1, v0, :cond_27
 
-    .line 833
+    .line 851
     :cond_24
     iput p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCurrentThermal:I
 
     return-void
 
-    .line 836
+    .line 854
     :cond_27
     iput p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCurrentThermal:I
 
-    .line 839
+    .line 857
     :try_start_29
     iget-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
 
     if-eqz p1, :cond_30
 
-    .line 840
+    .line 858
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
     :try_end_30
     .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_29 .. :try_end_30} :catch_31
@@ -15197,7 +15740,7 @@
     :catch_31
     move-exception p0
 
-    .line 843
+    .line 861
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -15226,19 +15769,19 @@
 .method public preparePreview(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;I)V
     .registers 5
 
-    .line 256
+    .line 262
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "preparePreview start"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 257
+    .line 263
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 259
+    .line 265
     :try_start_b
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->createDeferredSession(Lcom/transsion/camera/adapter/CameraProxy$DeferredData;I)V
     :try_end_e
@@ -15253,10 +15796,10 @@
     :catch_f
     move-exception p0
 
-    .line 265
+    .line 271
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 267
+    .line 273
     :goto_13
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
@@ -15264,7 +15807,7 @@
 
     sub-long/2addr p0, v0
 
-    .line 268
+    .line 274
     sget-object p2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -15293,7 +15836,7 @@
 .method public registerDualLensCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraDualLensCallback;I)V
     .registers 6
 
-    .line 964
+    .line 982
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -15318,7 +15861,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 965
+    .line 983
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doRegisterDualLensCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraDualLensCallback;I)V
 
     return-void
@@ -15327,7 +15870,7 @@
 .method public registerFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
     .registers 5
 
-    .line 982
+    .line 1000
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -15346,25 +15889,25 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 983
+    .line 1001
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
 
     return-void
 .end method
 
-.method registerSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+.method registerSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
     .registers 4
 
     if-nez p1, :cond_9
 
-    .line 3604
+    .line 3683
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "registerSettingPreviewCallback error [why null]"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3606
+    .line 3685
     :cond_9
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSettingPreviewDataCallBacks:Ljava/util/concurrent/CopyOnWriteArrayList;
 
@@ -15374,7 +15917,7 @@
 
     if-nez v0, :cond_16
 
-    .line 3607
+    .line 3686
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSettingPreviewDataCallBacks:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {p0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
@@ -15383,11 +15926,11 @@
     return-void
 .end method
 
-.method public registerSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+.method public registerSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
     .registers 2
 
-    .line 645
-    invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doRegisterSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+    .line 657
+    invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doRegisterSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 .end method
@@ -15395,7 +15938,7 @@
 .method public registerShot2ShotCallback(Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;)V
     .registers 3
 
-    .line 1099
+    .line 1117
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShot2ShotCallbacks:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
@@ -15404,7 +15947,7 @@
 
     if-nez v0, :cond_d
 
-    .line 1100
+    .line 1118
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShot2ShotCallbacks:Ljava/util/List;
 
     invoke-interface {p0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -15416,7 +15959,7 @@
 .method public registerStreamIdCallback(Lcom/transsion/camera/adapter/CameraProxy$StreamIdCallback;)V
     .registers 2
 
-    .line 725
+    .line 737
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->registerStreamIdCallback(Lcom/transsion/camera/adapter/CameraProxy$StreamIdCallback;)V
@@ -15427,7 +15970,7 @@
 .method release()V
     .registers 5
 
-    .line 1129
+    .line 1147
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -15448,29 +15991,29 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1131
+    .line 1149
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShot2ShotCallbacks:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->clear()V
 
-    .line 1132
+    .line 1150
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRequestHandler:Landroid/os/Handler;
 
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 1133
+    .line 1151
     iget-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
 
     const/4 v3, 0x0
 
     if-eqz v1, :cond_36
 
-    .line 1134
+    .line 1152
     iput-boolean v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mRecorderState:Z
 
-    .line 1135
+    .line 1153
     iget-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsSupportShutterSound:Z
 
     if-eqz v1, :cond_31
@@ -15485,34 +16028,39 @@
     :goto_33
     invoke-direct {p0, v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doShutterSoundPlay(Ljava/lang/String;)V
 
-    .line 1137
+    .line 1155
     :cond_36
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->closeSession()V
 
-    .line 1138
+    .line 1156
     iput-boolean v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mInContinuousCapture:Z
 
-    .line 1139
+    .line 1157
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     if-eqz v1, :cond_42
 
-    .line 1140
+    .line 1158
     invoke-interface {v1, v3}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->setContinuousCapture(Z)V
 
     :cond_42
     const/4 v1, 0x1
 
-    .line 1142
+    .line 1160
     iput-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
-    .line 1143
+    .line 1161
     iput-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraStartPreviewCallback;
 
-    .line 1144
+    .line 1162
     iput-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPreviewFrameCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;
 
-    .line 1146
+    .line 1163
+    iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBypassFrames:Ljava/util/Set;
+
+    invoke-interface {v1}, Ljava/util/Set;->clear()V
+
+    .line 1164
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -15539,10 +16087,10 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1148
+    .line 1166
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->unloadSoundEffectSource()V
 
-    .line 1149
+    .line 1167
     const-string p0, "release end"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
@@ -15553,7 +16101,7 @@
 .method public removeGenderAttributeCallback(Lcom/transsion/camera/adapter/CameraProxy$GenderAttributeCallback;)V
     .registers 2
 
-    .line 715
+    .line 727
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->removeGenderAttributeCallback(Lcom/transsion/camera/adapter/CameraProxy$GenderAttributeCallback;)V
@@ -15564,7 +16112,7 @@
 .method public setActionSound(Lcom/transsion/camera/utils/sound/IActionSound;)V
     .registers 2
 
-    .line 1308
+    .line 1326
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSoundPlayer:Lcom/transsion/camera/utils/sound/IActionSound;
 
     return-void
@@ -15573,7 +16121,7 @@
 .method public setAnimalEyeDetectCallback(Lcom/transsion/camera/adapter/CameraProxy$AnimalEyeDetectionCallback;)V
     .registers 5
 
-    .line 958
+    .line 976
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -15592,7 +16140,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 959
+    .line 977
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doSetAnimalEyeDetectCallback(Lcom/transsion/camera/adapter/CameraProxy$AnimalEyeDetectionCallback;)V
 
     return-void
@@ -15601,7 +16149,7 @@
 .method public setAutoFocusMoveCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusMoveCallback;)V
     .registers 2
 
-    .line 592
+    .line 598
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doSetAutoFocusMoveCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusMoveCallback;)V
 
     return-void
@@ -15610,7 +16158,7 @@
 .method public setCameraBVCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraBVCallback;)V
     .registers 5
 
-    .line 970
+    .line 988
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -15629,7 +16177,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 971
+    .line 989
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doSetBVCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraBVCallback;)V
 
     return-void
@@ -15638,19 +16186,19 @@
 .method public setCameraDataChannel(Lcom/transsion/camera/adapter/CameraDataChannel;)V
     .registers 5
 
-    .line 623
+    .line 629
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "setCameraDataChannel start"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 624
+    .line 630
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 626
+    .line 632
     :try_start_b
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doSetDataChannel(Lcom/transsion/camera/adapter/CameraDataChannel;)V
     :try_end_e
@@ -15665,10 +16213,10 @@
     :catch_f
     move-exception p0
 
-    .line 632
+    .line 638
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 634
+    .line 640
     :goto_13
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
@@ -15676,7 +16224,7 @@
 
     sub-long/2addr p0, v0
 
-    .line 635
+    .line 641
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -15705,7 +16253,7 @@
 .method public setCameraOfflineSessionListener(Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;)V
     .registers 5
 
-    .line 448
+    .line 454
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -15724,7 +16272,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 449
+    .line 455
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOfflineSessionListener:Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;
 
     return-void
@@ -15733,14 +16281,14 @@
 .method public setCameraParameters(Lcom/transsion/camera/adapter/CameraParameters;)V
     .registers 3
 
-    .line 655
+    .line 667
     sget-object p1, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "setCameraParameters start"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 657
+    .line 669
     :try_start_7
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doParameterRepeatingRequest()V
     :try_end_a
@@ -15754,10 +16302,10 @@
     :catch_b
     move-exception p0
 
-    .line 660
+    .line 672
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 662
+    .line 674
     :goto_f
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -15771,7 +16319,7 @@
 .method public setEyeDetectionCallback(Lcom/transsion/camera/adapter/CameraProxy$EyeDetectionCallback;)V
     .registers 5
 
-    .line 946
+    .line 964
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -15790,7 +16338,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 947
+    .line 965
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doSetEyeDetectionCallback(Lcom/transsion/camera/adapter/CameraProxy$EyeDetectionCallback;)V
 
     return-void
@@ -15799,7 +16347,7 @@
 .method public setFaceDetectionCallback(Lcom/transsion/camera/adapter/CameraProxy$FaceDetectionCallback;)V
     .registers 2
 
-    .line 695
+    .line 707
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doSetFaceDetectionCallback(Lcom/transsion/camera/adapter/CameraProxy$FaceDetectionCallback;)V
 
     return-void
@@ -15808,7 +16356,7 @@
 .method public setFlashStateCallback(Lcom/transsion/camera/adapter/CameraProxy$IFlashStateCallback;)V
     .registers 5
 
-    .line 1111
+    .line 1129
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -15827,7 +16375,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1112
+    .line 1130
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->setFlashStateCallback(Lcom/transsion/camera/adapter/CameraProxy$IFlashStateCallback;)V
@@ -15838,7 +16386,7 @@
 .method public setHumanDetCallback(Lcom/transsion/camera/adapter/CameraProxy$HumanDetectionCallback;)V
     .registers 5
 
-    .line 952
+    .line 970
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -15857,7 +16405,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 953
+    .line 971
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doSetHumanDetCallback(Lcom/transsion/camera/adapter/CameraProxy$HumanDetectionCallback;)V
 
     return-void
@@ -15866,16 +16414,16 @@
 .method public setLowConfigReduceLoading(Z)V
     .registers 3
 
-    .line 301
+    .line 307
     :try_start_0
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     if-eqz v0, :cond_9
 
-    .line 303
+    .line 309
     iput-boolean p1, v0, Lcom/transsion/camera/adapter/CameraParameters;->mEnableLowConfig:Z
 
-    .line 304
+    .line 310
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setRepeatingRequest()V
     :try_end_9
     .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_0 .. :try_end_9} :catch_a
@@ -15887,7 +16435,7 @@
     :catch_a
     move-exception p0
 
-    .line 307
+    .line 313
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -15896,7 +16444,7 @@
 .method public setModeThumbnailSource(I)V
     .registers 2
 
-    .line 824
+    .line 842
     iput p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mModeThumbnailSource:I
 
     return-void
@@ -15905,10 +16453,10 @@
 .method public setPause(Z)V
     .registers 4
 
-    .line 1187
+    .line 1205
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsPause:Z
 
-    .line 1188
+    .line 1206
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -15933,7 +16481,7 @@
 .method public setPictureGPSLocation(Landroid/location/Location;)V
     .registers 2
 
-    .line 618
+    .line 624
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CameraParameters;->setJpegGPSLocation(Landroid/location/Location;)V
@@ -15944,7 +16492,7 @@
 .method public setPictureOrientation(I)V
     .registers 2
 
-    .line 606
+    .line 612
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CameraParameters;->setJpegOrientation(I)V
@@ -15955,7 +16503,7 @@
 .method public setSession(Landroid/hardware/camera2/CameraCaptureSession;)V
     .registers 5
 
-    .line 4456
+    .line 4534
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -15974,7 +16522,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4457
+    .line 4535
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     return-void
@@ -15989,7 +16537,7 @@
 
     goto :goto_a
 
-    .line 1081
+    .line 1099
     :cond_4
     new-instance v0, Ljava/lang/ref/WeakReference;
 
@@ -16006,7 +16554,7 @@
 .method protected setShot2ShotCallbackHolder(Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;)V
     .registers 2
 
-    .line 1090
+    .line 1108
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShot2ShotCallbackHolder:Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;
 
     return-void
@@ -16017,7 +16565,7 @@
 
     if-eqz p1, :cond_f
 
-    .line 1085
+    .line 1103
     invoke-virtual {p1}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
 
     move-result-object v0
@@ -16026,7 +16574,7 @@
 
     goto :goto_f
 
-    .line 1086
+    .line 1104
     :cond_9
     new-instance v0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;
 
@@ -16038,7 +16586,7 @@
     :goto_f
     const/4 v0, 0x0
 
-    .line 1085
+    .line 1103
     :goto_10
     invoke-virtual {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->setShot2ShotCallbackHolder(Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;)V
 
@@ -16048,7 +16596,7 @@
 .method public setShutterSoundEffect(ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .registers 5
 
-    .line 1117
+    .line 1135
     invoke-direct {p0, p1, p2, p3, p4}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->loadSoundEffectSource(ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
@@ -16057,7 +16605,7 @@
 .method public setVideoHDRInfoCallback(Lcom/transsion/camera/adapter/CameraProxy$VideoHDRInfoCallback;)V
     .registers 2
 
-    .line 705
+    .line 717
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doSetVideoHDRInfoCallback(Lcom/transsion/camera/adapter/CameraProxy$VideoHDRInfoCallback;)V
 
     return-void
@@ -16066,7 +16614,7 @@
 .method public setVideoOrientation(I)V
     .registers 2
 
-    .line 611
+    .line 617
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CameraParameters;->setVideoOrientation(I)V
@@ -16081,7 +16629,7 @@
 
     if-ne p1, v0, :cond_6
 
-    .line 1200
+    .line 1218
     const-string p1, "VideoRecord.ogg"
 
     goto :goto_e
@@ -16091,16 +16639,16 @@
 
     if-ne p1, v0, :cond_c
 
-    .line 1202
+    .line 1220
     const-string p1, "VideoStop.ogg"
 
     goto :goto_e
 
-    .line 1201
+    .line 1219
     :cond_c
     const-string p1, "camera_click.ogg"
 
-    .line 1204
+    .line 1222
     :goto_e
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doShutterSoundPlay(Ljava/lang/String;Lcom/transsion/camera/utils/sound/IActionSound$IPlayCallback;)V
 
@@ -16110,7 +16658,7 @@
 .method public shutterSoundPlay(Ljava/lang/String;)V
     .registers 2
 
-    .line 1193
+    .line 1211
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doShutterSoundPlay(Ljava/lang/String;)V
 
     return-void
@@ -16119,7 +16667,7 @@
 .method startContinuousShot(Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;I)V
     .registers 3
 
-    .line 559
+    .line 565
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doStartContinuousCapture(Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;I)V
 
     return-void
@@ -16128,7 +16676,7 @@
 .method public startFaceDetection()V
     .registers 1
 
-    .line 741
+    .line 753
     :try_start_0
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doStartFaceDetection()V
     :try_end_3
@@ -16142,7 +16690,7 @@
     :catch_4
     move-exception p0
 
-    .line 743
+    .line 755
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -16151,7 +16699,7 @@
 .method public startFaceDetection(Lcom/transsion/camera/adapter/CameraProxy$IFaceDetectionListener;)V
     .registers 2
 
-    .line 700
+    .line 712
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->setFaceDetectionListener(Lcom/transsion/camera/adapter/CameraProxy$IFaceDetectionListener;)V
@@ -16162,51 +16710,51 @@
 .method public startPreview(Lcom/transsion/camera/adapter/CameraProxy$CameraStartPreviewCallback;Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;)V
     .registers 5
 
-    .line 273
+    .line 279
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startPreview start"
+    const-string/jumbo v1, "startPreview start"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 274
+    .line 280
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 276
-    :try_start_b
+    .line 282
+    :try_start_c
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doStartPreview(Lcom/transsion/camera/adapter/CameraProxy$CameraStartPreviewCallback;Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;)V
-    :try_end_e
-    .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_b .. :try_end_e} :catch_f
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_b .. :try_end_e} :catch_f
-    .catch Ljava/lang/SecurityException; {:try_start_b .. :try_end_e} :catch_f
-    .catch Ljava/lang/IllegalStateException; {:try_start_b .. :try_end_e} :catch_f
+    :try_end_f
+    .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_c .. :try_end_f} :catch_10
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_c .. :try_end_f} :catch_10
+    .catch Ljava/lang/SecurityException; {:try_start_c .. :try_end_f} :catch_10
+    .catch Ljava/lang/IllegalStateException; {:try_start_c .. :try_end_f} :catch_10
 
-    goto :goto_13
+    goto :goto_14
 
-    :catch_f
+    :catch_10
     move-exception p0
 
-    .line 278
+    .line 284
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 280
-    :goto_13
+    .line 286
+    :goto_14
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide p0
 
     sub-long/2addr p0, v0
 
-    .line 281
+    .line 287
     sget-object p2, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "startPreview end, process time = "
+    const-string/jumbo v1, "startPreview end, process time = "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -16222,7 +16770,7 @@
 
     invoke-static {p2, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 282
+    .line 288
     invoke-static {}, Lcom/transsion/camera/thub/TranSchedManagerProxy;->getInstance()Lcom/transsion/camera/thub/TranSchedManagerProxy;
 
     move-result-object p0
@@ -16239,7 +16787,7 @@
 .method public startRecording(Lcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;Z)V
     .registers 3
 
-    .line 678
+    .line 690
     :try_start_0
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->startRecordingRequest(Lcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;Z)V
     :try_end_3
@@ -16252,7 +16800,7 @@
     :catch_4
     move-exception p0
 
-    .line 680
+    .line 692
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -16261,7 +16809,7 @@
 .method public startVideoHDRInfoDetect()V
     .registers 1
 
-    .line 768
+    .line 780
     :try_start_0
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doStartVideoHDRInfoDetect()V
     :try_end_3
@@ -16274,7 +16822,7 @@
     :catch_4
     move-exception p0
 
-    .line 770
+    .line 782
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -16283,7 +16831,7 @@
 .method public stopContinuousShot()V
     .registers 1
 
-    .line 564
+    .line 570
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doStopContinuousCapture()V
 
     return-void
@@ -16292,7 +16840,7 @@
 .method public stopContinuousShotCount()V
     .registers 1
 
-    .line 569
+    .line 575
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doStopContinuousCount()V
 
     return-void
@@ -16303,7 +16851,7 @@
 
     const/4 v0, 0x1
 
-    .line 750
+    .line 762
     :try_start_1
     invoke-direct {p0, v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doStopFaceDetection(Z)V
     :try_end_4
@@ -16316,7 +16864,7 @@
     :catch_5
     move-exception p0
 
-    .line 752
+    .line 764
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -16325,7 +16873,7 @@
 .method public stopFaceDetection(Z)V
     .registers 2
 
-    .line 759
+    .line 771
     :try_start_0
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doStopFaceDetection(Z)V
     :try_end_3
@@ -16338,7 +16886,7 @@
     :catch_4
     move-exception p0
 
-    .line 761
+    .line 773
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -16347,7 +16895,7 @@
 .method public stopGenderAttributeDetection()V
     .registers 1
 
-    .line 735
+    .line 747
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->clearGenderAttributeCallback()V
 
     return-void
@@ -16356,14 +16904,14 @@
 .method public stopPreview()V
     .registers 5
 
-    .line 287
+    .line 293
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stopPreview start, mReleased:"
+    const-string/jumbo v2, "stopPreview start, mReleased:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -16377,43 +16925,43 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 288
+    .line 294
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 290
-    :try_start_1c
+    .line 296
+    :try_start_1d
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doStopPreview()V
-    :try_end_1f
-    .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_1c .. :try_end_1f} :catch_20
-    .catch Ljava/lang/InterruptedException; {:try_start_1c .. :try_end_1f} :catch_20
-    .catch Ljava/lang/IllegalStateException; {:try_start_1c .. :try_end_1f} :catch_20
+    :try_end_20
+    .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_1d .. :try_end_20} :catch_21
+    .catch Ljava/lang/InterruptedException; {:try_start_1d .. :try_end_20} :catch_21
+    .catch Ljava/lang/IllegalStateException; {:try_start_1d .. :try_end_20} :catch_21
 
-    goto :goto_24
+    goto :goto_25
 
-    :catch_20
+    :catch_21
     move-exception p0
 
-    .line 292
+    .line 298
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 294
-    :goto_24
+    .line 300
+    :goto_25
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v2
 
     sub-long/2addr v2, v0
 
-    .line 295
+    .line 301
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "stopPreview end, process time = "
+    const-string/jumbo v1, "stopPreview end, process time = "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -16435,7 +16983,7 @@
 .method public stopRecording()V
     .registers 1
 
-    .line 687
+    .line 699
     :try_start_0
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->stopRecordingRequest()V
     :try_end_3
@@ -16448,7 +16996,7 @@
     :catch_4
     move-exception p0
 
-    .line 689
+    .line 701
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -16457,51 +17005,51 @@
 .method public stopRepeating()V
     .registers 6
 
-    .line 314
+    .line 320
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
-    if-eqz v0, :cond_3f
+    if-eqz v0, :cond_41
 
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
     if-eqz v0, :cond_9
 
-    goto :goto_3f
+    goto :goto_41
 
-    .line 317
+    .line 323
     :cond_9
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopRepeating start"
+    const-string/jumbo v1, "stopRepeating start"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 318
+    .line 324
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v1
 
-    .line 320
-    :try_start_14
+    .line 326
+    :try_start_15
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     invoke-virtual {p0}, Landroid/hardware/camera2/CameraCaptureSession;->stopRepeating()V
-    :try_end_19
-    .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_14 .. :try_end_19} :catch_38
+    :try_end_1a
+    .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_15 .. :try_end_1a} :catch_3a
 
-    .line 325
+    .line 331
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v3
 
     sub-long/2addr v3, v1
 
-    .line 327
+    .line 333
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "stopRepeating end, process time = "
+    const-string/jumbo v1, "stopRepeating end, process time = "
 
     invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -16519,25 +17067,25 @@
 
     return-void
 
-    :catch_38
+    :catch_3a
     move-exception p0
 
-    .line 322
+    .line 328
     new-instance v0, Ljava/lang/RuntimeException;
 
     invoke-direct {v0, p0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
 
     throw v0
 
-    :cond_3f
-    :goto_3f
+    :cond_41
+    :goto_41
     return-void
 .end method
 
 .method public stopVideoHDRInfoDetect()V
     .registers 1
 
-    .line 777
+    .line 789
     :try_start_0
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doStopVideoHDRInfoDetect()V
     :try_end_3
@@ -16550,7 +17098,7 @@
     :catch_4
     move-exception p0
 
-    .line 779
+    .line 791
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -16559,14 +17107,14 @@
 .method public switchToOfflineSession(I)V
     .registers 7
 
-    .line 333
+    .line 339
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "switchToOfflineSession start, offlineType:"
+    const-string/jumbo v2, "switchToOfflineSession start, offlineType:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -16594,69 +17142,69 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 334
+    .line 340
     iget-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsOfflineSessionSupport:Z
 
-    if-nez v1, :cond_39
+    if-nez v1, :cond_3b
 
-    .line 335
-    const-string v1, "switchToOfflineSession return, mIsOfflineSessionSupport is false!"
+    .line 341
+    const-string/jumbo v1, "switchToOfflineSession return, mIsOfflineSessionSupport is false!"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 336
+    .line 342
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOfflineSessionListener:Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;->onSwitchFailed(I)V
 
     return-void
 
-    .line 339
-    :cond_39
+    .line 345
+    :cond_3b
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
-    if-eqz v1, :cond_ba
+    if-eqz v1, :cond_be
 
     invoke-interface {v1}, Lcom/transsion/camera/adapter/IBGSurface;->isSurfaceDirty()Z
 
     move-result v1
 
-    if-nez v1, :cond_ba
+    if-nez v1, :cond_be
 
     iget-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
-    if-eqz v1, :cond_48
+    if-eqz v1, :cond_4a
 
-    goto :goto_ba
+    goto :goto_be
 
-    .line 344
-    :cond_48
+    .line 350
+    :cond_4a
     iget-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsSupportOfflineForCapture:Z
 
-    if-nez v1, :cond_57
+    if-nez v1, :cond_5a
 
-    .line 345
-    const-string v1, "switchToOfflineSession return, mIsSupportSwitchOfflineForCapture is false!"
+    .line 351
+    const-string/jumbo v1, "switchToOfflineSession return, mIsSupportSwitchOfflineForCapture is false!"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 346
+    .line 352
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOfflineSessionListener:Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;->onSwitchFailed(I)V
 
     return-void
 
-    .line 350
-    :cond_57
+    .line 356
+    :cond_5a
     iput p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSwitchOfflineType:I
 
-    .line 351
+    .line 357
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 352
+    .line 358
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
     invoke-interface {v2}, Lcom/transsion/camera/adapter/IBGSurface;->getSurface()Landroid/view/Surface;
@@ -16667,24 +17215,24 @@
 
     const/4 v2, 0x0
 
-    .line 354
-    :try_start_68
+    .line 360
+    :try_start_6b
     iput-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsOffLineSessionReady:Z
 
-    .line 355
+    .line 361
     iput-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mIsOfflineSessionError:Z
 
     const/4 v2, 0x1
 
-    .line 356
+    .line 362
     iput-boolean v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mReleased:Z
 
-    .line 357
+    .line 363
     iget-object v3, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
     invoke-interface {v3, v2}, Lcom/transsion/camera/adapter/IBGSurface;->updateBGOfflineState(I)V
 
-    .line 358
+    .line 364
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mImageSurface:Lcom/transsion/camera/adapter/IBGSurface;
 
     invoke-interface {v2}, Lcom/transsion/camera/adapter/IBGSurface;->getPictureCount()I
@@ -16693,12 +17241,12 @@
 
     iput v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPictureCount:I
 
-    .line 359
+    .line 365
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOfflineSessionListener:Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;
 
     invoke-interface {v2}, Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;->executeSwitchToOffline()V
 
-    .line 360
+    .line 366
     iget-object v2, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSession:Landroid/hardware/camera2/CameraCaptureSession;
 
     new-instance v3, Lcom/transsion/camera/adapter/CameraProxy2Impl$HandlerExecutor;
@@ -16714,25 +17262,25 @@
     move-result-object v1
 
     iput-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOfflineSession:Landroid/hardware/camera2/CameraOfflineSession;
-    :try_end_92
-    .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_68 .. :try_end_92} :catch_98
+    :try_end_95
+    .catch Landroid/hardware/camera2/CameraAccessException; {:try_start_6b .. :try_end_95} :catch_9c
 
-    .line 366
-    const-string p0, "switchToOfflineSession end"
+    .line 372
+    const-string/jumbo p0, "switchToOfflineSession end"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
-    :catch_98
+    :catch_9c
     move-exception v0
 
-    .line 362
+    .line 368
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOfflineSessionListener:Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;->onSwitchFailed(I)V
 
-    .line 363
+    .line 369
     sget-object p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p1, Ljava/lang/StringBuilder;
@@ -16751,21 +17299,21 @@
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 364
+    .line 370
     new-instance p0, Ljava/lang/RuntimeException;
 
     invoke-direct {p0, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
 
     throw p0
 
-    .line 340
-    :cond_ba
-    :goto_ba
-    const-string v1, "switchToOfflineSession return, mImageSurface is null or already switch to offline session"
+    .line 346
+    :cond_be
+    :goto_be
+    const-string/jumbo v1, "switchToOfflineSession return, mImageSurface is null or already switch to offline session"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 341
+    .line 347
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mOfflineSessionListener:Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;->onSwitchFailed(I)V
@@ -16776,28 +17324,28 @@
 .method takePicture(Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;)V
     .registers 4
 
-    .line 454
+    .line 460
     invoke-virtual {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->isQcomCaptureFlow()Z
 
     move-result v0
 
     if-eqz v0, :cond_12
 
-    .line 455
+    .line 461
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureStateMonitor:Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;
 
     iget-object v1, p1, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mRawCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
 
     invoke-static {v0, v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;->-$$Nest$mwrapCaptureCallback(Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;)V
 
-    .line 456
+    .line 462
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureStateMonitor:Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;
 
     iput-object v0, p1, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mRawCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
 
     goto :goto_1d
 
-    .line 458
+    .line 464
     :cond_12
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureStateMonitor:Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;
 
@@ -16805,12 +17353,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;->-$$Nest$mwrapCaptureCallback(Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;)V
 
-    .line 459
+    .line 465
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureStateMonitor:Lcom/transsion/camera/adapter/CameraProxy2Impl$CaptureStateMonitor;
 
     iput-object v0, p1, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;->mJpegCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;
 
-    .line 461
+    .line 467
     :goto_1d
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doCapture(Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;)V
 
@@ -16820,7 +17368,7 @@
 .method public unRegisterDualLensCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraDualLensCallback;)V
     .registers 5
 
-    .line 976
+    .line 994
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -16839,7 +17387,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 977
+    .line 995
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doUnRegisterDualLensCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraDualLensCallback;)V
 
     return-void
@@ -16848,7 +17396,7 @@
 .method public unRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
     .registers 5
 
-    .line 988
+    .line 1006
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -16867,25 +17415,25 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 989
+    .line 1007
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doUnRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
 
     return-void
 .end method
 
-.method unRegisterSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+.method unRegisterSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
     .registers 4
 
     if-nez p1, :cond_a
 
-    .line 3613
+    .line 3692
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string/jumbo v1, "unRegisterSettingPreviewCallback error [why null]"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3615
+    .line 3694
     :cond_a
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSettingPreviewDataCallBacks:Ljava/util/concurrent/CopyOnWriteArrayList;
 
@@ -16894,11 +17442,11 @@
     return-void
 .end method
 
-.method public unRegisterSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+.method public unRegisterSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
     .registers 2
 
-    .line 650
-    invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doUnRegisterSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+    .line 662
+    invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doUnRegisterSettingPreviewCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     return-void
 .end method
@@ -16906,7 +17454,7 @@
 .method public unRegisterStreamIdCallback(Lcom/transsion/camera/adapter/CameraProxy$StreamIdCallback;)V
     .registers 2
 
-    .line 730
+    .line 742
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mCaptureResultMonitor:Lcom/transsion/camera/adapter/CaptureResultMonitor;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CaptureResultMonitor;->unRegisterStreamIdCallback(Lcom/transsion/camera/adapter/CameraProxy$StreamIdCallback;)V
@@ -16917,7 +17465,7 @@
 .method public unregisterShot2ShotCallback(Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;)V
     .registers 2
 
-    .line 1106
+    .line 1124
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mShot2ShotCallbacks:Ljava/util/List;
 
     invoke-interface {p0, p1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
@@ -16928,7 +17476,7 @@
 .method public updateAuxSurfaceModeSupport(Z)V
     .registers 2
 
-    .line 797
+    .line 809
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mAuxSurfaceModeSupport:Z
 
     return-void
@@ -16943,7 +17491,7 @@
 .method public updateBackgroundSurfaceModeSupport(Z)V
     .registers 2
 
-    .line 819
+    .line 831
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundSurfaceModeSupport:Z
 
     return-void
@@ -16952,7 +17500,7 @@
 .method public updateBackgroundSurfaceStatus(Z)V
     .registers 5
 
-    .line 808
+    .line 820
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -16971,10 +17519,10 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 809
+    .line 821
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBackgroundSurfaceNeedShow:Z
 
-    .line 811
+    .line 823
     :try_start_19
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doParameterRepeatingRequest()V
     :try_end_1c
@@ -16987,8 +17535,36 @@
     :catch_1d
     move-exception p0
 
-    .line 813
+    .line 825
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
+
+    return-void
+.end method
+
+.method public updateBadgeSurfaceModeSupport(Z)V
+    .registers 5
+
+    .line 836
+    sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string/jumbo v2, "updateBadgeSurfaceModeSupport = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 837
+    iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mBadgeSurfaceModeSupport:Z
 
     return-void
 .end method
@@ -16996,7 +17572,7 @@
 .method public updateFocusMode(Ljava/lang/String;)V
     .registers 2
 
-    .line 1323
+    .line 1341
     :try_start_0
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doUpdateFocusMode(Ljava/lang/String;)V
     :try_end_3
@@ -17009,7 +17585,7 @@
     :catch_4
     move-exception p0
 
-    .line 1325
+    .line 1343
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void
@@ -17018,17 +17594,17 @@
 .method public updateQcomPicSurface(Lcom/transsion/camera/adapter/IBGSurface;)V
     .registers 4
 
-    .line 1179
+    .line 1197
     invoke-interface {p1}, Lcom/transsion/camera/adapter/IBGSurface;->getListener()Landroid/media/ImageReader$OnImageAvailableListener;
 
     move-result-object v0
 
-    .line 1180
+    .line 1198
     instance-of v1, v0, Lcom/transsion/camera/adapter/platformcamera/OfflineImageAvaliableListener;
 
     if-eqz v1, :cond_13
 
-    .line 1181
+    .line 1199
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mPlatformCamera2:Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;
 
     invoke-interface {p1}, Lcom/transsion/camera/adapter/IBGSurface;->getImageReader()Landroid/media/ImageReader;
@@ -17046,7 +17622,7 @@
 .method public updateRecordingHint(Z)V
     .registers 2
 
-    .line 3644
+    .line 3718
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mParameters:Lcom/transsion/camera/adapter/CameraParameters2Impl;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/adapter/CameraParameters;->setRecordingHint(Z)V
@@ -17057,7 +17633,7 @@
 .method public updateSlaveSurfaceModeSupport(Z)V
     .registers 5
 
-    .line 802
+    .line 814
     sget-object v0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -17076,7 +17652,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 803
+    .line 815
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl;->mSlaveSurfaceModeSupport:Z
 
     return-void
@@ -17085,7 +17661,7 @@
 .method videoSnapShot(Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;)V
     .registers 2
 
-    .line 551
+    .line 557
     :try_start_0
     invoke-direct {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->doVideoSnapShot(Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;)V
     :try_end_3
@@ -17096,7 +17672,7 @@
     :catch_4
     move-exception p0
 
-    .line 553
+    .line 559
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void

@@ -14,21 +14,21 @@
 
 
 # static fields
-.field public static shutter_sound_effect_1:I = 0x7f1304d6
+.field public static shutter_sound_effect_1:I = 0x7f1304e7
 
-.field public static shutter_sound_effect_2:I = 0x7f1304d7
+.field public static shutter_sound_effect_2:I = 0x7f1304e8
 
-.field public static shutter_sound_effect_3:I = 0x7f1304d8
+.field public static shutter_sound_effect_3:I = 0x7f1304e9
 
-.field public static shutter_sound_effect_4:I = 0x7f1304d9
+.field public static shutter_sound_effect_4:I = 0x7f1304ea
 
-.field public static shutter_sound_effect_5:I = 0x7f1304da
+.field public static shutter_sound_effect_5:I = 0x7f1304eb
 
-.field public static shutter_sound_effect_6:I = 0x7f1304db
+.field public static shutter_sound_effect_6:I = 0x7f1304ec
 
-.field public static shutter_sound_effect_7:I = 0x7f1304dc
+.field public static shutter_sound_effect_7:I = 0x7f1304ed
 
-.field public static shutter_sound_effect_8:I = 0x7f1304dd
+.field public static shutter_sound_effect_8:I = 0x7f1304ee
 
 
 # direct methods

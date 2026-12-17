@@ -88,13 +88,13 @@
 .method public final addPathSuffix(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 7
 
-    const-string p0, "suffix"
+    const-string/jumbo p0, "suffix"
 
     invoke-static {p2, p0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
     const/4 p0, 0x0
 
-    if-eqz p1, :cond_41
+    if-eqz p1, :cond_42
 
     .line 133
     sget-object v0, Lbytekn/foundation/io/file/FileManager;->INSTANCE:Lbytekn/foundation/io/file/FileManager;
@@ -111,7 +111,7 @@
 
     move-result p0
 
-    if-eqz p0, :cond_32
+    if-eqz p0, :cond_33
 
     .line 134
     new-instance p0, Ljava/lang/StringBuilder;
@@ -141,7 +141,7 @@
     return-object p0
 
     .line 136
-    :cond_32
+    :cond_33
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -154,7 +154,7 @@
 
     move-result-object p0
 
-    :cond_41
+    :cond_42
     return-object p0
 .end method
 

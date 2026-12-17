@@ -42,31 +42,27 @@
     invoke-static {}, Landroidx/emoji2/text/EmojiCompat;->isConfigured()Z
 
     move-result p0
-    :try_end_9
-    .catchall {:try_start_0 .. :try_end_9} :catchall_14
 
-    if-nez p0, :cond_f
+    if-eqz p0, :cond_12
+
+    .line 139
+    invoke-static {}, Landroidx/emoji2/text/EmojiCompat;->get()Landroidx/emoji2/text/EmojiCompat;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroidx/emoji2/text/EmojiCompat;->load()V
+    :try_end_12
+    .catchall {:try_start_0 .. :try_end_12} :catchall_16
 
     .line 142
+    :cond_12
     invoke-static {}, Landroidx/core/os/TraceCompat;->endSection()V
 
     return-void
 
-    .line 139
-    :cond_f
-    :try_start_f
-    invoke-static {}, Landroidx/emoji2/text/EmojiCompat;->get()Landroidx/emoji2/text/EmojiCompat;
-
-    const/4 p0, 0x0
-
-    throw p0
-    :try_end_14
-    .catchall {:try_start_f .. :try_end_14} :catchall_14
-
-    :catchall_14
+    :catchall_16
     move-exception p0
 
-    .line 142
     invoke-static {}, Landroidx/core/os/TraceCompat;->endSection()V
 
     .line 143

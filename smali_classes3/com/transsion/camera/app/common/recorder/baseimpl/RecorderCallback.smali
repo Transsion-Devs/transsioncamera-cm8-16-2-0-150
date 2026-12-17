@@ -287,11 +287,11 @@
     .line 127
     iget-object v1, p0, Lcom/transsion/camera/app/common/recorder/baseimpl/RecorderCallback;->mStorageOperator:Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
 
-    if-eqz v0, :cond_38
+    if-eqz v0, :cond_39
 
     if-nez v1, :cond_d
 
-    goto :goto_38
+    goto :goto_39
 
     .line 135
     :cond_d
@@ -304,7 +304,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_34
+    if-eqz v4, :cond_35
 
     .line 137
     sget-object v0, Lcom/transsion/camera/app/common/recorder/baseimpl/RecorderCallback;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -313,7 +313,7 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "storingVideoFile duration too short, duration: "
+    const-string/jumbo v5, "storingVideoFile duration too short, duration: "
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -334,17 +334,17 @@
     return-void
 
     .line 143
-    :cond_34
+    :cond_35
     invoke-direct {p0, v0, v2, v3}, Lcom/transsion/camera/app/common/recorder/baseimpl/RecorderCallback;->addVideoToDataBase(Lcom/transsion/camera/app/common/recorder/data/VideoFileInfo;J)V
 
     return-void
 
     .line 130
-    :cond_38
-    :goto_38
+    :cond_39
+    :goto_39
     sget-object v0, Lcom/transsion/camera/app/common/recorder/baseimpl/RecorderCallback;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "storingVideoFile mVideoFileInfo or mStorageOperator is null,we have not information to save"
+    const-string/jumbo v1, "storingVideoFile mVideoFileInfo or mStorageOperator is null,we have not information to save"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

@@ -167,7 +167,7 @@
 
     if-nez v0, :cond_9
 
-    goto :goto_6b
+    goto :goto_6c
 
     .line 744
     :cond_9
@@ -177,7 +177,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_6b
+    if-eqz p1, :cond_6c
 
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager$MySettingChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;
 
@@ -192,16 +192,16 @@
 
     move-result p1
 
-    if-eqz p1, :cond_6b
+    if-eqz p1, :cond_6c
 
     .line 746
-    const-string p1, "super"
+    const-string/jumbo p1, "super"
 
     invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_42
+    if-eqz v0, :cond_43
 
     .line 747
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager$MySettingChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;
@@ -228,10 +228,10 @@
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    goto :goto_66
+    goto :goto_67
 
     .line 750
-    :cond_42
+    :cond_43
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager$MySettingChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;->-$$Nest$fgetmLastSuperAntiVideoValue(Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;)Ljava/lang/String;
@@ -242,14 +242,14 @@
 
     move-result v0
 
-    if-eqz v0, :cond_66
+    if-eqz v0, :cond_67
 
     .line 751
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-nez p1, :cond_66
+    if-nez p1, :cond_67
 
     .line 752
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager$MySettingChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;
@@ -258,7 +258,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_66
+    if-eqz p1, :cond_67
 
     .line 753
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager$MySettingChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;
@@ -270,13 +270,13 @@
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;->runOnUiThread(Ljava/lang/Runnable;)V
 
     .line 756
-    :cond_66
-    :goto_66
+    :cond_67
+    :goto_67
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager$MySettingChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;
 
     invoke-static {p0, p2}, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;->-$$Nest$fputmLastSuperAntiVideoValue(Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;Ljava/lang/String;)V
 
-    :cond_6b
-    :goto_6b
+    :cond_6c
+    :goto_6c
     return-void
 .end method

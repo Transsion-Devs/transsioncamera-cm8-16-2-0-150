@@ -27,15 +27,15 @@
 .method public constructor <init>(Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;)V
     .registers 3
 
-    .line 1013
+    .line 1031
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     const/4 v0, 0x0
 
-    .line 1014
+    .line 1032
     iput-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mOriginalCallbackRef:Ljava/lang/ref/WeakReference;
 
-    .line 1015
+    .line 1033
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mCallbackWrapper:Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;
 
     return-void
@@ -44,15 +44,15 @@
 .method public constructor <init>(Ljava/lang/ref/WeakReference;)V
     .registers 2
 
-    .line 1008
+    .line 1026
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1009
+    .line 1027
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mOriginalCallbackRef:Ljava/lang/ref/WeakReference;
 
     const/4 p1, 0x0
 
-    .line 1010
+    .line 1028
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mCallbackWrapper:Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;
 
     return-void
@@ -63,23 +63,23 @@
 .method public flush()V
     .registers 2
 
-    .line 1044
+    .line 1062
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mCallbackWrapper:Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;
 
     if-eqz v0, :cond_8
 
-    .line 1045
+    .line 1063
     invoke-interface {v0}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->flush()V
 
     return-void
 
-    .line 1046
+    .line 1064
     :cond_8
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mOriginalCallbackRef:Ljava/lang/ref/WeakReference;
 
     if-eqz p0, :cond_17
 
-    .line 1047
+    .line 1065
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
 
     move-result-object p0
@@ -88,7 +88,7 @@
 
     if-eqz p0, :cond_17
 
-    .line 1049
+    .line 1067
     invoke-interface {p0}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->flush()V
 
     :cond_17
@@ -98,23 +98,23 @@
 .method public onNextReady(Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
     .registers 3
 
-    .line 1020
+    .line 1038
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mCallbackWrapper:Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;
 
     if-eqz v0, :cond_8
 
-    .line 1021
+    .line 1039
     invoke-interface {v0, p1}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->onNextReady(Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
 
     return-void
 
-    .line 1022
+    .line 1040
     :cond_8
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mOriginalCallbackRef:Ljava/lang/ref/WeakReference;
 
     if-eqz p0, :cond_17
 
-    .line 1023
+    .line 1041
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
 
     move-result-object p0
@@ -123,7 +123,7 @@
 
     if-eqz p0, :cond_17
 
-    .line 1025
+    .line 1043
     invoke-interface {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->onNextReady(Lcom/transsion/camera/adapter/CameraProxy$ICameraCaptureState;)V
 
     :cond_17
@@ -133,23 +133,23 @@
 .method public onShutterDone()V
     .registers 2
 
-    .line 1032
+    .line 1050
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mCallbackWrapper:Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;
 
     if-eqz v0, :cond_8
 
-    .line 1033
+    .line 1051
     invoke-interface {v0}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->onShutterDone()V
 
     return-void
 
-    .line 1034
+    .line 1052
     :cond_8
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mOriginalCallbackRef:Ljava/lang/ref/WeakReference;
 
     if-eqz p0, :cond_17
 
-    .line 1035
+    .line 1053
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
 
     move-result-object p0
@@ -158,7 +158,7 @@
 
     if-eqz p0, :cond_17
 
-    .line 1037
+    .line 1055
     invoke-interface {p0}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->onShutterDone()V
 
     :cond_17
@@ -168,23 +168,23 @@
 .method public processPreview()V
     .registers 2
 
-    .line 1056
+    .line 1074
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mCallbackWrapper:Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;
 
     if-eqz v0, :cond_8
 
-    .line 1057
+    .line 1075
     invoke-interface {v0}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->processPreview()V
 
     return-void
 
-    .line 1058
+    .line 1076
     :cond_8
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mOriginalCallbackRef:Ljava/lang/ref/WeakReference;
 
     if-eqz p0, :cond_17
 
-    .line 1059
+    .line 1077
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
 
     move-result-object p0
@@ -193,7 +193,7 @@
 
     if-eqz p0, :cond_17
 
-    .line 1061
+    .line 1079
     invoke-interface {p0}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->processPreview()V
 
     :cond_17
@@ -203,23 +203,23 @@
 .method public saveHighQualityJpegDone()V
     .registers 2
 
-    .line 1068
+    .line 1086
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mCallbackWrapper:Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;
 
     if-eqz v0, :cond_8
 
-    .line 1069
+    .line 1087
     invoke-interface {v0}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->saveHighQualityJpegDone()V
 
     return-void
 
-    .line 1070
+    .line 1088
     :cond_8
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$Shot2ShotCallbackHolder;->mOriginalCallbackRef:Ljava/lang/ref/WeakReference;
 
     if-eqz p0, :cond_17
 
-    .line 1071
+    .line 1089
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
 
     move-result-object p0
@@ -228,7 +228,7 @@
 
     if-eqz p0, :cond_17
 
-    .line 1073
+    .line 1091
     invoke-interface {p0}, Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;->saveHighQualityJpegDone()V
 
     :cond_17

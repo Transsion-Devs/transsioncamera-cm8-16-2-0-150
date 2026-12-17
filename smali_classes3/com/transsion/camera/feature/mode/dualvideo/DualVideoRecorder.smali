@@ -664,7 +664,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startRecording start, mRecordingFlag:"
+    const-string/jumbo v2, "startRecording start, mRecordingFlag:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -681,19 +681,19 @@
     .line 260
     iget-boolean v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mRecordingFlag:Z
 
-    if-eqz v1, :cond_1d
+    if-eqz v1, :cond_1e
 
     return-void
 
     .line 263
-    :cond_1d
+    :cond_1e
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v1
 
     iget-boolean v1, v1, Lcom/transsion/camera/utils/CustomConfigUtil;->mSendAudioParamForDualVideoMode:Z
 
-    if-eqz v1, :cond_39
+    if-eqz v1, :cond_3a
 
     .line 264
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mContext:Landroid/content/Context;
@@ -717,7 +717,7 @@
     invoke-virtual {v1, v2}, Landroid/media/AudioManager;->setParameters(Ljava/lang/String;)V
 
     .line 269
-    :cond_39
+    :cond_3a
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mCallback:Lcom/transsion/camera/app/common/recorder/IVideoContract$IMediaRecorderCallback;
 
     invoke-interface {v1}, Lcom/transsion/camera/app/common/recorder/IVideoContract$IMediaRecorderCallback;->onMediaRecorderPreparing()V
@@ -742,7 +742,7 @@
 
     const/4 v2, 0x0
 
-    if-nez v1, :cond_5c
+    if-nez v1, :cond_5d
 
     .line 274
     const-string v1, "create media info failed"
@@ -760,14 +760,14 @@
     return-void
 
     .line 280
-    :cond_5c
+    :cond_5d
     iget-object v4, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mPolicy:Lcom/transsion/camera/app/common/recorder/IVideoContract$IMediaRecorderPolicy;
 
     invoke-interface {v4}, Lcom/transsion/camera/app/common/recorder/IVideoContract$IMediaRecorderPolicy;->createFileSpec()Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;
 
     move-result-object v4
 
-    if-nez v4, :cond_6b
+    if-nez v4, :cond_6c
 
     .line 282
     iput-boolean v2, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mRecordingFlag:Z
@@ -780,12 +780,12 @@
     return-void
 
     .line 286
-    :cond_6b
+    :cond_6c
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "startRecording fileSpec.mFileTempPath :"
+    const-string/jumbo v6, "startRecording fileSpec.mFileTempPath :"
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -809,12 +809,12 @@
     invoke-virtual {v5}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->startVideo()V
 
     .line 289
-    :try_start_8a
+    :try_start_8c
     invoke-virtual {v4}, Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;->getFileDescriptor()Ljava/io/FileDescriptor;
 
     move-result-object v5
 
-    if-eqz v5, :cond_9e
+    if-eqz v5, :cond_a0
 
     .line 290
     new-instance v5, Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;
@@ -827,20 +827,20 @@
 
     iput-object v5, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mMuxer:Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;
 
-    goto :goto_af
+    goto :goto_b1
 
-    :catch_9c
+    :catch_9e
     move-exception v0
 
-    goto :goto_10b
+    goto :goto_10d
 
     .line 291
-    :cond_9e
+    :cond_a0
     invoke-virtual {v4}, Lcom/transsion/camera/app/common/recorder/data/VideoFileSpec;->getFileTempPath()Ljava/lang/String;
 
     move-result-object v5
 
-    if-eqz v5, :cond_af
+    if-eqz v5, :cond_b1
 
     .line 292
     new-instance v5, Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;
@@ -854,8 +854,8 @@
     iput-object v5, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mMuxer:Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;
 
     .line 295
-    :cond_af
-    :goto_af
+    :cond_b1
+    :goto_b1
     new-instance v4, Lcom/transsion/camera/utils/encoder/MediaVideoEncoder;
 
     iget-object v5, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mMuxer:Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;
@@ -879,7 +879,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_d2
+    if-eqz v4, :cond_d4
 
     .line 299
     new-instance v4, Lcom/transsion/camera/utils/encoder/MediaAudioEncoder;
@@ -893,7 +893,7 @@
     invoke-direct {v4, v5, v6, v7}, Lcom/transsion/camera/utils/encoder/MediaAudioEncoder;-><init>(Landroid/content/Context;Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;Lcom/transsion/camera/utils/encoder/MediaEncoder$MediaEncoderListener;)V
 
     .line 302
-    :cond_d2
+    :cond_d4
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -921,17 +921,17 @@
 
     const/4 v4, -0x1
 
-    if-ne v0, v4, :cond_f7
+    if-ne v0, v4, :cond_f9
 
     .line 304
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mMuxer:Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;
 
     invoke-virtual {v0, v2}, Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;->setOrientationHint(I)V
 
-    goto :goto_100
+    goto :goto_102
 
     .line 306
-    :cond_f7
+    :cond_f9
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mMuxer:Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/recorder/data/VideoFileInfo;->getVideoOrientation()I
@@ -941,7 +941,7 @@
     invoke-virtual {v0, v1}, Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;->setOrientationHint(I)V
 
     .line 308
-    :goto_100
+    :goto_102
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mMuxer:Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;
 
     invoke-virtual {v0}, Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;->prepare()V
@@ -950,17 +950,17 @@
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mMuxer:Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;
 
     invoke-virtual {v0}, Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;->startRecording()V
-    :try_end_10a
-    .catch Ljava/lang/Exception; {:try_start_8a .. :try_end_10a} :catch_9c
+    :try_end_10c
+    .catch Ljava/lang/Exception; {:try_start_8c .. :try_end_10c} :catch_9e
 
-    goto :goto_10e
+    goto :goto_110
 
     .line 311
-    :goto_10b
+    :goto_10d
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 
     .line 313
-    :goto_10e
+    :goto_110
     sget-object v0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder$DualVideoRecordState;->STATE_STARTED:Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder$DualVideoRecordState;
 
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mRecordState:Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder$DualVideoRecordState;
@@ -976,7 +976,7 @@
     .line 317
     sget-object p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "startRecording end"
+    const-string/jumbo v0, "startRecording end"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -993,7 +993,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stopRecording start, mRecordingFlag:"
+    const-string/jumbo v2, "stopRecording start, mRecordingFlag:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1010,19 +1010,19 @@
     .line 342
     iget-boolean v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mRecordingFlag:Z
 
-    if-nez v1, :cond_1d
+    if-nez v1, :cond_1e
 
     return-void
 
     .line 345
-    :cond_1d
+    :cond_1e
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v1
 
     iget-boolean v1, v1, Lcom/transsion/camera/utils/CustomConfigUtil;->mSendAudioParamForDualVideoMode:Z
 
-    if-eqz v1, :cond_39
+    if-eqz v1, :cond_3a
 
     .line 346
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mContext:Landroid/content/Context;
@@ -1046,7 +1046,7 @@
     invoke-virtual {v1, v2}, Landroid/media/AudioManager;->setParameters(Ljava/lang/String;)V
 
     .line 351
-    :cond_39
+    :cond_3a
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mCallback:Lcom/transsion/camera/app/common/recorder/IVideoContract$IMediaRecorderCallback;
 
     const/4 v2, 0x0
@@ -1061,23 +1061,23 @@
     .line 353
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mMuxer:Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;
 
-    if-eqz v1, :cond_4a
+    if-eqz v1, :cond_4b
 
     .line 354
     invoke-virtual {v1}, Lcom/transsion/camera/utils/encoder/MediaMuxerWrapper;->stopRecording()V
 
     .line 356
-    :cond_4a
+    :cond_4b
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder;->mDualVideoCB:Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder$DualVideoCB;
 
-    if-eqz p0, :cond_51
+    if-eqz p0, :cond_52
 
     .line 357
     invoke-interface {p0, v2}, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoRecorder$DualVideoCB;->playRecorderSound(Z)V
 
     .line 359
-    :cond_51
-    const-string p0, "stopRecording end"
+    :cond_52
+    const-string/jumbo p0, "stopRecording end"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

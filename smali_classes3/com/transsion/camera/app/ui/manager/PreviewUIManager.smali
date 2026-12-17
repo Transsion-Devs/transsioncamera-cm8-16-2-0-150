@@ -62,7 +62,7 @@
 .method protected createUI(Landroid/view/View;Lcom/transsion/camera/app/ui/ScreenManager;Lcom/transsion/camera/app/common/preview/algorithm/IAlgoRenderer;)Lcom/transsion/camera/app/ui/PreviewUI;
     .registers 4
 
-    .line 302
+    .line 310
     new-instance p0, Lcom/transsion/camera/app/ui/PreviewUI;
 
     invoke-direct {p0, p1, p2, p3}, Lcom/transsion/camera/app/ui/PreviewUI;-><init>(Landroid/view/View;Lcom/transsion/camera/app/ui/ScreenManager;Lcom/transsion/camera/app/common/preview/algorithm/IAlgoRenderer;)V
@@ -97,7 +97,7 @@
 .method public getPreviewBackgroundOperator()Lcom/transsion/camera/app/common/preview/IPreviewOperator;
     .registers 1
 
-    .line 259
+    .line 267
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IPreviewUI;->getPreviewBackgroundOperator()Lcom/transsion/camera/app/common/preview/IPreviewOperator;
@@ -123,7 +123,7 @@
 .method public getPreviewOperator()Lcom/transsion/camera/app/common/preview/IPreviewOperator;
     .registers 1
 
-    .line 255
+    .line 263
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IPreviewUI;->getPreviewOperator()Lcom/transsion/camera/app/common/preview/IPreviewOperator;
@@ -149,7 +149,7 @@
 .method public hideCustomPreviewCover()V
     .registers 1
 
-    .line 267
+    .line 275
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IPreviewUI;->hideCustomPreviewCover()V
@@ -308,7 +308,7 @@
 .method public onDoubleTap(FF)Z
     .registers 3
 
-    .line 286
+    .line 294
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IPreviewUI;->onDoubleTap()Z
@@ -321,7 +321,7 @@
 .method public onEnterAnimationComplete()V
     .registers 1
 
-    .line 271
+    .line 279
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IPreviewUI;->onEnterAnimationComplete()V
@@ -381,12 +381,12 @@
 .method public onSwitchMode(Ljava/lang/String;)V
     .registers 4
 
-    .line 232
+    .line 240
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mProjectAuxSurfaceSupport:Z
 
     if-nez v0, :cond_18
 
-    .line 233
+    .line 241
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     move-result-object v0
@@ -397,7 +397,7 @@
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenManager:Lcom/transsion/camera/app/common/manager/IScreenManager;
 
-    .line 234
+    .line 242
     invoke-interface {v0}, Lcom/transsion/camera/app/common/manager/IScreenManager;->getScreenFormType()I
 
     move-result v0
@@ -417,7 +417,7 @@
     :goto_18
     const/4 v0, 0x3
 
-    .line 239
+    .line 247
     :goto_19
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
@@ -455,7 +455,7 @@
 .method public registerPreviewRectListener(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;)V
     .registers 2
 
-    .line 247
+    .line 255
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IPreviewUI;->registerPreviewRectListener(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;)V
@@ -466,7 +466,7 @@
 .method public resetRootParentLayout()V
     .registers 1
 
-    .line 275
+    .line 283
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IPreviewUI;->resetRootParentLayout()V
@@ -491,7 +491,7 @@
 .method public setAnimationType(Lcom/transsion/camera/app/common/IAppUI$AnimationType;)V
     .registers 2
 
-    .line 290
+    .line 298
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IPreviewUI;->setAnimationType(Lcom/transsion/camera/app/common/IAppUI$AnimationType;)V
@@ -572,10 +572,32 @@
     return-void
 .end method
 
+.method public setBadgePreviewModeSupport(Z)V
+    .registers 2
+
+    .line 235
+    iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
+
+    invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IPreviewUI;->setBadgePreviewModeSupport(Z)V
+
+    return-void
+.end method
+
+.method public setBadgePreviewSize(II)V
+    .registers 3
+
+    .line 231
+    iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
+
+    invoke-interface {p0, p1, p2}, Lcom/transsion/camera/app/ui/IPreviewUI;->setBadgePreviewSize(II)V
+
+    return-void
+.end method
+
 .method public setDVModeCoverVisible(Z)V
     .registers 2
 
-    .line 294
+    .line 302
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IPreviewUI;->setDVModeCoverVisible(Z)V
@@ -586,10 +608,10 @@
 .method public setEnable(Z)V
     .registers 2
 
-    .line 280
+    .line 288
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->setEnable(Z)V
 
-    .line 281
+    .line 289
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/IRootUI;->setEnable(Z)V
@@ -611,7 +633,7 @@
 .method public setOnTouchListener(Landroid/view/View$OnTouchListener;)V
     .registers 2
 
-    .line 243
+    .line 251
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IPreviewUI;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
@@ -672,7 +694,7 @@
 .method public showCustomPreviewCover(Landroid/graphics/Bitmap;)V
     .registers 2
 
-    .line 263
+    .line 271
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IPreviewUI;->showCustomPreviewCover(Landroid/graphics/Bitmap;)V
@@ -705,7 +727,7 @@
 .method public switchAnimIsRunning()Z
     .registers 1
 
-    .line 306
+    .line 314
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     if-eqz p0, :cond_c
@@ -740,7 +762,7 @@
 .method public unregisterPreviewRectListener(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;)V
     .registers 2
 
-    .line 251
+    .line 259
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IPreviewUI;->unregisterPreviewRectListener(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;)V
@@ -773,7 +795,7 @@
 .method public updatePreviewViewType(Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;)V
     .registers 2
 
-    .line 297
+    .line 305
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PreviewUIManager;->mPreviewUI:Lcom/transsion/camera/app/ui/IPreviewUI;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/ui/IPreviewUI;->updatePreviewViewType(Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;)V

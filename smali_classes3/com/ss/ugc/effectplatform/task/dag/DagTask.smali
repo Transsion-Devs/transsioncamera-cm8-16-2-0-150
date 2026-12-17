@@ -369,11 +369,11 @@
 .method public final dependOn$effect_base_release(Lcom/ss/ugc/effectplatform/task/dag/DagTask;)V
     .registers 4
 
-    const-string v0, "task"
+    const-string/jumbo v0, "task"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
-    if-eq p1, p0, :cond_1d
+    if-eq p1, p0, :cond_1e
 
     .line 43
     iget-object v0, p0, Lcom/ss/ugc/effectplatform/task/dag/DagTask;->lock:Lbytekn/foundation/concurrent/lock/Lock;
@@ -382,12 +382,12 @@
     invoke-virtual {v0}, Lbytekn/foundation/concurrent/lock/Lock;->acquire()V
 
     .line 44
-    :try_start_c
+    :try_start_d
     iget-object v1, p0, Lcom/ss/ugc/effectplatform/task/dag/DagTask;->dependTasks:Ljava/util/HashSet;
 
     invoke-virtual {v1, p1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
-    :try_end_11
-    .catchall {:try_start_c .. :try_end_11} :catchall_18
+    :try_end_12
+    .catchall {:try_start_d .. :try_end_12} :catchall_19
 
     .line 8
     invoke-virtual {v0}, Lbytekn/foundation/concurrent/lock/Lock;->release()V
@@ -397,7 +397,7 @@
 
     return-void
 
-    :catchall_18
+    :catchall_19
     move-exception p0
 
     .line 8
@@ -405,7 +405,7 @@
 
     throw p0
 
-    :cond_1d
+    :cond_1e
     return-void
 .end method
 
@@ -447,11 +447,11 @@
 .method public final removeDependence$effect_base_release(Lcom/ss/ugc/effectplatform/task/dag/DagTask;)V
     .registers 4
 
-    const-string v0, "task"
+    const-string/jumbo v0, "task"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
-    if-eq p1, p0, :cond_1d
+    if-eq p1, p0, :cond_1e
 
     .line 52
     iget-object v0, p0, Lcom/ss/ugc/effectplatform/task/dag/DagTask;->lock:Lbytekn/foundation/concurrent/lock/Lock;
@@ -460,12 +460,12 @@
     invoke-virtual {v0}, Lbytekn/foundation/concurrent/lock/Lock;->acquire()V
 
     .line 53
-    :try_start_c
+    :try_start_d
     iget-object v1, p0, Lcom/ss/ugc/effectplatform/task/dag/DagTask;->dependTasks:Ljava/util/HashSet;
 
     invoke-virtual {v1, p1}, Ljava/util/HashSet;->remove(Ljava/lang/Object;)Z
-    :try_end_11
-    .catchall {:try_start_c .. :try_end_11} :catchall_18
+    :try_end_12
+    .catchall {:try_start_d .. :try_end_12} :catchall_19
 
     .line 8
     invoke-virtual {v0}, Lbytekn/foundation/concurrent/lock/Lock;->release()V
@@ -475,7 +475,7 @@
 
     return-void
 
-    :catchall_18
+    :catchall_19
     move-exception p0
 
     .line 8
@@ -483,7 +483,7 @@
 
     throw p0
 
-    :cond_1d
+    :cond_1e
     return-void
 .end method
 

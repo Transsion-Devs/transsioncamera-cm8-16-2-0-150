@@ -293,7 +293,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startAnimation, mPaused: "
+    const-string/jumbo v2, "startAnimation, mPaused: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -310,7 +310,7 @@
     .line 85
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/vlog/editor/LoadingUI;->mPaused:Z
 
-    if-nez v0, :cond_22
+    if-nez v0, :cond_23
 
     .line 86
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/editor/LoadingUI;->mProgressHintRoot:Landroid/view/ViewGroup;
@@ -319,7 +319,7 @@
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setVisibility(I)V
 
-    :cond_22
+    :cond_23
     return-void
 .end method
 
@@ -329,7 +329,7 @@
     .line 91
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/editor/LoadingUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopAnimation"
+    const-string/jumbo v1, "stopAnimation"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

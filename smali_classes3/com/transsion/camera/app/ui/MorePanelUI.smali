@@ -510,15 +510,6 @@
     return-void
 .end method
 
-.method public updateCurrentCamera(Ljava/lang/String;)V
-    .registers 2
-
-    .line 189
-    invoke-virtual {p0}, Lcom/transsion/camera/app/ui/MorePanelUI;->reInflateMoreView()V
-
-    return-void
-.end method
-
 .method public updateCurrentMode(Ljava/lang/String;)V
     .registers 2
 

@@ -72,7 +72,7 @@
 
     move-result-object p0
 
-    const-string p1, "startFlipAnim Cancel"
+    const-string/jumbo p1, "startFlipAnim Cancel"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -160,7 +160,7 @@
 
     move-result-object p0
 
-    const-string p1, "startFlipAnim End"
+    const-string/jumbo p1, "startFlipAnim End"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -211,7 +211,7 @@
 
     move-result-object p0
 
-    const-string p1, "startFlipAnim Start"
+    const-string/jumbo p1, "startFlipAnim Start"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

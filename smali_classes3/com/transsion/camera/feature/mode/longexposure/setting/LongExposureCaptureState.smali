@@ -404,7 +404,7 @@
     invoke-interface {p1, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 109
-    const-string v1, "stop"
+    const-string/jumbo v1, "stop"
 
     invoke-interface {p1, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 

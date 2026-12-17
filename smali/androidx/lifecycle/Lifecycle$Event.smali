@@ -13,9 +13,18 @@
     name = "Event"
 .end annotation
 
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/lifecycle/Lifecycle$Event$Companion;,
+        Landroidx/lifecycle/Lifecycle$Event$WhenMappings;
+    }
+.end annotation
+
 
 # static fields
 .field private static final synthetic $VALUES:[Landroidx/lifecycle/Lifecycle$Event;
+
+.field public static final Companion:Landroidx/lifecycle/Lifecycle$Event$Companion;
 
 .field public static final enum ON_ANY:Landroidx/lifecycle/Lifecycle$Event;
 
@@ -33,10 +42,34 @@
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .registers 9
+.method private static final synthetic $values()[Landroidx/lifecycle/Lifecycle$Event;
+    .registers 7
 
-    .line 99
+    sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_CREATE:Landroidx/lifecycle/Lifecycle$Event;
+
+    sget-object v1, Landroidx/lifecycle/Lifecycle$Event;->ON_START:Landroidx/lifecycle/Lifecycle$Event;
+
+    sget-object v2, Landroidx/lifecycle/Lifecycle$Event;->ON_RESUME:Landroidx/lifecycle/Lifecycle$Event;
+
+    sget-object v3, Landroidx/lifecycle/Lifecycle$Event;->ON_PAUSE:Landroidx/lifecycle/Lifecycle$Event;
+
+    sget-object v4, Landroidx/lifecycle/Lifecycle$Event;->ON_STOP:Landroidx/lifecycle/Lifecycle$Event;
+
+    sget-object v5, Landroidx/lifecycle/Lifecycle$Event;->ON_DESTROY:Landroidx/lifecycle/Lifecycle$Event;
+
+    sget-object v6, Landroidx/lifecycle/Lifecycle$Event;->ON_ANY:Landroidx/lifecycle/Lifecycle$Event;
+
+    filled-new-array/range {v0 .. v6}, [Landroidx/lifecycle/Lifecycle$Event;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static constructor <clinit>()V
+    .registers 3
+
+    .line 121
     new-instance v0, Landroidx/lifecycle/Lifecycle$Event;
 
     const-string v1, "ON_CREATE"
@@ -47,78 +80,85 @@
 
     sput-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_CREATE:Landroidx/lifecycle/Lifecycle$Event;
 
-    .line 103
-    new-instance v1, Landroidx/lifecycle/Lifecycle$Event;
+    .line 126
+    new-instance v0, Landroidx/lifecycle/Lifecycle$Event;
 
-    const-string v2, "ON_START"
+    const-string v1, "ON_START"
 
-    const/4 v3, 0x1
+    const/4 v2, 0x1
 
-    invoke-direct {v1, v2, v3}, Landroidx/lifecycle/Lifecycle$Event;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Landroidx/lifecycle/Lifecycle$Event;-><init>(Ljava/lang/String;I)V
 
-    sput-object v1, Landroidx/lifecycle/Lifecycle$Event;->ON_START:Landroidx/lifecycle/Lifecycle$Event;
+    sput-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_START:Landroidx/lifecycle/Lifecycle$Event;
 
-    .line 107
-    new-instance v2, Landroidx/lifecycle/Lifecycle$Event;
+    .line 131
+    new-instance v0, Landroidx/lifecycle/Lifecycle$Event;
 
-    const-string v3, "ON_RESUME"
+    const-string v1, "ON_RESUME"
 
-    const/4 v4, 0x2
+    const/4 v2, 0x2
 
-    invoke-direct {v2, v3, v4}, Landroidx/lifecycle/Lifecycle$Event;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Landroidx/lifecycle/Lifecycle$Event;-><init>(Ljava/lang/String;I)V
 
-    sput-object v2, Landroidx/lifecycle/Lifecycle$Event;->ON_RESUME:Landroidx/lifecycle/Lifecycle$Event;
+    sput-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_RESUME:Landroidx/lifecycle/Lifecycle$Event;
 
-    .line 111
-    new-instance v3, Landroidx/lifecycle/Lifecycle$Event;
+    .line 136
+    new-instance v0, Landroidx/lifecycle/Lifecycle$Event;
 
-    const-string v4, "ON_PAUSE"
+    const-string v1, "ON_PAUSE"
 
-    const/4 v5, 0x3
+    const/4 v2, 0x3
 
-    invoke-direct {v3, v4, v5}, Landroidx/lifecycle/Lifecycle$Event;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Landroidx/lifecycle/Lifecycle$Event;-><init>(Ljava/lang/String;I)V
 
-    sput-object v3, Landroidx/lifecycle/Lifecycle$Event;->ON_PAUSE:Landroidx/lifecycle/Lifecycle$Event;
+    sput-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_PAUSE:Landroidx/lifecycle/Lifecycle$Event;
 
-    .line 115
-    new-instance v4, Landroidx/lifecycle/Lifecycle$Event;
+    .line 141
+    new-instance v0, Landroidx/lifecycle/Lifecycle$Event;
 
-    const-string v5, "ON_STOP"
+    const-string v1, "ON_STOP"
 
-    const/4 v6, 0x4
+    const/4 v2, 0x4
 
-    invoke-direct {v4, v5, v6}, Landroidx/lifecycle/Lifecycle$Event;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Landroidx/lifecycle/Lifecycle$Event;-><init>(Ljava/lang/String;I)V
 
-    sput-object v4, Landroidx/lifecycle/Lifecycle$Event;->ON_STOP:Landroidx/lifecycle/Lifecycle$Event;
+    sput-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_STOP:Landroidx/lifecycle/Lifecycle$Event;
 
-    .line 119
-    new-instance v5, Landroidx/lifecycle/Lifecycle$Event;
+    .line 146
+    new-instance v0, Landroidx/lifecycle/Lifecycle$Event;
 
-    const-string v6, "ON_DESTROY"
+    const-string v1, "ON_DESTROY"
 
-    const/4 v7, 0x5
+    const/4 v2, 0x5
 
-    invoke-direct {v5, v6, v7}, Landroidx/lifecycle/Lifecycle$Event;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Landroidx/lifecycle/Lifecycle$Event;-><init>(Ljava/lang/String;I)V
 
-    sput-object v5, Landroidx/lifecycle/Lifecycle$Event;->ON_DESTROY:Landroidx/lifecycle/Lifecycle$Event;
+    sput-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_DESTROY:Landroidx/lifecycle/Lifecycle$Event;
 
-    .line 123
-    new-instance v6, Landroidx/lifecycle/Lifecycle$Event;
+    .line 151
+    new-instance v0, Landroidx/lifecycle/Lifecycle$Event;
 
-    const-string v7, "ON_ANY"
+    const-string v1, "ON_ANY"
 
-    const/4 v8, 0x6
+    const/4 v2, 0x6
 
-    invoke-direct {v6, v7, v8}, Landroidx/lifecycle/Lifecycle$Event;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Landroidx/lifecycle/Lifecycle$Event;-><init>(Ljava/lang/String;I)V
 
-    sput-object v6, Landroidx/lifecycle/Lifecycle$Event;->ON_ANY:Landroidx/lifecycle/Lifecycle$Event;
+    sput-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_ANY:Landroidx/lifecycle/Lifecycle$Event;
 
-    .line 94
-    filled-new-array/range {v0 .. v6}, [Landroidx/lifecycle/Lifecycle$Event;
+    invoke-static {}, Landroidx/lifecycle/Lifecycle$Event;->$values()[Landroidx/lifecycle/Lifecycle$Event;
 
     move-result-object v0
 
     sput-object v0, Landroidx/lifecycle/Lifecycle$Event;->$VALUES:[Landroidx/lifecycle/Lifecycle$Event;
+
+    new-instance v0, Landroidx/lifecycle/Lifecycle$Event$Companion;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Landroidx/lifecycle/Lifecycle$Event$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    sput-object v0, Landroidx/lifecycle/Lifecycle$Event;->Companion:Landroidx/lifecycle/Lifecycle$Event$Companion;
 
     return-void
 .end method
@@ -126,110 +166,15 @@
 .method private constructor <init>(Ljava/lang/String;I)V
     .registers 3
 
-    .line 95
+    .line 117
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
 .end method
 
-.method public static downFrom(Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$Event;
-    .registers 2
-
-    .line 135
-    sget-object v0, Landroidx/lifecycle/Lifecycle$1;->$SwitchMap$androidx$lifecycle$Lifecycle$State:[I
-
-    invoke-virtual {p0}, Ljava/lang/Enum;->ordinal()I
-
-    move-result p0
-
-    aget p0, v0, p0
-
-    const/4 v0, 0x1
-
-    if-eq p0, v0, :cond_19
-
-    const/4 v0, 0x2
-
-    if-eq p0, v0, :cond_16
-
-    const/4 v0, 0x3
-
-    if-eq p0, v0, :cond_13
-
-    const/4 p0, 0x0
-
-    return-object p0
-
-    .line 141
-    :cond_13
-    sget-object p0, Landroidx/lifecycle/Lifecycle$Event;->ON_PAUSE:Landroidx/lifecycle/Lifecycle$Event;
-
-    return-object p0
-
-    .line 139
-    :cond_16
-    sget-object p0, Landroidx/lifecycle/Lifecycle$Event;->ON_STOP:Landroidx/lifecycle/Lifecycle$Event;
-
-    return-object p0
-
-    .line 137
-    :cond_19
-    sget-object p0, Landroidx/lifecycle/Lifecycle$Event;->ON_DESTROY:Landroidx/lifecycle/Lifecycle$Event;
-
-    return-object p0
-.end method
-
-.method public static upFrom(Landroidx/lifecycle/Lifecycle$State;)Landroidx/lifecycle/Lifecycle$Event;
-    .registers 2
-
-    .line 179
-    sget-object v0, Landroidx/lifecycle/Lifecycle$1;->$SwitchMap$androidx$lifecycle$Lifecycle$State:[I
-
-    invoke-virtual {p0}, Ljava/lang/Enum;->ordinal()I
-
-    move-result p0
-
-    aget p0, v0, p0
-
-    const/4 v0, 0x1
-
-    if-eq p0, v0, :cond_19
-
-    const/4 v0, 0x2
-
-    if-eq p0, v0, :cond_16
-
-    const/4 v0, 0x5
-
-    if-eq p0, v0, :cond_13
-
-    const/4 p0, 0x0
-
-    return-object p0
-
-    .line 181
-    :cond_13
-    sget-object p0, Landroidx/lifecycle/Lifecycle$Event;->ON_CREATE:Landroidx/lifecycle/Lifecycle$Event;
-
-    return-object p0
-
-    .line 185
-    :cond_16
-    sget-object p0, Landroidx/lifecycle/Lifecycle$Event;->ON_RESUME:Landroidx/lifecycle/Lifecycle$Event;
-
-    return-object p0
-
-    .line 183
-    :cond_19
-    sget-object p0, Landroidx/lifecycle/Lifecycle$Event;->ON_START:Landroidx/lifecycle/Lifecycle$Event;
-
-    return-object p0
-.end method
-
 .method public static valueOf(Ljava/lang/String;)Landroidx/lifecycle/Lifecycle$Event;
     .registers 2
 
-    .line 94
     const-class v0, Landroidx/lifecycle/Lifecycle$Event;
 
     invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
@@ -244,10 +189,9 @@
 .method public static values()[Landroidx/lifecycle/Lifecycle$Event;
     .registers 1
 
-    .line 94
     sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->$VALUES:[Landroidx/lifecycle/Lifecycle$Event;
 
-    invoke-virtual {v0}, [Landroidx/lifecycle/Lifecycle$Event;->clone()Ljava/lang/Object;
+    invoke-virtual {v0}, [Ljava/lang/Object;->clone()Ljava/lang/Object;
 
     move-result-object v0
 
@@ -258,11 +202,11 @@
 
 
 # virtual methods
-.method public getTargetState()Landroidx/lifecycle/Lifecycle$State;
+.method public final getTargetState()Landroidx/lifecycle/Lifecycle$State;
     .registers 3
 
-    .line 224
-    sget-object v0, Landroidx/lifecycle/Lifecycle$1;->$SwitchMap$androidx$lifecycle$Lifecycle$Event:[I
+    .line 164
+    sget-object v0, Landroidx/lifecycle/Lifecycle$Event$WhenMappings;->$EnumSwitchMapping$0:[I
 
     invoke-virtual {p0}, Ljava/lang/Enum;->ordinal()I
 
@@ -272,7 +216,7 @@
 
     packed-switch v0, :pswitch_data_2e
 
-    .line 238
+    .line 171
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -293,25 +237,25 @@
 
     throw v0
 
-    .line 234
+    .line 168
     :pswitch_22
     sget-object p0, Landroidx/lifecycle/Lifecycle$State;->DESTROYED:Landroidx/lifecycle/Lifecycle$State;
 
     return-object p0
 
-    .line 232
+    .line 167
     :pswitch_25
     sget-object p0, Landroidx/lifecycle/Lifecycle$State;->RESUMED:Landroidx/lifecycle/Lifecycle$State;
 
     return-object p0
 
-    .line 230
+    .line 166
     :pswitch_28
     sget-object p0, Landroidx/lifecycle/Lifecycle$State;->STARTED:Landroidx/lifecycle/Lifecycle$State;
 
     return-object p0
 
-    .line 227
+    .line 165
     :pswitch_2b
     sget-object p0, Landroidx/lifecycle/Lifecycle$State;->CREATED:Landroidx/lifecycle/Lifecycle$State;
 

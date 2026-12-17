@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;)V
     .registers 2
 
-    .line 467
+    .line 469
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
 .method public onCanceled()V
     .registers 4
 
-    .line 470
+    .line 472
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->-$$Nest$fgetmIntentReviewUI(Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;)Lcom/transsion/camera/app/ui/IIntentReviewUI;
@@ -56,7 +56,7 @@
 
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->hideReviewView()Z
 
-    .line 473
+    .line 475
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -86,7 +86,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 474
+    .line 476
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->-$$Nest$fgetmKeyFlashValue(Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;)Ljava/lang/String;
@@ -95,7 +95,7 @@
 
     if-eqz v0, :cond_5f
 
-    .line 475
+    .line 477
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -109,7 +109,7 @@
 
     move-result v0
 
-    .line 476
+    .line 478
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -131,7 +131,7 @@
 
     if-ne v1, v0, :cond_59
 
-    .line 478
+    .line 480
     :cond_4f
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
@@ -143,7 +143,7 @@
 
     invoke-static {v0, v1, v2}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->-$$Nest$mchangeFlashState(Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;Ljava/lang/String;Z)V
 
-    .line 481
+    .line 483
     :cond_59
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
@@ -151,7 +151,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->-$$Nest$fputmKeyFlashValue(Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;Ljava/lang/String;)V
 
-    .line 483
+    .line 485
     :cond_5f
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
@@ -164,7 +164,7 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 484
+    .line 486
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
@@ -176,7 +176,7 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 485
+    .line 487
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonPhotoMode;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
@@ -196,7 +196,7 @@
 .method public onConfirmed()V
     .registers 3
 
-    .line 490
+    .line 492
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -208,7 +208,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 491
+    .line 493
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->-$$Nest$fgetmIntentReviewUI(Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;)Lcom/transsion/camera/app/ui/IIntentReviewUI;
@@ -219,7 +219,7 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/ui/IIntentReviewUI;->updateReviewViewState(Z)V
 
-    .line 492
+    .line 494
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode$IntentActionCallbackImpl;->this$0:Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;->-$$Nest$mdoAttach(Lcom/transsion/camera/feature/mode/photo/IntentPhotoMode;)V

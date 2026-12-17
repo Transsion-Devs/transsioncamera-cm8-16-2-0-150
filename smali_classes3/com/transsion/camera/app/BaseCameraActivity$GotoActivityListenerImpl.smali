@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;)V
     .registers 2
 
-    .line 2198
+    .line 2409
     iput-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -56,7 +56,7 @@
 
     if-ne v0, p2, :cond_e
 
-    .line 2204
+    .line 2415
     iget-object v1, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iget-boolean v1, v1, Lcom/transsion/camera/app/BaseCameraActivity;->mGoingToARCore:Z
@@ -70,7 +70,7 @@
 
     if-ne v1, p2, :cond_19
 
-    .line 2207
+    .line 2418
     iget-object v2, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iget-boolean v2, v2, Lcom/transsion/camera/app/BaseCameraActivity;->mGoingToARCore:Z
@@ -84,7 +84,7 @@
 
     if-ne v2, p2, :cond_24
 
-    .line 2208
+    .line 2419
     iget-object v3, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iget-boolean v3, v3, Lcom/transsion/camera/app/BaseCameraActivity;->mGoingToGoPro:Z
@@ -94,7 +94,7 @@
     :goto_23
     return-void
 
-    .line 2211
+    .line 2422
     :cond_24
     iget-object v3, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
@@ -106,10 +106,10 @@
 
     const v4, 0x10008000
 
-    .line 2213
+    .line 2424
     invoke-virtual {p1, v4}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
 
-    .line 2215
+    .line 2426
     :cond_32
     const-string v4, "isSecureCamera"
 
@@ -123,19 +123,19 @@
 
     if-ne v0, p2, :cond_4d
 
-    .line 2218
+    .line 2429
     iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iget-object v0, v0, Lcom/transsion/camera/app/BaseCameraActivity;->mThumbnailUri:Landroid/net/Uri;
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
 
-    .line 2219
+    .line 2430
     iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iput-boolean v4, v0, Lcom/transsion/camera/app/BaseCameraActivity;->mGoingToARCore:Z
 
-    .line 2220
+    .line 2431
     iget-object v0, v0, Lcom/transsion/camera/app/BaseCameraActivity;->mAppUI:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/BaseAppUI;->updateRingScreenLightState()V
@@ -143,7 +143,7 @@
     :cond_4d
     if-ne v1, p2, :cond_53
 
-    .line 2223
+    .line 2434
     iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iput-boolean v4, v0, Lcom/transsion/camera/app/BaseCameraActivity;->mGoingToARCore:Z
@@ -151,12 +151,12 @@
     :cond_53
     if-ne v2, p2, :cond_59
 
-    .line 2226
+    .line 2437
     iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iput-boolean v4, v0, Lcom/transsion/camera/app/BaseCameraActivity;->mGoingToGoPro:Z
 
-    .line 2228
+    .line 2439
     :cond_59
     iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
@@ -164,13 +164,13 @@
 
     goto :goto_64
 
-    .line 2230
+    .line 2441
     :cond_5f
     iget-object p2, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-virtual {p2, p1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
 
-    .line 2232
+    .line 2443
     :goto_64
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
@@ -178,7 +178,7 @@
 
     const/4 p1, 0x0
 
-    .line 2233
+    .line 2444
     invoke-virtual {p0, p1, p1}, Landroid/app/Activity;->overridePendingTransition(II)V
 
     return-void
@@ -191,7 +191,7 @@
 
     return-void
 
-    .line 2241
+    .line 2452
     :cond_3
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$GotoActivityListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 

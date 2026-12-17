@@ -72,7 +72,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_3d
+    if-eqz p1, :cond_3e
 
     const-string p1, "end"
 
@@ -83,20 +83,20 @@
 
     move-result p1
 
-    if-eqz p1, :cond_3d
+    if-eqz p1, :cond_3e
 
     .line 835
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/LongExposureSettingUI$5;->this$0:Lcom/transsion/camera/feature/mode/longexposure/setting/ui/LongExposureSettingUI;
 
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/LongExposureSettingUI;->mCaptureSceneAdapter:Lcom/transsion/camera/feature/mode/longexposure/setting/ui/scene/CaptureSceneAdapter;
 
-    if-eqz p0, :cond_3d
+    if-eqz p0, :cond_3e
 
     .line 836
-    const-string p1, "star"
+    const-string/jumbo p1, "star"
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/scene/CaptureSceneAdapter;->setSelect(Ljava/lang/String;)V
 
-    :cond_3d
+    :cond_3e
     return-void
 .end method

@@ -142,7 +142,7 @@
 .method public static synthetic $r8$lambda$SJZzCqmqbnE0gTvm8GgHpz10OkI(ILcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;)V
     .registers 2
 
-    .line 567
+    .line 580
     invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->onOrientationChanged(I)V
 
     return-void
@@ -151,7 +151,7 @@
 .method public static synthetic $r8$lambda$dXnkblAPmBSBIZBrypbnhRXOWWg(ILcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;)V
     .registers 2
 
-    .line 588
+    .line 608
     invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->notifyCameraOperateAction(I)V
 
     return-void
@@ -160,7 +160,7 @@
 .method public static synthetic $r8$lambda$h4_UmVR9nE9MM6zHNrZBnUQQ_h8(ILcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;)V
     .registers 2
 
-    .line 597
+    .line 617
     invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->notifyCameraOperateAction(I)V
 
     return-void
@@ -214,7 +214,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 56
+    .line 57
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "PopSettingUIManager"
@@ -245,10 +245,10 @@
 
     move-object v7, p5
 
-    .line 104
+    .line 105
     invoke-direct/range {v0 .. v7}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;-><init>(Lcom/transsion/camera/app/common/manager/IScreenManager;Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;Lcom/transsion/camera/app/common/IAppUIControl$IAppUIRect;Lcom/transsion/camera/utils/sound/IActionSound;Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;)V
 
-    .line 59
+    .line 60
     new-instance p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$mStatusChangeListener;
 
     const/4 p2, 0x0
@@ -259,70 +259,70 @@
 
     const/4 p0, 0x0
 
-    .line 74
+    .line 75
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsSuperDefinitionColsing:Z
 
-    .line 75
+    .line 76
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
     const/4 p2, 0x1
 
-    .line 79
+    .line 80
     iput-boolean p2, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mEnable:Z
 
     const-wide/16 p4, 0x0
 
-    .line 86
+    .line 87
     iput-wide p4, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mLastClickTime:J
 
-    .line 89
+    .line 90
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsDialogShow:Z
 
-    .line 90
+    .line 91
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFilterUIShow:Z
 
-    .line 91
+    .line 92
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mImageStyleShow:Z
 
-    .line 92
+    .line 93
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCelebritySceneShow:Z
 
-    .line 93
+    .line 94
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mInModeSupportRecording:Z
 
-    .line 96
+    .line 97
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mRearFrontCameraSwitching:Z
 
-    .line 106
+    .line 107
     iput-object p1, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mContext:Landroid/content/Context;
 
-    .line 107
+    .line 108
     iput-object v1, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
-    .line 108
+    .line 109
     iput-object v7, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCameraOperationControl:Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;
 
-    .line 109
+    .line 110
     new-instance p0, Lcom/transsion/camera/app/ui/PopSettingPopupOptionManager;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/PopSettingPopupOptionManager;-><init>()V
 
     iput-object p0, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopupOptionManager:Lcom/transsion/camera/app/ui/PopSettingPopupOptionManager;
 
-    .line 110
+    .line 111
     invoke-virtual {v0, p1, v1, p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->createUI(Landroid/content/Context;Lcom/transsion/camera/app/ui/ScreenManager;Lcom/transsion/camera/app/ui/PopSettingPopupOptionManager;)Lcom/transsion/camera/app/ui/PopSettingUI;
 
     move-result-object p0
 
     iput-object p0, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    .line 111
+    .line 112
     invoke-virtual {p0, v7}, Lcom/transsion/camera/app/ui/PopSettingUI;->setCameraOperateActionControl(Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;)V
 
-    .line 112
+    .line 113
     invoke-virtual {p0, p3}, Lcom/transsion/camera/app/ui/PopSettingUI;->setAppUI(Lcom/transsion/camera/app/common/IAppUI;)V
 
-    .line 113
+    .line 114
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -335,14 +335,14 @@
 
     iput-boolean p0, v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingSupport:Z
 
-    .line 114
+    .line 115
     invoke-static {p1}, Lcom/transsion/camera/utils/FeatureSupport;->isOnlySupportTBHoverUI(Landroid/content/Context;)Z
 
     move-result p0
 
     if-eqz p0, :cond_69
 
-    .line 115
+    .line 116
     const-string p0, "com.transsion.camera.app.ui.FlipPopSettingUI"
 
     filled-new-array {p1, v1, p3}, [Ljava/lang/Object;
@@ -359,7 +359,7 @@
 
     if-eqz p0, :cond_69
 
-    .line 119
+    .line 120
     invoke-interface {p0, v7}, Lcom/transsion/camera/app/ui/IPopSettingUI;->setCameraOperateActionControl(Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;)V
 
     :cond_69
@@ -369,7 +369,7 @@
 .method private currentModeSupportRecording()Z
     .registers 3
 
-    .line 180
+    .line 181
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCurrentModeName:Ljava/lang/String;
 
     const-string v1, "com.transsion.camera.feature.mode.video.VideoModeEntry"
@@ -384,7 +384,7 @@
 
     const-string v1, "com.transsion.camera.feature.mode.vlog.VlogModeEntry"
 
-    .line 181
+    .line 182
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -395,7 +395,7 @@
 
     const-string v1, "com.transsion.camera.feature.mode.dualvideo.DualVideoModeEntry"
 
-    .line 182
+    .line 183
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -406,7 +406,7 @@
 
     const-string v1, "com.transsion.camera.feature.mode.video.SlowMotionModeEntry"
 
-    .line 183
+    .line 184
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -417,7 +417,7 @@
 
     const-string v0, "com.transsion.camera.feature.mode.video.TimeLapseVideoModeEntry"
 
-    .line 184
+    .line 185
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
@@ -445,7 +445,7 @@
 
     if-eqz p1, :cond_2f
 
-    .line 287
+    .line 300
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v0
@@ -454,7 +454,7 @@
 
     goto :goto_2f
 
-    .line 291
+    .line 304
     :cond_a
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -475,7 +475,7 @@
 
     if-eqz v0, :cond_e
 
-    .line 292
+    .line 305
     invoke-interface {v0}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->getKey()Ljava/lang/String;
 
     move-result-object v1
@@ -506,7 +506,7 @@
 
     const/4 v0, 0x7
 
-    .line 421
+    .line 434
     iget p0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
 
     if-ne v0, p0, :cond_7
@@ -524,7 +524,7 @@
 .method private getPictureRatio()Ljava/lang/String;
     .registers 2
 
-    .line 162
+    .line 163
     iget-object p0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v0, "key_picture_size"
@@ -543,7 +543,7 @@
 
     return-void
 
-    .line 306
+    .line 319
     :cond_3
     const-string v0, "key_settings_entry"
 
@@ -559,14 +559,14 @@
 
     if-eqz v0, :cond_18
 
-    .line 307
+    .line 320
     new-instance v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$SettingFragmentListenerImpl;
 
     invoke-direct {v0, p0, v1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$SettingFragmentListenerImpl;-><init>(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;Lcom/transsion/camera/app/ui/manager/PopSettingUIManager-IA;)V
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->overrideClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 309
+    .line 322
     :cond_18
     const-string v0, "key_help_guide"
 
@@ -580,14 +580,14 @@
 
     if-eqz v0, :cond_2c
 
-    .line 310
+    .line 323
     new-instance v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$HelpGuideListenerImpl;
 
     invoke-direct {v0, p0, v1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$HelpGuideListenerImpl;-><init>(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;Lcom/transsion/camera/app/ui/manager/PopSettingUIManager-IA;)V
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->overrideClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 312
+    .line 325
     :cond_2c
     const-string v0, "key_edit_watermark"
 
@@ -601,14 +601,14 @@
 
     if-eqz v0, :cond_40
 
-    .line 313
+    .line 326
     new-instance v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$EditWaterMarkListenerImpl;
 
     invoke-direct {v0, p0, v1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$EditWaterMarkListenerImpl;-><init>(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;Lcom/transsion/camera/app/ui/manager/PopSettingUIManager-IA;)V
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->overrideClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 315
+    .line 328
     :cond_40
     const-string v0, "key_gold_watermark"
 
@@ -622,14 +622,14 @@
 
     if-eqz v0, :cond_54
 
-    .line 316
+    .line 329
     new-instance v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$GoldWaterMarkListenerImpl;
 
     invoke-direct {v0, p0, v1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$GoldWaterMarkListenerImpl;-><init>(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;Lcom/transsion/camera/app/ui/manager/PopSettingUIManager-IA;)V
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->overrideClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 318
+    .line 331
     :cond_54
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
@@ -639,7 +639,7 @@
 
     const-string v0, "key_pro_watermark"
 
-    .line 319
+    .line 332
     invoke-interface {p1}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->getKey()Ljava/lang/String;
 
     move-result-object v2
@@ -650,14 +650,14 @@
 
     if-eqz v0, :cond_6e
 
-    .line 320
+    .line 333
     new-instance v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$ProWaterMarkListenerImpl;
 
     invoke-direct {v0, p0, v1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$ProWaterMarkListenerImpl;-><init>(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;Lcom/transsion/camera/app/ui/manager/PopSettingUIManager-IA;)V
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->overrideClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 322
+    .line 335
     :cond_6e
     const-string v0, "key_image_style"
 
@@ -671,14 +671,14 @@
 
     if-eqz v0, :cond_82
 
-    .line 323
+    .line 336
     new-instance v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$ImageStyleListenerImpl;
 
     invoke-direct {v0, p0, v1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$ImageStyleListenerImpl;-><init>(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;Lcom/transsion/camera/app/ui/manager/PopSettingUIManager-IA;)V
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->overrideClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 325
+    .line 338
     :cond_82
     const-string v0, "key_filter"
 
@@ -692,14 +692,14 @@
 
     if-eqz v0, :cond_96
 
-    .line 326
+    .line 339
     new-instance v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$ArcFilterListenerImpl;
 
     invoke-direct {v0, p0, v1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$ArcFilterListenerImpl;-><init>(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;Lcom/transsion/camera/app/ui/manager/PopSettingUIManager-IA;)V
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->overrideClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 328
+    .line 341
     :cond_96
     const-string v0, "key_color_style"
 
@@ -713,14 +713,14 @@
 
     if-eqz v0, :cond_aa
 
-    .line 329
+    .line 342
     new-instance v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$ColorStyleListenerImpl;
 
     invoke-direct {v0, p0, v1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$ColorStyleListenerImpl;-><init>(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;Lcom/transsion/camera/app/ui/manager/PopSettingUIManager-IA;)V
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->overrideClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 331
+    .line 344
     :cond_aa
     const-string v0, "key_supernight_filter"
 
@@ -734,14 +734,14 @@
 
     if-eqz v0, :cond_be
 
-    .line 332
+    .line 345
     new-instance v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$SuperNightFilterListenerImpl;
 
     invoke-direct {v0, p0, v1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$SuperNightFilterListenerImpl;-><init>(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;Lcom/transsion/camera/app/ui/manager/PopSettingUIManager-IA;)V
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->overrideClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 334
+    .line 347
     :cond_be
     const-string v0, "key_celebrity_scene"
 
@@ -755,50 +755,50 @@
 
     if-eqz v0, :cond_d2
 
-    .line 335
+    .line 348
     new-instance v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$CelebritySceneListenerImpl;
 
     invoke-direct {v0, p0, v1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$CelebritySceneListenerImpl;-><init>(Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;Lcom/transsion/camera/app/ui/manager/PopSettingUIManager-IA;)V
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->overrideClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 337
+    .line 350
     :cond_d2
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz v0, :cond_d9
 
-    .line 338
+    .line 351
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->setSettingMonitor(Lcom/transsion/camera/app/common/setting/StatusMonitor;)V
 
-    .line 341
+    .line 354
     :cond_d9
     iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
     if-eqz v0, :cond_e0
 
-    .line 342
+    .line 355
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->setHintControl(Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;)V
 
-    .line 345
+    .line 358
     :cond_e0
     iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mSettingOptionControl:Lcom/transsion/camera/app/common/IAppUIControl$ISettingOptionControl;
 
     if-eqz v0, :cond_e7
 
-    .line 346
+    .line 359
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->setSettingOptionControl(Lcom/transsion/camera/app/common/IAppUIControl$ISettingOptionControl;)V
 
-    .line 349
+    .line 362
     :cond_e7
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCameraOperationControl:Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;
 
     if-eqz v0, :cond_ee
 
-    .line 350
+    .line 363
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->setCameraOperateActionControl(Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;)V
 
-    .line 352
+    .line 365
     :cond_ee
     invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;->setItemSelectHook(Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI$ItemSelectHook;)V
 
@@ -808,12 +808,12 @@
 .method private isFastDoubleClick()Z
     .registers 7
 
-    .line 1246
+    .line 1271
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 1247
+    .line 1272
     iget-wide v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mLastClickTime:J
 
     sub-long v2, v0, v2
@@ -834,7 +834,7 @@
 
     return p0
 
-    .line 1251
+    .line 1276
     :cond_16
     iput-wide v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mLastClickTime:J
 
@@ -846,7 +846,7 @@
 .method private isReachPreviewBoundary(FF)Z
     .registers 5
 
-    .line 155
+    .line 156
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mContext:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -859,7 +859,7 @@
 
     move-result v0
 
-    .line 156
+    .line 157
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPreviewRect:Landroid/graphics/Rect;
 
     iget v1, p0, Landroid/graphics/Rect;->left:I
@@ -913,29 +913,116 @@
 .method private synthetic lambda$notifyCameraOperateActionToUI$3()V
     .registers 3
 
-    .line 625
+    .line 645
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
     const/4 v1, 0x0
 
     if-nez v0, :cond_a
 
-    .line 626
+    .line 646
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 628
+    .line 648
     :cond_a
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
     return-void
 .end method
 
+.method private setEnableInBGOfflineCase()V
+    .registers 5
+
+    .line 209
+    iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
+
+    if-eqz v0, :cond_38
+
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_38
+
+    .line 210
+    iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_10
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_38
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;
+
+    .line 211
+    invoke-interface {v1}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->getKey()Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v3, "key_picture_size"
+
+    invoke-static {v2, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_30
+
+    .line 212
+    sget-object v1, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    const-string v2, "setEnableInBGOfflineCase skip KEY_PICTURE_SIZE"
+
+    invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    goto :goto_10
+
+    .line 215
+    :cond_30
+    iget-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
+
+    xor-int/lit8 v2, v2, 0x1
+
+    invoke-interface {v1, v2}, Lcom/transsion/camera/app/common/IRootUI;->setEnable(Z)V
+
+    goto :goto_10
+
+    :cond_38
+    return-void
+.end method
+
+.method private stopPressedAnimation(I)V
+    .registers 2
+
+    .line 598
+    invoke-static {p1}, Lcom/transsion/camera/app/common/mode/CameraOperateAction;->needStopPressedAnimation(I)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_9
+
+    .line 599
+    invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->resetState()V
+
+    :cond_9
+    return-void
+.end method
+
 .method private unInitPopSettingUIs()V
     .registers 3
 
-    .line 208
+    .line 221
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
 
     if-eqz v0, :cond_25
@@ -946,7 +1033,7 @@
 
     if-nez v0, :cond_25
 
-    .line 209
+    .line 222
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -966,18 +1053,18 @@
 
     check-cast v1, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;
 
-    .line 210
+    .line 223
     invoke-interface {v1}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->unInit()V
 
     goto :goto_10
 
-    .line 212
+    .line 225
     :cond_20
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 214
+    .line 227
     :cond_25
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipTopSettingUIList:Ljava/util/List;
 
@@ -989,7 +1076,7 @@
 
     if-nez v0, :cond_4a
 
-    .line 215
+    .line 228
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipTopSettingUIList:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1009,18 +1096,18 @@
 
     check-cast v1, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;
 
-    .line 216
+    .line 229
     invoke-interface {v1}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->unInit()V
 
     goto :goto_35
 
-    .line 218
+    .line 231
     :cond_45
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipTopSettingUIList:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 220
+    .line 233
     :cond_4a
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipDownSettingUIList:Ljava/util/List;
 
@@ -1032,7 +1119,7 @@
 
     if-nez v0, :cond_6f
 
-    .line 221
+    .line 234
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipDownSettingUIList:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1052,12 +1139,12 @@
 
     check-cast v1, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;
 
-    .line 222
+    .line 235
     invoke-interface {v1}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->unInit()V
 
     goto :goto_5a
 
-    .line 224
+    .line 237
     :cond_6a
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipDownSettingUIList:Ljava/util/List;
 
@@ -1072,14 +1159,14 @@
 
     if-eqz p1, :cond_28
 
-    .line 264
+    .line 277
     invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
     if-nez v0, :cond_28
 
-    .line 265
+    .line 278
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
@@ -1100,7 +1187,7 @@
 
     if-eqz v1, :cond_c
 
-    .line 266
+    .line 279
     invoke-interface {v1}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->getKey()Ljava/lang/String;
 
     move-result-object v2
@@ -1111,7 +1198,7 @@
 
     if-nez v2, :cond_c
 
-    .line 267
+    .line 280
     invoke-interface {v1}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->unInit()V
 
     goto :goto_c
@@ -1119,14 +1206,14 @@
     :cond_28
     if-eqz p2, :cond_6d
 
-    .line 272
+    .line 285
     invoke-interface {p2}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
     if-nez v0, :cond_6d
 
-    .line 273
+    .line 286
     invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p2
@@ -1147,7 +1234,7 @@
 
     if-eqz v0, :cond_4f
 
-    .line 274
+    .line 287
     invoke-interface {v0}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->getKey()Ljava/lang/String;
 
     move-result-object v1
@@ -1158,10 +1245,10 @@
 
     if-nez v1, :cond_4f
 
-    .line 275
+    .line 288
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->initPopSettingItemUI(Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;)V
 
-    .line 277
+    .line 290
     :cond_4f
     iget-object v1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
@@ -1169,7 +1256,7 @@
 
     if-eqz v0, :cond_34
 
-    .line 278
+    .line 291
     invoke-interface {v1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getSettingProvide()Lcom/transsion/camera/app/common/setting/ISettingManager$SettingProvide;
 
     move-result-object v1
@@ -1182,10 +1269,10 @@
 
     move-result-object v1
 
-    .line 279
+    .line 292
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/ui/setting/ISettingUI;->setDeviceSetting(Lcom/transsion/camera/app/common/setting/ISetting;)V
 
-    .line 280
+    .line 293
     iget v1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mBatteryStatus:I
 
     iget v2, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mTemperatureStatus:I
@@ -1205,7 +1292,7 @@
 .method protected createUI(Landroid/content/Context;Lcom/transsion/camera/app/ui/ScreenManager;Lcom/transsion/camera/app/ui/PopSettingPopupOptionManager;)Lcom/transsion/camera/app/ui/PopSettingUI;
     .registers 5
 
-    .line 1304
+    .line 1329
     new-instance v0, Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-direct {v0, p1, p2, p3, p0}, Lcom/transsion/camera/app/ui/PopSettingUI;-><init>(Landroid/content/Context;Lcom/transsion/camera/app/ui/ScreenManager;Lcom/transsion/camera/app/ui/PopSettingPopupOptionManager;Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;)V
@@ -1216,7 +1303,7 @@
 .method public dismissPopup()Z
     .registers 2
 
-    .line 578
+    .line 591
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->flipScreen()Z
 
     move-result v0
@@ -1227,14 +1314,14 @@
 
     if-eqz v0, :cond_f
 
-    .line 579
+    .line 592
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->dismissPopup()Z
 
     move-result p0
 
     return p0
 
-    .line 581
+    .line 594
     :cond_f
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
@@ -1248,7 +1335,7 @@
 .method public dismissPopupWithoutAnimation()Z
     .registers 2
 
-    .line 414
+    .line 427
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->flipScreen()Z
 
     move-result v0
@@ -1259,14 +1346,14 @@
 
     if-eqz v0, :cond_f
 
-    .line 415
+    .line 428
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->dismissPopupWithoutAnimation()Z
 
     move-result p0
 
     return p0
 
-    .line 417
+    .line 430
     :cond_f
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
@@ -1282,7 +1369,7 @@
 
     const/4 v0, 0x1
 
-    .line 1029
+    .line 1054
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->hidePopSettingUI(Z)V
 
     return-void
@@ -1291,23 +1378,23 @@
 .method public hidePopSettingUI(Z)V
     .registers 4
 
-    .line 1033
+    .line 1058
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_8
 
-    .line 1034
+    .line 1059
     invoke-interface {v0, v1, p1}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(ZZ)V
 
-    .line 1036
+    .line 1061
     :cond_8
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipPopSettingUI:Lcom/transsion/camera/app/ui/IPopSettingUI;
 
     if-eqz p0, :cond_f
 
-    .line 1037
+    .line 1062
     invoke-interface {p0, v1, p1}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(ZZ)V
 
     :cond_f
@@ -1317,7 +1404,7 @@
 .method public hidePopSettings()V
     .registers 2
 
-    .line 1269
+    .line 1294
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     const/4 v0, 0x1
@@ -1330,46 +1417,49 @@
 .method public notifyCameraOperateActionToUI(I)V
     .registers 8
 
-    .line 586
+    .line 605
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->notifyCameraOperateActionToUI(I)V
 
-    .line 587
+    .line 606
+    invoke-direct {p0, p1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->stopPressedAnimation(I)V
+
+    .line 607
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
 
-    if-eqz v0, :cond_f
+    if-eqz v0, :cond_12
 
-    .line 588
+    .line 608
     new-instance v1, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$$ExternalSyntheticLambda0;
 
     invoke-direct {v1, p1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$$ExternalSyntheticLambda0;-><init>(I)V
 
     invoke-interface {v0, v1}, Ljava/lang/Iterable;->forEach(Ljava/util/function/Consumer;)V
 
-    .line 590
-    :cond_f
+    .line 610
+    :cond_12
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz v0, :cond_16
+    if-eqz v0, :cond_19
 
-    .line 591
+    .line 611
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/ui/PopSettingUI;->onCameraOperateAction(I)V
 
-    .line 593
-    :cond_16
+    .line 613
+    :cond_19
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipPopSettingUI:Lcom/transsion/camera/app/ui/IPopSettingUI;
 
-    if-eqz v0, :cond_1d
+    if-eqz v0, :cond_20
 
-    .line 594
+    .line 614
     invoke-interface {v0, p1}, Lcom/transsion/camera/app/ui/IPopSettingUI;->onCameraOperateAction(I)V
 
-    .line 596
-    :cond_1d
+    .line 616
+    :cond_20
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipDownSettingUIList:Ljava/util/List;
 
-    if-eqz v0, :cond_2b
+    if-eqz v0, :cond_2e
 
-    .line 597
+    .line 617
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipTopSettingUIList:Ljava/util/List;
 
     new-instance v1, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$$ExternalSyntheticLambda1;
@@ -1378,234 +1468,234 @@
 
     invoke-interface {v0, v1}, Ljava/lang/Iterable;->forEach(Ljava/util/function/Consumer;)V
 
-    :cond_2b
+    :cond_2e
     const/4 v0, 0x1
 
     const/4 v1, 0x0
 
-    if-eqz p1, :cond_3dd
+    if-eqz p1, :cond_3f5
 
     const/16 v2, 0x8
 
-    if-eq p1, v0, :cond_3c4
+    if-eq p1, v0, :cond_3dc
 
     const/4 v3, 0x2
 
-    if-eq p1, v3, :cond_3b0
+    if-eq p1, v3, :cond_3c8
 
     const/4 v3, 0x3
 
-    if-eq p1, v3, :cond_34e
+    if-eq p1, v3, :cond_366
 
     const/4 v3, 0x4
 
-    if-eq p1, v3, :cond_33b
+    if-eq p1, v3, :cond_353
 
     const/4 v3, 0x5
 
-    if-eq p1, v3, :cond_335
+    if-eq p1, v3, :cond_34d
 
-    if-eq p1, v2, :cond_32b
+    if-eq p1, v2, :cond_343
 
     const/16 v3, 0x9
 
-    if-eq p1, v3, :cond_31b
+    if-eq p1, v3, :cond_333
 
     const/16 v3, 0xf
 
-    if-eq p1, v3, :cond_309
+    if-eq p1, v3, :cond_321
 
     const/16 v3, 0x10
 
-    if-eq p1, v3, :cond_2fa
+    if-eq p1, v3, :cond_312
 
     const/16 v3, 0x24
 
-    if-eq p1, v3, :cond_2e5
+    if-eq p1, v3, :cond_2fd
 
     const/16 v3, 0x25
 
-    if-eq p1, v3, :cond_2d1
+    if-eq p1, v3, :cond_2e9
 
     const/16 v3, 0x5a
 
-    if-eq p1, v3, :cond_2af
+    if-eq p1, v3, :cond_2c7
 
     const/16 v3, 0x5b
 
-    if-eq p1, v3, :cond_36a
+    if-eq p1, v3, :cond_382
 
     const/16 v3, 0x5d
 
-    if-eq p1, v3, :cond_2a6
+    if-eq p1, v3, :cond_2be
 
     const/16 v3, 0x5e
 
-    if-eq p1, v3, :cond_2fa
+    if-eq p1, v3, :cond_312
 
-    packed-switch p1, :pswitch_data_400
+    packed-switch p1, :pswitch_data_418
 
-    .line 599
+    .line 619
     const-string v3, "com.transsion.camera.feature.mode.streetphoto.StreetPhotoModeEntry"
 
-    sparse-switch p1, :sswitch_data_40a
+    sparse-switch p1, :sswitch_data_422
 
-    packed-switch p1, :pswitch_data_4fc
+    packed-switch p1, :pswitch_data_514
 
-    packed-switch p1, :pswitch_data_506
+    packed-switch p1, :pswitch_data_51e
 
-    goto/16 :goto_3ff
+    goto/16 :goto_417
 
-    .line 949
-    :pswitch_75
+    .line 974
+    :pswitch_78
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->isFilterUIShow(Z)V
 
-    .line 950
+    .line 975
     iget-object p1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/IAppUIControl$IPopSettingViewControl;->setNeedPopSettingEntryAnimation(Z)V
 
-    .line 951
+    .line 976
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFilterUIShow:Z
 
     return-void
 
-    .line 938
-    :pswitch_82
+    .line 963
+    :pswitch_85
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->isFilterUIShow(Z)V
 
-    .line 939
+    .line 964
     iget-object p1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {p1, v1}, Lcom/transsion/camera/app/common/IAppUIControl$IPopSettingViewControl;->setNeedPopSettingEntryAnimation(Z)V
 
-    .line 940
+    .line 965
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mInModeSupportRecording:Z
 
-    if-nez p1, :cond_95
+    if-nez p1, :cond_98
 
-    .line 941
+    .line 966
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
-    .line 943
-    :cond_95
+    .line 968
+    :cond_98
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/ui/PopSettingUI;->hidePopSettingByFilter()V
 
-    .line 944
+    .line 969
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 945
+    .line 970
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->isZoomStart(Z)V
 
-    .line 946
+    .line 971
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFilterUIShow:Z
 
     return-void
 
-    .line 824
-    :pswitch_a7
+    .line 849
+    :pswitch_aa
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz p1, :cond_dc
+    if-eqz p1, :cond_df
 
-    .line 825
+    .line 850
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
-    .line 826
+    .line 851
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowAppearing(Z)V
 
-    .line 827
+    .line 852
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mNeedHideBackView:Z
 
-    if-eqz p1, :cond_c8
+    if-eqz p1, :cond_cb
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mImageStyleShow:Z
 
-    if-nez p1, :cond_c8
+    if-nez p1, :cond_cb
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFilterUIShow:Z
 
-    if-nez p1, :cond_c8
+    if-nez p1, :cond_cb
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCelebritySceneShow:Z
 
-    if-nez p1, :cond_c8
+    if-nez p1, :cond_cb
 
-    .line 829
+    .line 854
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
-    .line 831
-    :cond_c8
+    .line 856
+    :cond_cb
     iget-object p1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
-    if-eqz p1, :cond_dc
+    if-eqz p1, :cond_df
 
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result p1
 
-    if-eqz p1, :cond_dc
+    if-eqz p1, :cond_df
 
-    .line 832
+    .line 857
     iget-object p1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {p1}, Lcom/transsion/camera/app/common/IAppUIControl$IPopupOptionControl;->isPopupShowing()Z
 
     move-result p1
 
-    if-nez p1, :cond_dc
+    if-nez p1, :cond_df
 
-    .line 833
+    .line 858
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopupWindowShow:Z
 
-    .line 837
-    :cond_dc
+    .line 862
+    :cond_df
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mNeedHideBackView:Z
 
-    goto/16 :goto_335
+    goto/16 :goto_34d
 
-    .line 981
-    :pswitch_e0
+    .line 1006
+    :pswitch_e3
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result p1
 
-    if-eqz p1, :cond_3ff
+    if-eqz p1, :cond_417
 
-    .line 982
+    .line 1007
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopupWindowShow:Z
 
     xor-int/2addr p1, v0
 
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mNeedHideBackView:Z
 
-    .line 983
+    .line 1008
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
-    .line 984
+    .line 1009
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowAppearing(Z)V
 
-    .line 985
+    .line 1010
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopupWindowShow:Z
@@ -1614,47 +1704,47 @@
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->needPopupItemAnimation(Z)V
 
-    .line 986
+    .line 1011
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopupWindowShow:Z
 
     return-void
 
-    .line 906
-    :pswitch_100
+    .line 931
+    :pswitch_103
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
-    .line 907
+    .line 932
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mExposerTimeCapture:Z
 
-    .line 908
+    .line 933
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSelfTimerCapture:Z
 
-    .line 909
+    .line 934
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsSuperNightCapturing:Z
 
-    .line 910
+    .line 935
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsDialogShow:Z
 
-    .line 911
+    .line 936
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFilterUIShow:Z
 
-    .line 912
+    .line 937
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/ui/PopSettingUI;->onPause()V
 
-    .line 913
+    .line 938
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setExposerTimeCapture(Z)V
 
-    .line 914
+    .line 939
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->dismissPopupWithoutAnimation()Z
 
     return-void
 
-    .line 994
-    :sswitch_11a
+    .line 1019
+    :sswitch_11d
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     const-string p1, "key_celebrity_scene"
@@ -1663,293 +1753,317 @@
 
     return-void
 
-    .line 976
-    :sswitch_122
+    .line 1001
+    :sswitch_125
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->isCelebritySceneShow(Z)V
 
-    .line 977
+    .line 1002
     iget-object p1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/IAppUIControl$IPopSettingViewControl;->setNeedPopSettingEntryAnimation(Z)V
 
-    .line 978
+    .line 1003
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCelebritySceneShow:Z
 
     return-void
 
-    .line 969
-    :sswitch_12f
+    .line 994
+    :sswitch_132
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->isCelebritySceneShow(Z)V
 
-    .line 970
+    .line 995
     iget-object p1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {p1, v1}, Lcom/transsion/camera/app/common/IAppUIControl$IPopSettingViewControl;->setNeedPopSettingEntryAnimation(Z)V
 
-    .line 971
+    .line 996
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 972
+    .line 997
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
-    .line 973
+    .line 998
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCelebritySceneShow:Z
 
     return-void
 
-    .line 650
-    :sswitch_146
+    .line 670
+    :sswitch_149
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsSuperDefinitionColsing:Z
 
     return-void
 
-    .line 647
-    :sswitch_149
+    .line 667
+    :sswitch_14c
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsSuperDefinitionColsing:Z
 
     return-void
 
-    .line 990
-    :sswitch_14c
+    .line 1015
+    :sswitch_14f
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mRearFrontCameraSwitching:Z
 
-    .line 991
+    .line 1016
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
     return-void
 
-    .line 962
-    :sswitch_154
+    .line 987
+    :sswitch_157
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->isImageStyleShow(Z)V
 
-    .line 963
+    .line 988
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCurrentModeName:Ljava/lang/String;
 
     invoke-virtual {p1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_166
+    if-nez p1, :cond_169
 
-    .line 964
+    .line 989
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
-    .line 966
-    :cond_166
+    .line 991
+    :cond_169
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mImageStyleShow:Z
 
     return-void
 
-    .line 954
-    :sswitch_169
+    .line 979
+    :sswitch_16c
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->isImageStyleShow(Z)V
 
-    .line 955
+    .line 980
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 956
+    .line 981
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCurrentModeName:Ljava/lang/String;
 
     invoke-virtual {p1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_180
+    if-nez p1, :cond_183
 
-    .line 957
+    .line 982
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
-    .line 959
-    :cond_180
+    .line 984
+    :cond_183
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mImageStyleShow:Z
 
     return-void
 
-    .line 853
-    :sswitch_183
+    .line 878
+    :sswitch_186
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mZoomTriggerByPhysicalKey:Z
 
-    goto/16 :goto_23e
+    goto/16 :goto_256
 
-    .line 862
-    :sswitch_187
+    .line 887
+    :sswitch_18a
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsAdJustExposure:Z
 
     return-void
 
-    .line 859
-    :sswitch_18a
+    .line 884
+    :sswitch_18d
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsAdJustExposure:Z
 
     return-void
 
-    .line 665
-    :sswitch_18d
+    .line 685
+    :sswitch_190
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz p1, :cond_3ff
+    if-eqz p1, :cond_417
 
-    .line 666
+    .line 686
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
-    .line 667
+    .line 687
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/ui/PopSettingUI;->getPopSettingVisible()I
 
     move-result p1
 
-    if-nez p1, :cond_3ff
+    if-nez p1, :cond_417
 
-    .line 668
+    .line 688
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
     return-void
 
-    .line 632
-    :sswitch_1a2
+    .line 652
+    :sswitch_1a5
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result p1
 
-    if-eqz p1, :cond_1af
+    if-eqz p1, :cond_1b2
 
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz p1, :cond_1af
+    if-eqz p1, :cond_1b2
 
-    .line 633
+    .line 653
     invoke-virtual {p1}, Lcom/transsion/camera/app/ui/PopSettingUI;->dismissPopup()Z
 
-    .line 635
-    :cond_1af
+    .line 655
+    :cond_1b2
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mExposerTimeCapture:Z
 
-    .line 636
+    .line 656
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
     return-void
 
-    .line 881
-    :sswitch_1b4
+    .line 906
+    :sswitch_1b7
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsPreviewDown:Z
 
-    .line 882
+    .line 907
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
-    .line 883
+    .line 908
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSelfTimerCapture:Z
 
-    if-nez p1, :cond_3ff
+    if-nez p1, :cond_417
 
-    .line 884
+    .line 909
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mEnable:Z
 
     return-void
 
-    .line 878
-    :sswitch_1bf
+    .line 903
+    :sswitch_1c2
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsPreviewDown:Z
 
     return-void
 
-    .line 875
-    :sswitch_1c2
+    .line 900
+    :sswitch_1c5
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mEnable:Z
 
     return-void
 
-    .line 743
-    :sswitch_1c5
+    .line 763
+    :sswitch_1c8
+    sget-object p1, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    const-string v1, "shot2shot end action need enable top bar ui"
+
+    invoke-static {p1, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 764
+    invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->isOffLineSessionSupport()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1dd
+
+    .line 765
+    invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->setEnableInBGOfflineCase()V
+
+    return-void
+
+    .line 767
+    :cond_1dd
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->setEnable(Z)V
 
     return-void
 
-    .line 639
-    :sswitch_1c9
+    .line 659
+    :sswitch_1e1
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
-    if-nez p1, :cond_1d7
+    if-nez p1, :cond_1ef
 
-    .line 640
+    .line 660
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 641
+    .line 661
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setExposerTimeCapture(Z)V
 
-    .line 643
-    :cond_1d7
+    .line 663
+    :cond_1ef
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mExposerTimeCapture:Z
 
-    .line 644
+    .line 664
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
     return-void
 
-    .line 935
-    :sswitch_1dc
+    .line 960
+    :sswitch_1f4
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsDialogShow:Z
 
     return-void
 
-    .line 932
-    :sswitch_1df
+    .line 957
+    :sswitch_1f7
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsDialogShow:Z
 
     return-void
 
-    .line 605
-    :sswitch_1e2
+    .line 625
+    :sswitch_1fa
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
     return-void
 
-    .line 924
-    :sswitch_1e8
+    .line 949
+    :sswitch_200
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsUILoading:Z
 
-    .line 925
+    .line 950
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->setEnable(Z)V
 
-    .line 926
+    .line 951
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
     return-void
 
-    .line 619
-    :sswitch_1f0
+    .line 639
+    :sswitch_208
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->dismissPopupWithoutAnimation()Z
 
-    .line 624
-    :sswitch_1f3
+    .line 644
+    :sswitch_20b
     new-instance p1, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -1968,159 +2082,159 @@
 
     return-void
 
-    .line 677
-    :sswitch_207
+    .line 697
+    :sswitch_21f
     iget-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
     const/16 v4, 0xe9
 
-    if-nez v3, :cond_21a
+    if-nez v3, :cond_232
 
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz v3, :cond_21a
+    if-eqz v3, :cond_232
 
-    if-eq p1, v4, :cond_217
+    if-eq p1, v4, :cond_22f
 
     const/16 v5, 0xd7
 
-    if-ne p1, v5, :cond_21a
+    if-ne p1, v5, :cond_232
 
-    .line 680
-    :cond_217
+    .line 700
+    :cond_22f
     invoke-interface {v3, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    :cond_21a
-    if-ne p1, v4, :cond_223
+    :cond_232
+    if-ne p1, v4, :cond_23b
 
-    .line 684
+    .line 704
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz v0, :cond_223
+    if-eqz v0, :cond_23b
 
-    .line 685
+    .line 705
     invoke-virtual {v0, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
-    :cond_223
+    :cond_23b
     const/16 v0, 0xdb
 
-    if-ne p1, v0, :cond_22a
+    if-ne p1, v0, :cond_242
 
-    .line 689
+    .line 709
     invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->resetState()V
 
-    .line 691
-    :cond_22a
+    .line 711
+    :cond_242
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
     return-void
 
-    .line 917
-    :sswitch_22d
+    .line 942
+    :sswitch_245
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/ui/PopSettingUI;->onResume()V
 
-    .line 918
+    .line 943
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
-    .line 919
+    .line 944
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsPreviewDown:Z
 
-    .line 920
+    .line 945
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsModeSwitching:Z
 
-    .line 921
+    .line 946
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mRearFrontCameraSwitching:Z
 
     return-void
 
-    .line 856
-    :goto_23e
-    :sswitch_23e
+    .line 881
+    :goto_256
+    :sswitch_256
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->isZoomStart(Z)V
 
     return-void
 
-    .line 846
-    :sswitch_244
+    .line 871
+    :sswitch_25c
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mZoomTriggerByPhysicalKey:Z
 
-    if-nez p1, :cond_24d
+    if-nez p1, :cond_265
 
-    .line 847
+    .line 872
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->isZoomStart(Z)V
 
-    .line 849
-    :cond_24d
+    .line 874
+    :cond_265
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mZoomTriggerByPhysicalKey:Z
 
-    .line 850
+    .line 875
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->hidePopSettingUI()V
 
     return-void
 
-    .line 776
-    :sswitch_253
+    .line 801
+    :sswitch_26b
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mEnable:Z
 
-    .line 777
+    .line 802
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 778
+    .line 803
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
     return-void
 
-    .line 842
-    :sswitch_260
+    .line 867
+    :sswitch_278
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
-    .line 843
+    .line 868
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mEnable:Z
 
     return-void
 
-    .line 746
-    :sswitch_268
+    .line 771
+    :sswitch_280
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
-    if-nez p1, :cond_271
+    if-nez p1, :cond_289
 
-    .line 747
+    .line 772
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {p1, v1}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 749
-    :cond_271
+    .line 774
+    :cond_289
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipPopSettingUI:Lcom/transsion/camera/app/ui/IPopSettingUI;
 
-    if-eqz p1, :cond_278
+    if-eqz p1, :cond_290
 
-    .line 750
+    .line 775
     invoke-interface {p1, v1}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 752
-    :cond_278
+    .line 777
+    :cond_290
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
     return-void
 
-    .line 900
-    :sswitch_27b
+    .line 925
+    :sswitch_293
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->getPictureRatio()Ljava/lang/String;
@@ -2129,10 +2243,10 @@
 
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->restoreSetting(Ljava/lang/String;)V
 
-    .line 901
+    .line 926
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    .line 902
+    .line 927
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->getPictureRatio()Ljava/lang/String;
 
     move-result-object v2
@@ -2141,221 +2255,221 @@
 
     move-result-object v2
 
-    .line 901
+    .line 926
     invoke-virtual {p1, v2, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->updateTreasureBoxBG(Ljava/lang/String;Z)V
 
-    .line 903
+    .line 928
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
     return-void
 
-    .line 896
-    :sswitch_297
+    .line 921
+    :sswitch_2af
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
-    .line 897
+    .line 922
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/PopSettingUI;->resetTBScrollerView()V
 
     return-void
 
-    .line 929
-    :pswitch_2a2
+    .line 954
+    :pswitch_2ba
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->dismissPopup()Z
 
     return-void
 
-    .line 724
-    :cond_2a6
+    .line 744
+    :cond_2be
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->dismissPopupWithoutAnimation()Z
 
-    .line 725
+    .line 745
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
-    .line 726
+    .line 746
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->hide()V
 
     return-void
 
-    .line 755
-    :cond_2af
+    .line 780
+    :cond_2c7
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mExposerTimeCapture:Z
 
-    .line 756
+    .line 781
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz v3, :cond_2b8
+    if-eqz v3, :cond_2d0
 
-    .line 757
+    .line 782
     invoke-virtual {v3, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setExposerTimeCapture(Z)V
 
-    .line 760
-    :cond_2b8
-    :pswitch_2b8
+    .line 785
+    :cond_2d0
+    :pswitch_2d0
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSelfTimerCapture:Z
 
-    .line 761
+    .line 786
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz v3, :cond_2c1
+    if-eqz v3, :cond_2d9
 
-    .line 762
+    .line 787
     invoke-virtual {v3, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
-    :cond_2c1
-    :sswitch_2c1
+    :cond_2d9
+    :sswitch_2d9
     const/16 v2, 0xed
 
-    if-ne p1, v2, :cond_2c7
+    if-ne p1, v2, :cond_2df
 
-    .line 766
+    .line 791
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsSuperNightCapturing:Z
 
-    .line 770
-    :cond_2c7
-    :sswitch_2c7
+    .line 795
+    :cond_2df
+    :sswitch_2df
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz p1, :cond_2ce
+    if-eqz p1, :cond_2e6
 
-    .line 771
+    .line 796
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 773
-    :cond_2ce
+    .line 798
+    :cond_2e6
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mEnable:Z
 
     return-void
 
-    .line 705
-    :cond_2d1
-    :sswitch_2d1
+    .line 725
+    :cond_2e9
+    :sswitch_2e9
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFilterUIShow:Z
 
-    if-nez p1, :cond_2dd
+    if-nez p1, :cond_2f5
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mImageStyleShow:Z
 
-    if-nez p1, :cond_2dd
+    if-nez p1, :cond_2f5
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCelebritySceneShow:Z
 
-    if-eqz p1, :cond_3ff
+    if-eqz p1, :cond_417
 
-    :cond_2dd
+    :cond_2f5
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz p0, :cond_3ff
+    if-eqz p0, :cond_417
 
-    .line 709
+    .line 729
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
     return-void
 
-    .line 694
-    :cond_2e5
+    .line 714
+    :cond_2fd
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
-    if-nez p1, :cond_2f0
+    if-nez p1, :cond_308
 
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz p1, :cond_2f0
+    if-eqz p1, :cond_308
 
-    .line 695
+    .line 715
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 697
-    :cond_2f0
+    .line 717
+    :cond_308
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz p1, :cond_2f7
+    if-eqz p1, :cond_30f
 
-    .line 698
+    .line 718
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
-    .line 700
-    :cond_2f7
+    .line 720
+    :cond_30f
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
     return-void
 
-    .line 734
-    :cond_2fa
-    :pswitch_2fa
-    :sswitch_2fa
+    .line 754
+    :cond_312
+    :pswitch_312
+    :sswitch_312
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsPreviewDown:Z
 
-    if-eqz p1, :cond_300
+    if-eqz p1, :cond_318
 
-    .line 735
+    .line 755
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mEnable:Z
 
-    .line 737
-    :cond_300
+    .line 757
+    :cond_318
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
-    .line 738
+    .line 758
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->setEnable(Z)V
 
-    .line 739
+    .line 759
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->show()V
 
     return-void
 
-    .line 716
-    :cond_309
-    :pswitch_309
-    :sswitch_309
+    .line 736
+    :cond_321
+    :pswitch_321
+    :sswitch_321
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->dismissPopupWithoutAnimation()Z
 
-    .line 717
+    .line 737
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 718
+    .line 738
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipPopSettingUI:Lcom/transsion/camera/app/ui/IPopSettingUI;
 
-    if-eqz p1, :cond_318
+    if-eqz p1, :cond_330
 
-    .line 719
+    .line 739
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 721
-    :cond_318
+    .line 741
+    :cond_330
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
     return-void
 
-    .line 865
-    :cond_31b
+    .line 890
+    :cond_333
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
-    .line 866
+    .line 891
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsPreviewDown:Z
 
-    if-nez p1, :cond_326
+    if-nez p1, :cond_33e
 
-    .line 867
+    .line 892
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mEnable:Z
 
-    .line 869
-    :cond_326
+    .line 894
+    :cond_33e
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->setEnable(Z)V
 
-    .line 870
+    .line 895
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
-    .line 872
-    :cond_32b
+    .line 897
+    :cond_343
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->getPictureRatio()Ljava/lang/String;
@@ -2366,22 +2480,22 @@
 
     return-void
 
-    .line 839
-    :cond_335
-    :goto_335
+    .line 864
+    :cond_34d
+    :goto_34d
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
     return-void
 
-    .line 781
-    :cond_33b
+    .line 806
+    :cond_353
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
-    .line 782
+    .line 807
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->getPictureRatio()Ljava/lang/String;
@@ -2396,327 +2510,327 @@
 
     return-void
 
-    .line 785
-    :cond_34e
+    .line 810
+    :cond_366
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsModeSwitching:Z
 
-    .line 786
+    .line 811
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->currentModeSupportRecording()Z
 
     move-result v3
 
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mInModeSupportRecording:Z
 
-    .line 787
+    .line 812
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz v3, :cond_36a
+    if-eqz v3, :cond_382
 
-    .line 788
+    .line 813
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result v3
 
-    if-eqz v3, :cond_365
+    if-eqz v3, :cond_37d
 
-    .line 789
+    .line 814
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {v3, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopSettingContainerVisible(I)V
 
-    .line 791
-    :cond_365
+    .line 816
+    :cond_37d
     iget-object v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->updatePopBackViewBackground()V
 
-    .line 794
-    :cond_36a
+    .line 819
+    :cond_382
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mExposerTimeCapture:Z
 
-    .line 795
+    .line 820
     iget-object v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz v2, :cond_373
+    if-eqz v2, :cond_38b
 
-    .line 796
+    .line 821
     invoke-virtual {v2, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setExposerTimeCapture(Z)V
 
-    .line 799
-    :cond_373
-    :pswitch_373
+    .line 824
+    :cond_38b
+    :pswitch_38b
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSelfTimerCapture:Z
 
-    .line 800
+    .line 825
     iget-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFilterUIShow:Z
 
-    if-nez v2, :cond_37d
+    if-nez v2, :cond_395
 
     iget-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCelebritySceneShow:Z
 
-    if-eqz v2, :cond_388
+    if-eqz v2, :cond_3a0
 
-    :cond_37d
+    :cond_395
     iget-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mInModeSupportRecording:Z
 
-    if-nez v2, :cond_388
+    if-nez v2, :cond_3a0
 
     iget-object v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz v2, :cond_388
+    if-eqz v2, :cond_3a0
 
-    .line 801
+    .line 826
     invoke-virtual {v2, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
-    :cond_388
-    :sswitch_388
+    :cond_3a0
+    :sswitch_3a0
     const/16 v2, 0xee
 
-    if-ne p1, v2, :cond_38e
+    if-ne p1, v2, :cond_3a6
 
-    .line 806
+    .line 831
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsSuperNightCapturing:Z
 
-    :cond_38e
-    :sswitch_38e
+    :cond_3a6
+    :sswitch_3a6
     const/16 v2, 0x18
 
-    if-ne p1, v2, :cond_399
+    if-ne p1, v2, :cond_3b1
 
-    .line 810
+    .line 835
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz p1, :cond_399
+    if-eqz p1, :cond_3b1
 
-    .line 811
+    .line 836
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->isZoomStart(Z)V
 
-    .line 813
-    :cond_399
+    .line 838
+    :cond_3b1
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz p1, :cond_3a0
+    if-eqz p1, :cond_3b8
 
-    .line 814
+    .line 839
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
-    .line 816
-    :cond_3a0
+    .line 841
+    :cond_3b8
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsPreviewDown:Z
 
-    if-nez p1, :cond_3a6
+    if-nez p1, :cond_3be
 
-    .line 817
+    .line 842
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mEnable:Z
 
-    .line 819
-    :cond_3a6
+    .line 844
+    :cond_3be
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mExposerTimeCapture:Z
 
-    if-nez p1, :cond_3ff
+    if-nez p1, :cond_417
 
-    .line 820
+    .line 845
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setEnable(Z)V
 
     return-void
 
-    .line 888
-    :cond_3b0
+    .line 913
+    :cond_3c8
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsModeSwitching:Z
 
-    .line 889
+    .line 914
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsUILoading:Z
 
-    .line 890
+    .line 915
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsSuperNightCapturing:Z
 
-    .line 891
+    .line 916
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->dismissPopupWithoutAnimation()Z
 
-    .line 892
+    .line 917
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v0, v0, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->hidePopSettingView(ZZZ)V
 
-    .line 893
+    .line 918
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/PopSettingUI;->resetTBScrollerView()V
 
     return-void
 
-    .line 653
-    :cond_3c4
+    .line 673
+    :cond_3dc
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
-    .line 654
+    .line 674
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mExposerTimeCapture:Z
 
-    .line 655
+    .line 675
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSelfTimerCapture:Z
 
-    .line 656
+    .line 676
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mRearFrontCameraSwitching:Z
 
-    .line 657
+    .line 677
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
-    if-eqz p1, :cond_3ff
+    if-eqz p1, :cond_417
 
-    .line 658
+    .line 678
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setExposerTimeCapture(Z)V
 
-    .line 659
+    .line 679
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsSuperDefinitionColsing:Z
 
-    if-eqz p1, :cond_3ff
+    if-eqz p1, :cond_417
 
-    .line 660
+    .line 680
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
     return-void
 
-    .line 608
-    :cond_3dd
+    .line 628
+    :cond_3f5
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsSuperNightCapturing:Z
 
-    .line 609
+    .line 629
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result p1
 
-    if-eqz p1, :cond_3ff
+    if-eqz p1, :cond_417
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopupWindowShow:Z
 
-    if-eqz p1, :cond_3ff
+    if-eqz p1, :cond_417
 
-    .line 610
+    .line 630
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->dismissPopupWithoutAnimation()Z
 
-    .line 611
+    .line 631
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopupWindowShow:Z
 
-    .line 612
+    .line 632
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/ui/PopSettingUI;->getPopSettingVisible()I
 
     move-result p1
 
-    if-nez p1, :cond_3ff
+    if-nez p1, :cond_417
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mRearFrontCameraSwitching:Z
 
-    if-nez p1, :cond_3ff
+    if-nez p1, :cond_417
 
-    .line 614
+    .line 634
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p0, v1, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->startShowPopSettingAnimation(ZZ)V
 
-    :cond_3ff
-    :goto_3ff
+    :cond_417
+    :goto_417
     return-void
 
-    :pswitch_data_400
+    :pswitch_data_418
     .packed-switch 0xb
-        :pswitch_2b8
-        :pswitch_373
-        :pswitch_2a2
+        :pswitch_2d0
+        :pswitch_38b
+        :pswitch_2ba
     .end packed-switch
 
-    :sswitch_data_40a
+    :sswitch_data_422
     .sparse-switch
-        0x13 -> :sswitch_297
-        0x14 -> :sswitch_27b
-        0x15 -> :sswitch_268
-        0x16 -> :sswitch_260
-        0x17 -> :sswitch_253
-        0x18 -> :sswitch_388
-        0x19 -> :sswitch_244
-        0x1a -> :sswitch_23e
-        0x20 -> :sswitch_22d
-        0x3b -> :sswitch_2fa
-        0x58 -> :sswitch_207
-        0x68 -> :sswitch_1f3
-        0x6a -> :sswitch_1f3
-        0x6b -> :sswitch_1f0
-        0x6d -> :sswitch_1e8
-        0x6e -> :sswitch_207
-        0x7c -> :sswitch_1e2
-        0x7d -> :sswitch_1e2
-        0x87 -> :sswitch_1df
-        0x88 -> :sswitch_1dc
-        0x90 -> :sswitch_309
-        0x91 -> :sswitch_2fa
-        0x92 -> :sswitch_1c9
-        0x9c -> :sswitch_1c5
-        0x9d -> :sswitch_1c5
-        0xa3 -> :sswitch_1e2
-        0xa5 -> :sswitch_1e2
-        0xb2 -> :sswitch_1f3
-        0xb8 -> :sswitch_1c2
-        0xc2 -> :sswitch_1bf
-        0xc3 -> :sswitch_1b4
-        0xd1 -> :sswitch_1a2
-        0xd2 -> :sswitch_18d
-        0xd3 -> :sswitch_2d1
-        0xd7 -> :sswitch_207
-        0xd9 -> :sswitch_18a
-        0xda -> :sswitch_187
-        0xdb -> :sswitch_207
-        0xe0 -> :sswitch_183
-        0xe3 -> :sswitch_23e
-        0xe9 -> :sswitch_207
-        0xea -> :sswitch_2d1
-        0xed -> :sswitch_2c1
-        0xee -> :sswitch_388
-        0xf2 -> :sswitch_169
-        0xf3 -> :sswitch_154
-        0xf6 -> :sswitch_1f3
-        0x101 -> :sswitch_2c7
-        0x102 -> :sswitch_38e
-        0x105 -> :sswitch_1e2
-        0x111 -> :sswitch_309
-        0x112 -> :sswitch_2fa
-        0x149 -> :sswitch_14c
-        0x150 -> :sswitch_149
-        0x151 -> :sswitch_146
-        0x183 -> :sswitch_12f
-        0x184 -> :sswitch_122
-        0x185 -> :sswitch_11a
-        0x18b -> :sswitch_2c7
-        0x18c -> :sswitch_38e
+        0x13 -> :sswitch_2af
+        0x14 -> :sswitch_293
+        0x15 -> :sswitch_280
+        0x16 -> :sswitch_278
+        0x17 -> :sswitch_26b
+        0x18 -> :sswitch_3a0
+        0x19 -> :sswitch_25c
+        0x1a -> :sswitch_256
+        0x20 -> :sswitch_245
+        0x3b -> :sswitch_312
+        0x58 -> :sswitch_21f
+        0x68 -> :sswitch_20b
+        0x6a -> :sswitch_20b
+        0x6b -> :sswitch_208
+        0x6d -> :sswitch_200
+        0x6e -> :sswitch_21f
+        0x7c -> :sswitch_1fa
+        0x7d -> :sswitch_1fa
+        0x87 -> :sswitch_1f7
+        0x88 -> :sswitch_1f4
+        0x90 -> :sswitch_321
+        0x91 -> :sswitch_312
+        0x92 -> :sswitch_1e1
+        0x9c -> :sswitch_1c8
+        0x9d -> :sswitch_1c8
+        0xa3 -> :sswitch_1fa
+        0xa5 -> :sswitch_1fa
+        0xb2 -> :sswitch_20b
+        0xb8 -> :sswitch_1c5
+        0xc2 -> :sswitch_1c2
+        0xc3 -> :sswitch_1b7
+        0xd1 -> :sswitch_1a5
+        0xd2 -> :sswitch_190
+        0xd3 -> :sswitch_2e9
+        0xd7 -> :sswitch_21f
+        0xd9 -> :sswitch_18d
+        0xda -> :sswitch_18a
+        0xdb -> :sswitch_21f
+        0xe0 -> :sswitch_186
+        0xe3 -> :sswitch_256
+        0xe9 -> :sswitch_21f
+        0xea -> :sswitch_2e9
+        0xed -> :sswitch_2d9
+        0xee -> :sswitch_3a0
+        0xf2 -> :sswitch_16c
+        0xf3 -> :sswitch_157
+        0xf6 -> :sswitch_20b
+        0x101 -> :sswitch_2df
+        0x102 -> :sswitch_3a6
+        0x105 -> :sswitch_1fa
+        0x111 -> :sswitch_321
+        0x112 -> :sswitch_312
+        0x149 -> :sswitch_14f
+        0x150 -> :sswitch_14c
+        0x151 -> :sswitch_149
+        0x183 -> :sswitch_132
+        0x184 -> :sswitch_125
+        0x185 -> :sswitch_11d
+        0x18b -> :sswitch_2df
+        0x18c -> :sswitch_3a6
     .end sparse-switch
 
-    :pswitch_data_4fc
+    :pswitch_data_514
     .packed-switch 0x1c
-        :pswitch_100
-        :pswitch_e0
-        :pswitch_a7
+        :pswitch_103
+        :pswitch_e3
+        :pswitch_aa
     .end packed-switch
 
-    :pswitch_data_506
+    :pswitch_data_51e
     .packed-switch 0x2e
-        :pswitch_309
-        :pswitch_2fa
-        :pswitch_82
-        :pswitch_75
+        :pswitch_321
+        :pswitch_312
+        :pswitch_85
+        :pswitch_78
     .end packed-switch
 .end method
 
 .method public onAbsolutePreviewRectChanged(Landroid/graphics/Rect;)V
     .registers 4
 
-    .line 167
+    .line 168
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onAbsolutePreviewRectChanged(Landroid/graphics/Rect;)V
 
-    .line 168
+    .line 169
     const-string v0, "com.transsion.camera.feature.mode.more.MoreModeEntry"
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCurrentModeName:Ljava/lang/String;
@@ -2727,12 +2841,12 @@
 
     if-eqz v0, :cond_10
 
-    .line 169
+    .line 170
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPreviewRect:Landroid/graphics/Rect;
 
     return-void
 
-    .line 172
+    .line 173
     :cond_10
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPreviewRect:Landroid/graphics/Rect;
 
@@ -2742,14 +2856,14 @@
 
     if-eqz v0, :cond_27
 
-    .line 173
+    .line 174
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->currentModeSupportRecording()Z
 
     move-result v0
 
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mInModeSupportRecording:Z
 
-    .line 174
+    .line 175
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->getPictureRatio()Ljava/lang/String;
@@ -2758,7 +2872,7 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPictureRatio(Ljava/lang/String;)V
 
-    .line 176
+    .line 177
     :cond_27
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPreviewRect:Landroid/graphics/Rect;
 
@@ -2768,7 +2882,7 @@
 .method public onBackPressed(Z)Z
     .registers 4
 
-    .line 1222
+    .line 1247
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result p1
@@ -2789,14 +2903,14 @@
 
     if-nez p1, :cond_19
 
-    .line 1223
+    .line 1248
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/PopSettingUI;->dismissPopup()Z
 
     return v0
 
-    .line 1226
+    .line 1251
     :cond_19
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
@@ -2808,23 +2922,23 @@
 
     if-nez p1, :cond_37
 
-    .line 1227
+    .line 1252
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFilterUIShow:Z
 
     if-nez p1, :cond_2b
 
-    .line 1228
+    .line 1253
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {p1, v1}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 1230
+    .line 1255
     :cond_2b
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopupWindowShow:Z
 
     if-eqz p1, :cond_36
 
-    .line 1231
+    .line 1256
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     const/16 p1, 0x8
@@ -2834,7 +2948,7 @@
     :cond_36
     return v0
 
-    .line 1235
+    .line 1260
     :cond_37
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsPreviewDown:Z
 
@@ -2844,10 +2958,10 @@
 
     if-eqz p1, :cond_41
 
-    .line 1236
+    .line 1261
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mEnable:Z
 
-    .line 1238
+    .line 1263
     :cond_41
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->flipScreen()Z
 
@@ -2859,7 +2973,7 @@
 
     if-eqz p1, :cond_52
 
-    .line 1239
+    .line 1264
     invoke-interface {p1}, Lcom/transsion/camera/app/ui/IPopSettingUI;->onBackPressed()Z
 
     move-result p1
@@ -2868,7 +2982,7 @@
 
     return v0
 
-    .line 1242
+    .line 1267
     :cond_52
     invoke-super {p0}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onBackPressed()Z
 
@@ -2880,10 +2994,10 @@
 .method public onBatteryStatusChanged(ZII)V
     .registers 6
 
-    .line 357
+    .line 370
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onBatteryStatusChanged(ZII)V
 
-    .line 358
+    .line 371
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
 
     if-eqz v0, :cond_23
@@ -2894,7 +3008,7 @@
 
     if-nez v0, :cond_23
 
-    .line 359
+    .line 372
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2914,12 +3028,12 @@
 
     check-cast v1, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;
 
-    .line 360
+    .line 373
     invoke-interface {v1, p1, p2, p3}, Lcom/transsion/camera/app/common/battery/IBatteryListener;->onBatteryStatusChanged(ZII)V
 
     goto :goto_13
 
-    .line 363
+    .line 376
     :cond_23
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipTopSettingUIList:Ljava/util/List;
 
@@ -2931,7 +3045,7 @@
 
     if-nez v0, :cond_43
 
-    .line 364
+    .line 377
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipTopSettingUIList:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2951,12 +3065,12 @@
 
     check-cast v1, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;
 
-    .line 365
+    .line 378
     invoke-interface {v1, p1, p2, p3}, Lcom/transsion/camera/app/common/battery/IBatteryListener;->onBatteryStatusChanged(ZII)V
 
     goto :goto_33
 
-    .line 368
+    .line 381
     :cond_43
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipDownSettingUIList:Ljava/util/List;
 
@@ -2968,7 +3082,7 @@
 
     if-nez v0, :cond_63
 
-    .line 369
+    .line 382
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipDownSettingUIList:Ljava/util/List;
 
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2988,7 +3102,7 @@
 
     check-cast v0, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;
 
-    .line 370
+    .line 383
     invoke-interface {v0, p1, p2, p3}, Lcom/transsion/camera/app/common/battery/IBatteryListener;->onBatteryStatusChanged(ZII)V
 
     goto :goto_53
@@ -3000,24 +3114,24 @@
 .method public onConfigurationChanged()Z
     .registers 3
 
-    .line 1213
+    .line 1238
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     if-eqz v0, :cond_f
 
     const/4 v1, 0x0
 
-    .line 1214
+    .line 1239
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 1215
+    .line 1240
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopSettingContainerVisible(I)V
 
-    .line 1217
+    .line 1242
     :cond_f
     invoke-super {p0}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onConfigurationChanged()Z
 
@@ -3029,15 +3143,15 @@
 .method public onCustomItemSelected()V
     .registers 2
 
-    .line 388
+    .line 401
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFragmentListener:Lcom/transsion/camera/app/common/IAppUIListener$IFragmentListener;
 
     if-eqz v0, :cond_7
 
-    .line 389
+    .line 402
     invoke-interface {v0}, Lcom/transsion/camera/app/common/IAppUIListener$IFragmentListener;->onProWaterMarkClicked()V
 
-    .line 391
+    .line 404
     :cond_7
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->onItemSelected()V
 
@@ -3047,17 +3161,17 @@
 .method protected onInflateLayout(Landroid/view/LayoutInflater;)Landroid/view/View;
     .registers 4
 
-    .line 126
+    .line 127
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipPopSettingUI:Lcom/transsion/camera/app/ui/IPopSettingUI;
 
     if-eqz v0, :cond_9
 
-    .line 127
+    .line 128
     iget-object v1, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mParentLayout:Landroid/view/ViewGroup;
 
     invoke-interface {v0, p1, v1}, Lcom/transsion/camera/app/ui/IPopSettingUI;->inflateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Landroid/view/View;
 
-    .line 129
+    .line 130
     :cond_9
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
@@ -3073,12 +3187,12 @@
 .method public onItemSelected()V
     .registers 1
 
-    .line 381
+    .line 394
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mItemSelectHook:Lcom/transsion/camera/app/common/ui/setting/ITopBarItemUI$ItemSelectHook;
 
     if-eqz p0, :cond_7
 
-    .line 382
+    .line 395
     invoke-interface {p0}, Lcom/transsion/camera/app/common/ui/setting/ITopBarItemUI$ItemSelectHook;->onItemSelected()V
 
     :cond_7
@@ -3088,12 +3202,12 @@
 .method public onLottieAnimationEnd()V
     .registers 1
 
-    .line 443
+    .line 456
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     if-eqz p0, :cond_7
 
-    .line 444
+    .line 457
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/PopSettingUI;->onLottieAnimationEnd()V
 
     :cond_7
@@ -3103,12 +3217,12 @@
 .method public onLottieAnimationStart()V
     .registers 1
 
-    .line 431
+    .line 444
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     if-eqz p0, :cond_7
 
-    .line 432
+    .line 445
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/PopSettingUI;->onLottieAnimationStart()V
 
     :cond_7
@@ -3118,12 +3232,12 @@
 .method public onLottieAnimationUpdate(F)V
     .registers 2
 
-    .line 437
+    .line 450
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     if-eqz p0, :cond_7
 
-    .line 438
+    .line 451
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/PopSettingUI;->onLottieAnimationUpdate(F)V
 
     :cond_7
@@ -3133,37 +3247,37 @@
 .method public onOrientationChanged(IZ)V
     .registers 4
 
-    .line 565
+    .line 578
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onOrientationChanged(IZ)V
 
-    .line 566
+    .line 579
     iget-object p2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
 
     if-eqz p2, :cond_f
 
-    .line 567
+    .line 580
     new-instance v0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$$ExternalSyntheticLambda3;
 
     invoke-direct {v0, p1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager$$ExternalSyntheticLambda3;-><init>(I)V
 
     invoke-interface {p2, v0}, Ljava/lang/Iterable;->forEach(Ljava/util/function/Consumer;)V
 
-    .line 569
+    .line 582
     :cond_f
     iget-object p2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     if-eqz p2, :cond_16
 
-    .line 570
+    .line 583
     invoke-virtual {p2, p1}, Lcom/transsion/camera/app/ui/PopSettingUI;->onOrientationChanged(I)V
 
-    .line 572
+    .line 585
     :cond_16
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipPopSettingUI:Lcom/transsion/camera/app/ui/IPopSettingUI;
 
     if-eqz p0, :cond_1d
 
-    .line 573
+    .line 586
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/IAppUIListener$IOrientationListener;->onOrientationChanged(I)V
 
     :cond_1d
@@ -3175,10 +3289,10 @@
 
     const/4 v0, 0x1
 
-    .line 1189
+    .line 1214
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsOnScale:Z
 
-    .line 1190
+    .line 1215
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onScaleBegin(Landroid/view/ScaleGestureDetector;)Z
 
     move-result p0
@@ -3191,10 +3305,10 @@
 
     const/4 v0, 0x0
 
-    .line 1195
+    .line 1220
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsOnScale:Z
 
-    .line 1196
+    .line 1221
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onScaleEnd(Landroid/view/ScaleGestureDetector;)Z
 
     move-result p0
@@ -3205,27 +3319,27 @@
 .method public onScreenFormChanged(IZ)V
     .registers 4
 
-    .line 550
+    .line 563
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onScreenFormChanged(IZ)V
 
-    .line 551
+    .line 564
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     if-eqz v0, :cond_a
 
-    .line 552
+    .line 565
     invoke-virtual {v0, p1, p2}, Lcom/transsion/camera/app/ui/PopSettingUI;->onScreenFormChanged(IZ)V
 
-    .line 554
+    .line 567
     :cond_a
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipPopSettingUI:Lcom/transsion/camera/app/ui/IPopSettingUI;
 
     if-eqz v0, :cond_11
 
-    .line 555
+    .line 568
     invoke-interface {v0, p1, p2}, Lcom/transsion/camera/app/common/IScreenFormControl;->onScreenFormChanged(IZ)V
 
-    .line 557
+    .line 570
     :cond_11
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsPreviewDown:Z
 
@@ -3233,10 +3347,10 @@
 
     const/4 p1, 0x0
 
-    .line 558
+    .line 571
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mEnable:Z
 
-    .line 559
+    .line 572
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
     :cond_1a
@@ -3254,7 +3368,7 @@
 
     goto/16 :goto_233
 
-    .line 1051
+    .line 1076
     :cond_7
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getPointerCount()I
 
@@ -3272,7 +3386,7 @@
 
     goto/16 :goto_233
 
-    .line 1054
+    .line 1079
     :cond_16
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
@@ -3284,7 +3398,7 @@
 
     sub-float/2addr v1, v3
 
-    .line 1055
+    .line 1080
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
     move-result v3
@@ -3295,14 +3409,14 @@
 
     sub-float/2addr v3, v4
 
-    .line 1057
+    .line 1082
     iget-boolean v4, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingSupport:Z
 
     if-nez v4, :cond_2d
 
     return v0
 
-    .line 1061
+    .line 1086
     :cond_2d
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->flipScreen()Z
 
@@ -3312,7 +3426,7 @@
 
     return v0
 
-    .line 1065
+    .line 1090
     :cond_34
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
@@ -3348,7 +3462,7 @@
 
     return v0
 
-    .line 1073
+    .line 1098
     :cond_51
     iget-boolean v4, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
@@ -3380,7 +3494,7 @@
 
     goto/16 :goto_233
 
-    .line 1083
+    .line 1108
     :cond_6f
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
@@ -3405,7 +3519,7 @@
 
     const-string v9, "com.transsion.camera.feature.mode.streetphoto.StreetPhotoModeEntry"
 
-    .line 1085
+    .line 1110
     invoke-virtual {v4, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
@@ -3420,13 +3534,13 @@
     :cond_8f
     return v0
 
-    .line 1090
+    .line 1115
     :cond_90
     iget-boolean v4, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsDialogShow:Z
 
     if-eqz v4, :cond_9c
 
-    .line 1091
+    .line 1116
     sget-object p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "onScroll mIsDialogShow,return."
@@ -3435,7 +3549,7 @@
 
     return v0
 
-    .line 1095
+    .line 1120
     :cond_9c
     iget v4, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
 
@@ -3454,14 +3568,14 @@
     :cond_aa
     if-ne v4, v2, :cond_18c
 
-    .line 1116
+    .line 1141
     iget v4, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mOrientation:I
 
     const/16 v5, 0x5a
 
     if-ne v4, v5, :cond_e6
 
-    .line 1117
+    .line 1142
     invoke-static {v1}, Ljava/lang/Math;->abs(F)F
 
     move-result v4
@@ -3485,14 +3599,14 @@
 
     if-gez v3, :cond_d2
 
-    .line 1120
+    .line 1145
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v3
 
     if-nez v3, :cond_d2
 
-    .line 1121
+    .line 1146
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {v3, v0, v2, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->showPopSettingView(ZZZ)V
@@ -3502,19 +3616,19 @@
 
     if-lez v1, :cond_e1
 
-    .line 1123
+    .line 1148
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v1
 
     if-nez v1, :cond_e1
 
-    .line 1124
+    .line 1149
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {v1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 1126
+    .line 1151
     :cond_e1
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
@@ -3529,7 +3643,7 @@
 
     if-ne v4, v5, :cond_11e
 
-    .line 1128
+    .line 1153
     invoke-static {v1}, Ljava/lang/Math;->abs(F)F
 
     move-result v4
@@ -3553,14 +3667,14 @@
 
     if-lez v3, :cond_10a
 
-    .line 1131
+    .line 1156
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v3
 
     if-nez v3, :cond_10a
 
-    .line 1132
+    .line 1157
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {v3, v0, v2, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->showPopSettingView(ZZZ)V
@@ -3570,19 +3684,19 @@
 
     if-gez v1, :cond_119
 
-    .line 1134
+    .line 1159
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v1
 
     if-nez v1, :cond_119
 
-    .line 1135
+    .line 1160
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {v1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 1137
+    .line 1162
     :cond_119
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
@@ -3595,7 +3709,7 @@
     :cond_11e
     if-nez v4, :cond_154
 
-    .line 1139
+    .line 1164
     invoke-static {v1}, Ljava/lang/Math;->abs(F)F
 
     move-result v1
@@ -3614,7 +3728,7 @@
 
     goto :goto_153
 
-    .line 1142
+    .line 1167
     :cond_131
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
@@ -3622,14 +3736,14 @@
 
     if-lez v1, :cond_142
 
-    .line 1143
+    .line 1168
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v1
 
     if-nez v1, :cond_142
 
-    .line 1144
+    .line 1169
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {v1, v0, v2, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->showPopSettingView(ZZZ)V
@@ -3639,14 +3753,14 @@
 
     if-gez v1, :cond_22e
 
-    .line 1146
+    .line 1171
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v1
 
     if-nez v1, :cond_22e
 
-    .line 1147
+    .line 1172
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {v1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
@@ -3662,7 +3776,7 @@
 
     if-ne v4, v5, :cond_22e
 
-    .line 1150
+    .line 1175
     invoke-static {v1}, Ljava/lang/Math;->abs(F)F
 
     move-result v1
@@ -3681,7 +3795,7 @@
 
     goto :goto_18b
 
-    .line 1153
+    .line 1178
     :cond_169
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
@@ -3689,14 +3803,14 @@
 
     if-gez v1, :cond_17a
 
-    .line 1154
+    .line 1179
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v1
 
     if-nez v1, :cond_17a
 
-    .line 1155
+    .line 1180
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {v1, v0, v2, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->showPopSettingView(ZZZ)V
@@ -3706,14 +3820,14 @@
 
     if-lez v1, :cond_22e
 
-    .line 1157
+    .line 1182
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v1
 
     if-nez v1, :cond_22e
 
-    .line 1158
+    .line 1183
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {v1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
@@ -3727,7 +3841,7 @@
     :cond_18c
     if-ne v4, v7, :cond_1c2
 
-    .line 1162
+    .line 1187
     invoke-static {v1}, Ljava/lang/Math;->abs(F)F
 
     move-result v1
@@ -3746,7 +3860,7 @@
 
     goto :goto_1c1
 
-    .line 1165
+    .line 1190
     :cond_19f
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
@@ -3754,14 +3868,14 @@
 
     if-gez v1, :cond_1b0
 
-    .line 1166
+    .line 1191
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v1
 
     if-nez v1, :cond_1b0
 
-    .line 1167
+    .line 1192
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {v1, v0, v2, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->showPopSettingView(ZZZ)V
@@ -3771,14 +3885,14 @@
 
     if-lez v1, :cond_22e
 
-    .line 1169
+    .line 1194
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v1
 
     if-nez v1, :cond_22e
 
-    .line 1170
+    .line 1195
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {v1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
@@ -3792,7 +3906,7 @@
     :cond_1c2
     if-ne v4, v8, :cond_22e
 
-    .line 1173
+    .line 1198
     invoke-static {v1}, Ljava/lang/Math;->abs(F)F
 
     move-result v1
@@ -3811,7 +3925,7 @@
 
     goto :goto_1f6
 
-    .line 1176
+    .line 1201
     :cond_1d5
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
@@ -3819,14 +3933,14 @@
 
     if-lez v1, :cond_1e6
 
-    .line 1177
+    .line 1202
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v1
 
     if-nez v1, :cond_1e6
 
-    .line 1178
+    .line 1203
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {v1, v0, v2, v2}, Lcom/transsion/camera/app/ui/PopSettingUI;->showPopSettingView(ZZZ)V
@@ -3836,14 +3950,14 @@
 
     if-gez v1, :cond_22e
 
-    .line 1180
+    .line 1205
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v1
 
     if-nez v1, :cond_22e
 
-    .line 1181
+    .line 1206
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {v1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
@@ -3854,7 +3968,7 @@
     :goto_1f6
     return v0
 
-    .line 1098
+    .line 1123
     :cond_1f7
     :goto_1f7
     invoke-static {v1}, Ljava/lang/Math;->abs(F)F
@@ -3871,7 +3985,7 @@
 
     return v0
 
-    .line 1101
+    .line 1126
     :cond_204
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
@@ -3879,12 +3993,12 @@
 
     if-gez v3, :cond_21a
 
-    .line 1102
+    .line 1127
     iget-boolean v3, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsOnScale:Z
 
     if-nez v3, :cond_21a
 
-    .line 1103
+    .line 1128
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v3
@@ -3893,7 +4007,7 @@
 
     return v0
 
-    .line 1106
+    .line 1131
     :cond_215
     iget-object v3, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
@@ -3904,12 +4018,12 @@
 
     if-lez v1, :cond_22e
 
-    .line 1108
+    .line 1133
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsOnScale:Z
 
     if-nez v1, :cond_22e
 
-    .line 1109
+    .line 1134
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->isFastDoubleClick()Z
 
     move-result v1
@@ -3918,13 +4032,13 @@
 
     return v0
 
-    .line 1112
+    .line 1137
     :cond_229
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-interface {v1, v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->hidePopSettingView(Z)V
 
-    .line 1184
+    .line 1209
     :cond_22e
     :goto_22e
     invoke-super {p0, p1, p2, p3, p4}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onScroll(Landroid/view/MotionEvent;Landroid/view/MotionEvent;FF)Z
@@ -3941,17 +4055,17 @@
 .method protected onSetupViews()V
     .registers 2
 
-    .line 134
+    .line 135
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setupViews()V
 
-    .line 135
+    .line 136
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipPopSettingUI:Lcom/transsion/camera/app/ui/IPopSettingUI;
 
     if-eqz p0, :cond_c
 
-    .line 136
+    .line 137
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->setupViews()V
 
     :cond_c
@@ -3961,7 +4075,7 @@
 .method public onSingleTapConfirmed(FF)Z
     .registers 3
 
-    .line 1043
+    .line 1068
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onSingleTapConfirmed(FF)Z
 
     move-result p0
@@ -3972,7 +4086,7 @@
 .method public onSingleTapUp(FF)Z
     .registers 3
 
-    .line 1208
+    .line 1233
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onSingleTapUp(FF)Z
 
     move-result p0
@@ -3983,17 +4097,17 @@
 .method public onUp(Landroid/view/MotionEvent;)Z
     .registers 4
 
-    .line 1201
+    .line 1226
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->isZoomStart(Z)V
 
-    .line 1202
+    .line 1227
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsScrolling:Z
 
-    .line 1203
+    .line 1228
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->onUp(Landroid/view/MotionEvent;)Z
 
     move-result p0
@@ -4004,12 +4118,12 @@
 .method public resetTBScrollerView()V
     .registers 1
 
-    .line 1279
+    .line 1304
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     if-eqz p0, :cond_7
 
-    .line 1280
+    .line 1305
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/PopSettingUI;->resetTBScrollerView()V
 
     :cond_7
@@ -4019,10 +4133,10 @@
 .method public setEnable(Z)V
     .registers 7
 
-    .line 189
+    .line 190
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->setEnable(Z)V
 
-    .line 190
+    .line 191
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
 
     const/4 v1, 0x0
@@ -4037,7 +4151,7 @@
 
     if-nez v0, :cond_2e
 
-    .line 191
+    .line 192
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -4057,7 +4171,7 @@
 
     check-cast v3, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;
 
-    .line 192
+    .line 193
     iget-boolean v4, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
     if-nez v4, :cond_29
@@ -4076,7 +4190,7 @@
 
     goto :goto_15
 
-    .line 195
+    .line 196
     :cond_2e
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipTopSettingUIList:Ljava/util/List;
 
@@ -4088,7 +4202,7 @@
 
     if-nez v0, :cond_57
 
-    .line 196
+    .line 197
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipTopSettingUIList:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -4108,7 +4222,7 @@
 
     check-cast v3, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;
 
-    .line 197
+    .line 198
     iget-boolean v4, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
     if-nez v4, :cond_52
@@ -4127,7 +4241,7 @@
 
     goto :goto_3e
 
-    .line 200
+    .line 201
     :cond_57
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipDownSettingUIList:Ljava/util/List;
 
@@ -4139,7 +4253,7 @@
 
     if-nez v0, :cond_80
 
-    .line 201
+    .line 202
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipDownSettingUIList:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -4159,7 +4273,7 @@
 
     check-cast v3, Lcom/transsion/camera/app/common/ui/setting/IPopSettingItemUI;
 
-    .line 202
+    .line 203
     iget-boolean v4, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
     if-nez v4, :cond_7b
@@ -4196,49 +4310,49 @@
         }
     .end annotation
 
-    .line 245
+    .line 258
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipPopSettingUI:Lcom/transsion/camera/app/ui/IPopSettingUI;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 248
+    .line 261
     :cond_5
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipTopSettingUIList:Ljava/util/List;
 
     invoke-direct {p0, v0, p1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->updatePopSettingUIs(Ljava/util/List;Ljava/util/List;)V
 
-    .line 249
+    .line 262
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipTopSettingUIList:Ljava/util/List;
 
     if-eqz v0, :cond_11
 
-    .line 250
+    .line 263
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 252
+    .line 265
     :cond_11
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipTopSettingUIList:Ljava/util/List;
 
-    .line 254
+    .line 267
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipDownSettingUIList:Ljava/util/List;
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->updatePopSettingUIs(Ljava/util/List;Ljava/util/List;)V
 
-    .line 255
+    .line 268
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipDownSettingUIList:Ljava/util/List;
 
     if-eqz p1, :cond_1f
 
-    .line 256
+    .line 269
     invoke-interface {p1}, Ljava/util/List;->clear()V
 
-    .line 258
+    .line 271
     :cond_1f
     iput-object p2, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipDownSettingUIList:Ljava/util/List;
 
-    .line 260
+    .line 273
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipPopSettingUI:Lcom/transsion/camera/app/ui/IPopSettingUI;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipTopSettingUIList:Ljava/util/List;
@@ -4251,7 +4365,7 @@
 .method public setItemSelectHook(Lcom/transsion/camera/app/common/ui/setting/ITopBarItemUI$ItemSelectHook;)V
     .registers 2
 
-    .line 376
+    .line 389
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mItemSelectHook:Lcom/transsion/camera/app/common/ui/setting/ITopBarItemUI$ItemSelectHook;
 
     return-void
@@ -4260,12 +4374,12 @@
 .method public setPopSettingContainerVisible(I)V
     .registers 2
 
-    .line 1285
+    .line 1310
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     if-eqz p0, :cond_7
 
-    .line 1286
+    .line 1311
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopSettingContainerVisible(I)V
 
     :cond_7
@@ -4275,12 +4389,12 @@
 .method public setSettingController(Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;)V
     .registers 4
 
-    .line 396
+    .line 409
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->setSettingController(Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;)V
 
     if-eqz p1, :cond_3d
 
-    .line 398
+    .line 411
     invoke-interface {p1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getStatusMonitor()Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     move-result-object v0
@@ -4289,7 +4403,7 @@
 
     goto :goto_3d
 
-    .line 401
+    .line 414
     :cond_c
     invoke-interface {p1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getStatusMonitor()Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -4297,14 +4411,14 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
-    .line 402
+    .line 415
     const-string v0, "key_camera_click_zoom"
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 403
+    .line 416
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_wide_camera_touch_event"
@@ -4313,7 +4427,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 404
+    .line 417
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_zoom_ui_state"
@@ -4322,7 +4436,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 405
+    .line 418
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_quick_video_action"
@@ -4331,7 +4445,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 406
+    .line 419
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_restore_settings_notify_ui"
@@ -4348,7 +4462,7 @@
 .method public setSettingFragmentListener(Lcom/transsion/camera/app/common/IAppUIListener$IFragmentListener;)V
     .registers 2
 
-    .line 410
+    .line 423
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFragmentListener:Lcom/transsion/camera/app/common/IAppUIListener$IFragmentListener;
 
     return-void
@@ -4365,20 +4479,20 @@
         }
     .end annotation
 
-    .line 229
+    .line 242
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
 
     invoke-direct {p0, v0, p1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->updatePopSettingUIs(Ljava/util/List;Ljava/util/List;)V
 
-    .line 230
+    .line 243
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
 
     if-eqz v0, :cond_c
 
-    .line 231
+    .line 244
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 233
+    .line 246
     :cond_c
     new-instance v0, Ljava/util/concurrent/CopyOnWriteArrayList;
 
@@ -4386,14 +4500,14 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mSettingUIList:Ljava/util/List;
 
-    .line 234
+    .line 247
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->setSettingUIList(Ljava/util/List;)V
 
     const/4 p1, 0x1
 
-    .line 235
+    .line 248
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->setEnable(Z)V
 
     return-void
@@ -4402,12 +4516,12 @@
 .method public setTreasureBoxBackViewVisible(I)V
     .registers 2
 
-    .line 1273
+    .line 1298
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     if-eqz p0, :cond_7
 
-    .line 1274
+    .line 1299
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/PopSettingUI;->setPopWindowBackViewVisible(I)V
 
     :cond_7
@@ -4417,12 +4531,12 @@
 .method public showPopItem()V
     .registers 1
 
-    .line 1291
+    .line 1316
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     if-eqz p0, :cond_7
 
-    .line 1292
+    .line 1317
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/PopSettingUI;->showPopItem()V
 
     :cond_7
@@ -4432,7 +4546,7 @@
 .method public showPopSettingUI()V
     .registers 4
 
-    .line 1020
+    .line 1045
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     const/4 v1, 0x1
@@ -4441,16 +4555,16 @@
 
     if-eqz v0, :cond_9
 
-    .line 1021
+    .line 1046
     invoke-virtual {v0, v2, v2, v1}, Lcom/transsion/camera/app/ui/PopSettingUI;->showPopSettingView(ZZZ)V
 
-    .line 1023
+    .line 1048
     :cond_9
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipPopSettingUI:Lcom/transsion/camera/app/ui/IPopSettingUI;
 
     if-eqz p0, :cond_10
 
-    .line 1024
+    .line 1049
     invoke-interface {p0, v2, v2, v1}, Lcom/transsion/camera/app/ui/IPopSettingUI;->showPopSettingView(ZZZ)V
 
     :cond_10
@@ -4460,7 +4574,7 @@
 .method public showPopSettings(ZZ)V
     .registers 4
 
-    .line 1256
+    .line 1281
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsDialogShow:Z
 
     if-nez v0, :cond_34
@@ -4471,7 +4585,7 @@
 
     goto :goto_34
 
-    .line 1260
+    .line 1285
     :cond_9
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mIsVideoRecording:Z
 
@@ -4481,10 +4595,10 @@
 
     if-nez v0, :cond_1b
 
-    .line 1261
+    .line 1286
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->updatePopSettingUIList()V
 
-    .line 1262
+    .line 1287
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     const/4 v0, 0x1
@@ -4493,7 +4607,7 @@
 
     return-void
 
-    .line 1264
+    .line 1289
     :cond_1b
     sget-object p1, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4517,7 +4631,7 @@
 
     return-void
 
-    .line 1257
+    .line 1282
     :cond_34
     :goto_34
     sget-object p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -4532,12 +4646,12 @@
 .method public startShowPopAnimation(ZZ)V
     .registers 3
 
-    .line 1297
+    .line 1322
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     if-eqz p0, :cond_7
 
-    .line 1298
+    .line 1323
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/ui/PopSettingUI;->startShowPopSettingAnimation(ZZ)V
 
     :cond_7
@@ -4547,24 +4661,24 @@
 .method public unInit()V
     .registers 4
 
-    .line 142
+    .line 143
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->unInit()V
 
-    .line 143
+    .line 144
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mFlipPopSettingUI:Lcom/transsion/camera/app/ui/IPopSettingUI;
 
     if-eqz v0, :cond_c
 
-    .line 144
+    .line 145
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/IPopSettingUI;->unInit()V
 
-    .line 146
+    .line 147
     :cond_c
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->unInitPopSettingUIs()V
 
-    .line 147
+    .line 148
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_camera_click_zoom"
@@ -4573,7 +4687,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 148
+    .line 149
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_wide_camera_touch_event"
@@ -4582,7 +4696,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 149
+    .line 150
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_zoom_ui_state"
@@ -4591,7 +4705,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 150
+    .line 151
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_quick_video_action"
@@ -4600,7 +4714,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 151
+    .line 152
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_restore_settings_notify_ui"
@@ -4615,10 +4729,10 @@
 .method public updateCurrentMode(Ljava/lang/String;)V
     .registers 2
 
-    .line 425
+    .line 438
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mCurrentModeName:Ljava/lang/String;
 
-    .line 426
+    .line 439
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->currentModeSupportRecording()Z
 
     move-result p1
@@ -4631,7 +4745,7 @@
 .method public updatePopSettingUIList()V
     .registers 2
 
-    .line 239
+    .line 252
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/PopSettingUIManager;->mPopSettingUI:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     if-eqz v0, :cond_b
@@ -4640,7 +4754,7 @@
 
     if-eqz p0, :cond_b
 
-    .line 240
+    .line 253
     invoke-virtual {v0, p0}, Lcom/transsion/camera/app/ui/PopSettingUI;->updatePopSettingUIList(Ljava/util/List;)V
 
     :cond_b

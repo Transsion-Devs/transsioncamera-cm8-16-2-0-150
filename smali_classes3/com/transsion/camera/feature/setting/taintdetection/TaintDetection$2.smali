@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)V
     .registers 2
 
-    .line 504
+    .line 515
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$2;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onPreviewStarted()V
     .registers 4
 
-    .line 513
+    .line 524
     invoke-static {}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -47,7 +47,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 514
+    .line 525
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$2;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
@@ -70,7 +70,7 @@
 
     if-eqz v0, :cond_5f
 
-    .line 515
+    .line 526
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$2;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionHandler;
@@ -81,7 +81,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 516
+    .line 527
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$2;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionHandler;
@@ -96,7 +96,7 @@
 
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 517
+    .line 528
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$2;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionHandler;
@@ -107,7 +107,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 518
+    .line 529
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$2;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionHandler;
@@ -122,7 +122,7 @@
 
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 519
+    .line 530
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$2;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
@@ -145,7 +145,7 @@
 .method public onPreviewStopped()V
     .registers 2
 
-    .line 507
+    .line 518
     invoke-static {}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0

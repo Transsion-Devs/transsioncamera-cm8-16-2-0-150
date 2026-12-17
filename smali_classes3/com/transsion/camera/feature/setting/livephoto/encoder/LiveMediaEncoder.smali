@@ -1490,18 +1490,18 @@
     .line 652
     sget-object v0, Lcom/transsion/camera/feature/setting/livephoto/encoder/LiveMediaEncoder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "start encoding"
+    const-string/jumbo v1, "start encoding"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 653
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/livephoto/encoder/LiveMediaEncoder;->mHandlerHelper:Lcom/transsion/camera/feature/setting/livephoto/util/HandlerHelper;
 
-    if-eqz v0, :cond_17
+    if-eqz v0, :cond_18
 
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/livephoto/encoder/LiveMediaEncoder;->mEventHandler:Lcom/transsion/camera/feature/setting/livephoto/encoder/LiveMediaEncoder$EventHandler;
 
-    if-eqz p0, :cond_17
+    if-eqz p0, :cond_18
 
     const/4 v1, 0x0
 
@@ -1512,7 +1512,7 @@
 
     invoke-virtual {v0, p0}, Lcom/transsion/camera/feature/setting/livephoto/util/HandlerHelper;->sendMessageAndAwaitResponse(Landroid/os/Message;)V
 
-    :cond_17
+    :cond_18
     return-void
 .end method
 
@@ -1522,30 +1522,30 @@
     .line 659
     sget-object v0, Lcom/transsion/camera/feature/setting/livephoto/encoder/LiveMediaEncoder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stop encoding"
+    const-string/jumbo v1, "stop encoding"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 660
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/livephoto/encoder/LiveMediaEncoder;->mHandlerHelper:Lcom/transsion/camera/feature/setting/livephoto/util/HandlerHelper;
 
-    if-eqz v0, :cond_24
+    if-eqz v0, :cond_25
 
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/livephoto/encoder/LiveMediaEncoder;->mEventHandler:Lcom/transsion/camera/feature/setting/livephoto/encoder/LiveMediaEncoder$EventHandler;
 
-    if-eqz v0, :cond_24
+    if-eqz v0, :cond_25
 
     .line 661
     monitor-enter p0
 
     .line 662
-    :try_start_10
+    :try_start_11
     invoke-virtual {p0}, Ljava/lang/Object;->notifyAll()V
 
     .line 663
     monitor-exit p0
-    :try_end_14
-    .catchall {:try_start_10 .. :try_end_14} :catchall_21
+    :try_end_15
+    .catchall {:try_start_11 .. :try_end_15} :catchall_22
 
     .line 664
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/livephoto/encoder/LiveMediaEncoder;->mHandlerHelper:Lcom/transsion/camera/feature/setting/livephoto/util/HandlerHelper;
@@ -1562,17 +1562,17 @@
 
     return-void
 
-    :catchall_21
+    :catchall_22
     move-exception v0
 
     .line 663
-    :try_start_22
+    :try_start_23
     monitor-exit p0
-    :try_end_23
-    .catchall {:try_start_22 .. :try_end_23} :catchall_21
+    :try_end_24
+    .catchall {:try_start_23 .. :try_end_24} :catchall_22
 
     throw v0
 
-    :cond_24
+    :cond_25
     return-void
 .end method

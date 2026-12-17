@@ -35,7 +35,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "swv2naghkXiK5usX"
+    const-string/jumbo v2, "swv2naghkXiK5usX"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -66,7 +66,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_5b
+    if-nez v0, :cond_5c
 
     .line 13
     sget-object v1, Lbytekn/foundation/logger/Logger;->INSTANCE:Lbytekn/foundation/logger/Logger;
@@ -99,6 +99,6 @@
 
     invoke-static/range {v1 .. v6}, Lbytekn/foundation/logger/Logger;->e$default(Lbytekn/foundation/logger/Logger;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;ILjava/lang/Object;)V
 
-    :cond_5b
+    :cond_5c
     return v0
 .end method

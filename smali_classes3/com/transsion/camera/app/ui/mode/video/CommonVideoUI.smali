@@ -38,6 +38,8 @@
 
 .field private mIsRecording:Z
 
+.field private mLastRemoteDurationUpdateSec:J
+
 .field private mLimitedRecorderTime:J
 
 .field protected volatile mLowLight:Z
@@ -105,7 +107,7 @@
 .method public static synthetic $r8$lambda$6iaXyVKhxOaN_LJR135feOsS0bs(Landroid/view/View;Lcom/transsion/camera/app/common/ui/IVideoUIExt;)V
     .registers 2
 
-    .line 749
+    .line 761
     invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/ui/IVideoUIExt;->createView(Landroid/view/View;)V
 
     return-void
@@ -125,7 +127,7 @@
 
     const/16 v0, 0x64
 
-    .line 636
+    .line 648
     invoke-virtual {p0, v0}, Landroid/os/Handler;->removeMessages(I)V
 
     return-void
@@ -177,92 +179,95 @@
 .end method
 
 .method public constructor <init>(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;ILcom/transsion/camera/app/common/IAppUIControl$IHintControl;Lcom/transsion/camera/app/common/IAppUIControl$IAppUIRect;)V
-    .registers 11
+    .registers 13
 
-    .line 118
+    .line 120
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     const/4 v0, 0x0
 
-    .line 72
+    .line 73
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mShowRecordingTimeViewIndicator:Z
 
     const-wide/16 v1, 0x0
 
-    .line 73
+    .line 74
     iput-wide v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingDurationBeforePause:J
 
-    .line 74
+    .line 75
     iput-wide v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTotalDuration:J
 
-    .line 75
+    .line 76
     iput-wide v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingStartTime:J
 
+    const-wide/16 v3, -0x1
+
     .line 77
+    iput-wide v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mLastRemoteDurationUpdateSec:J
+
+    .line 79
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mIsRecording:Z
 
-    const/4 v3, 0x0
-
-    .line 78
-    iput-object v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingRootView:Landroid/view/View;
+    const/4 v5, 0x0
 
     .line 80
-    sget-object v3, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_PREVIEW:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
+    iput-object v5, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingRootView:Landroid/view/View;
 
-    iput-object v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mUIState:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
+    .line 82
+    sget-object v5, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_PREVIEW:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
-    .line 97
-    new-instance v3, Lcom/transsion/camera/app/common/ui/HintInfo;
-
-    const/4 v4, 0x1
-
-    invoke-direct {v3, v4}, Lcom/transsion/camera/app/common/ui/HintInfo;-><init>(I)V
-
-    iput-object v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
-
-    .line 98
-    iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRelease:Z
-
-    const/4 v3, -0x1
+    iput-object v5, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mUIState:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     .line 99
-    iput v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOrientation:I
+    new-instance v5, Lcom/transsion/camera/app/common/ui/HintInfo;
+
+    const/4 v6, 0x1
+
+    invoke-direct {v5, v6}, Lcom/transsion/camera/app/common/ui/HintInfo;-><init>(I)V
+
+    iput-object v5, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     .line 100
-    iput v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mScreenFormType:I
+    iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRelease:Z
+
+    const/4 v5, -0x1
 
     .line 101
-    iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mShowUI:Z
+    iput v5, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOrientation:I
 
     .line 102
-    iput v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingOrientation:I
+    iput v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mScreenFormType:I
 
-    .line 111
-    const-string v3, "off"
+    .line 103
+    iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mShowUI:Z
 
-    iput-object v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
+    .line 104
+    iput v5, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingOrientation:I
 
-    .line 115
+    .line 113
+    const-string v5, "off"
+
+    iput-object v5, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
+
+    .line 117
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mIsActivityPaused:Z
 
-    .line 414
+    .line 416
     iput-wide v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTotalRecorderTime:J
 
-    const-wide/16 v1, -0x1
+    .line 419
+    iput-wide v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mLimitedRecorderTime:J
 
-    .line 417
-    iput-wide v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mLimitedRecorderTime:J
-
-    .line 418
+    .line 420
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRemainTipsShow:Z
 
-    .line 419
+    .line 421
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mZoomScaling:Z
 
-    .line 575
-    iput-boolean v4, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mCanShowRecordingUI:Z
+    .line 587
+    iput-boolean v6, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mCanShowRecordingUI:Z
 
-    .line 119
+    .line 121
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -277,29 +282,29 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    .line 120
+    .line 122
     invoke-virtual {p2}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
-    .line 121
+    .line 123
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mInflater:Landroid/view/LayoutInflater;
 
-    .line 122
+    .line 124
     iput-object p2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mParentViewGroup:Landroid/view/ViewGroup;
 
-    .line 123
+    .line 125
     iput p3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRootResourceId:I
 
-    .line 124
+    .line 126
     iput-object p4, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
-    .line 125
+    .line 127
     iput-object p5, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mAppUIRect:Lcom/transsion/camera/app/common/IAppUIControl$IAppUIRect;
 
-    .line 126
+    .line 128
     new-instance p1, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$UIHandler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -310,22 +315,22 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mMainHandler:Landroid/os/Handler;
 
-    .line 127
+    .line 129
     new-instance p1, Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
     invoke-direct {p1}, Lcom/transsion/camera/app/common/ui/VideoUISpec;-><init>()V
 
-    .line 128
-    invoke-virtual {p1, v4}, Lcom/transsion/camera/app/common/ui/VideoUISpec;->setSupportedPause(Z)V
+    .line 130
+    invoke-virtual {p1, v6}, Lcom/transsion/camera/app/common/ui/VideoUISpec;->setSupportedPause(Z)V
 
-    .line 129
+    .line 131
     invoke-virtual {p2}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mContext:Landroid/content/Context;
 
-    .line 130
+    .line 132
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->createVideoUIExt()Lcom/transsion/camera/app/common/ui/IVideoUIExt;
 
     move-result-object p1
@@ -338,21 +343,21 @@
 .method private calculateRecordDuration()V
     .registers 9
 
-    .line 506
+    .line 508
     sget-object v0, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_PAUSE_RECORDING:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mUIState:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     if-ne v0, v1, :cond_b
 
-    .line 507
+    .line 509
     iget-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingDurationBeforePause:J
 
     iput-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTotalDuration:J
 
     goto :goto_14
 
-    .line 509
+    .line 511
     :cond_b
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
@@ -364,7 +369,7 @@
 
     iput-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTotalDuration:J
 
-    .line 512
+    .line 514
     :goto_14
     iget-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mLimitedRecorderTime:J
 
@@ -388,7 +393,7 @@
 
     sub-long/2addr v0, v6
 
-    .line 513
+    .line 515
     invoke-direct {p0, v0, v1}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->getRemainDuration(J)Ljava/lang/String;
 
     move-result-object v0
@@ -397,10 +402,10 @@
 
     const/4 v0, 0x1
 
-    .line 514
+    .line 516
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRemainTipsShow:Z
 
-    .line 517
+    .line 519
     :cond_34
     iget-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mLimitedRecorderTime:J
 
@@ -414,15 +419,15 @@
 
     if-ltz v0, :cond_47
 
-    .line 518
+    .line 520
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOnRecordingTimeFullListener:Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$OnRecordingTimeFullListener;
 
     if-eqz v0, :cond_47
 
-    .line 519
+    .line 521
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$OnRecordingTimeFullListener;->onRecordingLimited()V
 
-    .line 522
+    .line 524
     :cond_47
     iget-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTotalRecorderTime:J
 
@@ -440,15 +445,15 @@
 
     if-lez v0, :cond_5d
 
-    .line 523
+    .line 525
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOnRecordingTimeFullListener:Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$OnRecordingTimeFullListener;
 
     if-eqz v0, :cond_5d
 
-    .line 524
+    .line 526
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$OnRecordingTimeFullListener;->onRecordingTimeFull()V
 
-    .line 528
+    .line 530
     :cond_5d
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -474,29 +479,64 @@
 
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 531
+    iget-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTotalDuration:J
+
+    const-wide/16 v2, 0x3e8
+
+    div-long/2addr v0, v2
+
+    .line 532
+    iget-wide v2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mLastRemoteDurationUpdateSec:J
+
+    cmp-long v2, v0, v2
+
+    if-eqz v2, :cond_9b
+
+    .line 533
+    iput-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mLastRemoteDurationUpdateSec:J
+
+    .line 534
+    sget-boolean v2, Lcom/transsion/camera/app/common/badge/AbstractBadgeServiceController;->sIsFromBadgeCamera:Z
+
+    if-eqz v2, :cond_9b
+
+    .line 535
+    iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
+
+    invoke-interface {p0}, Lcom/transsion/camera/app/common/IAppUI;->getBadgeManager()Lcom/transsion/camera/app/common/badge/BadgeManager;
+
     move-result-object p0
 
-    invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    if-eqz p0, :cond_9b
 
+    .line 537
+    invoke-virtual {p0, v0, v1}, Lcom/transsion/camera/app/common/badge/BadgeManager;->notifyRecordDurationUpdate(J)V
+
+    :cond_9b
     return-void
 .end method
 
 .method private createView()Landroid/view/View;
     .registers 4
 
-    .line 747
+    .line 759
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[createView] +"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 748
+    .line 760
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->doCreateView()Landroid/view/View;
 
     move-result-object v0
 
-    .line 749
+    .line 761
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mVideoUIExt:Lcom/transsion/camera/app/common/ui/IVideoUIExt;
 
     invoke-static {v1}, Ljava/util/Optional;->ofNullable(Ljava/lang/Object;)Ljava/util/Optional;
@@ -509,7 +549,7 @@
 
     invoke-virtual {v1, v2}, Ljava/util/Optional;->ifPresent(Ljava/util/function/Consumer;)V
 
-    .line 750
+    .line 762
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[createView] - "
@@ -524,23 +564,23 @@
 
     long-to-int p0, p1
 
-    .line 494
+    .line 496
     div-int/lit16 p0, p0, 0x3e8
 
-    .line 495
+    .line 497
     rem-int/lit8 p1, p0, 0x3c
 
-    .line 496
+    .line 498
     div-int/lit8 p2, p0, 0x3c
 
     rem-int/lit8 p2, p2, 0x3c
 
-    .line 497
+    .line 499
     div-int/lit16 p0, p0, 0xe10
 
     if-lez p0, :cond_26
 
-    .line 499
+    .line 501
     sget-object v0, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
 
     invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -567,7 +607,7 @@
 
     return-object p0
 
-    .line 501
+    .line 503
     :cond_26
     sget-object p0, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
 
@@ -595,7 +635,7 @@
 .method private hideRecordingTimeUI()V
     .registers 4
 
-    .line 605
+    .line 617
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     move-result-object v0
@@ -606,7 +646,7 @@
 
     if-eqz v0, :cond_15
 
-    .line 606
+    .line 618
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/Throwable;
@@ -617,13 +657,13 @@
 
     goto :goto_1a
 
-    .line 608
+    .line 620
     :cond_15
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 610
+    .line 622
     :goto_1a
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
@@ -635,7 +675,7 @@
 
     goto :goto_55
 
-    .line 613
+    .line 625
     :cond_23
     invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
 
@@ -647,21 +687,21 @@
 
     if-ne v0, v1, :cond_39
 
-    .line 614
+    .line 626
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     const/4 v1, 0x4
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 615
+    .line 627
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
     goto :goto_43
 
-    .line 617
+    .line 629
     :cond_39
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mMainHandler:Landroid/os/Handler;
 
@@ -674,20 +714,20 @@
     :goto_43
     const/4 v0, 0x0
 
-    .line 623
+    .line 635
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mShowUI:Z
 
-    .line 625
+    .line 637
     iget v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mScreenFormType:I
 
     const/4 v1, 0x7
 
     if-ne v0, v1, :cond_4e
 
-    .line 626
+    .line 638
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->hideInfo()V
 
-    .line 629
+    .line 641
     :cond_4e
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mCanShowRecordingUI:Z
 
@@ -695,7 +735,7 @@
 
     const/4 v0, -0x1
 
-    .line 630
+    .line 642
     iput v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingOrientation:I
 
     :cond_55
@@ -706,14 +746,14 @@
 .method private hideRecordingUI()V
     .registers 2
 
-    .line 598
+    .line 610
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingRootView:Landroid/view/View;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 601
+    .line 613
     :cond_5
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->onHideRecordingUI()V
 
@@ -723,12 +763,12 @@
 .method private initPowerSavingViewIfNeeded()V
     .registers 5
 
-    .line 677
+    .line 689
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     if-nez v0, :cond_25
 
-    .line 678
+    .line 690
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingRootView:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getRootView()Landroid/view/View;
@@ -743,7 +783,7 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 679
+    .line 691
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mInflater:Landroid/view/LayoutInflater;
 
     sget v2, Lcom/transsion/camera/R$layout;->video_power_saving:I
@@ -754,7 +794,7 @@
 
     move-result-object v0
 
-    .line 680
+    .line 692
     sget v1, Lcom/transsion/camera/R$id;->power_saving_view:I
 
     invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -772,7 +812,7 @@
 .method private isPowerSavingUIShowing()Z
     .registers 1
 
-    .line 329
+    .line 331
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     if-eqz p0, :cond_c
@@ -796,14 +836,14 @@
 .method private synthetic lambda$hideRecordingTimeUI$0()V
     .registers 3
 
-    .line 618
+    .line 630
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     const/4 v1, 0x4
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 619
+    .line 631
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
@@ -814,7 +854,7 @@
 .method private synthetic lambda$updateVideoPowerSavingUIVisibility$2(Z)V
     .registers 7
 
-    .line 655
+    .line 667
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     iget v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mScreenFormType:I
@@ -825,29 +865,29 @@
 
     iget-object v4, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
 
-    .line 656
+    .line 668
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    .line 655
+    .line 667
     invoke-virtual {v0, v1, v2, v3}, Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;->updateLayout(IIZ)V
 
-    .line 657
+    .line 669
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 658
+    .line 670
     iget-wide v2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTotalDuration:J
 
     invoke-virtual {p0, v2, v3, v1}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->showTime(JZ)V
 
     if-nez p1, :cond_25
 
-    .line 660
+    .line 672
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 p1, 0x13e
@@ -861,14 +901,14 @@
 .method private synthetic lambda$updateVideoPowerSavingUIVisibility$3()V
     .registers 4
 
-    .line 670
+    .line 682
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 671
+    .line 683
     iget-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTotalDuration:J
 
     const/4 v2, 0x0
@@ -881,12 +921,12 @@
 .method private onShowRecordingUI(Z)V
     .registers 7
 
-    .line 690
+    .line 702
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingRootView:Landroid/view/View;
 
     if-nez v0, :cond_a
 
-    .line 691
+    .line 703
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->createView()Landroid/view/View;
 
     move-result-object v0
@@ -896,10 +936,10 @@
     :cond_a
     const/4 v0, 0x1
 
-    .line 693
+    .line 705
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mShowUI:Z
 
-    .line 694
+    .line 706
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mUIState:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     sget-object v2, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_PAUSE_RECORDING:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
@@ -918,7 +958,7 @@
     :goto_17
     invoke-direct {p0, v1}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->updateRecordingUI(Z)V
 
-    .line 695
+    .line 707
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -945,17 +985,17 @@
 
     invoke-static {v1, v2, v4}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 697
+    .line 709
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingRootView:Landroid/view/View;
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 699
+    .line 711
     iget v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mScreenFormType:I
 
     if-eqz v1, :cond_52
 
-    .line 700
+    .line 712
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mVideoUISpec:Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/ui/VideoUISpec;->showRecordingTime()Z
@@ -975,7 +1015,7 @@
 
     goto :goto_58
 
-    .line 702
+    .line 714
     :cond_52
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mVideoUISpec:Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
@@ -986,22 +1026,22 @@
     :goto_58
     if-eqz v0, :cond_79
 
-    .line 705
+    .line 717
     iget v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOrientation:I
 
     iput v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mInitOrientation:I
 
-    .line 706
+    .line 718
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->updateRecordingTimeBarLayout()V
 
-    .line 707
+    .line 719
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
     if-eqz p1, :cond_73
 
-    .line 709
+    .line 721
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
     const-wide/16 v0, 0x0
@@ -1012,7 +1052,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 711
+    .line 723
     :cond_73
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
@@ -1020,7 +1060,7 @@
 
     goto :goto_7f
 
-    .line 713
+    .line 725
     :cond_79
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -1028,21 +1068,21 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 715
+    .line 727
     :goto_7f
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mVideoUISpec:Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/ui/VideoUISpec;->getSupportedPause()Z
 
-    .line 720
+    .line 732
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mVideoUISpec:Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/ui/VideoUISpec;->getSupportedVss()Z
 
-    .line 725
+    .line 737
     invoke-virtual {p0, v3}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->updateBottomRootBarLayout(Z)V
 
-    .line 726
+    .line 738
     iget p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOrientation:I
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->updateRecordingTimeOrientation(I)V
@@ -1053,7 +1093,7 @@
 .method private onUIStateChanged(Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;)V
     .registers 9
 
-    .line 192
+    .line 194
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1078,7 +1118,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 193
+    .line 195
     sget-object v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$1;->$SwitchMap$com$transsion$camera$app$common$ui$IVideoUI$VideoUIState:[I
 
     invoke-virtual {p2}, Ljava/lang/Enum;->ordinal()I
@@ -1097,24 +1137,24 @@
 
     goto :goto_9a
 
-    .line 230
+    .line 232
     :pswitch_2e
     sget-object p2, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_PAUSE_RECORDING:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     if-ne p1, p2, :cond_9a
 
-    .line 231
+    .line 233
     invoke-direct {p0, v3}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->updateRecordingUI(Z)V
 
     return-void
 
-    .line 224
+    .line 226
     :pswitch_36
     sget-object p2, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_RECORDING:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     if-ne p1, p2, :cond_9a
 
-    .line 225
+    .line 227
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide p1
@@ -1125,33 +1165,33 @@
 
     iput-wide p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingDurationBeforePause:J
 
-    .line 226
+    .line 228
     invoke-direct {p0, v2}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->updateRecordingUI(Z)V
 
     return-void
 
-    .line 211
+    .line 213
     :pswitch_47
     sget-object p2, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_PRE_RECORDING:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     if-ne p1, p2, :cond_57
 
-    .line 212
+    .line 214
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mIsRecording:Z
 
-    .line 213
+    .line 215
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide p1
 
     iput-wide p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingStartTime:J
 
-    .line 214
+    .line 216
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->updateRecordingTime()V
 
     return-void
 
-    .line 215
+    .line 217
     :cond_57
     sget-object p2, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_RESUME_RECORDING:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
@@ -1161,11 +1201,11 @@
 
     if-ne p1, p2, :cond_9a
 
-    .line 217
+    .line 219
     :cond_5f
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mIsRecording:Z
 
-    .line 218
+    .line 220
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide p1
@@ -1176,34 +1216,34 @@
 
     iput-wide p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingStartTime:J
 
-    .line 219
+    .line 221
     iput-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingDurationBeforePause:J
 
-    .line 220
+    .line 222
     invoke-direct {p0, v3}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->updateRecordingUI(Z)V
 
     return-void
 
-    .line 201
+    .line 203
     :pswitch_70
     sget-object p2, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_PREVIEW:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     if-ne p1, p2, :cond_9a
 
-    .line 202
+    .line 204
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide p1
 
     iput-wide p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingStartTime:J
 
-    .line 203
+    .line 205
     iput-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingDurationBeforePause:J
 
-    .line 204
+    .line 206
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->showRecordingUI()V
 
-    .line 205
+    .line 207
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isVideoFlashlightSupportWhenRecording()Z
 
     move-result p1
@@ -1224,7 +1264,7 @@
 
     if-eqz p1, :cond_9a
 
-    .line 206
+    .line 208
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 p1, 0xcc
@@ -1235,18 +1275,18 @@
     :goto_9a
     return-void
 
-    .line 196
+    .line 198
     :pswitch_9b
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mIsRecording:Z
 
-    .line 197
+    .line 199
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mMainHandler:Landroid/os/Handler;
 
     const/16 p2, 0x64
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 198
+    .line 200
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->hideRecordingUI()V
 
     return-void
@@ -1265,7 +1305,7 @@
 .method private orientationChange(I)V
     .registers 6
 
-    .line 279
+    .line 281
     iget v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mInitOrientation:I
 
     const/16 v1, 0x10e
@@ -1278,7 +1318,7 @@
 
     if-ne p1, v1, :cond_11
 
-    .line 281
+    .line 283
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {p0, p1, v2}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
@@ -1288,7 +1328,7 @@
     :cond_11
     if-ne p1, v0, :cond_3b
 
-    .line 283
+    .line 285
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {p0, v0, v2}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
@@ -1300,7 +1340,7 @@
 
     if-ne p1, v3, :cond_23
 
-    .line 287
+    .line 289
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {p0, p1, v2}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
@@ -1310,7 +1350,7 @@
     :cond_23
     if-ne p1, v0, :cond_3b
 
-    .line 289
+    .line 291
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {p0, v0, v2}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
@@ -1331,7 +1371,7 @@
 
     if-ne p1, v0, :cond_3b
 
-    .line 295
+    .line 297
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {p0, p1, v2}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
@@ -1339,7 +1379,7 @@
     :cond_3b
     return-void
 
-    .line 293
+    .line 295
     :cond_3c
     :goto_3c
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
@@ -1352,7 +1392,7 @@
 .method private showRecordingUI()V
     .registers 4
 
-    .line 641
+    .line 653
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1381,21 +1421,21 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 642
+    .line 654
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mIsActivityPaused:Z
 
     if-eqz v0, :cond_27
 
     return-void
 
-    .line 645
+    .line 657
     :cond_27
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->onShowRecordingUI()V
 
-    .line 646
+    .line 658
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->ringScreenLightUpdateUI()V
 
-    .line 647
+    .line 659
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "[showRecordingUI] - "
@@ -1408,7 +1448,7 @@
 .method private updateRecordingTime()V
     .registers 6
 
-    .line 475
+    .line 477
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mIsRecording:Z
 
     if-eqz v0, :cond_50
@@ -1423,11 +1463,11 @@
 
     goto :goto_50
 
-    .line 478
+    .line 480
     :cond_d
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->calculateRecordDuration()V
 
-    .line 479
+    .line 481
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->getVideoUISpec()Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
     move-result-object v0
@@ -1440,14 +1480,14 @@
 
     if-nez v0, :cond_21
 
-    .line 480
+    .line 482
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
 
     return-void
 
-    .line 483
+    .line 485
     :cond_21
     iget-wide v2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTotalDuration:J
 
@@ -1455,14 +1495,14 @@
 
     invoke-virtual {p0, v2, v3, v0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->showTime(JZ)V
 
-    .line 484
+    .line 486
     iget-boolean v2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mShowRecordingTimeViewIndicator:Z
 
     xor-int/lit8 v3, v2, 0x1
 
     iput-boolean v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mShowRecordingTimeViewIndicator:Z
 
-    .line 485
+    .line 487
     iget-boolean v3, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mCanShowRecordingUI:Z
 
     if-eqz v3, :cond_40
@@ -1477,7 +1517,7 @@
 
     goto :goto_40
 
-    .line 488
+    .line 490
     :cond_3a
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -1485,14 +1525,14 @@
 
     goto :goto_45
 
-    .line 486
+    .line 488
     :cond_40
     :goto_40
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 490
+    .line 492
     :goto_45
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mMainHandler:Landroid/os/Handler;
 
@@ -1512,7 +1552,7 @@
 .method private updateRecordingUI(Z)V
     .registers 2
 
-    .line 739
+    .line 751
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->onUpdateRecordingUI(Z)V
 
     return-void
@@ -1523,30 +1563,30 @@
 .method public createNotificationChannel(Landroid/app/NotificationManager;Ljava/lang/String;Ljava/lang/String;I)V
     .registers 6
 
-    .line 809
+    .line 821
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "createNotificationChannel"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 810
+    .line 822
     new-instance p0, Landroid/app/NotificationChannel;
 
     invoke-direct {p0, p2, p3, p4}, Landroid/app/NotificationChannel;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
 
     const/4 p2, 0x0
 
-    .line 811
+    .line 823
     invoke-virtual {p0, p2}, Landroid/app/NotificationChannel;->enableLights(Z)V
 
-    .line 812
+    .line 824
     invoke-virtual {p0, p2}, Landroid/app/NotificationChannel;->setLockscreenVisibility(I)V
 
-    .line 813
+    .line 825
     invoke-virtual {p0, p2}, Landroid/app/NotificationChannel;->setShowBadge(Z)V
 
-    .line 814
+    .line 826
     invoke-virtual {p1, p0}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
 
     return-void
@@ -1555,7 +1595,7 @@
 .method protected createVideoUIExt()Lcom/transsion/camera/app/common/ui/IVideoUIExt;
     .registers 2
 
-    .line 985
+    .line 997
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p0
@@ -1571,7 +1611,7 @@
     :cond_a
     const/4 p0, 0x0
 
-    .line 988
+    .line 1000
     new-array p0, p0, [Ljava/lang/Object;
 
     const-string v0, "com.transsion.camera.app.ui.mode.video.CommonVideoUI5Ext"
@@ -1588,7 +1628,7 @@
 .method protected doCreateView()Landroid/view/View;
     .registers 5
 
-    .line 756
+    .line 768
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mInflater:Landroid/view/LayoutInflater;
 
     iget v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRootResourceId:I
@@ -1601,14 +1641,14 @@
 
     move-result-object v0
 
-    .line 757
+    .line 769
     sget v1, Lcom/transsion/camera/R$id;->recording_root_group:I
 
     invoke-virtual {v0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 758
+    .line 770
     sget v2, Lcom/transsion/camera/R$id;->recording_time_group:I
 
     invoke-virtual {v0, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -1619,7 +1659,7 @@
 
     iput-object v2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
-    .line 759
+    .line 771
     sget v2, Lcom/transsion/camera/R$id;->recording_time_container:I
 
     invoke-virtual {v0, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -1630,7 +1670,7 @@
 
     iput-object v2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeContainer:Landroid/widget/LinearLayout;
 
-    .line 760
+    .line 772
     sget v2, Lcom/transsion/camera/R$id;->recording_time:I
 
     invoke-virtual {v0, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -1647,7 +1687,7 @@
 .method public getRecordingTotalDuration()J
     .registers 3
 
-    .line 769
+    .line 781
     iget-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTotalDuration:J
 
     return-wide v0
@@ -1656,7 +1696,7 @@
 .method protected getVideoUIExt()Lcom/transsion/camera/app/common/ui/IVideoUIExt;
     .registers 1
 
-    .line 992
+    .line 1004
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mVideoUIExt:Lcom/transsion/camera/app/common/ui/IVideoUIExt;
 
     return-object p0
@@ -1665,7 +1705,7 @@
 .method public getVideoUISpec()Lcom/transsion/camera/app/common/ui/VideoUISpec;
     .registers 1
 
-    .line 162
+    .line 164
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mVideoUISpec:Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
     return-object p0
@@ -1674,7 +1714,7 @@
 .method protected hideHint(Lcom/transsion/camera/app/common/ui/HintInfo;)V
     .registers 2
 
-    .line 398
+    .line 400
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
@@ -1687,7 +1727,7 @@
 .method public hideInfo()V
     .registers 2
 
-    .line 403
+    .line 405
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->hideHint(Lcom/transsion/camera/app/common/ui/HintInfo;)V
@@ -1698,10 +1738,10 @@
 .method public initVideoUI(Lcom/transsion/camera/app/common/ui/VideoUISpec;)V
     .registers 4
 
-    .line 135
+    .line 137
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mVideoUISpec:Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
-    .line 136
+    .line 138
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     if-eqz p1, :cond_11
@@ -1712,7 +1752,7 @@
 
     if-ne v0, v1, :cond_11
 
-    .line 137
+    .line 139
     invoke-interface {p1}, Lcom/transsion/camera/app/common/IAppUI;->getRecordingOrientation()I
 
     move-result p1
@@ -1739,7 +1779,7 @@
     :cond_9
     const/4 p1, 0x0
 
-    .line 977
+    .line 989
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mIsActivityPaused:Z
 
     return-void
@@ -1747,7 +1787,7 @@
     :cond_d
     const/4 p1, 0x1
 
-    .line 974
+    .line 986
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mIsActivityPaused:Z
 
     return-void
@@ -1762,7 +1802,7 @@
 .method protected onHideRecordingUI()V
     .registers 3
 
-    .line 636
+    .line 648
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mMainHandler:Landroid/os/Handler;
 
     invoke-static {v0}, Ljava/util/Optional;->ofNullable(Ljava/lang/Object;)Ljava/util/Optional;
@@ -1775,7 +1815,7 @@
 
     invoke-virtual {v0, v1}, Ljava/util/Optional;->ifPresent(Ljava/util/function/Consumer;)V
 
-    .line 637
+    .line 649
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->hideRecordingTimeUI()V
 
     return-void
@@ -1784,7 +1824,7 @@
 .method public onOrientationChanged(I)V
     .registers 5
 
-    .line 241
+    .line 243
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1811,7 +1851,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 243
+    .line 245
     iget v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mScreenFormType:I
 
     const/4 v1, 0x1
@@ -1843,16 +1883,16 @@
 
     goto :goto_57
 
-    .line 253
+    .line 255
     :cond_38
     iput p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOrientation:I
 
-    .line 254
+    .line 256
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     if-eqz v0, :cond_57
 
-    .line 255
+    .line 257
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->orientationChange(I)V
 
     return-void
@@ -1862,15 +1902,15 @@
 
     if-ne v1, v0, :cond_58
 
-    .line 258
+    .line 260
     iput p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOrientation:I
 
-    .line 259
+    .line 261
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     if-eqz p1, :cond_57
 
-    .line 260
+    .line 262
     iget p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingOrientation:I
 
     const/4 v0, 0x0
@@ -1891,16 +1931,16 @@
     :goto_57
     return-void
 
-    .line 263
+    .line 265
     :cond_58
     iput p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOrientation:I
 
-    .line 264
+    .line 266
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->updateRecordingTimeOrientation(I)V
 
     return-void
 
-    .line 246
+    .line 248
     :cond_5e
     :goto_5e
     iput p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOrientation:I
@@ -1911,7 +1951,7 @@
 .method public onRelativePreviewRectChanged(Landroid/graphics/Rect;)V
     .registers 2
 
-    .line 306
+    .line 308
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPreviewRect:Landroid/graphics/Rect;
 
     return-void
@@ -1920,10 +1960,10 @@
 .method public onScreenFormChanged(IZ)V
     .registers 5
 
-    .line 311
+    .line 313
     iput p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mScreenFormType:I
 
-    .line 313
+    .line 315
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mShowUI:Z
 
     if-nez v0, :cond_a
@@ -1932,11 +1972,11 @@
 
     if-eqz v0, :cond_1a
 
-    .line 314
+    .line 316
     :cond_a
     invoke-virtual {p0, p2}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->updateBottomRootBarLayout(Z)V
 
-    .line 315
+    .line 317
     iget-object p2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     if-eqz p2, :cond_1a
@@ -1947,21 +1987,21 @@
 
     if-eqz p2, :cond_1a
 
-    .line 316
+    .line 318
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->tempHideRecordingUI()V
 
-    .line 320
+    .line 322
     :cond_1a
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->updateRecordingTimeBarLayout()V
 
-    .line 322
+    .line 324
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->isPowerSavingUIShowing()Z
 
     move-result p2
 
     if-eqz p2, :cond_32
 
-    .line 323
+    .line 325
     iget-object p2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     iget v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOrientation:I
@@ -1970,12 +2010,12 @@
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
 
-    .line 324
+    .line 326
     invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    .line 323
+    .line 325
     invoke-virtual {p2, p1, v0, p0}, Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;->updateLayout(IIZ)V
 
     :cond_32
@@ -1987,7 +2027,7 @@
 
     const/4 v0, 0x1
 
-    .line 686
+    .line 698
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->onShowRecordingUI(Z)V
 
     return-void
@@ -2002,7 +2042,7 @@
 .method public restoreRecordingUI()V
     .registers 3
 
-    .line 588
+    .line 600
     iget v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mScreenFormType:I
 
     const/4 v1, 0x1
@@ -2013,7 +2053,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 589
+    .line 601
     invoke-interface {v0}, Lcom/transsion/camera/app/common/IAppUIControl$IPopupOptionControl;->isPopupShowing()Z
 
     move-result v0
@@ -2024,11 +2064,11 @@
 
     goto :goto_13
 
-    .line 591
+    .line 603
     :cond_11
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mCanShowRecordingUI:Z
 
-    .line 593
+    .line 605
     :goto_13
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mIsRecording:Z
 
@@ -2039,7 +2079,7 @@
     :cond_18
     const/4 v0, 0x0
 
-    .line 594
+    .line 606
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->onShowRecordingUI(Z)V
 
     return-void
@@ -2054,14 +2094,14 @@
 .method public sendNotification(Landroid/content/Context;)V
     .registers 7
 
-    .line 775
+    .line 787
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "sendNotification"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 776
+    .line 788
     const-string v0, "notification"
 
     invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -2070,7 +2110,7 @@
 
     check-cast v0, Landroid/app/NotificationManager;
 
-    .line 777
+    .line 789
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -2083,24 +2123,24 @@
 
     const/4 v2, 0x3
 
-    .line 778
+    .line 790
     const-string v3, "notification_id"
 
     invoke-virtual {p0, v0, v3, v1, v2}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->createNotificationChannel(Landroid/app/NotificationManager;Ljava/lang/String;Ljava/lang/String;I)V
 
-    .line 780
+    .line 792
     new-instance p0, Landroidx/core/app/NotificationCompat$Builder;
 
     invoke-direct {p0, p1, v3}, Landroidx/core/app/NotificationCompat$Builder;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
     sget v1, Lcom/transsion/camera/R$drawable;->btn_shutter_video_notification_saved:I
 
-    .line 781
+    .line 793
     invoke-virtual {p0, v1}, Landroidx/core/app/NotificationCompat$Builder;->setSmallIcon(I)Landroidx/core/app/NotificationCompat$Builder;
 
     move-result-object p0
 
-    .line 782
+    .line 794
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -2115,7 +2155,7 @@
 
     move-result-object p0
 
-    .line 783
+    .line 795
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -2130,36 +2170,36 @@
 
     move-result-object p0
 
-    .line 785
+    .line 797
     new-instance v1, Landroid/content/Intent;
 
     const-string v2, "android.intent.action.MAIN"
 
     invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 786
+    .line 798
     const-string v2, "android.intent.category.APP_GALLERY"
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
 
     const/high16 v2, 0x10000000
 
-    .line 787
+    .line 799
     invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 788
+    .line 800
     invoke-virtual {p1}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v2
 
-    .line 789
+    .line 801
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v3
 
     iget-boolean v3, v3, Lcom/transsion/camera/utils/CustomConfigUtil;->mUseGooglePhotosDefault:Z
 
-    .line 790
+    .line 802
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/CameraUtil;->getChoseGallery(Landroid/content/pm/PackageManager;Z)I
 
     move-result v2
@@ -2168,7 +2208,7 @@
 
     if-ne v2, v3, :cond_6e
 
-    .line 792
+    .line 804
     const-string v2, "com.google.android.apps.photos"
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
@@ -2180,44 +2220,44 @@
 
     if-ne v2, v4, :cond_77
 
-    .line 794
+    .line 806
     const-string v2, "com.google.android.apps.photosgo"
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
     goto :goto_7c
 
-    .line 796
+    .line 808
     :cond_77
     const-string v2, "com.gallery20"
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 799
+    .line 811
     :goto_7c
     invoke-static {p1}, Landroidx/core/app/TaskStackBuilder;->create(Landroid/content/Context;)Landroidx/core/app/TaskStackBuilder;
 
     move-result-object p1
 
-    .line 800
+    .line 812
     invoke-virtual {p1, v1}, Landroidx/core/app/TaskStackBuilder;->addNextIntent(Landroid/content/Intent;)Landroidx/core/app/TaskStackBuilder;
 
     const/high16 v1, 0xc000000
 
     const/4 v2, 0x0
 
-    .line 802
+    .line 814
     invoke-virtual {p1, v2, v1}, Landroidx/core/app/TaskStackBuilder;->getPendingIntent(II)Landroid/app/PendingIntent;
 
     move-result-object p1
 
-    .line 803
+    .line 815
     invoke-virtual {p0, p1}, Landroidx/core/app/NotificationCompat$Builder;->setContentIntent(Landroid/app/PendingIntent;)Landroidx/core/app/NotificationCompat$Builder;
 
-    .line 804
+    .line 816
     invoke-virtual {p0, v3}, Landroidx/core/app/NotificationCompat$Builder;->setAutoCancel(Z)Landroidx/core/app/NotificationCompat$Builder;
 
-    .line 805
+    .line 817
     invoke-virtual {p0}, Landroidx/core/app/NotificationCompat$Builder;->build()Landroid/app/Notification;
 
     move-result-object p0
@@ -2230,7 +2270,7 @@
 .method public setAppUI(Lcom/transsion/camera/app/common/IAppUI;)V
     .registers 2
 
-    .line 146
+    .line 148
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     return-void
@@ -2239,12 +2279,12 @@
 .method public setLimitRecorderTime(J)V
     .registers 3
 
-    .line 426
+    .line 428
     iput-wide p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mLimitedRecorderTime:J
 
     const/4 p1, 0x0
 
-    .line 427
+    .line 429
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRemainTipsShow:Z
 
     return-void
@@ -2253,7 +2293,7 @@
 .method public setModeSettingUISpec(Lcom/transsion/camera/app/common/ModeSettingUISpec;)V
     .registers 2
 
-    .line 142
+    .line 144
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mModeSettingUISpec:Lcom/transsion/camera/app/common/ModeSettingUISpec;
 
     return-void
@@ -2262,7 +2302,7 @@
 .method public setOnRecordingTimeFullListener(Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$OnRecordingTimeFullListener;)V
     .registers 2
 
-    .line 539
+    .line 551
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOnRecordingTimeFullListener:Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$OnRecordingTimeFullListener;
 
     return-void
@@ -2271,7 +2311,7 @@
 .method public setPause(Z)V
     .registers 5
 
-    .line 175
+    .line 177
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2292,17 +2332,17 @@
 
     if-eqz p1, :cond_29
 
-    .line 177
+    .line 179
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mMainHandler:Landroid/os/Handler;
 
     if-eqz p1, :cond_21
 
     const/16 v0, 0x64
 
-    .line 178
+    .line 180
     invoke-virtual {p1, v0}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 181
+    .line 183
     :cond_21
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -2310,7 +2350,7 @@
 
     const/4 p1, 0x4
 
-    .line 182
+    .line 184
     invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
     :cond_29
@@ -2320,7 +2360,7 @@
 .method public setRecordingOrientation(I)V
     .registers 5
 
-    .line 438
+    .line 440
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2347,14 +2387,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 440
+    .line 442
     iget v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingOrientation:I
 
     const/4 v1, -0x1
 
     if-ne v0, v1, :cond_27
 
-    .line 441
+    .line 443
     iput p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingOrientation:I
 
     :cond_27
@@ -2364,7 +2404,7 @@
 .method public setScreenFormType(II)V
     .registers 4
 
-    .line 151
+    .line 153
     iput p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mScreenFormType:I
 
     const/4 v0, 0x6
@@ -2379,13 +2419,13 @@
 
     if-eq p2, p1, :cond_f
 
-    .line 154
+    .line 156
     iput p2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOrientation:I
 
     :cond_f
     return-void
 
-    .line 157
+    .line 159
     :cond_10
     iput p2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOrientation:I
 
@@ -2395,12 +2435,12 @@
 .method public setZoomState(Z)V
     .registers 2
 
-    .line 431
+    .line 433
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mZoomScaling:Z
 
     if-eqz p1, :cond_9
 
-    .line 433
+    .line 435
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;->hideAllHints()V
@@ -2412,14 +2452,14 @@
 .method protected showHint(Lcom/transsion/camera/app/common/ui/HintInfo;)V
     .registers 2
 
-    .line 391
+    .line 393
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mZoomScaling:Z
 
     if-eqz p1, :cond_5
 
     return-void
 
-    .line 394
+    .line 396
     :cond_5
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
@@ -2433,7 +2473,7 @@
 .method public showInfo(I)V
     .registers 5
 
-    .line 361
+    .line 363
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2452,7 +2492,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 363
+    .line 365
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     const/4 v1, -0x1
@@ -2487,13 +2527,13 @@
 
     goto :goto_66
 
-    .line 380
+    .line 382
     :cond_30
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessageType(I)V
 
-    .line 381
+    .line 383
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v0, Lcom/transsion/camera/app/common/R$string;->can_not_use_storage:I
@@ -2504,13 +2544,13 @@
 
     goto :goto_66
 
-    .line 376
+    .line 378
     :cond_3e
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessageType(I)V
 
-    .line 377
+    .line 379
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v0, Lcom/transsion/camera/R$string;->video_recording_storage_full:I
@@ -2521,7 +2561,7 @@
 
     goto :goto_66
 
-    .line 373
+    .line 375
     :cond_4c
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
@@ -2533,7 +2573,7 @@
 
     goto :goto_66
 
-    .line 370
+    .line 372
     :cond_55
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
@@ -2545,7 +2585,7 @@
 
     goto :goto_66
 
-    .line 366
+    .line 368
     :cond_5e
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
@@ -2555,13 +2595,13 @@
 
     move-result-object p1
 
-    .line 386
+    .line 388
     :goto_66
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V
 
-    .line 387
+    .line 389
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->showHint(Lcom/transsion/camera/app/common/ui/HintInfo;)V
@@ -2572,7 +2612,7 @@
 .method public showRemainingTime(Ljava/lang/String;)V
     .registers 4
 
-    .line 408
+    .line 410
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v1, Lcom/transsion/camera/R$string;->video_remaining_recording_time:I
@@ -2589,12 +2629,12 @@
 
     move-result-object p1
 
-    .line 409
+    .line 411
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V
 
-    .line 410
+    .line 412
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->showHint(Lcom/transsion/camera/app/common/ui/HintInfo;)V
@@ -2605,7 +2645,7 @@
 .method protected showTime(JZ)V
     .registers 8
 
-    .line 544
+    .line 556
     iget-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTotalDuration:J
 
     const-wide/16 v2, 0x0
@@ -2622,33 +2662,33 @@
 
     sub-long/2addr p1, v0
 
-    .line 547
+    .line 559
     :cond_f
     invoke-static {p1, p2, p3}, Lcom/transsion/camera/utils/UIUtils;->formatTime(JZ)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 548
+    .line 560
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->isPowerSavingUIShowing()Z
 
     move-result p2
 
     if-eqz p2, :cond_1f
 
-    .line 549
+    .line 561
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;->updateRecordingTimeText(Ljava/lang/String;)V
 
     return-void
 
-    .line 552
+    .line 564
     :cond_1f
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
     if-eqz p0, :cond_26
 
-    .line 553
+    .line 565
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     :cond_26
@@ -2660,17 +2700,17 @@
 
     const/4 v0, 0x0
 
-    .line 578
+    .line 590
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mCanShowRecordingUI:Z
 
-    .line 579
+    .line 591
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingRootView:Landroid/view/View;
 
     if-nez v0, :cond_8
 
     return-void
 
-    .line 580
+    .line 592
     :cond_8
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->hideRecordingTimeUI()V
 
@@ -2680,7 +2720,7 @@
 .method public unInitVideoUI()V
     .registers 4
 
-    .line 339
+    .line 341
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     move-result-object v0
@@ -2691,7 +2731,7 @@
 
     if-eqz v0, :cond_16
 
-    .line 340
+    .line 342
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/Throwable;
@@ -2702,22 +2742,22 @@
 
     goto :goto_1b
 
-    .line 342
+    .line 344
     :cond_16
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 344
+    .line 346
     :goto_1b
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mVideoUIExt:Lcom/transsion/camera/app/common/ui/IVideoUIExt;
 
     if-eqz v0, :cond_22
 
-    .line 345
+    .line 347
     invoke-interface {v0}, Lcom/transsion/camera/app/common/ui/IVideoUIExt;->unInit()V
 
-    .line 347
+    .line 349
     :cond_22
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mParentViewGroup:Landroid/view/ViewGroup;
 
@@ -2727,40 +2767,40 @@
 
     const/4 v0, 0x0
 
-    .line 348
+    .line 350
     iput-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingRootView:Landroid/view/View;
 
-    .line 349
+    .line 351
     iput-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mVideoUISpec:Lcom/transsion/camera/app/common/ui/VideoUISpec;
 
-    .line 350
+    .line 352
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mMainHandler:Landroid/os/Handler;
 
     invoke-virtual {v1, v0}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
     const/4 v1, 0x1
 
-    .line 351
+    .line 353
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRelease:Z
 
-    .line 352
+    .line 354
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     if-eqz v1, :cond_47
 
-    .line 353
+    .line 355
     invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v1
 
     check-cast v1, Landroid/view/ViewGroup;
 
-    .line 354
+    .line 356
     iget-object v2, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    .line 355
+    .line 357
     iput-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     :cond_47
@@ -2776,10 +2816,10 @@
 .method public updateLowLight(Z)V
     .registers 3
 
-    .line 731
+    .line 743
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mLowLight:Z
 
-    .line 732
+    .line 744
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mMainHandler:Landroid/os/Handler;
 
     new-instance v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$$ExternalSyntheticLambda4;
@@ -2796,7 +2836,7 @@
 
     const/4 v0, 0x0
 
-    .line 584
+    .line 596
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mIsRecording:Z
 
     return-void
@@ -2807,18 +2847,18 @@
 
     move-object/from16 v0, p0
 
-    .line 818
+    .line 830
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     if-nez v1, :cond_7
 
     goto :goto_21
 
-    .line 821
+    .line 833
     :cond_7
     iget v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mOrientation:I
 
-    .line 822
+    .line 834
     iget v2, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mScreenFormType:I
 
     const/4 v3, 0x1
@@ -2829,11 +2869,11 @@
 
     if-ne v2, v4, :cond_13
 
-    .line 825
+    .line 837
     :cond_11
     iget v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingOrientation:I
 
-    .line 828
+    .line 840
     :cond_13
     iget-object v5, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mVideoUIExt:Lcom/transsion/camera/app/common/ui/IVideoUIExt;
 
@@ -2843,7 +2883,7 @@
 
     iget-object v7, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
-    .line 829
+    .line 841
     invoke-interface {v5, v6, v7, v1, v2}, Lcom/transsion/camera/app/common/ui/IVideoUIExt;->updateRecordingTimeBarLayout(Lcom/transsion/camera/app/common/IAppUI;Landroid/content/res/Resources;II)Z
 
     move-result v5
@@ -2853,7 +2893,7 @@
     :goto_21
     return-void
 
-    .line 833
+    .line 845
     :cond_22
     iget-object v5, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -2863,14 +2903,14 @@
 
     check-cast v5, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 834
+    .line 846
     iget v6, v5, Landroid/widget/FrameLayout$LayoutParams;->height:I
 
     const/4 v7, -0x2
 
     if-ne v6, v7, :cond_37
 
-    .line 836
+    .line 848
     iget-object v6, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v7, Lcom/transsion/camera/R$dimen;->video_recordingtime_origin_height:I
@@ -2879,7 +2919,7 @@
 
     move-result v6
 
-    .line 838
+    .line 850
     :cond_37
     iget-object v7, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
@@ -2891,7 +2931,7 @@
 
     const/4 v8, 0x0
 
-    .line 840
+    .line 852
     invoke-virtual {v5, v8, v8, v8, v8}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
     const/16 v9, 0x13
@@ -2916,10 +2956,10 @@
 
     if-eq v1, v13, :cond_66
 
-    .line 858
+    .line 870
     iput v12, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 859
+    .line 871
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v6, Lcom/transsion/camera/R$dimen;->recording_time_expand_margin:I
@@ -2932,11 +2972,11 @@
 
     goto :goto_8c
 
-    .line 852
+    .line 864
     :cond_66
     iput v11, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 853
+    .line 865
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v6, Lcom/transsion/camera/R$dimen;->recording_time_expand_90_margin:I
@@ -2949,11 +2989,11 @@
 
     goto :goto_8c
 
-    .line 848
+    .line 860
     :cond_73
     iput v10, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 849
+    .line 861
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v6, Lcom/transsion/camera/R$dimen;->recording_time_expand_margin:I
@@ -2966,11 +3006,11 @@
 
     goto :goto_8c
 
-    .line 844
+    .line 856
     :cond_80
     iput v9, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 845
+    .line 857
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v6, Lcom/transsion/camera/R$dimen;->recording_time_expand_90_margin:I
@@ -2981,13 +3021,13 @@
 
     iput v3, v5, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 862
+    .line 874
     :goto_8c
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {v3, v1, v8}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 863
+    .line 875
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
@@ -3007,7 +3047,7 @@
     :cond_a1
     const/4 v3, 0x3
 
-    .line 864
+    .line 876
     const-string v4, "on"
 
     const/4 v8, 0x2
@@ -3025,7 +3065,7 @@
 
     if-ne v2, v3, :cond_138
 
-    .line 890
+    .line 902
     iget v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingOrientation:I
 
     const/4 v4, -0x1
@@ -3048,10 +3088,10 @@
 
     if-eq v3, v13, :cond_ce
 
-    .line 912
+    .line 924
     iput v12, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 913
+    .line 925
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v4, Lcom/transsion/camera/R$dimen;->aod_recording_time_margin_top:I
@@ -3064,11 +3104,11 @@
 
     goto :goto_f4
 
-    .line 906
+    .line 918
     :cond_ce
     iput v11, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 907
+    .line 919
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v4, Lcom/transsion/camera/R$dimen;->aod_recording_time_margin_top:I
@@ -3081,11 +3121,11 @@
 
     goto :goto_f4
 
-    .line 902
+    .line 914
     :cond_db
     iput v10, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 903
+    .line 915
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v4, Lcom/transsion/camera/R$dimen;->aod_recording_time_margin_top:I
@@ -3098,11 +3138,11 @@
 
     goto :goto_f4
 
-    .line 898
+    .line 910
     :cond_e8
     iput v9, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 899
+    .line 911
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v4, Lcom/transsion/camera/R$dimen;->aod_recording_time_margin_top:I
@@ -3120,7 +3160,7 @@
 
     goto :goto_10e
 
-    .line 920
+    .line 932
     :cond_f9
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
@@ -3132,7 +3172,7 @@
 
     iput v3, v5, Landroid/widget/FrameLayout$LayoutParams;->height:I
 
-    .line 921
+    .line 933
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v4, Lcom/transsion/camera/R$dimen;->aod_recording_time_text_width:I
@@ -3145,7 +3185,7 @@
 
     goto :goto_122
 
-    .line 917
+    .line 929
     :cond_10e
     :goto_10e
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
@@ -3158,7 +3198,7 @@
 
     iput v3, v5, Landroid/widget/FrameLayout$LayoutParams;->height:I
 
-    .line 918
+    .line 930
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v4, Lcom/transsion/camera/R$dimen;->aod_recording_time_text_height:I
@@ -3169,7 +3209,7 @@
 
     iput v3, v5, Landroid/widget/FrameLayout$LayoutParams;->width:I
 
-    .line 923
+    .line 935
     :goto_122
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -3177,7 +3217,7 @@
 
     invoke-virtual {v3, v1, v4}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 924
+    .line 936
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->aod_recording_time_text_size:I
@@ -3186,7 +3226,7 @@
 
     move-result v1
 
-    .line 925
+    .line 937
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
     int-to-float v1, v1
@@ -3200,10 +3240,10 @@
 
     if-ne v2, v3, :cond_16f
 
-    .line 927
+    .line 939
     iput v9, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 928
+    .line 940
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_lr_hover_margin:I
@@ -3214,7 +3254,7 @@
 
     iput v1, v5, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 929
+    .line 941
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     invoke-static {v4, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -3223,7 +3263,7 @@
 
     if-eqz v1, :cond_159
 
-    .line 930
+    .line 942
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_lr_hover_preview_on_margin:I
@@ -3234,7 +3274,7 @@
 
     iput v1, v5, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 932
+    .line 944
     :cond_159
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -3242,7 +3282,7 @@
 
     invoke-virtual {v1, v15, v4}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 933
+    .line 945
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
@@ -3264,10 +3304,10 @@
 
     if-ne v2, v3, :cond_1a6
 
-    .line 935
+    .line 947
     iput v11, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 936
+    .line 948
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_lr_hover_margin:I
@@ -3278,7 +3318,7 @@
 
     iput v1, v5, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    .line 937
+    .line 949
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     invoke-static {v4, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -3287,7 +3327,7 @@
 
     if-eqz v1, :cond_190
 
-    .line 938
+    .line 950
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_lr_hover_preview_on_margin:I
@@ -3298,7 +3338,7 @@
 
     iput v1, v5, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    .line 940
+    .line 952
     :cond_190
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -3306,7 +3346,7 @@
 
     invoke-virtual {v1, v13, v4}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 941
+    .line 953
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
@@ -3334,10 +3374,10 @@
 
     if-eq v1, v13, :cond_1bc
 
-    .line 954
+    .line 966
     iput v12, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 955
+    .line 967
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_flip_margin:I
@@ -3350,11 +3390,11 @@
 
     goto :goto_1c8
 
-    .line 948
+    .line 960
     :cond_1bc
     iput v10, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 949
+    .line 961
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v3, Lcom/transsion/camera/R$dimen;->recording_time_flip_margin:I
@@ -3365,7 +3405,7 @@
 
     iput v1, v5, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
-    .line 959
+    .line 971
     :goto_1c8
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -3380,7 +3420,7 @@
 
     invoke-virtual {v1, v14, v4}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 960
+    .line 972
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
@@ -3397,7 +3437,7 @@
 
     goto :goto_238
 
-    .line 867
+    .line 879
     :cond_1e2
     :goto_1e2
     iput v12, v5, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
@@ -3411,7 +3451,7 @@
     :cond_1e9
     if-ne v2, v3, :cond_21b
 
-    .line 877
+    .line 889
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v6, Lcom/transsion/camera/R$dimen;->video_recordingtime_margin_top_hover:I
@@ -3422,7 +3462,7 @@
 
     iput v3, v5, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 878
+    .line 890
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     invoke-static {v4, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -3431,7 +3471,7 @@
 
     if-eqz v3, :cond_21b
 
-    .line 879
+    .line 891
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
 
     sget v4, Lcom/transsion/camera/R$dimen;->video_recordingtime_margin_preview_on_top_hover:I
@@ -3444,7 +3484,7 @@
 
     goto :goto_21b
 
-    .line 870
+    .line 882
     :cond_208
     :goto_208
     iget-object v3, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mAppUIRect:Lcom/transsion/camera/app/common/IAppUIControl$IAppUIRect;
@@ -3457,7 +3497,7 @@
 
     sub-int/2addr v7, v6
 
-    .line 872
+    .line 884
     div-int/2addr v7, v8
 
     add-int/2addr v3, v7
@@ -3469,7 +3509,7 @@
     :cond_216
     sub-int/2addr v6, v7
 
-    .line 874
+    .line 886
     div-int/2addr v6, v8
 
     sub-int/2addr v3, v6
@@ -3480,7 +3520,7 @@
     :goto_21b
     if-ne v1, v14, :cond_224
 
-    .line 883
+    .line 895
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     const/4 v4, 0x0
@@ -3492,12 +3532,12 @@
     :cond_224
     const/4 v4, 0x0
 
-    .line 885
+    .line 897
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     invoke-virtual {v1, v4, v4}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 887
+    .line 899
     :goto_22a
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeView:Landroid/widget/TextView;
 
@@ -3513,7 +3553,7 @@
 
     invoke-virtual {v1, v4, v3}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 962
+    .line 974
     :cond_238
     :goto_238
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
@@ -3524,7 +3564,7 @@
 
     if-ne v3, v2, :cond_24e
 
-    .line 965
+    .line 977
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeContainer:Landroid/widget/LinearLayout;
 
     iget-object v0, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mResources:Landroid/content/res/Resources;
@@ -3539,7 +3579,7 @@
 
     return-void
 
-    .line 967
+    .line 979
     :cond_24e
     iget-object v1, v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeContainer:Landroid/widget/LinearLayout;
 
@@ -3559,7 +3599,7 @@
 .method protected updateRecordingTimeOrientation(I)V
     .registers 5
 
-    .line 269
+    .line 271
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTimeViewGroup:Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     if-eqz v0, :cond_e
@@ -3575,11 +3615,11 @@
     :cond_a
     move v2, v1
 
-    .line 270
+    .line 272
     :goto_b
     invoke-virtual {v0, v2, v1}, Lcom/transsion/camera/app/ui/widget/RotateLayout;->setOrientation(IZ)V
 
-    .line 272
+    .line 274
     :cond_e
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->isPowerSavingUIShowing()Z
 
@@ -3587,7 +3627,7 @@
 
     if-eqz v0, :cond_23
 
-    .line 273
+    .line 275
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     iget v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mScreenFormType:I
@@ -3596,12 +3636,12 @@
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
 
-    .line 274
+    .line 276
     invoke-virtual {v2, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    .line 273
+    .line 275
     invoke-virtual {v0, v1, p1, p0}, Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;->updateLayout(IIZ)V
 
     :cond_23
@@ -3611,7 +3651,7 @@
 .method public updateSwitchPreviewValue(Ljava/lang/String;)V
     .registers 2
 
-    .line 446
+    .line 448
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     return-void
@@ -3620,14 +3660,14 @@
 .method protected updateTimeInterval()J
     .registers 5
 
-    .line 564
+    .line 576
     sget-object v0, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->STATE_PAUSE_RECORDING:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mUIState:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     if-eq v0, v1, :cond_d
 
-    .line 566
+    .line 578
     iget-wide v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mRecordingTotalDuration:J
 
     const-wide/16 v2, 0x3e8
@@ -3647,15 +3687,15 @@
 .method public updateUIState(Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;)V
     .registers 6
 
-    .line 167
+    .line 169
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mUIState:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     if-eq v0, p1, :cond_19
 
-    .line 168
+    .line 170
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mMainHandler:Landroid/os/Handler;
 
-    .line 169
+    .line 171
     invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
 
     move-result v0
@@ -3666,15 +3706,15 @@
 
     const/16 v3, 0x65
 
-    .line 168
+    .line 170
     invoke-virtual {v1, v3, v0, v2}, Landroid/os/Handler;->obtainMessage(III)Landroid/os/Message;
 
     move-result-object v0
 
-    .line 169
+    .line 171
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 170
+    .line 172
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mUIState:Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     :cond_19
@@ -3684,7 +3724,7 @@
 .method public updateVideoPowerSavingUIVisibility(ZZ)V
     .registers 6
 
-    .line 651
+    .line 663
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3711,10 +3751,10 @@
 
     if-eqz p1, :cond_2f
 
-    .line 653
+    .line 665
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->initPowerSavingViewIfNeeded()V
 
-    .line 654
+    .line 666
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     new-instance v0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$$ExternalSyntheticLambda0;
@@ -3725,7 +3765,7 @@
 
     return-void
 
-    .line 666
+    .line 678
     :cond_2f
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->isPowerSavingUIShowing()Z
 
@@ -3733,14 +3773,14 @@
 
     if-eqz p1, :cond_48
 
-    .line 667
+    .line 679
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/16 p2, 0x13f
 
     invoke-interface {p1, p2}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 669
+    .line 681
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mPowerSavingView:Lcom/transsion/camera/app/ui/mode/video/VideoPowerSavingView;
 
     new-instance p2, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$$ExternalSyntheticLambda1;

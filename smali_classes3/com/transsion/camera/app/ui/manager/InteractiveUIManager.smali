@@ -2923,7 +2923,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_61
+    if-eqz v0, :cond_62
 
     .line 832
     sget-object v0, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -2932,7 +2932,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startRecordingAnimation: isRecordBegin = "
+    const-string/jumbo v2, "startRecordingAnimation: isRecordBegin = "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2998,7 +2998,7 @@
 
     invoke-virtual {v1, v2}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    if-eqz p2, :cond_5c
+    if-eqz p2, :cond_5d
 
     .line 864
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;->mRecordingAnimator:Landroid/animation/Animator;
@@ -3006,12 +3006,12 @@
     invoke-virtual {p1, p2}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
     .line 866
-    :cond_5c
+    :cond_5d
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/InteractiveUIManager;->mRecordingAnimator:Landroid/animation/Animator;
 
     invoke-virtual {p0}, Landroid/animation/Animator;->start()V
 
-    :cond_61
+    :cond_62
     return-void
 .end method
 

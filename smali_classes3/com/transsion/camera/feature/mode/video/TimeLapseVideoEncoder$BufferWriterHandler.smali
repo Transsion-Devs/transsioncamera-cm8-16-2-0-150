@@ -36,10 +36,10 @@
 .method public constructor <init>(Landroid/os/Looper;Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;)V
     .registers 3
 
-    .line 475
+    .line 472
     invoke-direct {p0, p1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 476
+    .line 473
     new-instance p1, Ljava/lang/ref/WeakReference;
 
     invoke-direct {p1, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -54,7 +54,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 4
 
-    .line 481
+    .line 478
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder$BufferWriterHandler;->encoder:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -65,7 +65,7 @@
 
     if-nez p0, :cond_14
 
-    .line 483
+    .line 480
     invoke-static {}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -76,7 +76,7 @@
 
     return-void
 
-    .line 486
+    .line 483
     :cond_14
     iget v0, p1, Landroid/os/Message;->what:I
 
@@ -88,7 +88,7 @@
 
     goto :goto_58
 
-    .line 495
+    .line 492
     :cond_1c
     invoke-static {}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -98,18 +98,18 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 496
+    .line 493
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->-$$Nest$fgetmLock(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;)Ljava/lang/Object;
 
     move-result-object v0
 
     monitor-enter v0
 
-    .line 497
+    .line 494
     :try_start_2a
     invoke-static {p0, p1}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->-$$Nest$fputmIsMediaCodecReady(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;Z)V
 
-    .line 498
+    .line 495
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->-$$Nest$fgetmEncoderParams(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;)Ljava/util/ArrayList;
 
     move-result-object p1
@@ -120,7 +120,7 @@
 
     if-lez p1, :cond_3d
 
-    .line 499
+    .line 496
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;->-$$Nest$minitMuxers(Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder;)Z
 
     goto :goto_3d
@@ -130,7 +130,7 @@
 
     goto :goto_3f
 
-    .line 501
+    .line 498
     :cond_3d
     :goto_3d
     monitor-exit v0
@@ -144,7 +144,7 @@
 
     throw p0
 
-    .line 488
+    .line 485
     :cond_41
     iget-object p1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
@@ -152,7 +152,7 @@
 
     if-eqz v0, :cond_58
 
-    .line 489
+    .line 486
     move-object v0, p1
 
     check-cast v0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder$BufferData;

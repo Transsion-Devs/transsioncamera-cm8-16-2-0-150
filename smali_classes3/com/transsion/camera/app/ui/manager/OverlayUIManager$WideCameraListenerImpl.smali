@@ -54,7 +54,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_98
+    if-eqz v0, :cond_99
 
     invoke-virtual {p1}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
@@ -62,7 +62,7 @@
 
     instance-of v0, v0, Ljava/lang/String;
 
-    if-eqz v0, :cond_98
+    if-eqz v0, :cond_99
 
     .line 707
     invoke-virtual {p1}, Landroid/view/View;->getTag()Ljava/lang/Object;
@@ -93,7 +93,7 @@
 
     .line 710
     :cond_29
-    const-string v0, "tele_exchange"
+    const-string/jumbo v0, "tele_exchange"
 
     invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
@@ -101,7 +101,7 @@
 
     const-string v1, "on"
 
-    if-eqz v0, :cond_68
+    if-eqz v0, :cond_69
 
     .line 712
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
@@ -121,7 +121,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_5a
+    if-eqz v0, :cond_5b
 
     .line 714
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/OverlayUIManager$WideCameraListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/OverlayUIManager;
@@ -147,16 +147,16 @@
 
     move-result-object p1
 
-    goto :goto_5e
+    goto :goto_5f
 
     .line 717
-    :cond_5a
+    :cond_5b
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/CameraRepository;->getBackLongFocusCamera()Ljava/lang/String;
 
     move-result-object p1
 
     .line 719
-    :goto_5e
+    :goto_5f
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/OverlayUIManager$WideCameraListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/OverlayUIManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/OverlayUIManager;->-$$Nest$fgetmSwitchWideCameraListener(Lcom/transsion/camera/app/ui/manager/OverlayUIManager;)Lcom/transsion/camera/app/common/IAppUIListener$ISwitchWideCameraListener;
@@ -168,14 +168,14 @@
     return-void
 
     .line 720
-    :cond_68
+    :cond_69
     const-string v0, "1x_dual_exchange"
 
     invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_7c
+    if-eqz v0, :cond_7d
 
     .line 721
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/OverlayUIManager$WideCameraListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/OverlayUIManager;
@@ -191,14 +191,14 @@
     return-void
 
     .line 722
-    :cond_7c
+    :cond_7d
     const-string v0, "2x_dual_exchange"
 
     invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_8e
+    if-eqz v0, :cond_8f
 
     .line 723
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/OverlayUIManager$WideCameraListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/OverlayUIManager;
@@ -212,7 +212,7 @@
     return-void
 
     .line 725
-    :cond_8e
+    :cond_8f
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/OverlayUIManager$WideCameraListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/OverlayUIManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/OverlayUIManager;->-$$Nest$fgetmSwitchWideCameraListener(Lcom/transsion/camera/app/ui/manager/OverlayUIManager;)Lcom/transsion/camera/app/common/IAppUIListener$ISwitchWideCameraListener;
@@ -223,6 +223,6 @@
 
     invoke-interface {p0, p1, v0}, Lcom/transsion/camera/app/common/IAppUIListener$ISwitchWideCameraListener;->onSwitchWideCamera(Ljava/lang/String;Z)V
 
-    :cond_98
+    :cond_99
     return-void
 .end method

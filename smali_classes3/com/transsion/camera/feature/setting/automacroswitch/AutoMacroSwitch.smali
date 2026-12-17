@@ -149,7 +149,7 @@
 .method private static convertZoom(Ljava/lang/String;)I
     .registers 1
 
-    .line 289
+    .line 290
     :try_start_0
     invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
@@ -173,32 +173,37 @@
 
     move-result-object p2
 
-    if-eqz p2, :cond_b0
+    if-eqz p2, :cond_b4
 
     .line 73
+    iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mIsCallbackEnable:Z
+
+    if-eqz v0, :cond_b4
+
+    .line 74
     invoke-interface {p3, p1}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->checkAutoMacroSwitchResult(Landroid/hardware/camera2/CaptureResult;)[I
 
     move-result-object p1
 
     const/4 p3, 0x0
 
-    if-nez p1, :cond_f
+    if-nez p1, :cond_13
 
     const/4 p1, -0x1
 
-    goto :goto_11
-
-    .line 74
-    :cond_f
-    aget p1, p1, p3
+    goto :goto_15
 
     .line 75
-    :goto_11
-    sget-boolean v0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->DEBUG:Z
-
-    if-eqz v0, :cond_35
+    :cond_13
+    aget p1, p1, p3
 
     .line 76
+    :goto_15
+    sget-boolean v0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->DEBUG:Z
+
+    if-eqz v0, :cond_39
+
+    .line 77
     sget-object v0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -225,20 +230,20 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 79
-    :cond_35
+    .line 80
+    :cond_39
     iget v0, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mLastMacroValue:I
 
     const-string v1, "on"
 
-    if-eq v0, p1, :cond_83
+    if-eq v0, p1, :cond_87
 
-    .line 80
+    .line 81
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getCurrentCameraId()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 81
+    .line 82
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object v2
@@ -247,16 +252,16 @@
 
     move-result v2
 
-    if-eqz v2, :cond_81
+    if-eqz v2, :cond_85
 
-    .line 82
+    .line 83
     const-string v2, "key_camera_zoom"
 
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/common/setting/SettingBase;->queryValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 83
+    .line 84
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object v3
@@ -269,16 +274,16 @@
 
     move-result v0
 
-    .line 84
+    .line 85
     iget v2, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mLastMacroValue:I
 
     const/4 v3, 0x1
 
-    if-ne v2, v3, :cond_81
+    if-ne v2, v3, :cond_85
 
-    if-nez p1, :cond_81
+    if-nez p1, :cond_85
 
-    .line 85
+    .line 86
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
     move-result-object v2
@@ -287,18 +292,18 @@
 
     move-result v2
 
-    if-eqz v2, :cond_81
+    if-eqz v2, :cond_85
 
-    .line 86
+    .line 87
     sget-object v2, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_INIT_VALUE:Ljava/lang/String;
 
     invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v2
 
-    if-lt v0, v2, :cond_81
+    if-lt v0, v2, :cond_85
 
-    .line 87
+    .line 88
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v2, "key_auto_macro_switch_status"
@@ -311,20 +316,20 @@
 
     invoke-virtual {v0, v2, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 91
-    :cond_81
+    .line 92
+    :cond_85
     iput p1, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mLastMacroValue:I
 
-    .line 93
-    :cond_83
+    .line 94
+    :cond_87
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mIsValueChanged:Z
 
-    if-eqz v0, :cond_93
-
-    .line 94
-    iput-boolean p3, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mIsValueChanged:Z
+    if-eqz v0, :cond_97
 
     .line 95
+    iput-boolean p3, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mIsValueChanged:Z
+
+    .line 96
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p0
@@ -335,8 +340,8 @@
 
     return-void
 
-    .line 97
-    :cond_93
+    .line 98
+    :cond_97
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
     move-result-object p0
@@ -345,9 +350,9 @@
 
     move-result p0
 
-    if-eqz p0, :cond_a7
+    if-eqz p0, :cond_ab
 
-    .line 98
+    .line 99
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p0
@@ -358,8 +363,8 @@
 
     return-void
 
-    .line 100
-    :cond_a7
+    .line 101
+    :cond_ab
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p0
@@ -368,21 +373,21 @@
 
     invoke-interface {p2, p0, p1}, Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;->onDataCallback(Ljava/lang/Object;I)V
 
-    :cond_b0
+    :cond_b4
     return-void
 .end method
 
 .method private updateDataCallback()V
     .registers 4
 
-    .line 222
+    .line 223
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getSettingDataCallback()Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;
 
     move-result-object v0
 
     if-eqz v0, :cond_10
 
-    .line 223
+    .line 224
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getSettingDataCallback()Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;
 
     move-result-object v0
@@ -393,7 +398,7 @@
 
     invoke-interface {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;->onDataCallback(Ljava/lang/Object;I)V
 
-    .line 225
+    .line 226
     :cond_10
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
@@ -411,7 +416,7 @@
 .method public configCommand(Lcom/transsion/camera/adapter/CameraProxy;)V
     .registers 5
 
-    .line 276
+    .line 277
     sget-object v0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -432,22 +437,22 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 277
+    .line 278
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mAutoMacroSwitchCallback:Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;
 
     if-eqz v0, :cond_27
 
-    .line 278
+    .line 279
     iget-boolean p0, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mIsCallbackEnable:Z
 
     if-eqz p0, :cond_24
 
-    .line 279
+    .line 280
     invoke-virtual {p1, v0}, Lcom/transsion/camera/adapter/CameraProxy;->registerFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
 
     return-void
 
-    .line 281
+    .line 282
     :cond_24
     invoke-virtual {p1, v0}, Lcom/transsion/camera/adapter/CameraProxy;->unRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
 
@@ -458,14 +463,14 @@
 .method public configParameters(Lcom/transsion/camera/adapter/CameraParameters;)I
     .registers 8
 
-    .line 252
+    .line 253
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->isModeSupport()Z
 
     move-result v0
 
     if-eqz v0, :cond_7a
 
-    .line 253
+    .line 254
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getDataStore()Lcom/transsion/camera/app/common/storage/DataStore;
@@ -474,19 +479,19 @@
 
     const-string v1, "key_auto_macro_switch_toggle"
 
-    .line 254
+    .line 255
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 253
+    .line 254
     const-string v3, "on"
 
     invoke-virtual {v0, v1, v3, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 255
+    .line 256
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     invoke-interface {v1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getDataStore()Lcom/transsion/camera/app/common/storage/DataStore;
@@ -495,17 +500,17 @@
 
     const-string v2, "key_auto_macro_switch"
 
-    .line 256
+    .line 257
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getGlobalScope()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 255
+    .line 256
     invoke-virtual {v1, v2, v3, p0}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 258
+    .line 259
     invoke-static {v3, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v1
@@ -529,7 +534,7 @@
     :cond_3a
     move-object v1, v2
 
-    .line 263
+    .line 264
     :goto_3b
     invoke-static {v3, p0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
@@ -539,13 +544,13 @@
 
     move-object v2, v4
 
-    .line 264
+    .line 265
     :cond_42
     sget-boolean v3, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->DEBUG:Z
 
     if-eqz v3, :cond_74
 
-    .line 265
+    .line 266
     sget-object v3, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -582,11 +587,11 @@
 
     invoke-static {v3, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 268
+    .line 269
     :cond_74
     invoke-virtual {p1, v2}, Lcom/transsion/camera/adapter/CameraParameters;->setTranssionAutoMacroSwitchSetting(Ljava/lang/String;)V
 
-    .line 269
+    .line 270
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setTranssionAutoMacroSwitch(Ljava/lang/String;)V
 
     :cond_7a
@@ -616,7 +621,7 @@
 .method public getKey()Ljava/lang/String;
     .registers 1
 
-    .line 137
+    .line 138
     const-string p0, "key_auto_macro_switch"
 
     return-object p0
@@ -625,7 +630,7 @@
 .method protected getModeType()Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;
     .registers 1
 
-    .line 218
+    .line 219
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mModeType:Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;
 
     return-object p0
@@ -640,7 +645,7 @@
 .method public getPreviewStateCallback()Lcom/transsion/camera/app/common/setting/ICameraSetting$PreviewStateCallback;
     .registers 1
 
-    .line 214
+    .line 215
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mPreviewStateCallback:Lcom/transsion/camera/app/common/setting/ICameraSetting$PreviewStateCallback;
 
     return-object p0
@@ -649,7 +654,7 @@
 .method public getSecondKey()Ljava/lang/String;
     .registers 1
 
-    .line 142
+    .line 143
     const-string p0, "key_auto_macro_switch_toggle"
 
     return-object p0
@@ -658,7 +663,7 @@
 .method public getSecondSettingValue()Ljava/lang/String;
     .registers 4
 
-    .line 147
+    .line 148
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->getSecondKey()Ljava/lang/String;
@@ -694,7 +699,7 @@
 .method public getSettingType()Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;
     .registers 1
 
-    .line 132
+    .line 133
     sget-object p0, Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;->PHOTO:Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;
 
     return-object p0
@@ -711,7 +716,7 @@
         }
     .end annotation
 
-    .line 204
+    .line 205
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getEntryValues()Ljava/util/List;
 
     move-result-object p0
@@ -733,7 +738,7 @@
 .method public init(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/storage/DataStore;)V
     .registers 4
 
-    .line 108
+    .line 109
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->init(Landroid/content/Context;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/storage/DataStore;)V
 
     return-void
@@ -752,7 +757,7 @@
         }
     .end annotation
 
-    .line 119
+    .line 120
     sget-object v0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -777,19 +782,19 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 120
+    .line 121
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setSupportedPlatformValues(Ljava/util/List;)V
 
-    .line 121
+    .line 122
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setSupportedEntryValues(Ljava/util/List;)V
 
-    .line 122
+    .line 123
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setEntryValues(Ljava/util/List;)V
 
-    .line 123
+    .line 124
     invoke-virtual {p0, p2}, Lcom/transsion/camera/app/common/setting/SettingBase;->setDefaultValue(Ljava/lang/String;)V
 
-    .line 124
+    .line 125
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result p1
@@ -798,7 +803,7 @@
 
     if-le p1, v0, :cond_3f
 
-    .line 125
+    .line 126
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->getKey()Ljava/lang/String;
@@ -813,7 +818,7 @@
 
     move-result-object p2
 
-    .line 127
+    .line 128
     :cond_3f
     invoke-virtual {p0, p2}, Lcom/transsion/camera/app/common/setting/SettingBase;->setValue(Ljava/lang/String;)V
 
@@ -823,7 +828,7 @@
 .method public isModeSupport()Z
     .registers 2
 
-    .line 209
+    .line 210
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mIsModeSupport:Z
 
     if-eqz v0, :cond_c
@@ -849,18 +854,18 @@
 
     monitor-enter p0
 
-    .line 169
+    .line 170
     :try_start_1
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->onModeClosed(Ljava/lang/String;)V
 
     const/4 p1, 0x0
 
-    .line 170
+    .line 171
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mIsModeSupport:Z
     :try_end_7
     .catchall {:try_start_1 .. :try_end_7} :catchall_9
 
-    .line 171
+    .line 172
     monitor-exit p0
 
     return-void
@@ -879,10 +884,10 @@
 .method public onModeOpened(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;[Ljava/lang/String;)V
     .registers 4
 
-    .line 162
+    .line 163
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->onModeOpened(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;[Ljava/lang/String;)V
 
-    .line 163
+    .line 164
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->getKey()Ljava/lang/String;
 
     move-result-object p1
@@ -893,7 +898,7 @@
 
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mIsModeSupport:Z
 
-    .line 164
+    .line 165
     iput-object p2, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mModeType:Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;
 
     return-void
@@ -902,7 +907,7 @@
 .method public onValueChanged(Ljava/lang/String;)V
     .registers 6
 
-    .line 175
+    .line 176
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getSupportedPlatformValues()Ljava/util/List;
 
     move-result-object v0
@@ -913,7 +918,7 @@
 
     if-eqz v0, :cond_6c
 
-    .line 176
+    .line 177
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
     move-result-object v0
@@ -924,10 +929,10 @@
 
     if-nez v0, :cond_6b
 
-    .line 177
+    .line 178
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setValue(Ljava/lang/String;)V
 
-    .line 178
+    .line 179
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->getKey()Ljava/lang/String;
@@ -942,7 +947,7 @@
 
     invoke-virtual {v0, v1, p1, v2, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 180
+    .line 181
     const-string v0, "on"
 
     invoke-static {v0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -953,7 +958,7 @@
 
     if-eqz p1, :cond_44
 
-    .line 181
+    .line 182
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getDataStore()Lcom/transsion/camera/app/common/storage/DataStore;
 
     move-result-object p1
@@ -964,7 +969,7 @@
 
     invoke-virtual {p1, v1, v0, v2, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 182
+    .line 183
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p1
@@ -975,7 +980,7 @@
 
     goto :goto_65
 
-    .line 184
+    .line 185
     :cond_44
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getDataStore()Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -989,7 +994,7 @@
 
     invoke-virtual {p1, v1, v0, v2, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 185
+    .line 186
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p1
@@ -1000,7 +1005,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setClickIconId(ILjava/lang/String;)V
 
-    .line 186
+    .line 187
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p1
@@ -1012,16 +1017,16 @@
     :goto_65
     const/4 p1, 0x1
 
-    .line 188
+    .line 189
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mIsValueChanged:Z
 
-    .line 189
+    .line 190
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->updateDataCallback()V
 
     :cond_6b
     return-void
 
-    .line 192
+    .line 193
     :cond_6c
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
@@ -1056,10 +1061,10 @@
         }
     .end annotation
 
-    .line 198
+    .line 199
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->overrideValues(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
 
-    .line 199
+    .line 200
     sget-object p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -1096,7 +1101,7 @@
 .method public pause()V
     .registers 1
 
-    .line 157
+    .line 158
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->pause()V
 
     return-void
@@ -1105,7 +1110,7 @@
 .method public sendSettingChangeRequest()V
     .registers 2
 
-    .line 230
+    .line 231
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->getKey()Ljava/lang/String;
@@ -1120,14 +1125,14 @@
 .method public setCameraCapabilities(Lcom/transsion/camera/adapter/ICameraCapabilities;)V
     .registers 4
 
-    .line 236
+    .line 237
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->getSupportedAutoMacroSwitch()Ljava/util/List;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mSupportedValues:Ljava/util/List;
 
-    .line 237
+    .line 238
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result p1
@@ -1156,13 +1161,13 @@
 
     const/4 v0, 0x1
 
-    .line 238
+    .line 239
     :cond_20
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mSupportedValues:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->clear()V
 
-    .line 239
+    .line 240
     const-string p1, "off"
 
     if-eqz v0, :cond_3d
@@ -1173,14 +1178,14 @@
 
     if-eqz v0, :cond_3d
 
-    .line 240
+    .line 241
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mSupportedValues:Ljava/util/List;
 
     const-string v1, "on"
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 241
+    .line 242
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mSupportedValues:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -1189,13 +1194,13 @@
 
     goto :goto_42
 
-    .line 244
+    .line 245
     :cond_3d
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mSupportedValues:Ljava/util/List;
 
     invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 247
+    .line 248
     :goto_42
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->mSupportedValues:Ljava/util/List;
 
@@ -1225,14 +1230,14 @@
 .method public unInit()V
     .registers 3
 
-    .line 113
+    .line 114
     sget-object v0, Lcom/transsion/camera/feature/setting/automacroswitch/AutoMacroSwitch;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string/jumbo v1, "unInit: "
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 114
+    .line 115
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->unInit()V
 
     return-void

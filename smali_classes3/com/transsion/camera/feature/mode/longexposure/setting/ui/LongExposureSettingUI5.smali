@@ -697,7 +697,7 @@
 
     if-nez v0, :cond_5
 
-    goto :goto_4f
+    goto :goto_50
 
     :cond_5
     const/4 v1, 0x1
@@ -722,13 +722,13 @@
     .line 262
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/LongExposureSettingUI;->mCurrentScene:Ljava/lang/String;
 
-    const-string v2, "star"
+    const-string/jumbo v2, "star"
 
     invoke-static {v0, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_4f
+    if-nez v0, :cond_50
 
     .line 263
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/LongExposureSettingUI;->mCurrentScene:Ljava/lang/String;
@@ -780,8 +780,8 @@
 
     invoke-virtual {p0, v0, v5}, Lcom/transsion/camera/app/ui/widget/ScrollerRulerView;->updateScope(Ljava/util/List;Lcom/transsion/camera/app/ui/widget/ScrollerParamsInfo;)V
 
-    :cond_4f
-    :goto_4f
+    :cond_50
+    :goto_50
     return-void
 .end method
 
@@ -885,6 +885,15 @@
     return-void
 .end method
 
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
+
+    return-void
+.end method
+
 .method public bridge synthetic queryState(Ljava/lang/String;)Lcom/transsion/camera/app/common/IAppUI$UIState;
     .registers 2
 
@@ -914,19 +923,19 @@
     .line 180
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/LongExposureSettingUI;->mCurrentScene:Ljava/lang/String;
 
-    const-string v0, "star"
+    const-string/jumbo v0, "star"
 
     invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_10
+    if-eqz p1, :cond_11
 
     .line 181
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/LongExposureSettingUI5;->showPop3sSettingTitle()V
 
     .line 183
-    :cond_10
+    :cond_11
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/LongExposureSettingUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/4 p1, 0x0

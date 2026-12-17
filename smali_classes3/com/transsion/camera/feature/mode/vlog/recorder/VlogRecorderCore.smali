@@ -1602,7 +1602,7 @@
 
     const/4 v1, 0x3
 
-    if-eq p1, v0, :cond_2a
+    if-eq p1, v0, :cond_2b
 
     .line 377
     sget-object p1, Lcom/transsion/camera/feature/mode/vlog/recorder/VlogRecorderCore;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1611,7 +1611,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startMediaRecorder in unSupported mVideoState:"
+    const-string/jumbo v2, "startMediaRecorder in unSupported mVideoState:"
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1631,12 +1631,12 @@
     return-void
 
     .line 369
-    :cond_2a
+    :cond_2b
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/vlog/recorder/VlogRecorderCore;->canStartMediaRecording()Z
 
     move-result p1
 
-    if-eqz p1, :cond_34
+    if-eqz p1, :cond_35
 
     .line 370
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/vlog/recorder/VlogRecorderCore;->startMediaRecording()V
@@ -1644,7 +1644,7 @@
     return-void
 
     .line 372
-    :cond_34
+    :cond_35
     invoke-direct {p0, v1}, Lcom/transsion/camera/feature/mode/vlog/recorder/VlogRecorderCore;->abortStartRecording(I)V
 
     return-void
@@ -1660,7 +1660,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "startStop mVideoState: "
+    const-string/jumbo v1, "startStop mVideoState: "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1687,22 +1687,22 @@
 
     const/4 v1, 0x2
 
-    if-eq v0, v1, :cond_54
+    if-eq v0, v1, :cond_56
 
     const/4 v1, 0x5
 
-    if-eq v0, v1, :cond_42
+    if-eq v0, v1, :cond_44
 
     const/4 v1, 0x6
 
-    if-eq v0, v1, :cond_42
+    if-eq v0, v1, :cond_44
 
     .line 328
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "startStop in unSupported mVideoState:"
+    const-string/jumbo v1, "startStop in unSupported mVideoState:"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1718,7 +1718,7 @@
 
     return-void
 
-    :cond_42
+    :cond_44
     const/4 v0, 0x0
 
     .line 319
@@ -1731,18 +1731,18 @@
 
     move-result p0
 
-    if-eqz p0, :cond_53
+    if-eqz p0, :cond_55
 
     .line 324
     const-string p0, "remove StartStop messages"
 
     invoke-static {p1, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :cond_53
+    :cond_55
     return-void
 
     .line 315
-    :cond_54
+    :cond_56
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/vlog/recorder/VlogRecorderCore;->startCameraRecording()V
 
     return-void
@@ -1766,15 +1766,15 @@
 
     const/4 v2, 0x0
 
-    if-eq v0, v1, :cond_31
+    if-eq v0, v1, :cond_32
 
     const/4 p1, 0x5
 
-    if-eq v0, p1, :cond_2d
+    if-eq v0, p1, :cond_2e
 
     const/4 p1, 0x6
 
-    if-eq v0, p1, :cond_2d
+    if-eq v0, p1, :cond_2e
 
     .line 360
     sget-object p1, Lcom/transsion/camera/feature/mode/vlog/recorder/VlogRecorderCore;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1783,7 +1783,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "stop in unSupported mVideoState:"
+    const-string/jumbo v1, "stop in unSupported mVideoState:"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1800,22 +1800,22 @@
     return-void
 
     .line 354
-    :cond_2d
+    :cond_2e
     invoke-direct {p0, v2}, Lcom/transsion/camera/feature/mode/vlog/recorder/VlogRecorderCore;->stopMediaRecording(I)V
 
     return-void
 
     .line 357
-    :cond_31
+    :cond_32
     iget p1, p1, Landroid/os/Message;->arg1:I
 
     const/4 v0, 0x1
 
-    if-ne p1, v0, :cond_37
+    if-ne p1, v0, :cond_38
 
     move v2, v0
 
-    :cond_37
+    :cond_38
     const/4 p1, 0x3
 
     invoke-direct {p0, p1, v2}, Lcom/transsion/camera/feature/mode/vlog/recorder/VlogRecorderCore;->abortStartRecording(IZ)V
@@ -1839,15 +1839,15 @@
 
     const/4 v0, 0x4
 
-    if-eq p1, v0, :cond_31
+    if-eq p1, v0, :cond_32
 
     const/4 v0, 0x5
 
-    if-eq p1, v0, :cond_2c
+    if-eq p1, v0, :cond_2d
 
     const/4 v0, 0x6
 
-    if-eq p1, v0, :cond_2c
+    if-eq p1, v0, :cond_2d
 
     .line 394
     sget-object p1, Lcom/transsion/camera/feature/mode/vlog/recorder/VlogRecorderCore;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1856,7 +1856,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "storageUnmounted do nothing in mVideoState:"
+    const-string/jumbo v1, "storageUnmounted do nothing in mVideoState:"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1872,7 +1872,7 @@
 
     return-void
 
-    :cond_2c
+    :cond_2d
     const/4 p1, 0x0
 
     .line 388
@@ -1880,7 +1880,7 @@
 
     return-void
 
-    :cond_31
+    :cond_32
     const/4 p1, 0x3
 
     .line 391

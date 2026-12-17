@@ -14,15 +14,15 @@
 
 
 # static fields
-.field public static video_face_beauty_makeup_tab_indicator:I = 0x7f080aab
+.field public static video_face_beauty_makeup_tab_indicator:I = 0x7f080acd
 
-.field public static video_face_beauty_makeup_tab_indicator_low_light:I = 0x7f080aac
+.field public static video_face_beauty_makeup_tab_indicator_low_light:I = 0x7f080ace
 
-.field public static video_face_beauty_makeup_tab_indicator_normal:I = 0x7f080aad
+.field public static video_face_beauty_makeup_tab_indicator_normal:I = 0x7f080acf
 
-.field public static video_face_beauty_makeup_tab_indicator_normal_low_light:I = 0x7f080aae
+.field public static video_face_beauty_makeup_tab_indicator_normal_low_light:I = 0x7f080ad0
 
-.field public static video_face_beauty_makeup_tab_indicator_selected:I = 0x7f080aaf
+.field public static video_face_beauty_makeup_tab_indicator_selected:I = 0x7f080ad1
 
 
 # direct methods

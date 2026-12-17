@@ -37,7 +37,7 @@
 
     move-result-object v0
 
-    const-string v1, "star"
+    const-string/jumbo v1, "star"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -48,7 +48,7 @@
 
     move-result-object v0
 
-    const-string v1, "stellartrack"
+    const-string/jumbo v1, "stellartrack"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 

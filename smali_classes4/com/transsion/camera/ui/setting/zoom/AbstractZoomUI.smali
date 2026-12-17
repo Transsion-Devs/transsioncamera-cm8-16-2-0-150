@@ -1374,7 +1374,7 @@
 .method private currentFocalMode()Z
     .registers 2
 
-    .line 2049
+    .line 2054
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInPmasterMode:Z
 
     if-eqz v0, :cond_8
@@ -1510,7 +1510,7 @@
 .method private isDVHintShowing()Z
     .registers 4
 
-    .line 2292
+    .line 2297
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     move-result-object v0
@@ -1523,7 +1523,7 @@
 
     return v1
 
-    .line 2293
+    .line 2298
     :cond_a
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
@@ -1531,7 +1531,7 @@
 
     return v1
 
-    .line 2294
+    .line 2299
     :cond_f
     const-string v0, "key_dv_template_entrance"
 
@@ -1556,7 +1556,7 @@
 .method private isLimitedZoom4XForSomeMode()Z
     .registers 2
 
-    .line 2306
+    .line 2311
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -1630,7 +1630,7 @@
 .method private isZoomDisable()Z
     .registers 2
 
-    .line 2289
+    .line 2294
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isFrontCameraSupport()Z
 
     move-result v0
@@ -2056,7 +2056,7 @@
 .method private stateMatchNormalToTele()Z
     .registers 3
 
-    .line 1643
+    .line 1648
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
     const-string v1, "0"
@@ -2090,7 +2090,7 @@
 .method private stateMatchNormalToWide()Z
     .registers 4
 
-    .line 1554
+    .line 1559
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mFrontWideCameraId:Ljava/lang/String;
 
     const/4 v1, 0x1
@@ -2105,14 +2105,14 @@
 
     const-string v2, "1"
 
-    .line 1556
+    .line 1561
     invoke-static {v0, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
     if-eqz v0, :cond_1e
 
-    .line 1557
+    .line 1562
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentValue:I
 
     iget v2, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mNormalZoomMinValue:I
@@ -2125,7 +2125,7 @@
 
     return v1
 
-    .line 1562
+    .line 1567
     :cond_1e
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mWideCameraId:Ljava/lang/String;
 
@@ -2139,14 +2139,14 @@
 
     const-string v2, "0"
 
-    .line 1564
+    .line 1569
     invoke-static {v0, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
     if-eqz v0, :cond_37
 
-    .line 1565
+    .line 1570
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentValue:I
 
     iget p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mNormalZoomMinValue:I
@@ -2164,7 +2164,7 @@
 .method private stateMatchSatToWide()Z
     .registers 3
 
-    .line 1573
+    .line 1578
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mWideCameraId:Ljava/lang/String;
 
     if-eqz v0, :cond_1a
@@ -2177,14 +2177,14 @@
 
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSatCameraId:Ljava/lang/String;
 
-    .line 1575
+    .line 1580
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
     if-eqz v0, :cond_1a
 
-    .line 1576
+    .line 1581
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentValue:I
 
     iget p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mNormalZoomMinValue:I
@@ -2204,7 +2204,7 @@
 .method private stateMatchTeleToNormal()Z
     .registers 3
 
-    .line 1584
+    .line 1589
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mTeleCameraId:Ljava/lang/String;
@@ -2234,7 +2234,7 @@
 .method private stateRejectSwitchCamera()Z
     .registers 2
 
-    .line 1699
+    .line 1704
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsCapturing:Z
 
     if-nez v0, :cond_f
@@ -2533,7 +2533,7 @@
 
     const/4 v0, 0x1
 
-    .line 1649
+    .line 1654
     const-string v1, "key_zoom_limit_monitor"
 
     packed-switch p1, :pswitch_data_38
@@ -2542,7 +2542,7 @@
 
     return p0
 
-    .line 1665
+    .line 1670
     :pswitch_8
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -2552,12 +2552,12 @@
 
     const-string p1, "value_zoom_disable_tele"
 
-    .line 1666
+    .line 1671
     invoke-virtual {p0, v1, p1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     return v0
 
-    .line 1661
+    .line 1666
     :pswitch_14
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -2567,12 +2567,12 @@
 
     const-string p1, "value_zoom_enable_tele"
 
-    .line 1662
+    .line 1667
     invoke-virtual {p0, v1, p1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     return v0
 
-    .line 1657
+    .line 1662
     :pswitch_20
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -2582,12 +2582,12 @@
 
     const-string p1, "value_zoom_enable_wide"
 
-    .line 1658
+    .line 1663
     invoke-virtual {p0, v1, p1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     return v0
 
-    .line 1652
+    .line 1657
     :pswitch_2c
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -2597,7 +2597,7 @@
 
     const-string p1, "value_zoom_disable_wide_from_recording"
 
-    .line 1653
+    .line 1658
     invoke-virtual {p0, v1, p1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     return v0
@@ -2618,7 +2618,7 @@
 
     const/4 v0, 0x1
 
-    .line 1674
+    .line 1679
     const-string v1, "key_zoom_limit_monitor"
 
     packed-switch p1, :pswitch_data_38
@@ -2627,7 +2627,7 @@
 
     return p0
 
-    .line 1690
+    .line 1695
     :pswitch_8
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -2637,12 +2637,12 @@
 
     const-string p1, "value_zoom_disable_tele"
 
-    .line 1691
+    .line 1696
     invoke-virtual {p0, v1, p1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     return v0
 
-    .line 1686
+    .line 1691
     :pswitch_14
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -2652,12 +2652,12 @@
 
     const-string p1, "value_zoom_enable_tele"
 
-    .line 1687
+    .line 1692
     invoke-virtual {p0, v1, p1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     return v0
 
-    .line 1682
+    .line 1687
     :pswitch_20
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -2667,12 +2667,12 @@
 
     const-string p1, "value_zoom_enable_wide"
 
-    .line 1683
+    .line 1688
     invoke-virtual {p0, v1, p1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     return v0
 
-    .line 1677
+    .line 1682
     :pswitch_2c
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -2682,7 +2682,7 @@
 
     const-string p1, "value_zoom_disable_wide"
 
-    .line 1678
+    .line 1683
     invoke-virtual {p0, v1, p1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     return v0
@@ -2701,7 +2701,7 @@
 .method private switchCameraByType(I)V
     .registers 2
 
-    .line 1508
+    .line 1513
     invoke-direct {p0, p1}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->switchCameraBy(I)Z
 
     return-void
@@ -2710,7 +2710,7 @@
 .method private switchCameraTypeWhenZoomIn()I
     .registers 3
 
-    .line 1538
+    .line 1543
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->stateRejectSwitchCamera()Z
 
     move-result v0
@@ -2721,7 +2721,7 @@
 
     return v1
 
-    .line 1541
+    .line 1546
     :cond_8
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->stateMatchNormalToWide()Z
 
@@ -2733,7 +2733,7 @@
 
     return p0
 
-    .line 1543
+    .line 1548
     :cond_10
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->stateMatchSatToWide()Z
 
@@ -2745,7 +2745,7 @@
 
     return p0
 
-    .line 1545
+    .line 1550
     :cond_18
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->stateMatchTeleToNormal()Z
 
@@ -2757,7 +2757,7 @@
 
     return p0
 
-    .line 1547
+    .line 1552
     :cond_20
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->stateMatchNormalToTele()Z
 
@@ -2776,7 +2776,7 @@
 .method private switchCameraTypeWhenZoomOut()I
     .registers 7
 
-    .line 1593
+    .line 1598
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->stateRejectSwitchCamera()Z
 
     move-result v0
@@ -2787,7 +2787,7 @@
 
     return v1
 
-    .line 1596
+    .line 1601
     :cond_8
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
@@ -2803,7 +2803,7 @@
 
     return v2
 
-    .line 1598
+    .line 1603
     :cond_14
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
@@ -2819,7 +2819,7 @@
 
     if-eqz v0, :cond_74
 
-    .line 1599
+    .line 1604
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     const-string v5, "wide_camera"
@@ -2836,12 +2836,12 @@
 
     if-eqz v0, :cond_54
 
-    .line 1600
+    .line 1605
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mZoomStyle:I
 
     if-ne v0, v3, :cond_3b
 
-    .line 1601
+    .line 1606
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentValue:I
 
     iget v3, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mThreshholdValue:I
@@ -2850,7 +2850,7 @@
 
     return v1
 
-    .line 1605
+    .line 1610
     :cond_3b
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isProjectSupportSat()Z
 
@@ -2872,7 +2872,7 @@
 
     return v4
 
-    .line 1608
+    .line 1613
     :cond_4e
     iget-boolean p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsVideoStartRecording:Z
 
@@ -2883,7 +2883,7 @@
     :cond_53
     return v2
 
-    .line 1614
+    .line 1619
     :cond_54
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
@@ -2899,12 +2899,12 @@
 
     if-eqz v0, :cond_9b
 
-    .line 1615
+    .line 1620
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsMacroSupportZoom:Z
 
     if-nez v0, :cond_9b
 
-    .line 1616
+    .line 1621
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSatSupportWide:Z
 
     if-nez v0, :cond_73
@@ -2922,7 +2922,7 @@
     :cond_73
     return v2
 
-    .line 1623
+    .line 1628
     :cond_74
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
@@ -2932,12 +2932,12 @@
 
     if-eqz v0, :cond_9b
 
-    .line 1624
+    .line 1629
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mZoomStyle:I
 
     if-ne v0, v3, :cond_87
 
-    .line 1625
+    .line 1630
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentValue:I
 
     iget v3, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mThreshholdValue:I
@@ -2946,7 +2946,7 @@
 
     return v1
 
-    .line 1629
+    .line 1634
     :cond_87
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isProjectSupportSat()Z
 
@@ -2971,7 +2971,7 @@
     :cond_9a
     return v2
 
-    .line 1636
+    .line 1641
     :cond_9b
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->stateMatchNormalToTele()Z
 
@@ -3151,7 +3151,7 @@
 .method private updateZoomUI()V
     .registers 2
 
-    .line 1850
+    .line 1855
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/common/setting/ISetting;->isModeSupport()Z
@@ -3160,10 +3160,10 @@
 
     if-eqz v0, :cond_1f
 
-    .line 1851
+    .line 1856
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
-    .line 1852
+    .line 1857
     invoke-interface {v0}, Lcom/transsion/camera/app/common/setting/ISetting;->getSettingValue()Ljava/lang/String;
 
     move-result-object v0
@@ -3174,17 +3174,17 @@
 
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentValue:I
 
-    .line 1853
+    .line 1858
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->updateZoomValueToUI()V
 
     const/4 v0, 0x1
 
-    .line 1854
+    .line 1859
     invoke-virtual {p0, v0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->sendZoomUIMessage(Z)V
 
     const/4 v0, 0x0
 
-    .line 1855
+    .line 1860
     invoke-virtual {p0, v0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->sendZoomUIMessage(Z)V
 
     :cond_1f
@@ -3196,19 +3196,19 @@
 .method protected calculateZoomPosByClick(ZIZ)I
     .registers 13
 
-    .line 1764
+    .line 1769
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSupportedValues:Ljava/util/List;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_11e
 
-    .line 1765
+    .line 1770
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v0
 
-    .line 1766
+    .line 1771
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSupportedValues:Ljava/util/List;
 
     iget v3, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentValue:I
@@ -3229,7 +3229,7 @@
 
     if-eqz p3, :cond_8f
 
-    .line 1767
+    .line 1772
     iget-boolean p3, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInMacroMode:Z
 
     if-nez p3, :cond_8f
@@ -3238,7 +3238,7 @@
 
     move v2, v1
 
-    .line 1768
+    .line 1773
     :goto_22
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSupportedValues:Ljava/util/List;
 
@@ -3248,7 +3248,7 @@
 
     if-ge v2, v4, :cond_41
 
-    .line 1769
+    .line 1774
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSupportedValues:Ljava/util/List;
 
     invoke-interface {v4, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -3296,7 +3296,7 @@
     :goto_4a
     if-eqz p1, :cond_81
 
-    .line 1778
+    .line 1783
     iget-object v6, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSupportedValues:Ljava/util/List;
 
     invoke-interface {v6, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -3328,7 +3328,7 @@
     :cond_64
     if-eqz p1, :cond_7f
 
-    .line 1782
+    .line 1787
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSupportedValues:Ljava/util/List;
 
     invoke-interface {v2, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -3355,7 +3355,7 @@
     :goto_7b
     if-le v2, v4, :cond_7f
 
-    .line 1783
+    .line 1788
     iput-boolean v3, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->isIncreaseWideToMainCamera:Z
 
     :cond_7f
@@ -3372,7 +3372,7 @@
     :cond_84
     add-int/lit8 v2, p3, -0x2
 
-    .line 1780
+    .line 1785
     :goto_86
     invoke-static {v2, v4}, Ljava/lang/Math;->min(II)I
 
@@ -3384,7 +3384,7 @@
 
     return p0
 
-    .line 1787
+    .line 1792
     :cond_8f
     :goto_8f
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
@@ -3402,7 +3402,7 @@
     :cond_9a
     const/16 p0, 0x40
 
-    .line 1788
+    .line 1793
     :goto_9c
     div-int/lit8 p3, p0, 0x2
 
@@ -3410,14 +3410,14 @@
 
     if-ltz v2, :cond_a8
 
-    .line 1791
+    .line 1796
     div-int/lit8 p0, v0, 0x40
 
     if-ge v2, p0, :cond_a8
 
     goto/16 :goto_10f
 
-    .line 1793
+    .line 1798
     :cond_a8
     div-int/lit8 p0, v0, 0x40
 
@@ -3432,7 +3432,7 @@
 
     goto/16 :goto_10f
 
-    .line 1795
+    .line 1800
     :cond_b4
     div-int/lit8 p0, v0, 0x8
 
@@ -3447,7 +3447,7 @@
 
     goto :goto_10f
 
-    .line 1797
+    .line 1802
     :cond_bf
     div-int/lit8 p0, v0, 0x4
 
@@ -3471,14 +3471,14 @@
 
     if-ltz v2, :cond_d6
 
-    .line 1804
+    .line 1809
     div-int/lit8 p0, v0, 0x20
 
     if-ge v2, p0, :cond_d6
 
     goto :goto_10f
 
-    .line 1806
+    .line 1811
     :cond_d6
     div-int/lit8 p0, v0, 0x20
 
@@ -3490,7 +3490,7 @@
 
     goto :goto_b0
 
-    .line 1808
+    .line 1813
     :cond_df
     div-int/lit8 p0, v0, 0x8
 
@@ -3502,7 +3502,7 @@
 
     goto :goto_bc
 
-    .line 1810
+    .line 1815
     :cond_e8
     div-int/lit8 p0, v0, 0x4
 
@@ -3525,14 +3525,14 @@
     :cond_f6
     if-ltz v2, :cond_fd
 
-    .line 1818
+    .line 1823
     div-int/lit8 p0, v0, 0xa
 
     if-ge v2, p0, :cond_fd
 
     goto :goto_10f
 
-    .line 1820
+    .line 1825
     :cond_fd
     div-int/lit8 p0, v0, 0xa
 
@@ -3544,7 +3544,7 @@
 
     goto :goto_b0
 
-    .line 1822
+    .line 1827
     :cond_106
     div-int/lit8 p0, v0, 0x4
 
@@ -3569,7 +3569,7 @@
     :goto_114
     sub-int/2addr v0, v3
 
-    .line 1830
+    .line 1835
     invoke-static {v2, v0}, Ljava/lang/Math;->min(II)I
 
     move-result p0
@@ -3587,19 +3587,19 @@
 .method protected calculateZoomPosByLongPress(ZI)I
     .registers 6
 
-    .line 1839
+    .line 1844
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSupportedValues:Ljava/util/List;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_29
 
-    .line 1840
+    .line 1845
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v0
 
-    .line 1841
+    .line 1846
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSupportedValues:Ljava/util/List;
 
     iget p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentValue:I
@@ -3628,7 +3628,7 @@
     :goto_1e
     add-int/lit8 v0, v0, -0x1
 
-    .line 1842
+    .line 1847
     invoke-static {p0, v0}, Ljava/lang/Math;->min(II)I
 
     move-result p0
@@ -3646,7 +3646,7 @@
 .method protected correctZoomValue(I)I
     .registers 3
 
-    .line 2122
+    .line 2127
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -3655,7 +3655,7 @@
 
     if-eqz v0, :cond_10
 
-    .line 2123
+    .line 2128
     iget-boolean p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsWideCamUISupport:Z
 
     if-nez p0, :cond_d
@@ -3667,7 +3667,7 @@
 
     return p1
 
-    .line 2125
+    .line 2130
     :cond_10
     iget-boolean p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsWideCamUISupport:Z
 
@@ -3685,7 +3685,7 @@
 .method protected currentCameraFacingFront()Z
     .registers 1
 
-    .line 1534
+    .line 1539
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
     invoke-static {p0}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
@@ -3698,7 +3698,7 @@
 .method protected currentCameraIsBase()Z
     .registers 2
 
-    .line 1511
+    .line 1516
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
     const-string v0, "0"
@@ -3713,14 +3713,14 @@
 .method protected currentCameraIsMacro()Z
     .registers 2
 
-    .line 1529
+    .line 1534
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mMacroCameraId:Ljava/lang/String;
 
     if-eqz v0, :cond_e
 
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
-    .line 1530
+    .line 1535
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
@@ -3740,14 +3740,14 @@
 .method protected currentCameraIsSat()Z
     .registers 3
 
-    .line 1519
+    .line 1524
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSatCameraId:Ljava/lang/String;
 
     if-eqz v0, :cond_16
 
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
-    .line 1520
+    .line 1525
     invoke-static {v1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -3775,7 +3775,7 @@
 .method protected currentCameraIsTele()Z
     .registers 2
 
-    .line 1515
+    .line 1520
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mTeleCameraId:Ljava/lang/String;
@@ -3790,14 +3790,14 @@
 .method protected currentCameraIsWide()Z
     .registers 2
 
-    .line 1524
+    .line 1529
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mWideCameraId:Ljava/lang/String;
 
     if-eqz v0, :cond_e
 
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
-    .line 1525
+    .line 1530
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
@@ -3860,7 +3860,7 @@
 .method protected getGraduationStyle()Lcom/transsion/camera/app/ui/widget/graduated/GraduationStyle;
     .registers 6
 
-    .line 2263
+    .line 2268
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mModeSupportWide:Z
 
     const/4 v1, 0x0
@@ -3880,7 +3880,7 @@
     :cond_c
     move v0, v1
 
-    .line 2264
+    .line 2269
     :goto_d
     iget-boolean v3, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mModeSupportTele:Z
 
@@ -3905,34 +3905,34 @@
     :goto_1d
     if-eqz v1, :cond_24
 
-    .line 2269
+    .line 2274
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->getUpperTeleZoom()I
 
     move-result v1
 
     goto :goto_28
 
-    .line 2271
+    .line 2276
     :cond_24
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->getUpperMainZoom()I
 
     move-result v1
 
-    .line 2273
+    .line 2278
     :goto_28
     invoke-static {v0, v1}, Lcom/transsion/camera/app/ui/widget/graduated/GraduationStyle;->getGraduationStyle(II)Lcom/transsion/camera/app/ui/widget/graduated/GraduationStyle;
 
     move-result-object v2
 
-    .line 2274
+    .line 2279
     iget-boolean v3, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInSuperMoonMode:Z
 
     if-eqz v3, :cond_32
 
-    .line 2275
+    .line 2280
     sget-object v2, Lcom/transsion/camera/app/ui/widget/graduated/GraduationStyle;->SUPER_MOON:Lcom/transsion/camera/app/ui/widget/graduated/GraduationStyle;
 
-    .line 2278
+    .line 2283
     :cond_32
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -3983,7 +3983,7 @@
 
     if-ne p1, v0, :cond_8
 
-    .line 1500
+    .line 1505
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->switchCameraTypeWhenZoomIn()I
 
     move-result p0
@@ -3995,7 +3995,7 @@
 
     if-ne p1, v0, :cond_10
 
-    .line 1502
+    .line 1507
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->switchCameraTypeWhenZoomOut()I
 
     move-result p0
@@ -4011,7 +4011,7 @@
 .method protected getUpperMainZoom()I
     .registers 7
 
-    .line 2243
+    .line 2248
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSupportedValues:Ljava/util/List;
 
     const/4 v1, 0x0
@@ -4049,7 +4049,7 @@
     :cond_1f
     move v0, v1
 
-    .line 2244
+    .line 2249
     :goto_20
     iget-object v4, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSupportedValues:Ljava/util/List;
 
@@ -4079,7 +4079,7 @@
 
     move v1, v2
 
-    .line 2245
+    .line 2250
     :cond_3c
     iget-boolean v2, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInSlowMotionMode:Z
 
@@ -4099,7 +4099,7 @@
 
     return v5
 
-    .line 2251
+    .line 2256
     :cond_49
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->isLimitedZoom4XForSomeMode()Z
 
@@ -4109,7 +4109,7 @@
 
     return v3
 
-    .line 2255
+    .line 2260
     :cond_50
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -4133,7 +4133,7 @@
 
     if-eqz v0, :cond_72
 
-    .line 2256
+    .line 2261
     :cond_67
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->isLimitedVideoMode()Z
 
@@ -4155,14 +4155,14 @@
 .method protected getUpperTeleZoom()I
     .registers 6
 
-    .line 2206
+    .line 2211
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCameraRepository:Lcom/transsion/camera/app/common/CameraRepository;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/CameraRepository;->getBackLongFocusRatio()F
 
     move-result v0
 
-    .line 2207
+    .line 2212
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->isLimitedSlowMotionMode()Z
 
     move-result v1
@@ -4173,7 +4173,7 @@
 
     return p0
 
-    .line 2209
+    .line 2214
     :cond_10
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->isLimitedVideoMode()Z
 
@@ -4185,7 +4185,7 @@
 
     return p0
 
-    .line 2211
+    .line 2216
     :cond_1a
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->isLimtedThirdAlgoMode()Z
 
@@ -4197,7 +4197,7 @@
 
     return v2
 
-    .line 2213
+    .line 2218
     :cond_24
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->isLimitedProModeForTele()Z
 
@@ -4209,7 +4209,7 @@
 
     if-eqz v1, :cond_43
 
-    .line 2214
+    .line 2219
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p0
@@ -4220,7 +4220,7 @@
 
     return v4
 
-    .line 2216
+    .line 2221
     :cond_39
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -4235,7 +4235,7 @@
     :cond_42
     return v4
 
-    .line 2221
+    .line 2226
     :cond_43
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->isLimitedAIGCMode()Z
 
@@ -4268,7 +4268,7 @@
     :cond_59
     const v4, 0x30d40
 
-    .line 2231
+    .line 2236
     :goto_5c
     iget-boolean p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mTeleZoomEnlarged:Z
 
@@ -4279,7 +4279,7 @@
     :cond_61
     move v3, v4
 
-    .line 2234
+    .line 2239
     :goto_62
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -4321,7 +4321,7 @@
 .method protected getZoomRatio(I)Ljava/lang/String;
     .registers 5
 
-    .line 2052
+    .line 2057
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -4372,10 +4372,10 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2055
+    .line 2060
     iput p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mLastCurrentValue:I
 
-    .line 2056
+    .line 2061
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->currentFocalMode()Z
 
     move-result v0
@@ -4384,7 +4384,7 @@
 
     if-eqz v0, :cond_cf
 
-    .line 2057
+    .line 2062
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object v0
@@ -4397,7 +4397,7 @@
 
     if-eqz v0, :cond_73
 
-    .line 2058
+    .line 2063
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCameraRepository:Lcom/transsion/camera/app/common/CameraRepository;
 
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
@@ -4412,7 +4412,7 @@
 
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
-    .line 2059
+    .line 2064
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/common/CameraRepository;->isBackLongFocusCamera(Ljava/lang/String;)Z
 
     move-result p1
@@ -4421,7 +4421,7 @@
 
     goto :goto_6e
 
-    .line 2062
+    .line 2067
     :cond_69
     const-string p1, "23mm"
 
@@ -4429,7 +4429,7 @@
 
     goto :goto_b6
 
-    .line 2060
+    .line 2065
     :cond_6e
     :goto_6e
     const-string p1, "70mm"
@@ -4438,7 +4438,7 @@
 
     goto :goto_b6
 
-    .line 2064
+    .line 2069
     :cond_73
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
@@ -4452,14 +4452,14 @@
 
     if-eqz v0, :cond_84
 
-    .line 2065
+    .line 2070
     const-string p1, "35mm"
 
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
 
     goto :goto_b6
 
-    .line 2066
+    .line 2071
     :cond_84
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
@@ -4473,14 +4473,14 @@
 
     if-eqz v0, :cond_95
 
-    .line 2067
+    .line 2072
     const-string p1, "50mm"
 
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
 
     goto :goto_b6
 
-    .line 2068
+    .line 2073
     :cond_95
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
@@ -4494,14 +4494,14 @@
 
     if-eqz v0, :cond_a6
 
-    .line 2069
+    .line 2074
     const-string p1, "24mm"
 
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
 
     goto :goto_b6
 
-    .line 2070
+    .line 2075
     :cond_a6
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
@@ -4515,12 +4515,12 @@
 
     if-eqz p1, :cond_b6
 
-    .line 2071
+    .line 2076
     const-string p1, "28mm"
 
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
 
-    .line 2073
+    .line 2078
     :cond_b6
     :goto_b6
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -4541,12 +4541,12 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2074
+    .line 2079
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
 
     return-object p0
 
-    .line 2075
+    .line 2080
     :cond_cf
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInMacroMode:Z
 
@@ -4563,7 +4563,7 @@
 
     if-eqz v0, :cond_e5
 
-    .line 2076
+    .line 2081
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCameraRepository:Lcom/transsion/camera/app/common/CameraRepository;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/CameraRepository;->getBackLongFocusCameraZoom(I)I
@@ -4572,7 +4572,7 @@
 
     goto/16 :goto_16a
 
-    .line 2077
+    .line 2082
     :cond_e5
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->isNeedReCalculateForMacro()Z
 
@@ -4580,14 +4580,14 @@
 
     if-eqz v0, :cond_f1
 
-    .line 2079
+    .line 2084
     invoke-virtual {p0, p1}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->correctZoomValue(I)I
 
     move-result p1
 
     goto/16 :goto_16a
 
-    .line 2080
+    .line 2085
     :cond_f1
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->isNeedReCalculateForWide()Z
 
@@ -4613,7 +4613,7 @@
 
     if-nez v0, :cond_137
 
-    .line 2081
+    .line 2086
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mWideCameraZoomList:Ljava/util/List;
 
     div-int/lit16 v2, p1, 0x3e8
@@ -4632,14 +4632,14 @@
 
     if-eq v0, v2, :cond_16a
 
-    .line 2083
+    .line 2088
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mWIdeCameraItemTextCenterZoom:[Ljava/lang/String;
 
     aget-object p1, p1, v0
 
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
 
-    .line 2084
+    .line 2089
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -4658,12 +4658,12 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2085
+    .line 2090
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
 
     return-object p0
 
-    .line 2087
+    .line 2092
     :cond_137
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
@@ -4694,7 +4694,7 @@
 
     if-nez v0, :cond_15a
 
-    .line 2088
+    .line 2093
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCameraRepository:Lcom/transsion/camera/app/common/CameraRepository;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/CameraRepository;->getBackLongFocusCameraZoom(I)I
@@ -4703,7 +4703,7 @@
 
     goto :goto_16a
 
-    .line 2089
+    .line 2094
     :cond_15a
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentCameraId:Ljava/lang/String;
 
@@ -4715,14 +4715,14 @@
 
     if-eqz v0, :cond_16a
 
-    .line 2090
+    .line 2095
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCameraRepository:Lcom/transsion/camera/app/common/CameraRepository;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/CameraRepository;->get2XBlurCameraZoom(I)I
 
     move-result p1
 
-    .line 2093
+    .line 2098
     :cond_16a
     :goto_16a
     rem-int/lit16 v0, p1, 0x2710
@@ -4731,7 +4731,7 @@
 
     if-nez v0, :cond_19d
 
-    .line 2094
+    .line 2099
     sget-object v0, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
 
     div-int/lit16 p1, p1, 0x2710
@@ -4750,7 +4750,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
 
-    .line 2095
+    .line 2100
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -4771,12 +4771,12 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2096
+    .line 2101
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
 
     return-object p0
 
-    .line 2098
+    .line 2103
     :cond_19d
     rem-int/lit16 v0, p1, 0x3e8
 
@@ -4786,39 +4786,10 @@
 
     add-int/lit16 p1, p1, -0x1f4
 
-    .line 2100
+    .line 2105
     rem-int/lit16 v0, p1, 0x2710
 
     if-nez v0, :cond_1bc
-
-    .line 2101
-    sget-object v0, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
-
-    div-int/lit16 p1, p1, 0x2710
-
-    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object p1
-
-    filled-new-array {p1}, [Ljava/lang/Object;
-
-    move-result-object p1
-
-    invoke-static {v0, v1, p1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
-
-    return-object p1
-
-    .line 2105
-    :cond_1bc
-    div-int/lit16 v0, p1, 0x3e8
-
-    rem-int/lit16 v2, v0, 0x3e8
-
-    if-nez v2, :cond_1d5
 
     .line 2106
     sget-object v0, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
@@ -4841,13 +4812,42 @@
 
     return-object p1
 
-    .line 2109
+    .line 2110
+    :cond_1bc
+    div-int/lit16 v0, p1, 0x3e8
+
+    rem-int/lit16 v2, v0, 0x3e8
+
+    if-nez v2, :cond_1d5
+
+    .line 2111
+    sget-object v0, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
+
+    div-int/lit16 p1, p1, 0x2710
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    filled-new-array {p1}, [Ljava/lang/Object;
+
+    move-result-object p1
+
+    invoke-static {v0, v1, p1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
+
+    return-object p1
+
+    .line 2114
     :cond_1d5
     rem-int/lit8 v0, v0, 0xa
 
     if-lez v0, :cond_1f2
 
-    .line 2111
+    .line 2116
     sget-object v1, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
 
     div-int/lit16 v2, p1, 0x2710
@@ -4874,7 +4874,7 @@
 
     goto :goto_204
 
-    .line 2113
+    .line 2118
     :cond_1f2
     sget-object v0, Ljava/util/Locale;->ENGLISH:Ljava/util/Locale;
 
@@ -4894,7 +4894,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
 
-    .line 2115
+    .line 2120
     :goto_204
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4922,7 +4922,7 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2116
+    .line 2121
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mCurrentZoomRatio:Ljava/lang/String;
 
     return-object p0
@@ -4971,7 +4971,7 @@
 .method protected isIszZoomStatus(Ljava/lang/String;)Z
     .registers 3
 
-    .line 1589
+    .line 1594
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSatCameraId:Ljava/lang/String;
 
     invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -5001,7 +5001,7 @@
 .method protected isLimitedAIGCMode()Z
     .registers 1
 
-    .line 2183
+    .line 2188
     iget-boolean p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInAIGCMode:Z
 
     return p0
@@ -5010,7 +5010,7 @@
 .method protected isLimitedProModeForTele()Z
     .registers 2
 
-    .line 2195
+    .line 2200
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -5019,7 +5019,7 @@
 
     if-nez v0, :cond_10
 
-    .line 2196
+    .line 2201
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -5050,7 +5050,7 @@
 .method protected isLimitedSlowMotionMode()Z
     .registers 2
 
-    .line 2179
+    .line 2184
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInSlowMotionMode:Z
 
     if-eqz v0, :cond_a
@@ -5072,7 +5072,7 @@
 .method protected isLimitedVideoMode()Z
     .registers 2
 
-    .line 2187
+    .line 2192
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInVideoMode:Z
 
     if-nez v0, :cond_17
@@ -5110,7 +5110,7 @@
 .method protected isLimtedThirdAlgoMode()Z
     .registers 2
 
-    .line 2201
+    .line 2206
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInTimeLapseVideoMode:Z
 
     if-nez v0, :cond_f
@@ -5140,7 +5140,7 @@
 .method protected isNeedReCalculateForMacro()Z
     .registers 4
 
-    .line 2131
+    .line 2136
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInMacroMode:Z
 
     const/4 v1, 0x1
@@ -5159,7 +5159,7 @@
 
     return v1
 
-    .line 2133
+    .line 2138
     :cond_10
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->currentCameraIsMacro()Z
 
@@ -5182,7 +5182,7 @@
 
     const-string v0, "key_macro"
 
-    .line 2134
+    .line 2139
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/common/setting/ISetting;->queryValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -5206,7 +5206,7 @@
 .method protected isNeedReCalculateForWide()Z
     .registers 4
 
-    .line 2142
+    .line 2147
     iget v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mZoomStyle:I
 
     const/4 v1, 0x2
@@ -5238,7 +5238,7 @@
 
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mNextSwitchCamera:Ljava/lang/String;
 
-    .line 2143
+    .line 2148
     invoke-static {v1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -6562,28 +6562,28 @@
 .method public onConfigurationChanged()V
     .registers 2
 
-    .line 2039
+    .line 2044
     invoke-super {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->onConfigurationChanged()V
 
     const/4 v0, 0x0
 
-    .line 2040
+    .line 2045
     iput-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mNextSwitchCamera:Ljava/lang/String;
 
-    .line 2041
+    .line 2046
     iget-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInVlogMode:Z
 
     if-nez v0, :cond_12
 
     const/4 v0, 0x0
 
-    .line 2042
+    .line 2047
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->isCameraSwitching:Z
 
-    .line 2043
+    .line 2048
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsVideoStartRecording:Z
 
-    .line 2044
+    .line 2049
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->handleRecordingEndAction()V
 
     :cond_12
@@ -7399,6 +7399,15 @@
 .method abstract onSlipCancel()V
 .end method
 
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
+
+    return-void
+.end method
+
 .method public bridge synthetic queryState(Ljava/lang/String;)Lcom/transsion/camera/app/common/IAppUI$UIState;
     .registers 2
 
@@ -7422,7 +7431,7 @@
 .method public setAppUI(Lcom/transsion/camera/app/common/IAppUI;)V
     .registers 2
 
-    .line 2285
+    .line 2290
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     return-void
@@ -8285,12 +8294,12 @@
 .method protected setValueToSetting(I)V
     .registers 7
 
-    .line 1719
+    .line 1724
     invoke-static {p1}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1720
+    .line 1725
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->getValue()Ljava/lang/String;
 
     move-result-object v1
@@ -8299,15 +8308,15 @@
 
     move-result v1
 
-    .line 1721
+    .line 1726
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-eqz v2, :cond_13
 
-    .line 1722
+    .line 1727
     invoke-interface {v2, v0}, Lcom/transsion/camera/app/common/setting/ISetting;->onValueChanged(Ljava/lang/String;)V
 
-    .line 1724
+    .line 1729
     :cond_13
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -8333,7 +8342,7 @@
 
     invoke-static {v2, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1725
+    .line 1730
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object v0
@@ -8346,7 +8355,7 @@
 
     if-eqz v0, :cond_10d
 
-    .line 1726
+    .line 1731
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object v0
@@ -8359,7 +8368,7 @@
 
     if-lt p1, v0, :cond_96
 
-    .line 1727
+    .line 1732
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object v0
@@ -8378,7 +8387,7 @@
 
     if-eq v0, v3, :cond_96
 
-    .line 1728
+    .line 1733
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object v0
@@ -8389,7 +8398,7 @@
 
     if-ge v1, v0, :cond_96
 
-    .line 1730
+    .line 1735
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mResources:Landroid/content/res/Resources;
 
     sget v0, Lcom/transsion/camera/R$bool;->is_telescopic_camera_support:I
@@ -8400,12 +8409,12 @@
 
     if-eqz p1, :cond_7b
 
-    .line 1731
+    .line 1736
     iget-boolean p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInMacroMode:Z
 
     if-nez p1, :cond_7b
 
-    .line 1732
+    .line 1737
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mResources:Landroid/content/res/Resources;
 
     sget v0, Lcom/transsion/camera/R$string;->telescopic_camera_on_tips:I
@@ -8416,7 +8425,7 @@
 
     goto :goto_7d
 
-    .line 1734
+    .line 1739
     :cond_7b
     const-string p1, ""
 
@@ -8425,29 +8434,29 @@
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V
 
-    .line 1735
+    .line 1740
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/common/ui/HintInfo;->enableBackground(Z)V
 
-    .line 1736
+    .line 1741
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/common/ui/HintInfo;->setHighlight(Z)V
 
-    .line 1737
+    .line 1742
     iget-object p1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
     if-eqz p1, :cond_10d
 
-    .line 1738
+    .line 1743
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;->showHint(Lcom/transsion/camera/app/common/ui/HintInfo;)V
 
     return-void
 
-    .line 1740
+    .line 1745
     :cond_96
     sget-object v0, Lcom/transsion/camera/utils/SettingInfo;->ZOOM_INIT_VALUE:Ljava/lang/String;
 
@@ -8472,7 +8481,7 @@
 
     if-ne v1, v3, :cond_ea
 
-    .line 1742
+    .line 1747
     :cond_ab
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
@@ -8490,7 +8499,7 @@
 
     if-eqz p1, :cond_c9
 
-    .line 1743
+    .line 1748
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mResources:Landroid/content/res/Resources;
@@ -8505,7 +8514,7 @@
 
     goto :goto_d6
 
-    .line 1745
+    .line 1750
     :cond_c9
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
@@ -8519,30 +8528,30 @@
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V
 
-    .line 1747
+    .line 1752
     :goto_d6
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/common/ui/HintInfo;->enableBackground(Z)V
 
-    .line 1748
+    .line 1753
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/common/ui/HintInfo;->setHighlight(Z)V
 
-    .line 1749
+    .line 1754
     iget-object p1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
     if-eqz p1, :cond_10d
 
-    .line 1750
+    .line 1755
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;->showHint(Lcom/transsion/camera/app/common/ui/HintInfo;)V
 
     return-void
 
-    .line 1752
+    .line 1757
     :cond_ea
     invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
@@ -8550,7 +8559,7 @@
 
     if-lt p1, v0, :cond_10d
 
-    .line 1753
+    .line 1758
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object v0
@@ -8561,7 +8570,7 @@
 
     if-lt p1, v0, :cond_104
 
-    .line 1754
+    .line 1759
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object p1
@@ -8572,13 +8581,13 @@
 
     if-nez p1, :cond_10d
 
-    .line 1755
+    .line 1760
     :cond_104
     iget-object p1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
     if-eqz p1, :cond_10d
 
-    .line 1756
+    .line 1761
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;->hideHint(Lcom/transsion/camera/app/common/ui/HintInfo;)V
@@ -8602,7 +8611,7 @@
 .method public setZoomOffsetPadding(I)V
     .registers 2
 
-    .line 2174
+    .line 2179
     iput p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mOffsetPadding:I
 
     return-void
@@ -8611,15 +8620,15 @@
 .method public setZoomUIState(Z)V
     .registers 3
 
-    .line 1712
+    .line 1717
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-eqz v0, :cond_7
 
-    .line 1713
+    .line 1718
     invoke-interface {v0, p1}, Lcom/transsion/camera/app/common/setting/ISetting;->onZoomUIStateChanged(Z)V
 
-    .line 1715
+    .line 1720
     :cond_7
     iput-boolean p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mZoomUIState:Z
 
@@ -8638,29 +8647,29 @@
 .method protected showHint(Ljava/lang/String;)V
     .registers 3
 
-    .line 1703
+    .line 1708
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V
 
-    .line 1704
+    .line 1709
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/common/ui/HintInfo;->enableBackground(Z)V
 
-    .line 1705
+    .line 1710
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/common/ui/HintInfo;->setHighlight(Z)V
 
-    .line 1706
+    .line 1711
     iget-object p1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
     if-eqz p1, :cond_19
 
-    .line 1707
+    .line 1712
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;->showHint(Lcom/transsion/camera/app/common/ui/HintInfo;)V
@@ -8809,7 +8818,7 @@
 .method public updateModeConfig(Lcom/transsion/camera/app/common/ModeConfig;)V
     .registers 5
 
-    .line 2149
+    .line 2154
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8830,53 +8839,53 @@
 
     const/4 v0, 0x0
 
-    .line 2150
+    .line 2155
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSmoothZoomValue:I
 
-    .line 2151
+    .line 2156
     iget-object v1, p1, Lcom/transsion/camera/app/common/ModeConfig;->mWideCameraEntries:[Ljava/lang/String;
 
     if-nez v1, :cond_28
 
-    .line 2152
+    .line 2157
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mNumOfWideCameraItem:I
 
-    .line 2153
+    .line 2158
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mModeSupportWide:Z
 
-    .line 2154
+    .line 2159
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mModeSupportTele:Z
 
-    .line 2155
+    .line 2160
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mModeSupportFrontWide:Z
 
-    .line 2156
+    .line 2161
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mModeSupportSat:Z
 
     goto :goto_3f
 
-    .line 2158
+    .line 2163
     :cond_28
     iget-boolean v0, p1, Lcom/transsion/camera/app/common/ModeConfig;->mSatSupport:Z
 
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mModeSupportSat:Z
 
-    .line 2159
+    .line 2164
     array-length v0, v1
 
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mNumOfWideCameraItem:I
 
-    .line 2160
+    .line 2165
     iget-boolean v0, p1, Lcom/transsion/camera/app/common/ModeConfig;->mWideCameraSupport:Z
 
     iput-boolean v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mModeSupportWide:Z
 
-    .line 2161
+    .line 2166
     iget-boolean p1, p1, Lcom/transsion/camera/app/common/ModeConfig;->mFrontWideCameraSupport:Z
 
     iput-boolean p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mModeSupportFrontWide:Z
 
-    .line 2162
+    .line 2167
     const-string p1, "com.transsion.camera.ui.setting.zoom.TeleZoomSettingUIEntry"
 
     invoke-static {v1, p1}, Lcom/transsion/camera/utils/ArrayUtils;->contains([Ljava/lang/Object;Ljava/lang/Object;)Z
@@ -8885,7 +8894,7 @@
 
     iput-boolean p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mModeSupportTele:Z
 
-    .line 2165
+    .line 2170
     :goto_3f
     iget-boolean p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mIsInSlowMotionMode:Z
 
@@ -8895,14 +8904,14 @@
 
     if-nez p1, :cond_4f
 
-    .line 2166
+    .line 2171
     iget p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mMaxValue:I
 
     const/16 v0, 0x7530
 
     if-le p1, v0, :cond_4f
 
-    .line 2167
+    .line 2172
     iput v0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mMaxValue:I
 
     :cond_4f
@@ -8932,27 +8941,27 @@
 .method updateSmoothStatus(I)V
     .registers 3
 
-    .line 2298
+    .line 2303
     iput p1, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mSmoothZoomValue:I
 
-    .line 2299
+    .line 2304
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/AbstractZoomUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz p0, :cond_13
 
-    .line 2300
+    .line 2305
     const-string v0, "key_smooth_zoom"
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     move-result-object p0
 
-    .line 2301
+    .line 2306
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 2300
+    .line 2305
     invoke-virtual {p0, v0, p1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     :cond_13

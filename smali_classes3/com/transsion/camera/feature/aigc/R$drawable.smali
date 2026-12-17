@@ -198,11 +198,11 @@
 
 .field public static aigc_wedding_southeastasia_wedding_3:I = 0x7f08024e
 
-.field public static effect_item_selected:I = 0x7f08031c
+.field public static effect_item_selected:I = 0x7f080326
 
-.field public static effect_item_selected_low_light:I = 0x7f08031d
+.field public static effect_item_selected_low_light:I = 0x7f080327
 
-.field public static ic_aigc_mode:I = 0x7f08039f
+.field public static ic_aigc_mode:I = 0x7f0803b5
 
 
 # direct methods

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/common/taps/skilpolicy/BackgroundSkipPolicySpecs;)V
     .registers 2
 
-    .line 40
+    .line 42
     iput-object p1, p0, Lcom/transsion/camera/app/common/taps/skilpolicy/BackgroundSkipPolicySpecs$1;->this$0:Lcom/transsion/camera/app/common/taps/skilpolicy/BackgroundSkipPolicySpecs;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onThermalChanged(I)V
     .registers 5
 
-    .line 48
+    .line 50
     invoke-static {}, Lcom/transsion/camera/app/common/taps/skilpolicy/BackgroundSkipPolicySpecs;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -59,7 +59,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 49
+    .line 51
     iget-object p0, p0, Lcom/transsion/camera/app/common/taps/skilpolicy/BackgroundSkipPolicySpecs$1;->this$0:Lcom/transsion/camera/app/common/taps/skilpolicy/BackgroundSkipPolicySpecs;
 
     invoke-static {p0, p1}, Lcom/transsion/camera/app/common/taps/skilpolicy/BackgroundSkipPolicySpecs;->-$$Nest$fputmCurrentTemperature(Lcom/transsion/camera/app/common/taps/skilpolicy/BackgroundSkipPolicySpecs;I)V
@@ -70,7 +70,7 @@
 .method public onThermalThrottleChanged(I)V
     .registers 4
 
-    .line 43
+    .line 45
     invoke-static {}, Lcom/transsion/camera/app/common/taps/skilpolicy/BackgroundSkipPolicySpecs;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0

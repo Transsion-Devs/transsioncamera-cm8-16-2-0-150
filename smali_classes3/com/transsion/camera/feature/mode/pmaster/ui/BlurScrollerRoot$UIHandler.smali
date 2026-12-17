@@ -30,10 +30,10 @@
 .method private constructor <init>(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)V
     .registers 3
 
-    .line 723
+    .line 724
     invoke-direct {p0}, Landroid/os/Handler;-><init>()V
 
-    .line 724
+    .line 725
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -57,7 +57,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 4
 
-    .line 729
+    .line 730
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$UIHandler;->mUIReference:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -68,7 +68,7 @@
 
     if-nez p0, :cond_25
 
-    .line 731
+    .line 732
     invoke-static {}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -93,40 +93,48 @@
 
     return-void
 
-    .line 734
+    .line 735
     :cond_25
     iget v0, p1, Landroid/os/Message;->what:I
 
-    packed-switch v0, :pswitch_data_52
+    packed-switch v0, :pswitch_data_58
 
-    goto :goto_3d
+    goto :goto_42
 
-    .line 742
     :pswitch_2b
+    const/4 p1, 0x1
+
+    .line 749
+    invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->onBlurButtonSwitch(Z)V
+
+    return-void
+
+    .line 743
+    :pswitch_30
     const-string p1, "key_portrait_flare"
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->closeBlurByConflict(Ljava/lang/String;)V
 
-    .line 743
+    .line 744
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmHideBottomPanelListener(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/IFeature$IBottomPanelHideListener;
 
     move-result-object p1
 
-    if-eqz p1, :cond_3d
+    if-eqz p1, :cond_42
 
-    .line 744
+    .line 745
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmHideBottomPanelListener(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/IFeature$IBottomPanelHideListener;
 
     move-result-object p0
 
     invoke-interface {p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/IFeature$IBottomPanelHideListener;->hideBottomPanelByConflict()V
 
-    :cond_3d
-    :goto_3d
+    :cond_42
+    :goto_42
     return-void
 
-    .line 739
-    :pswitch_3e
+    .line 740
+    :pswitch_43
     iget-object p1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
     check-cast p1, Ljava/lang/String;
@@ -135,8 +143,8 @@
 
     return-void
 
-    .line 736
-    :pswitch_46
+    .line 737
+    :pswitch_4b
     iget-object p1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
     check-cast p1, Ljava/lang/Integer;
@@ -149,10 +157,13 @@
 
     return-void
 
-    :pswitch_data_52
+    nop
+
+    :pswitch_data_58
     .packed-switch 0x64
-        :pswitch_46
-        :pswitch_3e
+        :pswitch_4b
+        :pswitch_43
+        :pswitch_30
         :pswitch_2b
     .end packed-switch
 .end method

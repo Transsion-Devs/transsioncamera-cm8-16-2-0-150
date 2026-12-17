@@ -66,6 +66,17 @@
 
 
 # virtual methods
+.method public bridge synthetic getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Landroidx/lifecycle/HasDefaultViewModelProviderFactory;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method public getScope()Lorg/koin/core/scope/Scope;
     .registers 1
 

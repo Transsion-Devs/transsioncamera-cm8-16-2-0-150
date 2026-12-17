@@ -448,7 +448,7 @@
     :try_start_3
     invoke-direct {p0}, Lcom/transsion/camera/feature/imageryguide/ui/widget/AutoPlayTextureView;->releaseMediaPlayer()V
     :try_end_6
-    .catchall {:try_start_3 .. :try_end_6} :catchall_34
+    .catchall {:try_start_3 .. :try_end_6} :catchall_35
 
     .line 87
     :try_start_6
@@ -465,7 +465,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "startCodec mVideoSource : "
+    const-string/jumbo v3, "startCodec mVideoSource : "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -490,28 +490,28 @@
     invoke-virtual {p1}, Landroid/view/Surface;->isValid()Z
 
     move-result v1
-    :try_end_30
-    .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_30} :catch_5f
-    .catchall {:try_start_6 .. :try_end_30} :catchall_34
+    :try_end_31
+    .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_31} :catch_60
+    .catchall {:try_start_6 .. :try_end_31} :catchall_35
 
-    if-nez v1, :cond_36
+    if-nez v1, :cond_37
 
     .line 91
-    :try_start_32
+    :try_start_33
     monitor-exit v0
-    :try_end_33
-    .catchall {:try_start_32 .. :try_end_33} :catchall_34
+    :try_end_34
+    .catchall {:try_start_33 .. :try_end_34} :catchall_35
 
     return-void
 
-    :catchall_34
+    :catchall_35
     move-exception p0
 
-    goto :goto_6c
+    goto :goto_6d
 
     .line 93
-    :cond_36
-    :try_start_36
+    :cond_37
+    :try_start_37
     iget-object v1, p0, Lcom/transsion/camera/feature/imageryguide/ui/widget/AutoPlayTextureView;->mPlayer:Landroid/media/MediaPlayer;
 
     invoke-virtual {v1, p1}, Landroid/media/MediaPlayer;->setSurface(Landroid/view/Surface;)V
@@ -547,17 +547,17 @@
     invoke-direct {v1, p0}, Lcom/transsion/camera/feature/imageryguide/ui/widget/AutoPlayTextureView$$ExternalSyntheticLambda2;-><init>(Lcom/transsion/camera/feature/imageryguide/ui/widget/AutoPlayTextureView;)V
 
     invoke-virtual {p1, v1}, Landroid/media/MediaPlayer;->setOnErrorListener(Landroid/media/MediaPlayer$OnErrorListener;)V
-    :try_end_5e
-    .catch Ljava/lang/Exception; {:try_start_36 .. :try_end_5e} :catch_5f
-    .catchall {:try_start_36 .. :try_end_5e} :catchall_34
+    :try_end_5f
+    .catch Ljava/lang/Exception; {:try_start_37 .. :try_end_5f} :catch_60
+    .catchall {:try_start_37 .. :try_end_5f} :catchall_35
 
-    goto :goto_6a
+    goto :goto_6b
 
-    :catch_5f
+    :catch_60
     move-exception p1
 
     .line 118
-    :try_start_60
+    :try_start_61
     sget-object v1, Lcom/transsion/camera/feature/imageryguide/ui/widget/AutoPlayTextureView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v2, "IOException in startCodec"
@@ -568,15 +568,15 @@
     invoke-direct {p0}, Lcom/transsion/camera/feature/imageryguide/ui/widget/AutoPlayTextureView;->releaseMediaPlayer()V
 
     .line 121
-    :goto_6a
+    :goto_6b
     monitor-exit v0
 
     return-void
 
-    :goto_6c
+    :goto_6d
     monitor-exit v0
-    :try_end_6d
-    .catchall {:try_start_60 .. :try_end_6d} :catchall_34
+    :try_end_6e
+    .catchall {:try_start_61 .. :try_end_6e} :catchall_35
 
     throw p0
 .end method
@@ -611,7 +611,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startCodec surface : "
+    const-string/jumbo v2, "startCodec surface : "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -623,19 +623,19 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-eqz p1, :cond_28
+    if-eqz p1, :cond_29
 
     .line 77
     invoke-virtual {p1}, Landroid/view/Surface;->isValid()Z
 
     move-result v1
 
-    if-nez v1, :cond_1f
+    if-nez v1, :cond_20
 
-    goto :goto_28
+    goto :goto_29
 
     .line 82
-    :cond_1f
+    :cond_20
     new-instance v0, Lcom/transsion/camera/feature/imageryguide/ui/widget/AutoPlayTextureView$$ExternalSyntheticLambda3;
 
     invoke-direct {v0, p0, p1}, Lcom/transsion/camera/feature/imageryguide/ui/widget/AutoPlayTextureView$$ExternalSyntheticLambda3;-><init>(Lcom/transsion/camera/feature/imageryguide/ui/widget/AutoPlayTextureView;Landroid/view/Surface;)V
@@ -645,8 +645,8 @@
     return-void
 
     .line 78
-    :cond_28
-    :goto_28
+    :cond_29
+    :goto_29
     const-string p0, "Surface is null or invalid"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V

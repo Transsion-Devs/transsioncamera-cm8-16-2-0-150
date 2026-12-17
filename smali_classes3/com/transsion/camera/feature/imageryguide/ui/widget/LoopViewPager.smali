@@ -329,7 +329,7 @@
     .line 103
     sget-object v0, Lcom/transsion/camera/feature/imageryguide/ui/widget/LoopViewPager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startTiming"
+    const-string/jumbo v1, "startTiming"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -360,7 +360,7 @@
     .line 115
     sget-object v0, Lcom/transsion/camera/feature/imageryguide/ui/widget/LoopViewPager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopTiming"
+    const-string/jumbo v1, "stopTiming"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -546,7 +546,7 @@
     .line 93
     sget-object v0, Lcom/transsion/camera/feature/imageryguide/ui/widget/LoopViewPager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startLoop"
+    const-string/jumbo v1, "startLoop"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -560,12 +560,12 @@
 
     move-result v0
 
-    if-eqz v0, :cond_13
+    if-eqz v0, :cond_14
 
     .line 98
     invoke-direct {p0}, Lcom/transsion/camera/feature/imageryguide/ui/widget/LoopViewPager;->startTiming()V
 
-    :cond_13
+    :cond_14
     return-void
 .end method
 
@@ -575,7 +575,7 @@
     .line 109
     sget-object v0, Lcom/transsion/camera/feature/imageryguide/ui/widget/LoopViewPager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopLoop"
+    const-string/jumbo v1, "stopLoop"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

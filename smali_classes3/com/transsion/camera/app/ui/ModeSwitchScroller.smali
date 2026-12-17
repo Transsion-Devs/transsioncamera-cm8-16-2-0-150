@@ -971,6 +971,14 @@
 
     invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
 
+    const-string v2, " , mIsModeSwitchEnable:"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v2, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mIsModeSwitchEnable:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
@@ -982,12 +990,12 @@
 
     const/4 v2, 0x0
 
-    if-nez v1, :cond_24
+    if-nez v1, :cond_2e
 
     return v2
 
     .line 103
-    :cond_24
+    :cond_2e
     iget v1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartX:F
 
     iget-object v3, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScrollHotArea:[F
@@ -998,7 +1006,7 @@
 
     const/4 v5, 0x1
 
-    if-ltz v4, :cond_3a5
+    if-ltz v4, :cond_3af
 
     const/4 v4, 0x2
 
@@ -1006,19 +1014,19 @@
 
     cmpl-float v1, v1, v6
 
-    if-lez v1, :cond_38
+    if-lez v1, :cond_42
 
-    goto/16 :goto_3a5
+    goto/16 :goto_3af
 
     .line 110
-    :cond_38
+    :cond_42
     iget v1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartY:F
 
     aget v6, v3, v5
 
     cmpg-float v6, v1, v6
 
-    if-ltz v6, :cond_382
+    if-ltz v6, :cond_38c
 
     const/4 v6, 0x3
 
@@ -1026,21 +1034,21 @@
 
     cmpl-float v1, v1, v3
 
-    if-lez v1, :cond_49
+    if-lez v1, :cond_53
 
-    goto/16 :goto_382
+    goto/16 :goto_38c
 
     .line 117
-    :cond_49
+    :cond_53
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez v1, :cond_76
+    if-nez v1, :cond_80
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrolling()Z
 
     move-result v1
 
-    if-nez v1, :cond_76
+    if-nez v1, :cond_80
 
     .line 118
     new-instance p1, Ljava/lang/StringBuilder;
@@ -1074,7 +1082,7 @@
     return v2
 
     .line 121
-    :cond_76
+    :cond_80
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
@@ -1087,16 +1095,16 @@
 
     const/16 v7, 0x5a
 
-    if-ne v0, v5, :cond_1bc
+    if-ne v0, v5, :cond_1c6
 
     .line 122
     iget v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mOrientation:I
 
-    if-eq v0, v7, :cond_170
+    if-eq v0, v7, :cond_17a
 
-    if-eq v0, v3, :cond_124
+    if-eq v0, v3, :cond_12e
 
-    if-eq v0, v1, :cond_d8
+    if-eq v0, v1, :cond_e2
 
     .line 170
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScrollHotArea:[F
@@ -1107,19 +1115,19 @@
 
     cmpg-float v1, v1, v3
 
-    if-gtz v1, :cond_375
+    if-gtz v1, :cond_37f
 
     aget v0, v0, v6
 
     cmpg-float v0, v3, v0
 
-    if-gtz v0, :cond_375
+    if-gtz v0, :cond_37f
 
     invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->isButtonDown()Z
 
     move-result v0
 
-    if-nez v0, :cond_375
+    if-nez v0, :cond_37f
 
     float-to-int p1, p2
 
@@ -1128,18 +1136,18 @@
 
     div-int/2addr p1, p2
 
-    if-lez p1, :cond_bf
+    if-lez p1, :cond_c9
 
     .line 172
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToPrevious()Z
 
     move-result p2
 
-    if-eqz p2, :cond_bf
+    if-eqz p2, :cond_c9
 
     iget-boolean p2, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p2, :cond_bf
+    if-nez p2, :cond_c9
 
     .line 173
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1154,21 +1162,21 @@
     .line 175
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    goto :goto_d7
+    goto :goto_e1
 
-    :cond_bf
-    if-gez p1, :cond_d7
+    :cond_c9
+    if-gez p1, :cond_e1
 
     .line 176
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToNext()Z
 
     move-result p1
 
-    if-eqz p1, :cond_d7
+    if-eqz p1, :cond_e1
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p1, :cond_d7
+    if-nez p1, :cond_e1
 
     .line 177
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1183,12 +1191,12 @@
     .line 179
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    :cond_d7
-    :goto_d7
+    :cond_e1
+    :goto_e1
     return v2
 
     .line 154
-    :cond_d8
+    :cond_e2
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScrollHotArea:[F
 
     aget v1, v0, v2
@@ -1197,19 +1205,19 @@
 
     cmpg-float v1, v1, v3
 
-    if-gtz v1, :cond_375
+    if-gtz v1, :cond_37f
 
     aget v0, v0, v4
 
     cmpg-float v0, v3, v0
 
-    if-gtz v0, :cond_375
+    if-gtz v0, :cond_37f
 
     invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->isButtonDown()Z
 
     move-result v0
 
-    if-nez v0, :cond_375
+    if-nez v0, :cond_37f
 
     float-to-int p1, p1
 
@@ -1218,18 +1226,18 @@
 
     div-int/2addr p1, p2
 
-    if-lez p1, :cond_10b
+    if-lez p1, :cond_115
 
     .line 156
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToNext()Z
 
     move-result p2
 
-    if-eqz p2, :cond_10b
+    if-eqz p2, :cond_115
 
     iget-boolean p2, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p2, :cond_10b
+    if-nez p2, :cond_115
 
     .line 157
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1244,21 +1252,21 @@
     .line 159
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    goto :goto_123
+    goto :goto_12d
 
-    :cond_10b
-    if-gez p1, :cond_123
+    :cond_115
+    if-gez p1, :cond_12d
 
     .line 160
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToPrevious()Z
 
     move-result p1
 
-    if-eqz p1, :cond_123
+    if-eqz p1, :cond_12d
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p1, :cond_123
+    if-nez p1, :cond_12d
 
     .line 161
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1273,12 +1281,12 @@
     .line 163
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    :cond_123
-    :goto_123
+    :cond_12d
+    :goto_12d
     return v2
 
     .line 139
-    :cond_124
+    :cond_12e
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScrollHotArea:[F
 
     aget v1, v0, v5
@@ -1287,19 +1295,19 @@
 
     cmpg-float v1, v1, v3
 
-    if-gtz v1, :cond_375
+    if-gtz v1, :cond_37f
 
     aget v0, v0, v6
 
     cmpg-float v0, v3, v0
 
-    if-gtz v0, :cond_375
+    if-gtz v0, :cond_37f
 
     invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->isButtonDown()Z
 
     move-result v0
 
-    if-nez v0, :cond_375
+    if-nez v0, :cond_37f
 
     float-to-int p1, p2
 
@@ -1308,18 +1316,18 @@
 
     div-int/2addr p1, p2
 
-    if-lez p1, :cond_157
+    if-lez p1, :cond_161
 
     .line 141
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToNext()Z
 
     move-result p2
 
-    if-eqz p2, :cond_157
+    if-eqz p2, :cond_161
 
     iget-boolean p2, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p2, :cond_157
+    if-nez p2, :cond_161
 
     .line 142
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1334,21 +1342,21 @@
     .line 144
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    goto :goto_16f
+    goto :goto_179
 
-    :cond_157
-    if-gez p1, :cond_16f
+    :cond_161
+    if-gez p1, :cond_179
 
     .line 145
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToPrevious()Z
 
     move-result p1
 
-    if-eqz p1, :cond_16f
+    if-eqz p1, :cond_179
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p1, :cond_16f
+    if-nez p1, :cond_179
 
     .line 146
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1363,12 +1371,12 @@
     .line 148
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    :cond_16f
-    :goto_16f
+    :cond_179
+    :goto_179
     return v2
 
     .line 124
-    :cond_170
+    :cond_17a
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScrollHotArea:[F
 
     aget v1, v0, v2
@@ -1377,19 +1385,19 @@
 
     cmpg-float v1, v1, v3
 
-    if-gtz v1, :cond_375
+    if-gtz v1, :cond_37f
 
     aget v0, v0, v4
 
     cmpg-float v0, v3, v0
 
-    if-gtz v0, :cond_375
+    if-gtz v0, :cond_37f
 
     invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->isButtonDown()Z
 
     move-result v0
 
-    if-nez v0, :cond_375
+    if-nez v0, :cond_37f
 
     float-to-int p1, p1
 
@@ -1398,18 +1406,18 @@
 
     div-int/2addr p1, p2
 
-    if-lez p1, :cond_1a3
+    if-lez p1, :cond_1ad
 
     .line 126
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToPrevious()Z
 
     move-result p2
 
-    if-eqz p2, :cond_1a3
+    if-eqz p2, :cond_1ad
 
     iget-boolean p2, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p2, :cond_1a3
+    if-nez p2, :cond_1ad
 
     .line 127
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1424,21 +1432,21 @@
     .line 129
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    goto :goto_1bb
+    goto :goto_1c5
 
-    :cond_1a3
-    if-gez p1, :cond_1bb
+    :cond_1ad
+    if-gez p1, :cond_1c5
 
     .line 130
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToNext()Z
 
     move-result p1
 
-    if-eqz p1, :cond_1bb
+    if-eqz p1, :cond_1c5
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p1, :cond_1bb
+    if-nez p1, :cond_1c5
 
     .line 131
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1453,12 +1461,12 @@
     .line 133
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    :cond_1bb
-    :goto_1bb
+    :cond_1c5
+    :goto_1c5
     return v2
 
     .line 185
-    :cond_1bc
+    :cond_1c6
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
@@ -1467,16 +1475,16 @@
 
     const/4 v8, 0x7
 
-    if-ne v0, v8, :cond_265
+    if-ne v0, v8, :cond_26f
 
     .line 186
     iget v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mOrientation:I
 
-    if-eq v0, v7, :cond_219
+    if-eq v0, v7, :cond_223
 
-    if-eq v0, v3, :cond_219
+    if-eq v0, v3, :cond_223
 
-    if-eq v0, v1, :cond_219
+    if-eq v0, v1, :cond_223
 
     .line 206
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScrollHotArea:[F
@@ -1487,19 +1495,19 @@
 
     cmpg-float v1, v1, v3
 
-    if-gtz v1, :cond_375
+    if-gtz v1, :cond_37f
 
     aget v0, v0, v6
 
     cmpg-float v0, v3, v0
 
-    if-gtz v0, :cond_375
+    if-gtz v0, :cond_37f
 
     invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->isButtonDown()Z
 
     move-result v0
 
-    if-nez v0, :cond_375
+    if-nez v0, :cond_37f
 
     float-to-int p1, p2
 
@@ -1508,18 +1516,18 @@
 
     div-int/2addr p1, p2
 
-    if-lez p1, :cond_200
+    if-lez p1, :cond_20a
 
     .line 208
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToPrevious()Z
 
     move-result p2
 
-    if-eqz p2, :cond_200
+    if-eqz p2, :cond_20a
 
     iget-boolean p2, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p2, :cond_200
+    if-nez p2, :cond_20a
 
     .line 209
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1534,21 +1542,21 @@
     .line 211
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    goto :goto_218
+    goto :goto_222
 
-    :cond_200
-    if-gez p1, :cond_218
+    :cond_20a
+    if-gez p1, :cond_222
 
     .line 212
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToNext()Z
 
     move-result p1
 
-    if-eqz p1, :cond_218
+    if-eqz p1, :cond_222
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p1, :cond_218
+    if-nez p1, :cond_222
 
     .line 213
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1563,12 +1571,12 @@
     .line 215
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    :cond_218
-    :goto_218
+    :cond_222
+    :goto_222
     return v2
 
     .line 190
-    :cond_219
+    :cond_223
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScrollHotArea:[F
 
     aget v1, v0, v5
@@ -1577,19 +1585,19 @@
 
     cmpg-float v1, v1, v3
 
-    if-gtz v1, :cond_375
+    if-gtz v1, :cond_37f
 
     aget v0, v0, v6
 
     cmpg-float v0, v3, v0
 
-    if-gtz v0, :cond_375
+    if-gtz v0, :cond_37f
 
     invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->isButtonDown()Z
 
     move-result v0
 
-    if-nez v0, :cond_375
+    if-nez v0, :cond_37f
 
     float-to-int p1, p2
 
@@ -1598,18 +1606,18 @@
 
     div-int/2addr p1, p2
 
-    if-lez p1, :cond_24c
+    if-lez p1, :cond_256
 
     .line 192
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToNext()Z
 
     move-result p2
 
-    if-eqz p2, :cond_24c
+    if-eqz p2, :cond_256
 
     iget-boolean p2, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p2, :cond_24c
+    if-nez p2, :cond_256
 
     .line 193
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1624,21 +1632,21 @@
     .line 195
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    goto :goto_264
+    goto :goto_26e
 
-    :cond_24c
-    if-gez p1, :cond_264
+    :cond_256
+    if-gez p1, :cond_26e
 
     .line 196
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToPrevious()Z
 
     move-result p1
 
-    if-eqz p1, :cond_264
+    if-eqz p1, :cond_26e
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p1, :cond_264
+    if-nez p1, :cond_26e
 
     .line 197
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1653,19 +1661,19 @@
     .line 199
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    :cond_264
-    :goto_264
+    :cond_26e
+    :goto_26e
     return v2
 
     .line 221
-    :cond_265
+    :cond_26f
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
 
     move-result v0
 
-    if-eqz v0, :cond_329
+    if-eqz v0, :cond_333
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
@@ -1674,7 +1682,7 @@
 
     move-result v0
 
-    if-eq v0, v4, :cond_329
+    if-eq v0, v4, :cond_333
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
@@ -1683,12 +1691,12 @@
 
     move-result v0
 
-    if-ne v0, v6, :cond_27f
+    if-ne v0, v6, :cond_289
 
-    goto/16 :goto_329
+    goto/16 :goto_333
 
     .line 237
-    :cond_27f
+    :cond_289
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
@@ -1697,7 +1705,7 @@
 
     const/4 v1, 0x4
 
-    if-ne v0, v1, :cond_2d4
+    if-ne v0, v1, :cond_2de
 
     .line 238
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScrollHotArea:[F
@@ -1708,19 +1716,19 @@
 
     cmpg-float v1, v1, v3
 
-    if-gtz v1, :cond_375
+    if-gtz v1, :cond_37f
 
     aget v0, v0, v6
 
     cmpg-float v0, v3, v0
 
-    if-gtz v0, :cond_375
+    if-gtz v0, :cond_37f
 
     invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->isButtonDown()Z
 
     move-result v0
 
-    if-nez v0, :cond_375
+    if-nez v0, :cond_37f
 
     float-to-int p1, p2
 
@@ -1729,18 +1737,18 @@
 
     div-int/2addr p1, p2
 
-    if-lez p1, :cond_2bb
+    if-lez p1, :cond_2c5
 
     .line 240
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToPrevious()Z
 
     move-result p2
 
-    if-eqz p2, :cond_2bb
+    if-eqz p2, :cond_2c5
 
     iget-boolean p2, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p2, :cond_2bb
+    if-nez p2, :cond_2c5
 
     .line 241
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1755,21 +1763,21 @@
     .line 243
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    goto :goto_2d3
+    goto :goto_2dd
 
-    :cond_2bb
-    if-gez p1, :cond_2d3
+    :cond_2c5
+    if-gez p1, :cond_2dd
 
     .line 244
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToNext()Z
 
     move-result p1
 
-    if-eqz p1, :cond_2d3
+    if-eqz p1, :cond_2dd
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p1, :cond_2d3
+    if-nez p1, :cond_2dd
 
     .line 245
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1784,12 +1792,12 @@
     .line 247
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    :cond_2d3
-    :goto_2d3
+    :cond_2dd
+    :goto_2dd
     return v2
 
     .line 251
-    :cond_2d4
+    :cond_2de
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
@@ -1798,7 +1806,7 @@
 
     const/4 v1, 0x5
 
-    if-ne v0, v1, :cond_375
+    if-ne v0, v1, :cond_37f
 
     .line 252
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScrollHotArea:[F
@@ -1809,19 +1817,19 @@
 
     cmpg-float v1, v1, v3
 
-    if-gtz v1, :cond_375
+    if-gtz v1, :cond_37f
 
     aget v0, v0, v6
 
     cmpg-float v0, v3, v0
 
-    if-gtz v0, :cond_375
+    if-gtz v0, :cond_37f
 
     invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->isButtonDown()Z
 
     move-result v0
 
-    if-nez v0, :cond_375
+    if-nez v0, :cond_37f
 
     float-to-int p1, p2
 
@@ -1830,18 +1838,18 @@
 
     div-int/2addr p1, p2
 
-    if-lez p1, :cond_310
+    if-lez p1, :cond_31a
 
     .line 254
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToNext()Z
 
     move-result p2
 
-    if-eqz p2, :cond_310
+    if-eqz p2, :cond_31a
 
     iget-boolean p2, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p2, :cond_310
+    if-nez p2, :cond_31a
 
     .line 255
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1856,21 +1864,21 @@
     .line 257
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    goto :goto_328
+    goto :goto_332
 
-    :cond_310
-    if-gez p1, :cond_328
+    :cond_31a
+    if-gez p1, :cond_332
 
     .line 258
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToPrevious()Z
 
     move-result p1
 
-    if-eqz p1, :cond_328
+    if-eqz p1, :cond_332
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p1, :cond_328
+    if-nez p1, :cond_332
 
     .line 259
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1885,13 +1893,13 @@
     .line 261
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    :cond_328
-    :goto_328
+    :cond_332
+    :goto_332
     return v2
 
     .line 224
-    :cond_329
-    :goto_329
+    :cond_333
+    :goto_333
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mScrollHotArea:[F
 
     aget v1, v0, v2
@@ -1900,19 +1908,19 @@
 
     cmpg-float v1, v1, v3
 
-    if-gtz v1, :cond_375
+    if-gtz v1, :cond_37f
 
     aget v0, v0, v4
 
     cmpg-float v0, v3, v0
 
-    if-gtz v0, :cond_375
+    if-gtz v0, :cond_37f
 
     invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->isButtonDown()Z
 
     move-result v0
 
-    if-nez v0, :cond_375
+    if-nez v0, :cond_37f
 
     float-to-int p1, p1
 
@@ -1921,18 +1929,18 @@
 
     div-int/2addr p1, p2
 
-    if-lez p1, :cond_35c
+    if-lez p1, :cond_366
 
     .line 226
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToNext()Z
 
     move-result p2
 
-    if-eqz p2, :cond_35c
+    if-eqz p2, :cond_366
 
     iget-boolean p2, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p2, :cond_35c
+    if-nez p2, :cond_366
 
     .line 227
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1947,21 +1955,21 @@
     .line 229
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    goto :goto_374
+    goto :goto_37e
 
-    :cond_35c
-    if-gez p1, :cond_374
+    :cond_366
+    if-gez p1, :cond_37e
 
     .line 230
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->canScrollToPrevious()Z
 
     move-result p1
 
-    if-eqz p1, :cond_374
+    if-eqz p1, :cond_37e
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    if-nez p1, :cond_374
+    if-nez p1, :cond_37e
 
     .line 231
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -1976,12 +1984,12 @@
     .line 233
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
-    :cond_374
-    :goto_374
+    :cond_37e
+    :goto_37e
     return v2
 
     .line 266
-    :cond_375
+    :cond_37f
     iput-boolean v5, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
     .line 267
@@ -1997,8 +2005,8 @@
     return v2
 
     .line 111
-    :cond_382
-    :goto_382
+    :cond_38c
+    :goto_38c
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2033,8 +2041,8 @@
     return v2
 
     .line 104
-    :cond_3a5
-    :goto_3a5
+    :cond_3af
+    :goto_3af
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2161,7 +2169,7 @@
     .line 274
     sget-object v0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopPulling"
+    const-string/jumbo v1, "stopPulling"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -2170,7 +2178,7 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_18
+    if-eqz v0, :cond_19
 
     .line 276
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mModeScroll:Lcom/transsion/camera/app/ui/ModeSwitchScroller$IModeScrollCallback;
@@ -2186,7 +2194,7 @@
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mStartPull:Z
 
     .line 280
-    :cond_18
+    :cond_19
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/ModeSwitchScroller;->mMultiTouch:Z
 
     return v1

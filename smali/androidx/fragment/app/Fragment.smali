@@ -7,6 +7,7 @@
 .implements Landroid/view/View$OnCreateContextMenuListener;
 .implements Landroidx/lifecycle/LifecycleOwner;
 .implements Landroidx/lifecycle/ViewModelStoreOwner;
+.implements Landroidx/lifecycle/HasDefaultViewModelProviderFactory;
 .implements Landroidx/savedstate/SavedStateRegistryOwner;
 
 

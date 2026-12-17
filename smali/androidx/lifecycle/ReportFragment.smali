@@ -6,133 +6,94 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/lifecycle/ReportFragment$LifecycleCallbacks;,
-        Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;
+        Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;,
+        Landroidx/lifecycle/ReportFragment$Companion;,
+        Landroidx/lifecycle/ReportFragment$LifecycleCallbacks;
     }
 .end annotation
 
 
+# static fields
+.field public static final Companion:Landroidx/lifecycle/ReportFragment$Companion;
+
+
+# instance fields
+.field private processListener:Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;
+
+
 # direct methods
+.method static constructor <clinit>()V
+    .registers 2
+
+    new-instance v0, Landroidx/lifecycle/ReportFragment$Companion;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, v1}, Landroidx/lifecycle/ReportFragment$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+
+    sput-object v0, Landroidx/lifecycle/ReportFragment;->Companion:Landroidx/lifecycle/ReportFragment$Companion;
+
+    return-void
+.end method
+
 .method public constructor <init>()V
     .registers 1
 
-    .line 37
+    .line 30
     invoke-direct {p0}, Landroid/app/Fragment;-><init>()V
 
     return-void
 .end method
 
-.method static dispatch(Landroid/app/Activity;Landroidx/lifecycle/Lifecycle$Event;)V
-    .registers 3
-
-    .line 65
-    instance-of v0, p0, Landroidx/lifecycle/LifecycleOwner;
-
-    if-eqz v0, :cond_13
-
-    .line 66
-    check-cast p0, Landroidx/lifecycle/LifecycleOwner;
-
-    invoke-interface {p0}, Landroidx/lifecycle/LifecycleOwner;->getLifecycle()Landroidx/lifecycle/Lifecycle;
-
-    move-result-object p0
-
-    .line 67
-    instance-of v0, p0, Landroidx/lifecycle/LifecycleRegistry;
-
-    if-eqz v0, :cond_13
-
-    .line 68
-    check-cast p0, Landroidx/lifecycle/LifecycleRegistry;
-
-    invoke-virtual {p0, p1}, Landroidx/lifecycle/LifecycleRegistry;->handleLifecycleEvent(Landroidx/lifecycle/Lifecycle$Event;)V
-
-    :cond_13
-    return-void
-.end method
-
-.method private dispatch(Landroidx/lifecycle/Lifecycle$Event;)V
+.method private final dispatch(Landroidx/lifecycle/Lifecycle$Event;)V
     .registers 2
 
-    .line 0
     return-void
 .end method
 
-.method private dispatchCreate(Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;)V
+.method private final dispatchCreate(Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;)V
     .registers 2
 
     if-eqz p1, :cond_5
 
-    .line 82
+    .line 34
     invoke-interface {p1}, Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;->onCreate()V
 
     :cond_5
     return-void
 .end method
 
-.method private dispatchResume(Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;)V
+.method private final dispatchResume(Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;)V
     .registers 2
 
     if-eqz p1, :cond_5
 
-    .line 94
+    .line 42
     invoke-interface {p1}, Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;->onResume()V
 
     :cond_5
     return-void
 .end method
 
-.method private dispatchStart(Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;)V
+.method private final dispatchStart(Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;)V
     .registers 2
 
     if-eqz p1, :cond_5
 
-    .line 88
+    .line 38
     invoke-interface {p1}, Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;->onStart()V
 
     :cond_5
     return-void
 .end method
 
-.method public static injectIfNeededIn(Landroid/app/Activity;)V
-    .registers 4
+.method public static final injectIfNeededIn(Landroid/app/Activity;)V
+    .registers 2
 
-    .line 44
-    invoke-static {p0}, Landroidx/lifecycle/ReportFragment$LifecycleCallbacks;->registerIn(Landroid/app/Activity;)V
+    sget-object v0, Landroidx/lifecycle/ReportFragment;->Companion:Landroidx/lifecycle/ReportFragment$Companion;
 
-    .line 50
-    invoke-virtual {p0}, Landroid/app/Activity;->getFragmentManager()Landroid/app/FragmentManager;
+    invoke-virtual {v0, p0}, Landroidx/lifecycle/ReportFragment$Companion;->injectIfNeededIn(Landroid/app/Activity;)V
 
-    move-result-object p0
-
-    .line 51
-    const-string v0, "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag"
-
-    invoke-virtual {p0, v0}, Landroid/app/FragmentManager;->findFragmentByTag(Ljava/lang/String;)Landroid/app/Fragment;
-
-    move-result-object v1
-
-    if-nez v1, :cond_22
-
-    .line 52
-    invoke-virtual {p0}, Landroid/app/FragmentManager;->beginTransaction()Landroid/app/FragmentTransaction;
-
-    move-result-object v1
-
-    new-instance v2, Landroidx/lifecycle/ReportFragment;
-
-    invoke-direct {v2}, Landroidx/lifecycle/ReportFragment;-><init>()V
-
-    invoke-virtual {v1, v2, v0}, Landroid/app/FragmentTransaction;->add(Landroid/app/Fragment;Ljava/lang/String;)Landroid/app/FragmentTransaction;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/app/FragmentTransaction;->commit()I
-
-    .line 54
-    invoke-virtual {p0}, Landroid/app/FragmentManager;->executePendingTransactions()Z
-
-    :cond_22
     return-void
 .end method
 
@@ -141,15 +102,15 @@
 .method public onActivityCreated(Landroid/os/Bundle;)V
     .registers 2
 
-    .line 100
+    .line 46
     invoke-super {p0, p1}, Landroid/app/Fragment;->onActivityCreated(Landroid/os/Bundle;)V
 
-    const/4 p1, 0x0
+    .line 47
+    iget-object p1, p0, Landroidx/lifecycle/ReportFragment;->processListener:Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;
 
-    .line 101
     invoke-direct {p0, p1}, Landroidx/lifecycle/ReportFragment;->dispatchCreate(Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;)V
 
-    .line 102
+    .line 48
     sget-object p1, Landroidx/lifecycle/Lifecycle$Event;->ON_CREATE:Landroidx/lifecycle/Lifecycle$Event;
 
     invoke-direct {p0, p1}, Landroidx/lifecycle/ReportFragment;->dispatch(Landroidx/lifecycle/Lifecycle$Event;)V
@@ -160,13 +121,18 @@
 .method public onDestroy()V
     .registers 2
 
-    .line 133
+    .line 74
     invoke-super {p0}, Landroid/app/Fragment;->onDestroy()V
 
-    .line 134
+    .line 75
     sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_DESTROY:Landroidx/lifecycle/Lifecycle$Event;
 
     invoke-direct {p0, v0}, Landroidx/lifecycle/ReportFragment;->dispatch(Landroidx/lifecycle/Lifecycle$Event;)V
+
+    const/4 v0, 0x0
+
+    .line 77
+    iput-object v0, p0, Landroidx/lifecycle/ReportFragment;->processListener:Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;
 
     return-void
 .end method
@@ -174,10 +140,10 @@
 .method public onPause()V
     .registers 2
 
-    .line 121
+    .line 64
     invoke-super {p0}, Landroid/app/Fragment;->onPause()V
 
-    .line 122
+    .line 65
     sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_PAUSE:Landroidx/lifecycle/Lifecycle$Event;
 
     invoke-direct {p0, v0}, Landroidx/lifecycle/ReportFragment;->dispatch(Landroidx/lifecycle/Lifecycle$Event;)V
@@ -188,15 +154,15 @@
 .method public onResume()V
     .registers 2
 
-    .line 114
+    .line 58
     invoke-super {p0}, Landroid/app/Fragment;->onResume()V
 
-    const/4 v0, 0x0
+    .line 59
+    iget-object v0, p0, Landroidx/lifecycle/ReportFragment;->processListener:Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;
 
-    .line 115
     invoke-direct {p0, v0}, Landroidx/lifecycle/ReportFragment;->dispatchResume(Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;)V
 
-    .line 116
+    .line 60
     sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_RESUME:Landroidx/lifecycle/Lifecycle$Event;
 
     invoke-direct {p0, v0}, Landroidx/lifecycle/ReportFragment;->dispatch(Landroidx/lifecycle/Lifecycle$Event;)V
@@ -207,15 +173,15 @@
 .method public onStart()V
     .registers 2
 
-    .line 107
+    .line 52
     invoke-super {p0}, Landroid/app/Fragment;->onStart()V
 
-    const/4 v0, 0x0
+    .line 53
+    iget-object v0, p0, Landroidx/lifecycle/ReportFragment;->processListener:Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;
 
-    .line 108
     invoke-direct {p0, v0}, Landroidx/lifecycle/ReportFragment;->dispatchStart(Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;)V
 
-    .line 109
+    .line 54
     sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_START:Landroidx/lifecycle/Lifecycle$Event;
 
     invoke-direct {p0, v0}, Landroidx/lifecycle/ReportFragment;->dispatch(Landroidx/lifecycle/Lifecycle$Event;)V
@@ -226,10 +192,10 @@
 .method public onStop()V
     .registers 2
 
-    .line 127
+    .line 69
     invoke-super {p0}, Landroid/app/Fragment;->onStop()V
 
-    .line 128
+    .line 70
     sget-object v0, Landroidx/lifecycle/Lifecycle$Event;->ON_STOP:Landroidx/lifecycle/Lifecycle$Event;
 
     invoke-direct {p0, v0}, Landroidx/lifecycle/ReportFragment;->dispatch(Landroidx/lifecycle/Lifecycle$Event;)V

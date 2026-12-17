@@ -22,7 +22,7 @@
 .method private constructor <init>(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)V
     .registers 2
 
-    .line 408
+    .line 411
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/common/preview/PreviewCallbacker;-><init>()V
@@ -44,7 +44,7 @@
 .method public draw(Landroid/graphics/SurfaceTexture;III)Z
     .registers 5
 
-    .line 413
+    .line 416
     invoke-super {p0, p1, p2, p3, p4}, Lcom/transsion/camera/app/common/preview/PreviewCallbacker;->draw(Landroid/graphics/SurfaceTexture;III)Z
 
     move-result p0
@@ -55,7 +55,7 @@
 .method public drawExtra(Landroid/graphics/SurfaceTexture;III)V
     .registers 5
 
-    .line 418
+    .line 421
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmIgnoreFrame(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)I
@@ -66,7 +66,7 @@
 
     if-ge p1, p2, :cond_16
 
-    .line 419
+    .line 422
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmIgnoreFrame(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)I
@@ -79,7 +79,7 @@
 
     return-void
 
-    .line 422
+    .line 425
     :cond_16
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
@@ -97,7 +97,7 @@
 
     if-eqz p1, :cond_3e
 
-    .line 423
+    .line 426
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmGLLine(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;
@@ -112,7 +112,7 @@
 
     invoke-virtual {p1, p2}, Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;->draw(Z)V
 
-    .line 424
+    .line 427
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmGLLine(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;
@@ -128,10 +128,10 @@
 .method public modeInitCallback()V
     .registers 2
 
-    .line 449
+    .line 452
     invoke-super {p0}, Lcom/transsion/camera/app/common/preview/PreviewCallbacker;->modeInitCallback()V
 
-    .line 450
+    .line 453
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmGLLine(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;
@@ -140,7 +140,7 @@
 
     if-nez v0, :cond_15
 
-    .line 451
+    .line 454
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     new-instance v0, Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;
@@ -156,10 +156,10 @@
 .method public modeUninitCallback()V
     .registers 2
 
-    .line 439
+    .line 442
     invoke-super {p0}, Lcom/transsion/camera/app/common/preview/PreviewCallbacker;->modeUninitCallback()V
 
-    .line 440
+    .line 443
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmGLLine(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;
@@ -168,7 +168,7 @@
 
     if-eqz v0, :cond_1a
 
-    .line 441
+    .line 444
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmGLLine(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;
@@ -177,7 +177,7 @@
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;->unInit()V
 
-    .line 442
+    .line 445
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     const/4 v0, 0x0
@@ -191,10 +191,10 @@
 .method public surfaceCreatedCallback(Landroid/graphics/SurfaceTexture;)V
     .registers 2
 
-    .line 457
+    .line 460
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/preview/PreviewCallbacker;->surfaceCreatedCallback(Landroid/graphics/SurfaceTexture;)V
 
-    .line 458
+    .line 461
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmGLLine(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;
@@ -203,7 +203,7 @@
 
     if-nez p1, :cond_15
 
-    .line 459
+    .line 462
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     new-instance p1, Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;
@@ -219,10 +219,10 @@
 .method public surfaceDestroyCallback(Landroid/graphics/SurfaceTexture;)V
     .registers 2
 
-    .line 430
+    .line 433
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/preview/PreviewCallbacker;->surfaceDestroyCallback(Landroid/graphics/SurfaceTexture;)V
 
-    .line 431
+    .line 434
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmGLLine(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;
@@ -231,7 +231,7 @@
 
     if-eqz p1, :cond_1a
 
-    .line 432
+    .line 435
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmGLLine(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;
@@ -240,7 +240,7 @@
 
     invoke-virtual {p1}, Lcom/transsion/camera/feature/mode/doc/GLObject/GLLine;->unInit()V
 
-    .line 433
+    .line 436
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocumentCallBack;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     const/4 p1, 0x0

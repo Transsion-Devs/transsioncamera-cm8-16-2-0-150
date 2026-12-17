@@ -22,10 +22,10 @@
 .method public constructor <init>(Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;Landroid/os/Handler;)V
     .registers 3
 
-    .line 174
+    .line 182
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$AIVoiceCaptureObserver;->this$0:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;
 
-    .line 175
+    .line 183
     invoke-direct {p0, p2}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
 
     return-void
@@ -36,10 +36,10 @@
 .method public onChange(ZLandroid/net/Uri;)V
     .registers 3
 
-    .line 179
+    .line 187
     invoke-super {p0, p1, p2}, Landroid/database/ContentObserver;->onChange(ZLandroid/net/Uri;)V
 
-    .line 180
+    .line 188
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$AIVoiceCaptureObserver;->this$0:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;
 
     invoke-static {p0, p1}, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->-$$Nest$mupdateAIVoiceCaptueStatus(Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;Z)V

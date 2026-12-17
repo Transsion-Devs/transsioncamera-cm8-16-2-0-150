@@ -25,10 +25,10 @@
 .method constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;)V
     .registers 3
 
-    .line 336
+    .line 355
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 337
+    .line 356
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -43,7 +43,7 @@
 .method public onKeyEvent(IIIII)V
     .registers 6
 
-    .line 342
+    .line 361
     invoke-static {}, Lcom/transsion/camera/utils/FlagUtil;->getInstance()Lcom/transsion/camera/utils/FlagUtil;
 
     move-result-object p3
@@ -64,7 +64,7 @@
 
     if-ne p1, p3, :cond_1e
 
-    .line 346
+    .line 365
     :cond_14
     invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -76,7 +76,7 @@
 
     return-void
 
-    .line 349
+    .line 368
     :cond_1e
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$ShoulderButtonCallback;->mActivityRef:Ljava/lang/ref/WeakReference;
 
@@ -88,7 +88,7 @@
 
     if-eqz p0, :cond_4f
 
-    .line 350
+    .line 369
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
 
     move-result p3
@@ -103,7 +103,7 @@
 
     goto :goto_4f
 
-    .line 353
+    .line 372
     :cond_35
     invoke-static {p0}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmPhysicalKeyManager(Lcom/transsion/camera/app/BaseCameraActivity;)Lcom/transsion/camera/app/common/physicalkey/PhysicalKeyManager;
 
@@ -111,7 +111,7 @@
 
     if-eqz p3, :cond_4f
 
-    .line 355
+    .line 374
     invoke-virtual {p3, p1, p2, p4, p5}, Lcom/transsion/camera/app/common/physicalkey/PhysicalKeyManager;->doShoulderButtonAction(IIII)V
 
     const/16 p2, 0x2d7
@@ -122,14 +122,14 @@
 
     if-eq p1, p2, :cond_4f
 
-    .line 358
+    .line 377
     invoke-virtual {p3, p1}, Lcom/transsion/camera/app/common/physicalkey/PhysicalKeyManager;->isKeyNeedProcess(I)Z
 
     move-result p1
 
     if-eqz p1, :cond_4f
 
-    .line 359
+    .line 378
     invoke-virtual {p0}, Lcom/transsion/camera/app/BaseCameraActivity;->onUserInteraction()V
 
     :cond_4f

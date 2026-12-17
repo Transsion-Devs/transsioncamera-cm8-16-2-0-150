@@ -93,6 +93,8 @@
 
 .field private volatile mPreviewSize:Landroid/util/Size;
 
+.field private mPreviewSizeChangeCallback:Lcom/transsion/camera/app/common/IAppUIListener$IPreviewSizeChangeListener;
+
 .field private mReleased:Z
 
 .field private mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
@@ -120,7 +122,7 @@
 
     if-eqz p0, :cond_5
 
-    .line 532
+    .line 538
     invoke-interface {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$ICommandCallback;->onExecuted()V
 
     :cond_5
@@ -132,7 +134,7 @@
 
     if-eqz p0, :cond_5
 
-    .line 550
+    .line 556
     invoke-interface {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$ICommandCallback;->onExecuted()V
 
     :cond_5
@@ -387,6 +389,24 @@
 
     .line 0
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->handleBackgroundSurfaceModeSupported(Z)V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$mhandleBadgePreviewSurface(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;)V
+    .registers 2
+
+    .line 0
+    invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->handleBadgePreviewSurface(Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;)V
+
+    return-void
+.end method
+
+.method static bridge synthetic -$$Nest$mhandleBadgeSurfaceModeSupported(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;Z)V
+    .registers 2
+
+    .line 0
+    invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->handleBadgeSurfaceModeSupported(Z)V
 
     return-void
 .end method
@@ -769,6 +789,15 @@
     return-void
 .end method
 
+.method static bridge synthetic -$$Nest$mhandleUpdateBadgeSurfaceStatus(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;Z)V
+    .registers 2
+
+    .line 0
+    invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->handleUpdateBadgeSurfaceStatus(Z)V
+
+    return-void
+.end method
+
 .method static bridge synthetic -$$Nest$mhandleUpdateFocusMode(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;Ljava/lang/String;)V
     .registers 2
 
@@ -1012,7 +1041,7 @@
     .line 105
     new-instance v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;
 
-    const-string v2, "startcreatsession"
+    const-string/jumbo v2, "startcreatsession"
 
     invoke-direct {v0, p0, v2}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;-><init>(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;Ljava/lang/String;)V
 
@@ -1021,7 +1050,7 @@
     .line 106
     new-instance v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;
 
-    const-string v2, "startpreviewing"
+    const-string/jumbo v2, "startpreviewing"
 
     invoke-direct {v0, p0, v2}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;-><init>(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;Ljava/lang/String;)V
 
@@ -1030,7 +1059,7 @@
     .line 107
     new-instance v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;
 
-    const-string v2, "startpreviewed"
+    const-string/jumbo v2, "startpreviewed"
 
     invoke-direct {v0, p0, v2}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;-><init>(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;Ljava/lang/String;)V
 
@@ -1066,28 +1095,28 @@
     .line 112
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mIsZooming:Z
 
-    .line 1958
+    .line 2039
     new-instance v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$2;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$2;-><init>(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;)V
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainControlInfoCallback:Lcom/transsion/camera/app/common/mode/SubDeviceControl$MainControlInfoCallback;
 
-    .line 1986
+    .line 2067
     new-instance v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$3;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$3;-><init>(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;)V
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mDeviceStateCallback:Lcom/transsion/camera/app/common/mode/SubDeviceControl$NotifyDeviceStateCallback;
 
-    .line 2143
+    .line 2221
     new-instance v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$4;-><init>(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;)V
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCameraOfflineSessionListener:Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;
 
-    .line 2251
+    .line 2343
     new-instance v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$$ExternalSyntheticLambda0;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;)V
@@ -1100,7 +1129,7 @@
 .method private checkCameraId(Ljava/lang/String;)Ljava/lang/String;
     .registers 2
 
-    .line 1342
+    .line 1392
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
     move-result-object p0
@@ -1117,7 +1146,7 @@
 
     return-object p1
 
-    .line 1346
+    .line 1396
     :cond_f
     const-string p0, "0"
 
@@ -1129,7 +1158,7 @@
 
     const-string p0, "1"
 
-    .line 1347
+    .line 1397
     :cond_19
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
@@ -1156,12 +1185,12 @@
 .method private doOnFrameResultCallback(Landroid/hardware/camera2/CaptureResult;Landroid/util/Size;Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;)V
     .registers 4
 
-    .line 2253
+    .line 2345
     invoke-interface {p3, p1}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->checkStreamIdResult(Landroid/hardware/camera2/CaptureResult;)[I
 
     move-result-object p1
 
-    .line 2254
+    .line 2346
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingManager;->updateStreamIds([I)V
@@ -1172,7 +1201,7 @@
 .method private getExceptKeyByPolicy()Ljava/lang/String;
     .registers 3
 
-    .line 2438
+    .line 2530
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mArrayId:[Ljava/lang/String;
 
     if-eqz v0, :cond_13
@@ -1189,7 +1218,7 @@
 
     if-eqz v0, :cond_13
 
-    .line 2439
+    .line 2531
     :cond_e
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->getFlashKey()Ljava/lang/String;
 
@@ -1206,7 +1235,7 @@
 .method private getFlashKey()Ljava/lang/String;
     .registers 3
 
-    .line 2335
+    .line 2427
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/setting/SettingManager;->getSettingController()Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -1219,7 +1248,7 @@
 
     return-object v1
 
-    .line 2339
+    .line 2431
     :cond_b
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
@@ -1252,7 +1281,7 @@
 
     goto :goto_21
 
-    .line 1792
+    .line 1848
     :cond_3
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectType()I
 
@@ -1262,21 +1291,21 @@
 
     if-ne v0, v1, :cond_21
 
-    .line 1793
+    .line 1849
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getDeviceType()I
 
     move-result v0
 
     if-nez v0, :cond_21
 
-    .line 1794
+    .line 1850
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObject()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 1795
+    .line 1851
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectWidth()I
 
     move-result v1
@@ -1285,7 +1314,7 @@
 
     move-result p1
 
-    .line 1794
+    .line 1850
     invoke-virtual {p0, v0, v1, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateAuxPreviewSurface(Ljava/lang/Object;II)V
 
     :cond_21
@@ -1296,12 +1325,12 @@
 .method private handleAuxSurfaceModeSupported(Z)V
     .registers 2
 
-    .line 1782
+    .line 1838
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1783
+    .line 1839
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateAuxSurfaceModeSupported(Z)V
 
     :cond_7
@@ -1315,7 +1344,7 @@
 
     goto :goto_21
 
-    .line 1836
+    .line 1892
     :cond_3
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectType()I
 
@@ -1325,21 +1354,21 @@
 
     if-ne v0, v1, :cond_21
 
-    .line 1837
+    .line 1893
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getDeviceType()I
 
     move-result v0
 
     if-nez v0, :cond_21
 
-    .line 1838
+    .line 1894
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObject()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 1839
+    .line 1895
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectWidth()I
 
     move-result v1
@@ -1348,7 +1377,7 @@
 
     move-result p1
 
-    .line 1838
+    .line 1894
     invoke-virtual {p0, v0, v1, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateBackgroundPreviewSurface(Ljava/lang/Object;II)V
 
     :cond_21
@@ -1359,13 +1388,76 @@
 .method private handleBackgroundSurfaceModeSupported(Z)V
     .registers 2
 
-    .line 1826
+    .line 1882
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1827
+    .line 1883
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateBackgroundSurfaceModeSupported(Z)V
+
+    :cond_7
+    return-void
+.end method
+
+.method private handleBadgePreviewSurface(Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;)V
+    .registers 4
+
+    if-nez p1, :cond_3
+
+    goto :goto_21
+
+    .line 1917
+    :cond_3
+    invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectType()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_21
+
+    .line 1918
+    invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getDeviceType()I
+
+    move-result v0
+
+    if-nez v0, :cond_21
+
+    .line 1919
+    iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
+
+    invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObject()Ljava/lang/Object;
+
+    move-result-object v0
+
+    .line 1920
+    invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectWidth()I
+
+    move-result v1
+
+    invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectHeight()I
+
+    move-result p1
+
+    .line 1919
+    invoke-virtual {p0, v0, v1, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateBadgePreviewSurface(Ljava/lang/Object;II)V
+
+    :cond_21
+    :goto_21
+    return-void
+.end method
+
+.method private handleBadgeSurfaceModeSupported(Z)V
+    .registers 2
+
+    .line 1907
+    iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
+
+    if-eqz p0, :cond_7
+
+    .line 1908
+    invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateBadgeSurfaceModeSupported(Z)V
 
     :cond_7
     return-void
@@ -1374,12 +1466,12 @@
 .method private handleCancelTakePicture()V
     .registers 1
 
-    .line 1636
+    .line 1692
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1637
+    .line 1693
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->cancelTakePicture()V
 
     :cond_7
@@ -1389,7 +1481,7 @@
 .method private handleChangeDualVideoFPS(Landroid/util/Range;)V
     .registers 3
 
-    .line 2409
+    .line 2501
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_13
@@ -1400,7 +1492,7 @@
 
     if-eqz v0, :cond_13
 
-    .line 2410
+    .line 2502
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraParameters()Lcom/transsion/camera/adapter/CameraParameters;
@@ -1416,7 +1508,7 @@
 .method private handleChangeParameter(Ljava/lang/String;)V
     .registers 6
 
-    .line 1659
+    .line 1715
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1443,7 +1535,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1660
+    .line 1716
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
     const-string v1, "device_main"
@@ -1454,17 +1546,17 @@
 
     if-eqz v0, :cond_32
 
-    .line 1661
+    .line 1717
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_85
 
-    .line 1662
+    .line 1718
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->changeParameter(Ljava/lang/String;)V
 
     return-void
 
-    .line 1664
+    .line 1720
     :cond_32
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
@@ -1476,17 +1568,17 @@
 
     if-eqz v0, :cond_44
 
-    .line 1665
+    .line 1721
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_85
 
-    .line 1666
+    .line 1722
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->changeParameter(Ljava/lang/String;)V
 
     return-void
 
-    .line 1668
+    .line 1724
     :cond_44
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
@@ -1498,33 +1590,33 @@
 
     if-eqz v0, :cond_85
 
-    .line 1669
+    .line 1725
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mLastSetParameterDevice:Ljava/lang/String;
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
-    .line 1670
+    .line 1726
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
     if-eqz v0, :cond_6b
 
-    .line 1671
+    .line 1727
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_5f
 
-    .line 1672
+    .line 1728
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->changeParameter(Ljava/lang/String;)V
 
-    .line 1674
+    .line 1730
     :cond_5f
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_85
 
-    .line 1675
+    .line 1731
     filled-new-array {p1}, [Ljava/lang/String;
 
     move-result-object p1
@@ -1533,7 +1625,7 @@
 
     return-void
 
-    .line 1677
+    .line 1733
     :cond_6b
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mLastSetParameterDevice:Ljava/lang/String;
 
@@ -1543,21 +1635,21 @@
 
     if-eqz v0, :cond_85
 
-    .line 1678
+    .line 1734
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_7a
 
-    .line 1679
+    .line 1735
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->changeParameter(Ljava/lang/String;)V
 
-    .line 1681
+    .line 1737
     :cond_7a
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_85
 
-    .line 1682
+    .line 1738
     filled-new-array {p1}, [Ljava/lang/String;
 
     move-result-object p1
@@ -1571,7 +1663,7 @@
 .method private varargs handleChangeParameterByKey([Ljava/lang/String;)V
     .registers 4
 
-    .line 1724
+    .line 1780
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
     const-string v1, "device_main"
@@ -1582,17 +1674,17 @@
 
     if-eqz v0, :cond_12
 
-    .line 1725
+    .line 1781
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_23
 
-    .line 1726
+    .line 1782
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->changeParameterByKey([Ljava/lang/String;)V
 
     return-void
 
-    .line 1728
+    .line 1784
     :cond_12
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
@@ -1604,12 +1696,12 @@
 
     if-eqz v0, :cond_23
 
-    .line 1729
+    .line 1785
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_23
 
-    .line 1730
+    .line 1786
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->changeParameterByKey([Ljava/lang/String;)V
 
     :cond_23
@@ -1623,13 +1715,13 @@
 
     goto :goto_3d
 
-    .line 1933
+    .line 2014
     :cond_3
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_3d
 
-    .line 1934
+    .line 2015
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectType()I
 
     move-result v1
@@ -1638,7 +1730,7 @@
 
     move-result-object v2
 
-    .line 1935
+    .line 2016
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectWidth()I
 
     move-result v3
@@ -1647,12 +1739,12 @@
 
     move-result v4
 
-    .line 1934
+    .line 2015
     invoke-virtual {v0, v1, v2, v3, v4}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->checkSurfaceChanged(ILjava/lang/Object;II)Z
 
     move-result v0
 
-    .line 1936
+    .line 2017
     sget-object v1, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1673,16 +1765,16 @@
 
     if-eqz v0, :cond_37
 
-    .line 1938
+    .line 2019
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->handleSetSessionDisplay(Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;)V
 
     return-void
 
-    .line 1940
+    .line 2021
     :cond_37
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->handleStopPreview()V
 
-    .line 1941
+    .line 2022
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->handleStartPreview()V
 
     :cond_3d
@@ -1693,7 +1785,7 @@
 .method private handleCloseCamera()V
     .registers 4
 
-    .line 1409
+    .line 1459
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1720,50 +1812,50 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1410
+    .line 1460
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_33
 
-    .line 1411
+    .line 1461
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->reset()V
 
-    .line 1412
+    .line 1462
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mFrameResultCallback:Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->unRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
 
-    .line 1413
+    .line 1463
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->releaseCamera()V
 
-    .line 1416
+    .line 1466
     :cond_33
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_3f
 
-    .line 1417
+    .line 1467
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->reset()V
 
-    .line 1418
+    .line 1468
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->releaseCamera()V
 
-    .line 1421
+    .line 1471
     :cond_3f
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_46
 
-    .line 1422
+    .line 1472
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->closeCamera()V
 
-    .line 1424
+    .line 1474
     :cond_46
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
@@ -1771,30 +1863,30 @@
 
     if-eqz v0, :cond_50
 
-    .line 1425
+    .line 1475
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->closeCamera()V
 
-    .line 1426
+    .line 1476
     iput-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    .line 1428
+    .line 1478
     :cond_50
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/setting/SettingManager;->updateStreamIds([I)V
 
-    .line 1429
+    .line 1479
     iput-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mPreviewSize:Landroid/util/Size;
 
-    .line 1430
+    .line 1480
     const-string v0, "device_main"
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
-    .line 1431
+    .line 1481
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mLastSetParameterDevice:Ljava/lang/String;
 
-    .line 1433
+    .line 1483
     iget v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mTotalDeviceCount:I
 
     const/4 v1, 0x2
@@ -1803,14 +1895,14 @@
 
     if-ne v0, v1, :cond_6a
 
-    .line 1434
+    .line 1484
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
     move-result-object v0
 
     invoke-virtual {v0, v2}, Lcom/transsion/camera/adapter/CameraAgent;->setOpenDoubleDevice(Z)V
 
-    .line 1436
+    .line 1486
     :cond_6a
     iput v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mTotalDeviceCount:I
 
@@ -1820,7 +1912,7 @@
 .method private handleConfigCommand(Ljava/lang/String;)V
     .registers 5
 
-    .line 1689
+    .line 1745
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1847,7 +1939,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1690
+    .line 1746
     const-string v0, "key_face_detection"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1856,26 +1948,26 @@
 
     if-eqz v0, :cond_37
 
-    .line 1691
+    .line 1747
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_2f
 
-    .line 1692
+    .line 1748
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->configCommand(Ljava/lang/String;)V
 
-    .line 1694
+    .line 1750
     :cond_2f
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_5a
 
-    .line 1695
+    .line 1751
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->configCommand(Ljava/lang/String;)V
 
     return-void
 
-    .line 1699
+    .line 1755
     :cond_37
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
@@ -1887,17 +1979,17 @@
 
     if-eqz v0, :cond_49
 
-    .line 1700
+    .line 1756
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_5a
 
-    .line 1701
+    .line 1757
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->configCommand(Ljava/lang/String;)V
 
     return-void
 
-    .line 1703
+    .line 1759
     :cond_49
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
@@ -1909,12 +2001,12 @@
 
     if-eqz v0, :cond_5a
 
-    .line 1704
+    .line 1760
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_5a
 
-    .line 1705
+    .line 1761
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->configCommand(Ljava/lang/String;)V
 
     :cond_5a
@@ -1924,7 +2016,7 @@
 .method private handleContinuousDone()V
     .registers 2
 
-    .line 1924
+    .line 2005
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_14
@@ -1935,7 +2027,7 @@
 
     if-eqz v0, :cond_14
 
-    .line 1925
+    .line 2006
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraParameters()Lcom/transsion/camera/adapter/CameraParameters;
@@ -1953,7 +2045,7 @@
 .method private handleEnablePreviewStream(Z)V
     .registers 3
 
-    .line 2403
+    .line 2495
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_13
@@ -1964,7 +2056,7 @@
 
     if-eqz v0, :cond_13
 
-    .line 2404
+    .line 2496
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraParameters()Lcom/transsion/camera/adapter/CameraParameters;
@@ -1980,12 +2072,12 @@
 .method private handleEnableVideoAutoFlash(Z)V
     .registers 2
 
-    .line 1764
+    .line 1820
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1765
+    .line 1821
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->enableVideoAutoFlash(Z)V
 
     :cond_7
@@ -1999,7 +2091,7 @@
 
     goto/16 :goto_af
 
-    .line 1376
+    .line 1426
     :cond_4
     const-string v0, "_"
 
@@ -2009,7 +2101,7 @@
 
     if-nez v0, :cond_28
 
-    .line 1378
+    .line 1428
     sget-object p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -2034,53 +2126,53 @@
 
     return-void
 
-    .line 1382
+    .line 1432
     :cond_28
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mArrayId:[Ljava/lang/String;
 
-    .line 1383
+    .line 1433
     array-length p1, v0
 
     iput p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mTotalDeviceCount:I
 
-    .line 1384
+    .line 1434
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mOpenedState:Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;->reset()V
 
-    .line 1385
+    .line 1435
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mClosedState:Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;->reset()V
 
-    .line 1386
+    .line 1436
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mStartCreatSessionState:Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;->reset()V
 
-    .line 1387
+    .line 1437
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mStartPreviewingState:Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;->reset()V
 
-    .line 1388
+    .line 1438
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mStartPreviewedState:Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;->reset()V
 
-    .line 1389
+    .line 1439
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mFirstFrameState:Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;->reset()V
 
-    .line 1390
+    .line 1440
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     const/4 v1, 0x0
 
     if-eqz p1, :cond_79
 
-    .line 1391
+    .line 1441
     sget-object p1, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -2109,51 +2201,51 @@
 
     invoke-static {p1, v2}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1392
+    .line 1442
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     aget-object v2, v0, v1
 
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->openCamera(Ljava/lang/String;)V
 
-    .line 1395
+    .line 1445
     :cond_79
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mNeedOpenSlave:Z
 
-    .line 1396
+    .line 1446
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
     move-result-object p1
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CameraAgent;->setOpenDoubleDevice(Z)V
 
-    .line 1397
+    .line 1447
     iget p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mTotalDeviceCount:I
 
     const/4 v1, 0x1
 
     if-le p1, v1, :cond_af
 
-    .line 1398
+    .line 1448
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
     move-result-object p1
 
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CameraAgent;->setOpenDoubleDevice(Z)V
 
-    .line 1399
+    .line 1449
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-nez p1, :cond_ad
 
-    .line 1400
+    .line 1450
     new-instance p1, Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-direct {p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;-><init>()V
 
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    .line 1401
+    .line 1451
     aget-object v0, v0, v1
 
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
@@ -2164,7 +2256,7 @@
 
     invoke-virtual {p1, v0, v2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->init(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;)V
 
-    .line 1402
+    .line 1452
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mDeviceStateCallback:Lcom/transsion/camera/app/common/mode/SubDeviceControl$NotifyDeviceStateCallback;
@@ -2173,7 +2265,7 @@
 
     invoke-virtual {p1, v0, v2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->setCallback(Lcom/transsion/camera/app/common/mode/SubDeviceControl$NotifyDeviceStateCallback;Lcom/transsion/camera/app/common/mode/SubDeviceControl$MainControlInfoCallback;)V
 
-    .line 1404
+    .line 1454
     :cond_ad
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mNeedOpenSlave:Z
 
@@ -2185,12 +2277,12 @@
 .method private handleReConfigureSession()V
     .registers 1
 
-    .line 1475
+    .line 1525
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1476
+    .line 1526
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->reConfigureSession()V
 
     :cond_7
@@ -2200,12 +2292,12 @@
 .method private handleRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
     .registers 2
 
-    .line 1906
+    .line 1987
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1907
+    .line 1988
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->registerFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
 
     :cond_7
@@ -2215,24 +2307,24 @@
 .method private handleRestoreParameters(Z)V
     .registers 3
 
-    .line 1889
+    .line 1970
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_7
 
-    .line 1890
+    .line 1971
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->restoreParameters(Z)V
 
-    .line 1892
+    .line 1973
     :cond_7
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p1, :cond_13
 
-    .line 1893
+    .line 1974
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->releaseCamera()V
 
-    .line 1894
+    .line 1975
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->closeCamera()V
@@ -2240,7 +2332,7 @@
     :cond_13
     const/4 p1, 0x1
 
-    .line 1896
+    .line 1977
     iput p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mTotalDeviceCount:I
 
     return-void
@@ -2249,7 +2341,7 @@
 .method private handleSetCaptureTag(I)V
     .registers 3
 
-    .line 1918
+    .line 1999
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_13
@@ -2260,7 +2352,7 @@
 
     if-eqz v0, :cond_13
 
-    .line 1919
+    .line 2000
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraParameters()Lcom/transsion/camera/adapter/CameraParameters;
@@ -2276,7 +2368,7 @@
 .method private handleSetCaptureZSLTimestamps([J)V
     .registers 3
 
-    .line 1947
+    .line 2028
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_13
@@ -2287,7 +2379,7 @@
 
     if-eqz v0, :cond_13
 
-    .line 1948
+    .line 2029
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraParameters()Lcom/transsion/camera/adapter/CameraParameters;
@@ -2303,12 +2395,12 @@
 .method private handleSetFaceDetectionListener(Lcom/transsion/camera/adapter/CameraProxy$IFaceDetectionListener;)V
     .registers 2
 
-    .line 1845
+    .line 1926
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1846
+    .line 1927
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->setFaceDetectionListener(Lcom/transsion/camera/adapter/CameraProxy$IFaceDetectionListener;)V
 
     :cond_7
@@ -2322,7 +2414,7 @@
 
     goto/16 :goto_11c
 
-    .line 1497
+    .line 1547
     :cond_4
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2364,7 +2456,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1498
+    .line 1548
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectType()I
 
     move-result v1
@@ -2373,7 +2465,7 @@
 
     if-ne v1, v2, :cond_f9
 
-    .line 1500
+    .line 1550
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     const/4 v3, 0x0
@@ -2391,7 +2483,7 @@
     :cond_46
     move v1, v3
 
-    .line 1502
+    .line 1552
     :goto_47
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getDeviceType()I
 
@@ -2401,36 +2493,36 @@
 
     if-nez v4, :cond_71
 
-    .line 1503
+    .line 1553
     iget-object v4, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v4, :cond_a2
 
     if-eqz v1, :cond_60
 
-    .line 1504
+    .line 1554
     iget v6, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mDeviceState:I
 
     if-ne v6, v5, :cond_60
 
-    .line 1505
+    .line 1555
     invoke-virtual {v4}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->stopPreview()V
 
-    .line 1506
+    .line 1556
     iput-boolean v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainPreviewStopped:Z
 
-    .line 1507
+    .line 1557
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainControlInfo:Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
 
     goto :goto_a2
 
-    .line 1509
+    .line 1559
     :cond_60
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObject()Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 1510
+    .line 1560
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectWidth()I
 
     move-result v6
@@ -2439,14 +2531,14 @@
 
     move-result p1
 
-    .line 1509
+    .line 1559
     invoke-virtual {v4, v2, v6, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updatePreviewSurface(Ljava/lang/Object;II)Z
 
     move-result p1
 
     goto :goto_a3
 
-    .line 1514
+    .line 1564
     :cond_71
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getDeviceType()I
 
@@ -2454,7 +2546,7 @@
 
     if-ne v4, v2, :cond_a2
 
-    .line 1515
+    .line 1565
     iget-object v4, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v4, :cond_a2
@@ -2467,25 +2559,25 @@
 
     if-eqz v1, :cond_91
 
-    .line 1516
+    .line 1566
     iget v4, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mDeviceState:I
 
     if-ne v4, v5, :cond_91
 
-    .line 1517
+    .line 1567
     iget-object v4, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {v4}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->stopPreview()V
 
-    .line 1518
+    .line 1568
     iput-boolean v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlavePreviewStopped:Z
 
-    .line 1519
+    .line 1569
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveControlInfo:Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
 
     goto :goto_a2
 
-    .line 1521
+    .line 1571
     :cond_91
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
@@ -2493,7 +2585,7 @@
 
     move-result-object v4
 
-    .line 1522
+    .line 1572
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectWidth()I
 
     move-result v6
@@ -2502,7 +2594,7 @@
 
     move-result p1
 
-    .line 1521
+    .line 1571
     invoke-virtual {v2, v4, v6, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updatePreviewSurface(Ljava/lang/Object;II)Z
 
     :cond_a2
@@ -2512,7 +2604,7 @@
     :goto_a3
     if-eqz v1, :cond_ee
 
-    .line 1527
+    .line 1577
     iget-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainPreviewStopped:Z
 
     if-eqz v1, :cond_ee
@@ -2525,7 +2617,7 @@
 
     if-ne v1, v5, :cond_ee
 
-    .line 1528
+    .line 1578
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainControlInfo:Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
@@ -2536,7 +2628,7 @@
 
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainControlInfo:Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
 
-    .line 1529
+    .line 1579
     invoke-virtual {v2}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectWidth()I
 
     move-result v2
@@ -2547,12 +2639,12 @@
 
     move-result v4
 
-    .line 1528
+    .line 1578
     invoke-virtual {p1, v1, v2, v4}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updatePreviewSurface(Ljava/lang/Object;II)Z
 
     move-result p1
 
-    .line 1530
+    .line 1580
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v1, :cond_ea
@@ -2563,7 +2655,7 @@
 
     if-nez v1, :cond_ea
 
-    .line 1531
+    .line 1581
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveControlInfo:Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
@@ -2574,7 +2666,7 @@
 
     iget-object v4, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveControlInfo:Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
 
-    .line 1532
+    .line 1582
     invoke-virtual {v4}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectWidth()I
 
     move-result v4
@@ -2585,30 +2677,30 @@
 
     move-result v5
 
-    .line 1531
+    .line 1581
     invoke-virtual {v1, v2, v4, v5}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updatePreviewSurface(Ljava/lang/Object;II)Z
 
-    .line 1534
+    .line 1584
     :cond_ea
     iput-boolean v3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainPreviewStopped:Z
 
-    .line 1535
+    .line 1585
     iput-boolean v3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlavePreviewStopped:Z
 
     :cond_ee
     if-eqz p1, :cond_11c
 
-    .line 1539
+    .line 1589
     const-string p1, "GLPreview Create done and Inflate other UI."
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1540
+    .line 1590
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->onModeSettingReady()V
 
     return-void
 
-    .line 1542
+    .line 1592
     :cond_f9
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectType()I
 
@@ -2618,7 +2710,7 @@
 
     if-ne v0, v1, :cond_11c
 
-    .line 1543
+    .line 1593
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObject()Ljava/lang/Object;
@@ -2633,7 +2725,7 @@
 
     move-result v4
 
-    .line 1544
+    .line 1594
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectWidth()I
 
     move-result v5
@@ -2646,7 +2738,7 @@
 
     move-result v7
 
-    .line 1543
+    .line 1593
     invoke-virtual/range {v2 .. v7}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateVideoSurface(Landroid/view/Surface;IIIZ)V
 
     :cond_11c
@@ -2657,7 +2749,7 @@
 .method private handleShutterSoundPlay(ILcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;)V
     .registers 5
 
-    .line 1863
+    .line 1944
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurMainDevice:Ljava/lang/String;
 
     const-string v1, "device_main"
@@ -2668,23 +2760,23 @@
 
     if-eqz v0, :cond_12
 
-    .line 1864
+    .line 1945
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_19
 
-    .line 1865
+    .line 1946
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->shutterSoundPlay(ILcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;)V
 
     return-void
 
-    .line 1868
+    .line 1949
     :cond_12
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_19
 
-    .line 1869
+    .line 1950
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->shutterSoundPlay(ILcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;)V
 
     :cond_19
@@ -2694,7 +2786,7 @@
 .method private handleShutterSoundPlay(Ljava/lang/String;)V
     .registers 4
 
-    .line 1851
+    .line 1932
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurMainDevice:Ljava/lang/String;
 
     const-string v1, "device_main"
@@ -2705,23 +2797,23 @@
 
     if-eqz v0, :cond_12
 
-    .line 1852
+    .line 1933
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_19
 
-    .line 1853
+    .line 1934
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->shutterSoundPlay(Ljava/lang/String;)V
 
     return-void
 
-    .line 1856
+    .line 1937
     :cond_12
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_19
 
-    .line 1857
+    .line 1938
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->shutterSoundPlay(Ljava/lang/String;)V
 
     :cond_19
@@ -2735,7 +2827,7 @@
 
     goto :goto_21
 
-    .line 1811
+    .line 1867
     :cond_3
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectType()I
 
@@ -2745,21 +2837,21 @@
 
     if-ne v0, v1, :cond_21
 
-    .line 1812
+    .line 1868
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getDeviceType()I
 
     move-result v0
 
     if-nez v0, :cond_21
 
-    .line 1813
+    .line 1869
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObject()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 1814
+    .line 1870
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->getObjectWidth()I
 
     move-result v1
@@ -2768,7 +2860,7 @@
 
     move-result p1
 
-    .line 1813
+    .line 1869
     invoke-virtual {p0, v0, v1, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateSlavePreviewSurface(Ljava/lang/Object;II)V
 
     :cond_21
@@ -2779,12 +2871,12 @@
 .method private handleSlaveSurfaceModeSupported(Z)V
     .registers 2
 
-    .line 1801
+    .line 1857
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1802
+    .line 1858
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateSlaveSurfaceModeSupported(Z)V
 
     :cond_7
@@ -2794,12 +2886,12 @@
 .method private handleSnapShot(Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;)V
     .registers 2
 
-    .line 1758
+    .line 1814
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1759
+    .line 1815
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->videoSnapShot(Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;)V
 
     :cond_7
@@ -2809,12 +2901,12 @@
 .method private handleStartContinuousShot(I)V
     .registers 3
 
-    .line 1642
+    .line 1698
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_9
 
-    .line 1643
+    .line 1699
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mContext:Landroid/content/Context;
 
     invoke-virtual {v0, p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->startContinuousShot(Landroid/content/Context;I)V
@@ -2826,12 +2918,12 @@
 .method private handleStartPreview()V
     .registers 1
 
-    .line 1457
+    .line 1507
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1458
+    .line 1508
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->startPreview()V
 
     :cond_7
@@ -2841,17 +2933,17 @@
 .method private handleStartRecording(Lcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;Z)V
     .registers 4
 
-    .line 1744
+    .line 1800
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_c
 
-    .line 1745
+    .line 1801
     invoke-virtual {v0, p1, p2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->startRecording(Lcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;Z)V
 
     const/16 p1, 0x65
 
-    .line 1746
+    .line 1802
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->hookDisturbStatus(I)V
 
     :cond_c
@@ -2861,12 +2953,12 @@
 .method private handleStopContinuousShot()V
     .registers 1
 
-    .line 1648
+    .line 1704
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1649
+    .line 1705
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->stopContinuousShot()V
 
     :cond_7
@@ -2876,12 +2968,12 @@
 .method private handleStopContinuousShotCount()V
     .registers 1
 
-    .line 1653
+    .line 1709
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1654
+    .line 1710
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->stopContinuousShotCount()V
 
     :cond_7
@@ -2891,7 +2983,7 @@
 .method private handleStopFaceDetection()V
     .registers 2
 
-    .line 1487
+    .line 1537
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_14
@@ -2902,7 +2994,7 @@
 
     if-eqz v0, :cond_14
 
-    .line 1488
+    .line 1538
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraParameters()Lcom/transsion/camera/adapter/CameraParameters;
@@ -2920,12 +3012,12 @@
 .method private handleStopPreview()V
     .registers 1
 
-    .line 1463
+    .line 1513
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1464
+    .line 1514
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->stopPreview()V
 
     :cond_7
@@ -2935,17 +3027,17 @@
 .method private handleStopRecording()V
     .registers 2
 
-    .line 1751
+    .line 1807
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_c
 
-    .line 1752
+    .line 1808
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->stopRecording()V
 
     const/16 v0, 0x68
 
-    .line 1753
+    .line 1809
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->hookDisturbStatus(I)V
 
     :cond_c
@@ -2955,12 +3047,12 @@
 .method private handleStopRepeating()V
     .registers 1
 
-    .line 1469
+    .line 1519
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1470
+    .line 1520
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->stopRepeating()V
 
     :cond_7
@@ -2972,18 +3064,18 @@
 
     const/4 v0, 0x1
 
-    .line 1549
+    .line 1599
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mModeChanged:Z
 
     const/4 v0, 0x0
 
-    .line 1550
+    .line 1600
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mIsZooming:Z
 
-    .line 1551
+    .line 1601
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mNextMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
-    .line 1553
+    .line 1603
     sget-object p1, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -3004,7 +3096,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1554
+    .line 1604
     iget p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mDeviceState:I
 
     const/4 v0, 0x3
@@ -3015,21 +3107,21 @@
 
     if-ne p1, v0, :cond_35
 
-    .line 1556
+    .line 1606
     :cond_28
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurrentMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
-    .line 1557
+    .line 1607
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mNextMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
-    .line 1558
+    .line 1608
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->switchMode()Z
 
     move-result v1
 
     if-eqz v1, :cond_35
 
-    .line 1560
+    .line 1610
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->startWithMode(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;)V
 
     :cond_35
@@ -3039,12 +3131,12 @@
 .method private handleSwitchOfflineSession(I)V
     .registers 2
 
-    .line 1481
+    .line 1531
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1482
+    .line 1532
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->switchToOfflineSession(I)V
 
     :cond_7
@@ -3054,7 +3146,7 @@
 .method private handleSwitchParameters(Ljava/lang/String;)V
     .registers 5
 
-    .line 1881
+    .line 1962
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3073,7 +3165,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1882
+    .line 1963
     const-string v0, "device_both"
 
     invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -3082,12 +3174,12 @@
 
     if-eqz v0, :cond_22
 
-    .line 1883
+    .line 1964
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mLastSetParameterDevice:Ljava/lang/String;
 
-    .line 1885
+    .line 1966
     :cond_22
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
@@ -3097,12 +3189,12 @@
 .method private handleTakePicture()V
     .registers 1
 
-    .line 1630
+    .line 1686
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1631
+    .line 1687
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->takePicture()V
 
     :cond_7
@@ -3112,12 +3204,12 @@
 .method private handleTakePictureForRestriction(Lcom/transsion/camera/app/common/relation/Relation;)V
     .registers 2
 
-    .line 1900
+    .line 1981
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1901
+    .line 1982
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->takePictureForRestriction(Lcom/transsion/camera/app/common/relation/Relation;)V
 
     :cond_7
@@ -3127,7 +3219,7 @@
 .method private handleTripodModeChanged(Z)V
     .registers 5
 
-    .line 2415
+    .line 2507
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3146,7 +3238,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2416
+    .line 2508
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_29
@@ -3157,7 +3249,7 @@
 
     if-eqz v0, :cond_29
 
-    .line 2417
+    .line 2509
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraParameters()Lcom/transsion/camera/adapter/CameraParameters;
@@ -3173,31 +3265,31 @@
 .method private handleUnInit()V
     .registers 3
 
-    .line 1447
+    .line 1497
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "handleUnInit mHandler = null"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1448
+    .line 1498
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_f
 
-    .line 1449
+    .line 1499
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 1451
+    .line 1501
     :cond_f
     iput-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
-    .line 1452
+    .line 1502
     iput-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    .line 1453
+    .line 1503
     iput-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     return-void
@@ -3206,12 +3298,12 @@
 .method private handleUnRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
     .registers 2
 
-    .line 1912
+    .line 1993
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1913
+    .line 1994
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->unRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
 
     :cond_7
@@ -3221,12 +3313,12 @@
 .method private handleUpdateAuxSurfaceStatus(Z)V
     .registers 2
 
-    .line 1776
+    .line 1832
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1777
+    .line 1833
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateAuxSurfaceStatus(Z)V
 
     :cond_7
@@ -3236,13 +3328,28 @@
 .method private handleUpdateBackgroundSurfaceStatus(Z)V
     .registers 2
 
-    .line 1820
+    .line 1876
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1821
+    .line 1877
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateBackgroundSurfaceStatus(Z)V
+
+    :cond_7
+    return-void
+.end method
+
+.method private handleUpdateBadgeSurfaceStatus(Z)V
+    .registers 2
+
+    .line 1901
+    iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
+
+    if-eqz p0, :cond_7
+
+    .line 1902
+    invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateBadgeSurfaceStatus(Z)V
 
     :cond_7
     return-void
@@ -3251,12 +3358,12 @@
 .method private handleUpdateFocusMode(Ljava/lang/String;)V
     .registers 2
 
-    .line 1770
+    .line 1826
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1771
+    .line 1827
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateFocusMode(Ljava/lang/String;)V
 
     :cond_7
@@ -3266,16 +3373,16 @@
 .method private handleUpdateSessionSize(Lcom/transsion/camera/app/common/mode/ICameraMode;)V
     .registers 8
 
-    .line 1566
+    .line 1616
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurrentMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
-    if-eqz v0, :cond_127
+    if-eqz v0, :cond_143
 
     if-eq v0, p1, :cond_8
 
-    goto/16 :goto_127
+    goto/16 :goto_143
 
-    .line 1572
+    .line 1622
     :cond_8
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
@@ -3287,7 +3394,7 @@
 
     if-eqz p1, :cond_1a
 
-    .line 1573
+    .line 1623
     sget-object p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "handleUpdateSessionSize mMainDevice.isClosed"
@@ -3296,13 +3403,13 @@
 
     return-void
 
-    .line 1578
+    .line 1628
     :cond_1a
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p1, :cond_23
 
-    .line 1579
+    .line 1629
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
 
     move-result-object p1
@@ -3312,25 +3419,25 @@
     :cond_23
     const/4 p1, 0x0
 
-    .line 1581
+    .line 1631
     :goto_24
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->isSatModeSupport()Z
 
     move-result v0
 
-    .line 1582
+    .line 1632
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->getSupportedPreviewSizes()Ljava/util/List;
 
     move-result-object p1
 
-    .line 1583
+    .line 1633
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurrentMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
     invoke-interface {v1, p1}, Lcom/transsion/camera/app/common/mode/ICameraMode;->getPreviewSize(Ljava/util/List;)Landroid/util/Size;
 
     move-result-object v1
 
-    .line 1584
+    .line 1634
     sget-object v2, Lcom/transsion/camera/utils/FeatureSupport;->sDbgPrevSizeStr:Ljava/lang/String;
 
     invoke-static {v2}, Lcom/transsion/camera/utils/FeatureSupport;->getDbgSize(Ljava/lang/String;)Landroid/util/Size;
@@ -3341,7 +3448,7 @@
 
     move-object v1, v2
 
-    .line 1588
+    .line 1638
     :cond_3b
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurrentMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
@@ -3351,21 +3458,21 @@
 
     iput-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAuxPreviewSize:Landroid/util/Size;
 
-    .line 1589
+    .line 1639
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurrentMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
     invoke-interface {v2}, Lcom/transsion/camera/app/common/mode/ICameraMode;->getFpsRange()Landroid/util/Range;
 
     move-result-object v2
 
-    .line 1590
+    .line 1640
     sget v3, Lcom/transsion/camera/utils/FeatureSupport;->sDbgPrevFpsMax:I
 
     const/4 v4, 0x5
 
     if-le v3, v4, :cond_5b
 
-    .line 1591
+    .line 1641
     new-instance v2, Landroid/util/Range;
 
     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -3378,13 +3485,13 @@
 
     invoke-direct {v2, v4, v3}, Landroid/util/Range;-><init>(Ljava/lang/Comparable;Ljava/lang/Comparable;)V
 
-    .line 1593
+    .line 1643
     :cond_5b
     invoke-static {v1, p1}, Lcom/transsion/camera/utils/CameraUtil;->getMinSizeForSupport(Landroid/util/Size;Ljava/util/List;)Landroid/util/Size;
 
     move-result-object p1
 
-    .line 1594
+    .line 1645
     sget-object v3, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -3419,54 +3526,60 @@
 
     invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
+    const-string v5, ", badgePreviewSize:"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
     invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v4
 
     invoke-static {v3, v4}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-eqz v1, :cond_f1
+    if-eqz v1, :cond_10d
 
-    .line 1596
+    .line 1648
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mPreviewSize:Landroid/util/Size;
 
     invoke-virtual {v1, v3}, Landroid/util/Size;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-nez v3, :cond_f1
+    if-nez v3, :cond_10d
 
-    .line 1597
+    .line 1649
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    if-eqz v3, :cond_a4
+    if-eqz v3, :cond_ac
 
-    .line 1598
+    .line 1650
     iget-object v4, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAuxPreviewSize:Landroid/util/Size;
 
-    invoke-virtual {v3, v1, v4, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updatePreviewSize(Landroid/util/Size;Landroid/util/Size;Landroid/util/Size;)V
+    invoke-virtual {v3, v1, v4, p1, v1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updatePreviewSize(Landroid/util/Size;Landroid/util/Size;Landroid/util/Size;Landroid/util/Size;)V
 
-    .line 1600
-    :cond_a4
+    .line 1652
+    :cond_ac
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    if-eqz v3, :cond_b5
+    if-eqz v3, :cond_bd
 
     invoke-virtual {v3}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->isClosed()Z
 
     move-result v3
 
-    if-nez v3, :cond_b5
+    if-nez v3, :cond_bd
 
-    .line 1601
+    .line 1653
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     iget-object v4, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAuxPreviewSize:Landroid/util/Size;
 
-    invoke-virtual {v3, v1, v4, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updatePreviewSize(Landroid/util/Size;Landroid/util/Size;Landroid/util/Size;)V
+    invoke-virtual {v3, v1, v4, p1, v1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updatePreviewSize(Landroid/util/Size;Landroid/util/Size;Landroid/util/Size;Landroid/util/Size;)V
 
-    .line 1603
-    :cond_b5
+    .line 1655
+    :cond_bd
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-virtual {v1}, Landroid/util/Size;->getWidth()I
@@ -3479,12 +3592,12 @@
 
     invoke-interface {v3, v4, v5}, Lcom/transsion/camera/app/common/IAppUI;->setPreviewSize(II)V
 
-    .line 1604
+    .line 1656
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAuxPreviewSize:Landroid/util/Size;
 
-    if-eqz v3, :cond_e2
+    if-eqz v3, :cond_ea
 
-    .line 1605
+    .line 1657
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     iget-object v4, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
@@ -3495,7 +3608,7 @@
 
     invoke-interface {v3, v0, v4}, Lcom/transsion/camera/app/common/IAppUI;->setAuxPreviewLensSupport(ZLjava/lang/String;)V
 
-    .line 1606
+    .line 1658
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAuxPreviewSize:Landroid/util/Size;
@@ -3512,10 +3625,10 @@
 
     invoke-interface {v0, v3, v4}, Lcom/transsion/camera/app/common/IAppUI;->setAuxPreviewSize(II)V
 
-    :cond_e2
-    if-eqz p1, :cond_f1
+    :cond_ea
+    if-eqz p1, :cond_f9
 
-    .line 1609
+    .line 1661
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-virtual {p1}, Landroid/util/Size;->getWidth()I
@@ -3528,71 +3641,93 @@
 
     invoke-interface {v0, v3, v4}, Lcom/transsion/camera/app/common/IAppUI;->setBackgroundPreviewSize(II)V
 
-    .line 1612
-    :cond_f1
+    .line 1663
+    :cond_f9
+    iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
+
+    invoke-virtual {v1}, Landroid/util/Size;->getWidth()I
+
+    move-result v3
+
+    invoke-virtual {v1}, Landroid/util/Size;->getHeight()I
+
+    move-result v4
+
+    invoke-interface {v0, v3, v4}, Lcom/transsion/camera/app/common/IAppUI;->setBadgePreviewSize(II)V
+
+    .line 1664
+    iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mPreviewSizeChangeCallback:Lcom/transsion/camera/app/common/IAppUIListener$IPreviewSizeChangeListener;
+
+    if-eqz v0, :cond_10d
+
+    .line 1665
+    invoke-interface {v0}, Lcom/transsion/camera/app/common/IAppUIListener$IPreviewSizeChangeListener;->onPreviewSizeChanged()V
+
+    .line 1668
+    :cond_10d
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurrentMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mPreviewSize:Landroid/util/Size;
 
     invoke-interface {v0, v3, v1}, Lcom/transsion/camera/app/common/mode/ICameraMode;->updatePreviewSize(Landroid/util/Size;Landroid/util/Size;)V
 
-    .line 1613
+    .line 1669
     iput-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mPreviewSize:Landroid/util/Size;
 
-    .line 1614
+    .line 1670
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mBackgroundPreviewSize:Landroid/util/Size;
 
-    .line 1616
+    .line 1672
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    if-eqz p1, :cond_10d
+    if-eqz p1, :cond_129
 
-    .line 1617
+    .line 1673
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateFpsRange(Landroid/util/Range;)V
 
-    .line 1618
+    .line 1674
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updatePictureSurface()V
 
-    .line 1619
+    .line 1675
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updatePostViewSurface()V
 
-    .line 1622
-    :cond_10d
+    .line 1678
+    :cond_129
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    if-eqz p1, :cond_126
+    if-eqz p1, :cond_142
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->isClosed()Z
 
     move-result p1
 
-    if-nez p1, :cond_126
+    if-nez p1, :cond_142
 
-    .line 1623
+    .line 1679
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p1, v2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateFpsRange(Landroid/util/Range;)V
 
-    .line 1624
+    .line 1680
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updatePictureSurface()V
 
-    .line 1625
+    .line 1681
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updatePostViewSurface()V
 
-    :cond_126
+    :cond_142
     return-void
 
-    .line 1567
-    :cond_127
-    :goto_127
+    .line 1617
+    :cond_143
+    :goto_143
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3625,7 +3760,7 @@
 .method private handleZoomValueChanged(Ljava/lang/String;)V
     .registers 4
 
-    .line 1711
+    .line 1767
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
     const-string v1, "device_main"
@@ -3636,17 +3771,17 @@
 
     if-eqz v0, :cond_12
 
-    .line 1712
+    .line 1768
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_23
 
-    .line 1713
+    .line 1769
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->onZoomValueChanged(Ljava/lang/String;)V
 
     return-void
 
-    .line 1715
+    .line 1771
     :cond_12
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
@@ -3658,12 +3793,12 @@
 
     if-eqz v0, :cond_23
 
-    .line 1716
+    .line 1772
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_23
 
-    .line 1717
+    .line 1773
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->onZoomValueChanged(Ljava/lang/String;)V
 
     :cond_23
@@ -3673,12 +3808,12 @@
 .method private handlerPostRestriction(Lcom/transsion/camera/app/common/relation/Relation;)V
     .registers 2
 
-    .line 1875
+    .line 1956
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1876
+    .line 1957
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->postRestriction(Lcom/transsion/camera/app/common/relation/Relation;)V
 
     :cond_7
@@ -3688,7 +3823,7 @@
 .method private isDifferentSideCombination()Z
     .registers 3
 
-    .line 2434
+    .line 2526
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mArrayId:[Ljava/lang/String;
 
     if-eqz p0, :cond_11
@@ -3718,7 +3853,7 @@
 .method private isNotifyComplete(Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;Ljava/lang/String;)Z
     .registers 6
 
-    .line 2271
+    .line 2363
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_11
@@ -3733,10 +3868,10 @@
 
     if-eqz v0, :cond_11
 
-    .line 2272
+    .line 2364
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;->enter()V
 
-    .line 2275
+    .line 2367
     :cond_11
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
@@ -3752,10 +3887,10 @@
 
     if-eqz v0, :cond_22
 
-    .line 2276
+    .line 2368
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;->enter()V
 
-    .line 2279
+    .line 2371
     :cond_22
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;->getCount()I
 
@@ -3765,7 +3900,7 @@
 
     if-ge v0, v1, :cond_64
 
-    .line 2280
+    .line 2372
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3792,7 +3927,7 @@
 
     invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 2281
+    .line 2373
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;->getCount()I
 
     move-result p1
@@ -3811,14 +3946,14 @@
 
     move-result-object p0
 
-    .line 2280
+    .line 2372
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     const/4 p0, 0x0
 
     return p0
 
-    .line 2285
+    .line 2377
     :cond_64
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$NotifyState;->reset()V
 
@@ -3827,15 +3962,58 @@
     return p0
 .end method
 
+.method private isUnderWaterMode(Lcom/transsion/camera/app/common/mode/ICameraMode;)Z
+    .registers 3
+
+    .line 2338
+    const-string p0, "com.transsion.camera.feature.mode.underwater.UnderwaterModeEntry"
+
+    invoke-interface {p1}, Lcom/transsion/camera/app/common/mode/ICameraMode;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_1b
+
+    const-string p0, "com.transsion.camera.feature.mode.underwater.UnderwaterVideoModeEntry"
+
+    .line 2339
+    invoke-interface {p1}, Lcom/transsion/camera/app/common/mode/ICameraMode;->getName()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_19
+
+    goto :goto_1b
+
+    :cond_19
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_1b
+    :goto_1b
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
 .method private notifyCameraError(I)V
     .registers 2
 
-    .line 2265
+    .line 2357
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCameraErrorListener:Lcom/transsion/camera/app/common/IApp$ICameraErrorListener;
 
     if-eqz p0, :cond_7
 
-    .line 2266
+    .line 2358
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/IApp$ICameraErrorListener;->onCameraError(I)V
 
     :cond_7
@@ -3845,10 +4023,10 @@
 .method private notifyCameraState(I)V
     .registers 3
 
-    .line 2258
+    .line 2350
     iput p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mDeviceState:I
 
-    .line 2259
+    .line 2351
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mStateCB:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
@@ -3868,7 +4046,7 @@
 
     check-cast v0, Lcom/transsion/camera/app/common/ICameraControl$ICameraStateCallback;
 
-    .line 2260
+    .line 2352
     invoke-interface {v0, p1}, Lcom/transsion/camera/app/common/ICameraControl$ICameraStateCallback;->onCameraStateChanged(I)V
 
     goto :goto_8
@@ -3882,7 +4060,7 @@
 
     if-nez p1, :cond_7
 
-    .line 2139
+    .line 2217
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCaptureOfflineLock:Lcom/transsion/camera/utils/StateWait;
 
     invoke-virtual {p0}, Lcom/transsion/camera/utils/StateWait;->notifyState()V
@@ -3896,7 +4074,7 @@
 
     monitor-enter p0
 
-    .line 2291
+    .line 2383
     :try_start_1
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mIsModeSettingReady:Z
 
@@ -3904,10 +4082,10 @@
 
     const/4 v0, 0x1
 
-    .line 2292
+    .line 2384
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mIsModeSettingReady:Z
 
-    .line 2293
+    .line 2385
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/common/IAppUI;->onModeSettingReady()V
@@ -3921,7 +4099,7 @@
 
     goto :goto_12
 
-    .line 2295
+    .line 2387
     :cond_10
     :goto_10
     monitor-exit p0
@@ -3940,14 +4118,14 @@
 .method private processAnalyticsCameraId(Ljava/lang/String;)V
     .registers 3
 
-    .line 2306
+    .line 2398
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p0
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setCameraId(Ljava/lang/String;)V
 
-    .line 2307
+    .line 2399
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p0
@@ -3972,13 +4150,13 @@
 
     const/4 v0, 0x0
 
-    .line 2299
+    .line 2391
     :try_start_2
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mIsModeSettingReady:Z
     :try_end_4
     .catchall {:try_start_2 .. :try_end_4} :catchall_6
 
-    .line 2300
+    .line 2392
     monitor-exit p0
 
     return-void
@@ -3997,29 +4175,66 @@
 .method private setLowConfigReduceLoading(Z)V
     .registers 2
 
-    .line 1953
+    .line 2034
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 1954
+    .line 2035
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->setLowConfigReduceLoading(Z)V
 
     :cond_7
     return-void
 .end method
 
+.method private showModePickerUiWhenExitUnderwaterMode(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;)V
+    .registers 3
+
+    if-eqz p1, :cond_19
+
+    if-nez p2, :cond_5
+
+    goto :goto_19
+
+    .line 2332
+    :cond_5
+    invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->isUnderWaterMode(Lcom/transsion/camera/app/common/mode/ICameraMode;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_19
+
+    invoke-direct {p0, p2}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->isUnderWaterMode(Lcom/transsion/camera/app/common/mode/ICameraMode;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_19
+
+    iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
+
+    if-eqz p0, :cond_19
+
+    const/4 p1, 0x1
+
+    .line 2333
+    invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/IAppUI;->showOrHideModePickerFromUnderwater(Z)V
+
+    :cond_19
+    :goto_19
+    return-void
+.end method
+
 .method private startWithMode(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;)V
     .registers 10
 
-    .line 2201
+    .line 2279
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startWithMode, oldMode:"
+    const-string/jumbo v2, "startWithMode, oldMode:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4057,14 +4272,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2202
+    .line 2280
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManagerProxy;->getInstance()Lcom/transsion/camera/app/common/storage/BackgroundStorageManagerProxy;
 
     move-result-object v0
 
     invoke-virtual {v0, p1, p2}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManagerProxy;->updateTranssionCameraMode(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;)V
 
-    .line 2203
+    .line 2281
     invoke-static {}, Lcom/transsion/camera/thub/TranSchedManagerProxy;->getInstance()Lcom/transsion/camera/thub/TranSchedManagerProxy;
 
     move-result-object v0
@@ -4075,7 +4290,7 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/thub/TranSchedManagerProxy;->setCamTranSched(I)V
 
-    .line 2204
+    .line 2282
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->getCurrentCameraId()Ljava/lang/String;
 
     move-result-object v0
@@ -4088,30 +4303,33 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/VideoQualityUtils;->setCameraFacing(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 2205
-    const-string v0, "startWithMode"
+    .line 2283
+    const-string/jumbo v0, "startWithMode"
 
     invoke-static {v0}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 2206
+    .line 2284
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    if-eqz v0, :cond_61
+    if-eqz v0, :cond_63
 
-    .line 2207
+    .line 2285
     invoke-virtual {v0, p1, p2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateCurrentModeAndType(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;)V
 
-    .line 2209
-    :cond_61
+    .line 2287
+    :cond_63
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    if-eqz v0, :cond_68
+    if-eqz v0, :cond_6a
 
-    .line 2210
+    .line 2288
     invoke-virtual {v0, p1, p2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateCurrentModeAndType(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;)V
 
-    .line 2213
-    :cond_68
+    .line 2290
+    :cond_6a
+    invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->showModePickerUiWhenExitUnderwaterMode(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;)V
+
+    .line 2291
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurSetParameterDevice:Ljava/lang/String;
 
     const-string v1, "device_main"
@@ -4126,20 +4344,20 @@
 
     const/4 v4, 0x1
 
-    if-nez v0, :cond_a5
+    if-nez v0, :cond_aa
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mArrayId:[Ljava/lang/String;
 
-    if-eqz v0, :cond_a5
+    if-eqz v0, :cond_aa
 
     array-length v0, v0
 
-    if-ne v0, v4, :cond_7d
+    if-ne v0, v4, :cond_82
 
-    goto :goto_a5
+    goto :goto_aa
 
-    .line 2225
-    :cond_7d
+    .line 2303
+    :cond_82
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
@@ -4152,41 +4370,41 @@
 
     invoke-virtual {v0, v1, v5}, Lcom/transsion/camera/app/common/setting/SettingManager;->updateMode(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode;)V
 
-    .line 2226
+    .line 2304
     const-string v0, "device_slave"
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurMainDevice:Ljava/lang/String;
 
-    .line 2227
+    .line 2305
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    if-eqz v0, :cond_95
+    if-eqz v0, :cond_9a
 
-    .line 2228
+    .line 2306
     invoke-virtual {v0, p1, p2, v4, v3}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateModeSetting(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;ZLjava/lang/String;)V
 
-    .line 2231
-    :cond_95
+    .line 2309
+    :cond_9a
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    if-eqz v0, :cond_ce
+    if-eqz v0, :cond_d3
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->isClosed()Z
 
     move-result v0
 
-    if-nez v0, :cond_ce
+    if-nez v0, :cond_d3
 
-    .line 2232
+    .line 2310
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {v0, p1, p2, v2, v3}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateModeSetting(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;ZLjava/lang/String;)V
 
-    goto :goto_ce
+    goto :goto_d3
 
-    .line 2215
-    :cond_a5
-    :goto_a5
+    .line 2293
+    :cond_aa
+    :goto_aa
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     iget-object v5, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
@@ -4199,30 +4417,30 @@
 
     invoke-virtual {v0, v5, v6}, Lcom/transsion/camera/app/common/setting/SettingManager;->updateMode(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode;)V
 
-    .line 2216
+    .line 2294
     iput-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurMainDevice:Ljava/lang/String;
 
-    .line 2217
+    .line 2295
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    if-eqz v0, :cond_bb
+    if-eqz v0, :cond_c0
 
-    .line 2218
+    .line 2296
     invoke-virtual {v0, p1, p2, v4, v3}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateModeSetting(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;ZLjava/lang/String;)V
 
-    .line 2221
-    :cond_bb
+    .line 2299
+    :cond_c0
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    if-eqz v0, :cond_ce
+    if-eqz v0, :cond_d3
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->isClosed()Z
 
     move-result v0
 
-    if-nez v0, :cond_ce
+    if-nez v0, :cond_d3
 
-    .line 2222
+    .line 2300
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->getExceptKeyByPolicy()Ljava/lang/String;
@@ -4231,42 +4449,42 @@
 
     invoke-virtual {v0, p1, p2, v2, v1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateModeSetting(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;ZLjava/lang/String;)V
 
-    .line 2236
-    :cond_ce
-    :goto_ce
+    .line 2314
+    :cond_d3
+    :goto_d3
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    if-eqz v0, :cond_d7
+    if-eqz v0, :cond_dc
 
-    .line 2237
+    .line 2315
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mFrameResultCallback:Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->registerFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
 
-    .line 2241
-    :cond_d7
+    .line 2319
+    :cond_dc
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurrentMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/common/ICameraControl$IModeConfig;->onSettingReady()V
 
-    .line 2242
+    .line 2320
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->resetModeSettingReady()V
 
     const/4 v0, 0x4
 
-    .line 2243
+    .line 2321
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->notifyCameraState(I)V
 
-    .line 2244
+    .line 2322
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    if-eqz p0, :cond_ea
+    if-eqz p0, :cond_ef
 
-    .line 2245
+    .line 2323
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->createOutputChannel(Lcom/transsion/camera/app/common/mode/ICameraMode;Lcom/transsion/camera/app/common/mode/ICameraMode;)V
 
-    .line 2247
-    :cond_ea
+    .line 2325
+    :cond_ef
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
     return-void
@@ -4275,14 +4493,14 @@
 .method private switchMode()Z
     .registers 8
 
-    .line 1356
+    .line 1406
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mModeChanged:Z
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_58
 
-    .line 1357
+    .line 1407
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurrentMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
     const/4 v2, 0x0
@@ -4298,7 +4516,7 @@
     :cond_f
     move-object v0, v2
 
-    .line 1358
+    .line 1408
     :goto_10
     iget-object v3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mNextMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
@@ -4313,7 +4531,7 @@
     :cond_19
     move-object v3, v2
 
-    .line 1359
+    .line 1409
     :goto_1a
     sget-object v4, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4339,18 +4557,18 @@
 
     invoke-static {v4, v5}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1360
+    .line 1410
     iget-object v4, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mNextMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
     iput-object v4, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurrentMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
-    .line 1361
+    .line 1411
     iput-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mNextMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
-    .line 1362
+    .line 1412
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mModeChanged:Z
 
-    .line 1363
+    .line 1413
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mStateCB:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
@@ -4370,7 +4588,7 @@
 
     check-cast v1, Lcom/transsion/camera/app/common/ICameraControl$ICameraStateCallback;
 
-    .line 1364
+    .line 1414
     invoke-interface {v1, v0, v3}, Lcom/transsion/camera/app/common/ICameraControl$ICameraStateCallback;->onModeChanged(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :goto_46
@@ -4387,20 +4605,20 @@
 .method private waitDone()V
     .registers 4
 
-    .line 2312
+    .line 2404
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    .line 2313
+    .line 2405
     new-instance v1, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$5;
 
     invoke-direct {v1, p0, v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$5;-><init>(Lcom/transsion/camera/app/common/mode/CameraDeviceControl;Ljava/lang/Object;)V
 
-    .line 2322
+    .line 2414
     monitor-enter v0
 
-    .line 2323
+    .line 2415
     :try_start_b
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
@@ -4414,7 +4632,7 @@
 
     const-wide/16 v1, 0x1f4
 
-    .line 2326
+    .line 2418
     :try_start_15
     invoke-virtual {v0, v1, v2}, Ljava/lang/Object;->wait(J)V
     :try_end_18
@@ -4428,7 +4646,7 @@
 
     goto :goto_25
 
-    .line 2328
+    .line 2420
     :catch_1b
     :try_start_1b
     sget-object p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -4437,7 +4655,7 @@
 
     invoke-static {p0, v1}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2331
+    .line 2423
     :cond_23
     :goto_23
     monitor-exit v0
@@ -4454,16 +4672,16 @@
 
 
 # virtual methods
-.method public addPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;)V
+.method public addPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
     .registers 2
 
-    .line 721
+    .line 750
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 722
-    invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->addPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;)V
+    .line 751
+    invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->addPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 
     :cond_7
     return-void
@@ -4472,21 +4690,21 @@
 .method public cancelTakePicture()V
     .registers 3
 
-    .line 539
+    .line 545
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_10
 
     const/16 v1, 0xb
 
-    .line 540
+    .line 546
     invoke-virtual {v0, v1}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 541
+    .line 547
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->waitDone()V
 
     :cond_10
@@ -4496,14 +4714,14 @@
 .method public cancelTakePicture(Lcom/transsion/camera/app/common/mode/CameraDeviceControl$ICommandCallback;)V
     .registers 4
 
-    .line 546
+    .line 552
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     const/16 v1, 0xa
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 547
+    .line 553
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     const/16 v1, 0xb
@@ -4514,7 +4732,7 @@
 
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 548
+    .line 554
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     new-instance v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$$ExternalSyntheticLambda2;
@@ -4529,12 +4747,12 @@
 .method public checkDisplayChanged(ILandroid/view/Surface;IIIZ)V
     .registers 13
 
-    .line 403
+    .line 409
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p1, :cond_1f
 
-    .line 404
+    .line 410
     new-instance v0, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
 
     const/4 v4, 0x2
@@ -4549,13 +4767,13 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;-><init>(Ljava/lang/Object;IIII)V
 
-    .line 405
+    .line 411
     invoke-virtual {v0, p5}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->setVideoFrameRate(I)V
 
-    .line 406
+    .line 412
     invoke-virtual {v0, p6}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->setPrepareSuccess(Z)V
 
-    .line 407
+    .line 413
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     const/16 p1, 0x32
@@ -4573,19 +4791,19 @@
 .method public checkNotifyBgOfflineErr()V
     .registers 3
 
-    .line 1440
+    .line 1490
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "checkNotifyBgOfflineErr"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1441
+    .line 1491
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurrentMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
     if-eqz p0, :cond_e
 
-    .line 1442
+    .line 1492
     invoke-interface {p0}, Lcom/transsion/camera/app/common/mode/ICameraMode;->checkNotifyBgOfflineErr()V
 
     :cond_e
@@ -4595,28 +4813,28 @@
 .method public closeCamera()V
     .registers 3
 
-    .line 307
+    .line 313
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "closeCamera"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 308
+    .line 314
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->isSwitchingOffline()Z
 
     move-result v1
 
     if-eqz v1, :cond_13
 
-    .line 309
+    .line 315
     const-string p0, "closeCamera return because isSwitchingOffline"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
-    .line 313
+    .line 319
     :cond_13
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
@@ -4624,10 +4842,10 @@
 
     const/4 v1, 0x3
 
-    .line 314
+    .line 320
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 315
+    .line 321
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
@@ -4636,7 +4854,7 @@
 
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 316
+    .line 322
     invoke-direct {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->waitDone()V
 
     :cond_27
@@ -4646,41 +4864,41 @@
 .method public closeCameraAsync()V
     .registers 3
 
-    .line 338
+    .line 344
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "closeCameraAsync"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 339
+    .line 345
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->isSwitchingOffline()Z
 
     move-result v1
 
     if-eqz v1, :cond_13
 
-    .line 340
+    .line 346
     const-string p0, "closeCameraAsync return because isSwitchingOffline"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
-    .line 344
+    .line 350
     :cond_13
     iget-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mReleased:Z
 
     if-eqz v1, :cond_1d
 
-    .line 345
+    .line 351
     const-string p0, "closeCameraAsync return because has mReleased"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
-    .line 348
+    .line 354
     :cond_1d
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
@@ -4688,10 +4906,10 @@
 
     const/4 v0, 0x3
 
-    .line 350
+    .line 356
     invoke-virtual {p0, v0}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 351
+    .line 357
     invoke-virtual {p0, v0}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
     move-result-object p0
@@ -4705,26 +4923,26 @@
 .method public closeCameraAsyncWhenDestroy()V
     .registers 4
 
-    .line 321
+    .line 327
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "closeCameraAsyncWhenDestroy+"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 322
+    .line 328
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->isSwitchingOffline()Z
 
     move-result v0
 
     if-eqz v0, :cond_1e
 
-    .line 323
+    .line 329
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCaptureOfflineLock:Lcom/transsion/camera/utils/StateWait;
 
     invoke-virtual {v0}, Lcom/transsion/camera/utils/StateWait;->resetState()V
 
-    .line 325
+    .line 331
     :try_start_12
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCaptureOfflineLock:Lcom/transsion/camera/utils/StateWait;
 
@@ -4739,10 +4957,10 @@
     :catch_1a
     move-exception v0
 
-    .line 327
+    .line 333
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    .line 330
+    .line 336
     :cond_1e
     :goto_1e
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
@@ -4751,10 +4969,10 @@
 
     const/4 v1, 0x3
 
-    .line 331
+    .line 337
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 332
+    .line 338
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p0, v1}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
@@ -4763,7 +4981,7 @@
 
     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 334
+    .line 340
     :cond_2f
     sget-object p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4777,12 +4995,12 @@
 .method public destroyTask()V
     .registers 1
 
-    .line 301
+    .line 307
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 302
+    .line 308
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->destroyTask()V
 
     :cond_7
@@ -4792,7 +5010,7 @@
 .method public doPictureSizeUpdate(Lcom/transsion/camera/app/common/mode/ICameraMode;)V
     .registers 5
 
-    .line 412
+    .line 418
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -4829,7 +5047,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 413
+    .line 419
     invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
 
     move-result-object v0
@@ -4846,17 +5064,17 @@
 
     if-nez v0, :cond_4c
 
-    .line 414
+    .line 420
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_4b
 
     const/4 v1, 0x5
 
-    .line 415
+    .line 421
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 416
+    .line 422
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p0, v1, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
@@ -4868,7 +5086,7 @@
     :cond_4b
     return-void
 
-    .line 419
+    .line 425
     :cond_4c
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->handleUpdateSessionSize(Lcom/transsion/camera/app/common/mode/ICameraMode;)V
 
@@ -4878,14 +5096,14 @@
 .method public dualVideoFPSChange(Landroid/util/Range;)V
     .registers 3
 
-    .line 2390
+    .line 2482
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_d
 
     const/16 v0, 0x2b
 
-    .line 2391
+    .line 2483
     invoke-static {p0, v0, p1}, Landroid/os/Message;->obtain(Landroid/os/Handler;ILjava/lang/Object;)Landroid/os/Message;
 
     move-result-object p0
@@ -4899,14 +5117,14 @@
 .method public enablePreviewStream(Z)V
     .registers 3
 
-    .line 2384
+    .line 2476
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_11
 
     const/16 v0, 0x29
 
-    .line 2385
+    .line 2477
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object p1
@@ -4924,14 +5142,14 @@
 .method public enableVideoAutoFlash(Z)V
     .registers 3
 
-    .line 632
+    .line 638
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_11
 
     const/16 v0, 0x19
 
-    .line 633
+    .line 639
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object p1
@@ -4949,12 +5167,12 @@
 .method public getCurrentCameraId()Ljava/lang/String;
     .registers 1
 
-    .line 733
+    .line 762
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_9
 
-    .line 734
+    .line 763
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCurrentCameraId()Ljava/lang/String;
 
     move-result-object p0
@@ -4970,12 +5188,12 @@
 .method public getJpegMaxSize()I
     .registers 1
 
-    .line 2455
+    .line 2547
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_9
 
-    .line 2456
+    .line 2548
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getJpegMaxSize()I
 
     move-result p0
@@ -4993,7 +5211,7 @@
 
     if-nez p1, :cond_d
 
-    .line 809
+    .line 838
     sget-object p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "[getAvailableFocalLengths] cameraId == null"
@@ -5002,12 +5220,12 @@
 
     const/4 p0, 0x0
 
-    .line 810
+    .line 839
     new-array p0, p0, [F
 
     return-object p0
 
-    .line 812
+    .line 841
     :cond_d
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
@@ -5027,7 +5245,7 @@
 .method public getOfflineSessionCount()I
     .registers 1
 
-    .line 239
+    .line 245
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object p0
@@ -5044,7 +5262,7 @@
 
     const/4 v0, 0x0
 
-    .line 824
+    .line 853
     invoke-virtual {p0, p1, p2, v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->getOrientation(ILjava/lang/String;Z)I
 
     move-result p0
@@ -5059,7 +5277,7 @@
 
     if-nez p2, :cond_b
 
-    .line 829
+    .line 858
     sget-object p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "[getOrientation] mCurrentCameraId == null, so return 0"
@@ -5068,7 +5286,7 @@
 
     return v0
 
-    .line 832
+    .line 861
     :cond_b
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
@@ -5082,12 +5300,12 @@
 
     move-result-object p2
 
-    .line 833
+    .line 862
     invoke-interface {p2}, Lcom/transsion/camera/adapter/ICameraInfo;->getSensorOrientation()I
 
     move-result v1
 
-    .line 834
+    .line 863
     invoke-interface {p2}, Lcom/transsion/camera/adapter/ICameraInfo;->getFacing()I
 
     move-result p2
@@ -5106,7 +5324,7 @@
     :goto_25
     if-nez p2, :cond_41
 
-    .line 836
+    .line 865
     iget-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/setting/SettingManager;->screenPocket()Z
@@ -5142,7 +5360,7 @@
 
     xor-int/lit8 p2, p2, 0x1
 
-    .line 842
+    .line 871
     :cond_45
     invoke-static {p1, v1, p2}, Lcom/transsion/camera/utils/CameraUtil;->getRotation(IIZ)I
 
@@ -5154,7 +5372,7 @@
 .method public getPreviewSize()Landroid/util/Size;
     .registers 4
 
-    .line 424
+    .line 430
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -5175,7 +5393,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 425
+    .line 431
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mPreviewSize:Landroid/util/Size;
 
     return-object p0
@@ -5186,7 +5404,7 @@
 
     if-nez p1, :cond_b
 
-    .line 817
+    .line 846
     sget-object p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "[getAvailableFocalLengths] cameraId == null"
@@ -5197,7 +5415,7 @@
 
     return-object p0
 
-    .line 820
+    .line 849
     :cond_b
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
@@ -5217,7 +5435,7 @@
 .method public getSettingManager()Lcom/transsion/camera/app/common/setting/SettingManager;
     .registers 1
 
-    .line 199
+    .line 205
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     return-object p0
@@ -5226,21 +5444,21 @@
 .method public getSupportedHighFpsResolutions()Ljava/util/List;
     .registers 2
 
-    .line 791
+    .line 820
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     const/4 v0, 0x0
 
     if-eqz p0, :cond_10
 
-    .line 792
+    .line 821
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
 
     move-result-object p0
 
     if-eqz p0, :cond_10
 
-    .line 793
+    .line 822
     invoke-interface {p0}, Lcom/transsion/camera/adapter/ICameraCapabilities;->getSupportedHighFpsResolutions()Ljava/util/List;
 
     move-result-object p0
@@ -5254,21 +5472,21 @@
 .method public getSupportedHighSpeedFpsRanges()Ljava/util/List;
     .registers 2
 
-    .line 782
+    .line 811
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     const/4 v0, 0x0
 
     if-eqz p0, :cond_10
 
-    .line 783
+    .line 812
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
 
     move-result-object p0
 
     if-eqz p0, :cond_10
 
-    .line 784
+    .line 813
     invoke-interface {p0}, Lcom/transsion/camera/adapter/ICameraCapabilities;->getSupportedHighSpeedFpsRanges()Ljava/util/List;
 
     move-result-object p0
@@ -5282,21 +5500,21 @@
 .method public getSupportedHighSpeedSizesAndFPS()Ljava/util/List;
     .registers 2
 
-    .line 773
+    .line 802
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     const/4 v0, 0x0
 
     if-eqz p0, :cond_10
 
-    .line 774
+    .line 803
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
 
     move-result-object p0
 
     if-eqz p0, :cond_10
 
-    .line 775
+    .line 804
     invoke-interface {p0}, Lcom/transsion/camera/adapter/ICameraCapabilities;->getSupportedHighSpeedSizesAndFPS()Ljava/util/List;
 
     move-result-object p0
@@ -5314,7 +5532,7 @@
 
     if-nez p2, :cond_b
 
-    .line 847
+    .line 876
     sget-object p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "[getVideoHintOrientation] mCurrentCameraId == null, so return 0"
@@ -5323,7 +5541,7 @@
 
     return v0
 
-    .line 850
+    .line 879
     :cond_b
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
@@ -5337,12 +5555,12 @@
 
     move-result-object p2
 
-    .line 851
+    .line 880
     invoke-interface {p2}, Lcom/transsion/camera/adapter/ICameraInfo;->getSensorOrientation()I
 
     move-result v1
 
-    .line 853
+    .line 882
     iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     invoke-virtual {v2}, Lcom/transsion/camera/app/common/setting/SettingManager;->isVipMode()Z
@@ -5353,7 +5571,7 @@
 
     if-eqz v2, :cond_2c
 
-    .line 854
+    .line 883
     invoke-interface {p2}, Lcom/transsion/camera/adapter/ICameraInfo;->getFacing()I
 
     move-result p2
@@ -5365,7 +5583,7 @@
 
     goto :goto_33
 
-    .line 856
+    .line 885
     :cond_2c
     invoke-interface {p2}, Lcom/transsion/camera/adapter/ICameraInfo;->getFacing()I
 
@@ -5375,7 +5593,7 @@
 
     goto :goto_2a
 
-    .line 859
+    .line 888
     :cond_33
     :goto_33
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->needFlipForVideoMirror()Z
@@ -5384,7 +5602,7 @@
 
     if-eqz p0, :cond_3e
 
-    .line 860
+    .line 889
     invoke-static {p1, v1, v0}, Lcom/transsion/camera/utils/CameraUtil;->getRotation(IIZ)I
 
     move-result p0
@@ -5396,7 +5614,7 @@
 
     xor-int/lit8 v0, v0, 0x1
 
-    .line 867
+    .line 896
     :cond_42
     invoke-static {p1, v1, v0}, Lcom/transsion/camera/utils/CameraUtil;->getRotation(IIZ)I
 
@@ -5408,7 +5626,7 @@
 .method public hookDisturbStatus(I)V
     .registers 4
 
-    .line 1736
+    .line 1792
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     const-string v1, "key_mood_light"
@@ -5419,14 +5637,14 @@
 
     if-eqz v0, :cond_27
 
-    .line 1737
+    .line 1793
     invoke-interface {v0}, Lcom/transsion/camera/app/common/setting/ISetting;->isModeSupport()Z
 
     move-result v0
 
     if-eqz v0, :cond_27
 
-    .line 1738
+    .line 1794
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/setting/SettingManager;->getSettingController()Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -5445,7 +5663,7 @@
 
     if-eqz v0, :cond_27
 
-    .line 1739
+    .line 1795
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mContext:Landroid/content/Context;
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/CameraUtil;->hookDisturbStatus(Landroid/content/Context;I)V
@@ -5457,13 +5675,13 @@
 .method public init(Ljava/lang/String;Landroid/content/Context;Lcom/transsion/camera/app/common/setting/SettingManager;)V
     .registers 4
 
-    .line 139
+    .line 145
     iput-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mContext:Landroid/content/Context;
 
-    .line 140
+    .line 146
     iput-object p3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
-    .line 141
+    .line 147
     new-instance p2, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$CameraDeviceHandle;
 
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
@@ -5482,14 +5700,14 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
-    .line 142
+    .line 148
     new-instance p2, Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-direct {p2}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;-><init>()V
 
     iput-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
-    .line 143
+    .line 149
     iget-object p3, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     invoke-virtual {p3}, Lcom/transsion/camera/app/common/setting/SettingManager;->getSettingController()Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -5498,7 +5716,7 @@
 
     invoke-virtual {p2, p1, p3}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->init(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;)V
 
-    .line 144
+    .line 150
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     iget-object p2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mDeviceStateCallback:Lcom/transsion/camera/app/common/mode/SubDeviceControl$NotifyDeviceStateCallback;
@@ -5513,7 +5731,7 @@
 .method public isBgOfflineCapturing()Z
     .registers 2
 
-    .line 243
+    .line 249
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCurrentMode:Lcom/transsion/camera/app/common/mode/ICameraMode;
 
     if-eqz v0, :cond_14
@@ -5545,21 +5763,21 @@
 .method public isHighSpeedVideoSupport()Z
     .registers 3
 
-    .line 763
+    .line 792
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     const/4 v0, 0x0
 
     if-eqz p0, :cond_11
 
-    .line 764
+    .line 793
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
 
     move-result-object p0
 
     if-eqz p0, :cond_10
 
-    .line 765
+    .line 794
     invoke-interface {p0}, Lcom/transsion/camera/adapter/ICameraCapabilities;->isHighSpeedVideoSupport()Z
 
     move-result p0
@@ -5569,7 +5787,7 @@
     :cond_10
     return v0
 
-    .line 767
+    .line 796
     :cond_11
     sget-object p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -5583,7 +5801,7 @@
 .method public isOffLineSessionSupport()Z
     .registers 1
 
-    .line 247
+    .line 253
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object p0
@@ -5598,19 +5816,19 @@
 .method public isSuperDefinitionSupport()Z
     .registers 1
 
-    .line 902
+    .line 931
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_f
 
-    .line 903
+    .line 932
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
 
     move-result-object p0
 
     if-eqz p0, :cond_f
 
-    .line 905
+    .line 934
     invoke-interface {p0}, Lcom/transsion/camera/adapter/ICameraCapabilities;->isSupportedSuperDefinition()Z
 
     move-result p0
@@ -5626,7 +5844,7 @@
 .method public isSwitchingOffline()Z
     .registers 1
 
-    .line 251
+    .line 257
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object p0
@@ -5641,19 +5859,19 @@
 .method public isVideoSuperNightSupport()Z
     .registers 1
 
-    .line 892
+    .line 921
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_f
 
-    .line 893
+    .line 922
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
 
     move-result-object p0
 
     if-eqz p0, :cond_f
 
-    .line 895
+    .line 924
     invoke-interface {p0}, Lcom/transsion/camera/adapter/ICameraCapabilities;->isVideoSuperNightSupport()Z
 
     move-result p0
@@ -5669,12 +5887,12 @@
 .method public isVssSupported()Z
     .registers 1
 
-    .line 881
+    .line 910
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_9
 
-    .line 882
+    .line 911
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->isVssSupported()Z
 
     move-result p0
@@ -5690,19 +5908,19 @@
 .method public needFlipForVideoMirror()Z
     .registers 1
 
-    .line 871
+    .line 900
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_f
 
-    .line 872
+    .line 901
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->getCameraCapabilities()Lcom/transsion/camera/adapter/ICameraCapabilities;
 
     move-result-object p0
 
     if-eqz p0, :cond_f
 
-    .line 874
+    .line 903
     invoke-interface {p0}, Lcom/transsion/camera/adapter/ICameraCapabilities;->needFlipForVideoMirror()Z
 
     move-result p0
@@ -5718,14 +5936,14 @@
 .method public onContinuousShotDone()V
     .registers 2
 
-    .line 575
+    .line 581
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_d
 
     const/16 v0, 0x31
 
-    .line 576
+    .line 582
     invoke-virtual {p0, v0}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
     move-result-object p0
@@ -5739,14 +5957,14 @@
 .method public onTemperatureChanged(I)V
     .registers 2
 
-    .line 192
+    .line 198
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-nez p0, :cond_5
 
     return-void
 
-    .line 195
+    .line 201
     :cond_5
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->onTemperatureChanged(I)V
 
@@ -5760,7 +5978,7 @@
 
     goto/16 :goto_7c
 
-    .line 264
+    .line 270
     :cond_4
     const-string v0, "_"
 
@@ -5768,14 +5986,14 @@
 
     move-result-object v0
 
-    .line 265
+    .line 271
     array-length v1, v0
 
     const-string v2, "openCamera cameraId:"
 
     if-nez v1, :cond_29
 
-    .line 266
+    .line 272
     sget-object p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -5798,7 +6016,7 @@
 
     return-void
 
-    .line 270
+    .line 276
     :cond_29
     sget-object v1, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -5816,12 +6034,12 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 271
+    .line 277
     const-string v1, "[TranMemoryFlow] available memory when openCamera :"
 
     invoke-static {v1}, Lcom/transsion/camera/utils/MemoryUtils;->logAvailMemoryAsync(Ljava/lang/String;)V
 
-    .line 272
+    .line 278
     array-length v1, v0
 
     const/4 v2, 0x0
@@ -5833,14 +6051,14 @@
 
     aget-object v4, v0, v3
 
-    .line 273
+    .line 279
     invoke-direct {p0, v4}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->checkCameraId(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
     if-nez v4, :cond_57
 
-    .line 274
+    .line 280
     sget-object p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "openCamera has no camera, return."
@@ -5854,7 +6072,7 @@
 
     goto :goto_45
 
-    .line 279
+    .line 285
     :cond_5a
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->isSwitchingOffline()Z
 
@@ -5862,7 +6080,7 @@
 
     if-eqz v1, :cond_68
 
-    .line 280
+    .line 286
     sget-object p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "openCamera return because isSwitchingOffline"
@@ -5871,7 +6089,7 @@
 
     return-void
 
-    .line 287
+    .line 293
     :cond_68
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
@@ -5879,14 +6097,14 @@
 
     if-eqz v1, :cond_74
 
-    .line 289
+    .line 295
     invoke-virtual {v1, v3, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
 
     move-result-object p1
 
     invoke-virtual {p1}, Landroid/os/Message;->sendToTarget()V
 
-    .line 294
+    .line 300
     :cond_74
     array-length p1, v0
 
@@ -5904,7 +6122,7 @@
     :goto_7c
     return-void
 
-    .line 295
+    .line 301
     :cond_7d
     :goto_7d
     aget-object p1, v0, v2
@@ -5917,14 +6135,14 @@
 .method public pause()V
     .registers 3
 
-    .line 158
+    .line 164
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "pause"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 159
+    .line 165
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
     move-result-object v0
@@ -5935,42 +6153,42 @@
 
     const/4 v0, 0x0
 
-    .line 160
+    .line 166
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mIsZooming:Z
 
-    .line 161
+    .line 167
     const-string v0, "[TranMemoryFlow] available memory when pause:"
 
     invoke-static {v0}, Lcom/transsion/camera/utils/MemoryUtils;->logAvailMemoryAsync(Ljava/lang/String;)V
 
-    .line 162
+    .line 168
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_23
 
-    .line 163
+    .line 169
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->pause()V
 
-    .line 164
+    .line 170
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->resetCameraOutputSurface()V
 
-    .line 166
+    .line 172
     :cond_23
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_2f
 
-    .line 167
+    .line 173
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->pause()V
 
-    .line 168
+    .line 174
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->resetCameraOutputSurface()V
 
-    .line 170
+    .line 176
     :cond_2f
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
@@ -5978,7 +6196,7 @@
 
     const/4 v0, 0x2
 
-    .line 171
+    .line 177
     invoke-virtual {p0, v0}, Landroid/os/Handler;->removeMessages(I)V
 
     :cond_37
@@ -5988,7 +6206,7 @@
 .method public reConfigureSession()V
     .registers 2
 
-    .line 2422
+    .line 2514
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_f
@@ -5997,7 +6215,7 @@
 
     const/16 v0, 0x2a
 
-    .line 2424
+    .line 2516
     invoke-virtual {p0, v0}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
     move-result-object p0
@@ -6011,14 +6229,14 @@
 .method public registerFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
     .registers 3
 
-    .line 644
+    .line 650
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_d
 
     const/16 v0, 0x1a
 
-    .line 645
+    .line 651
     invoke-virtual {p0, v0, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
 
     move-result-object p0
@@ -6032,7 +6250,7 @@
 .method public registerStateCallback(Lcom/transsion/camera/app/common/ICameraControl$ICameraStateCallback;)V
     .registers 2
 
-    .line 215
+    .line 221
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mStateCB:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {p0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
@@ -6043,19 +6261,19 @@
 .method public removePendingCommand()V
     .registers 4
 
-    .line 746
+    .line 775
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_12
 
-    .line 747
+    .line 776
     const-string v1, "key_face_detection"
 
     const/16 v2, 0xf
 
     invoke-virtual {v0, v2, v1}, Landroid/os/Handler;->removeMessages(ILjava/lang/Object;)V
 
-    .line 748
+    .line 777
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     const-string v0, "key_focus"
@@ -6069,17 +6287,17 @@
 .method public requestChangeCommand(Ljava/lang/String;)V
     .registers 4
 
-    .line 448
+    .line 454
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_12
 
     const/16 v1, 0xf
 
-    .line 449
+    .line 455
     invoke-virtual {v0, v1, p1}, Landroid/os/Handler;->removeMessages(ILjava/lang/Object;)V
 
-    .line 450
+    .line 456
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p0, v1, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
@@ -6095,7 +6313,7 @@
 .method public requestChangeSettingValue(Ljava/lang/String;)V
     .registers 5
 
-    .line 430
+    .line 436
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6114,7 +6332,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 431
+    .line 437
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_36
@@ -6131,21 +6349,21 @@
 
     if-nez v0, :cond_36
 
-    .line 432
+    .line 438
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     const/16 v1, 0xe
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 433
+    .line 439
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p0, v1, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
 
     move-result-object p0
 
-    .line 434
+    .line 440
     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
 
     :cond_36
@@ -6155,14 +6373,14 @@
 .method public varargs requestChangeSettingValueJustSelf([Ljava/lang/String;)V
     .registers 5
 
-    .line 468
+    .line 474
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mIsZooming:Z
 
     if-eqz v0, :cond_5
 
     goto :goto_4e
 
-    .line 471
+    .line 477
     :cond_5
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -6186,12 +6404,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 472
+    .line 478
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_4e
 
-    .line 474
+    .line 480
     const-string v1, "key_camera_zoom"
 
     invoke-static {p1, v1}, Lcom/transsion/camera/utils/ArrayUtils;->contains([Ljava/lang/Object;Ljava/lang/Object;)Z
@@ -6210,12 +6428,12 @@
 
     if-eqz v1, :cond_44
 
-    .line 475
+    .line 481
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->ASD_ZOOM_HANDLER_TOKEN:[Ljava/lang/String;
 
     invoke-virtual {v0, p1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 476
+    .line 482
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->ASD_ZOOM_HANDLER_TOKEN:[Ljava/lang/String;
 
     invoke-virtual {v0, v2, p0}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
@@ -6226,11 +6444,11 @@
 
     return-void
 
-    .line 478
+    .line 484
     :cond_44
     invoke-virtual {v0, v2, p1}, Landroid/os/Handler;->removeMessages(ILjava/lang/Object;)V
 
-    .line 479
+    .line 485
     invoke-virtual {v0, v2, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
 
     move-result-object p0
@@ -6245,7 +6463,7 @@
 .method public requestChangeSettingValueSync(Ljava/lang/String;)V
     .registers 5
 
-    .line 440
+    .line 446
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6264,16 +6482,16 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 441
+    .line 447
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mChangeParameterLock:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 442
+    .line 448
     :try_start_19
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->handleChangeParameter(Ljava/lang/String;)V
 
-    .line 443
+    .line 449
     monitor-exit v0
 
     return-void
@@ -6291,10 +6509,10 @@
 .method public requestZoomValueChanged(Ljava/lang/String;Z)V
     .registers 4
 
-    .line 456
+    .line 462
     iput-boolean p2, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mIsZooming:Z
 
-    .line 457
+    .line 463
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_14
@@ -6303,10 +6521,10 @@
 
     if-nez p2, :cond_d
 
-    .line 460
+    .line 466
     invoke-virtual {p0, v0}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 462
+    .line 468
     :cond_d
     invoke-virtual {p0, v0, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
 
@@ -6321,7 +6539,7 @@
 .method public restoreParameters(Z)V
     .registers 5
 
-    .line 713
+    .line 742
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6348,17 +6566,17 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 714
+    .line 743
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_34
 
     const/16 v1, 0x15
 
-    .line 715
+    .line 744
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 716
+    .line 745
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
@@ -6378,7 +6596,7 @@
 .method public resume()V
     .registers 3
 
-    .line 148
+    .line 154
     invoke-static {}, Lcom/transsion/camera/adapter/CameraAgentFactory;->getCameraAgent()Lcom/transsion/camera/adapter/CameraAgent;
 
     move-result-object v0
@@ -6387,21 +6605,21 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/adapter/CameraAgent;->setPause(Z)V
 
-    .line 149
+    .line 155
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_f
 
-    .line 150
+    .line 156
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->resume()V
 
-    .line 152
+    .line 158
     :cond_f
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_16
 
-    .line 153
+    .line 159
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->resume()V
 
     :cond_16
@@ -6411,7 +6629,7 @@
 .method public setAppUI(Lcom/transsion/camera/app/common/IAppUI;)V
     .registers 2
 
-    .line 188
+    .line 194
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     return-void
@@ -6420,14 +6638,14 @@
 .method public setBGOfflineSwitchCallback(Lcom/transsion/camera/app/common/IAppUIListener$IBGOfflineSwitchCallback;)V
     .registers 4
 
-    .line 255
+    .line 261
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "setBGOfflineSwitchCallback"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 256
+    .line 262
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mOfflineSwitchCallback:Lcom/transsion/camera/app/common/IAppUIListener$IBGOfflineSwitchCallback;
 
     return-void
@@ -6436,7 +6654,7 @@
 .method public setCameraDisconnectedListerner(Lcom/transsion/camera/app/common/IApp$ICameraDisconnectedListener;)V
     .registers 2
 
-    .line 207
+    .line 213
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCameraDisconnectedListerner:Lcom/transsion/camera/app/common/IApp$ICameraDisconnectedListener;
 
     return-void
@@ -6445,7 +6663,7 @@
 .method public setCameraErrorListener(Lcom/transsion/camera/app/common/IApp$ICameraErrorListener;)V
     .registers 2
 
-    .line 203
+    .line 209
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCameraErrorListener:Lcom/transsion/camera/app/common/IApp$ICameraErrorListener;
 
     return-void
@@ -6454,7 +6672,7 @@
 .method public setCameraOfflineSessionListener()V
     .registers 2
 
-    .line 235
+    .line 241
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mCameraOfflineSessionListener:Lcom/transsion/camera/adapter/CameraProxy$CameraOfflineSessionListener;
@@ -6467,14 +6685,14 @@
 .method public setCaptureTag(I)V
     .registers 3
 
-    .line 912
+    .line 941
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_11
 
     const/16 v0, 0x2e
 
-    .line 913
+    .line 942
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object p1
@@ -6492,14 +6710,14 @@
 .method public setCaptureZSLTimestamps([J)V
     .registers 3
 
-    .line 918
+    .line 947
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_d
 
     const/16 v0, 0x2f
 
-    .line 919
+    .line 948
     invoke-virtual {p0, v0, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
 
     move-result-object p0
@@ -6513,14 +6731,14 @@
 .method public setFaceDetectionListener(Lcom/transsion/camera/adapter/CameraProxy$IFaceDetectionListener;)V
     .registers 3
 
-    .line 727
+    .line 756
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_d
 
     const/16 v0, 0x25
 
-    .line 728
+    .line 757
     invoke-virtual {p0, v0, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
 
     move-result-object p0
@@ -6534,7 +6752,7 @@
 .method public setFirstFrameCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;)V
     .registers 2
 
-    .line 211
+    .line 217
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mFirstFrameCallback:Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;
 
     return-void
@@ -6543,14 +6761,14 @@
 .method public setLowConfigParameter(Z)V
     .registers 3
 
-    .line 512
+    .line 518
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_11
 
     const/16 v0, 0x33
 
-    .line 513
+    .line 519
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object p1
@@ -6568,7 +6786,7 @@
 .method public setMainPreviewDisplay(Ljava/lang/Object;II)V
     .registers 10
 
-    .line 372
+    .line 378
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6593,12 +6811,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 373
+    .line 379
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_34
 
-    .line 374
+    .line 380
     new-instance v0, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
 
     const/4 v4, 0x1
@@ -6619,7 +6837,7 @@
 
     move-result-object p0
 
-    .line 375
+    .line 381
     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
 
     :cond_34
@@ -6629,7 +6847,7 @@
 .method public setMediaRecordDisplay(Landroid/view/Surface;IIIZ)V
     .registers 13
 
-    .line 389
+    .line 395
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6666,12 +6884,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 390
+    .line 396
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_5c
 
-    .line 391
+    .line 397
     new-instance v1, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
 
     const/4 v5, 0x2
@@ -6686,13 +6904,13 @@
 
     invoke-direct/range {v1 .. v6}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;-><init>(Ljava/lang/Object;IIII)V
 
-    .line 392
+    .line 398
     invoke-virtual {v1, p2}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->setVideoFrameRate(I)V
 
-    .line 393
+    .line 399
     invoke-virtual {v1, p5}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;->setPrepareSuccess(Z)V
 
-    .line 394
+    .line 400
     invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
 
     move-result-object p1
@@ -6705,7 +6923,7 @@
 
     if-eq p1, p2, :cond_59
 
-    .line 395
+    .line 401
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     const/4 p1, 0x6
@@ -6718,7 +6936,7 @@
 
     return-void
 
-    .line 397
+    .line 403
     :cond_59
     invoke-direct {p0, v1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->handleSetSessionDisplay(Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;)V
 
@@ -6729,17 +6947,17 @@
 .method public setModeSupportAuxPreview(Z)V
     .registers 4
 
-    .line 656
+    .line 662
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_16
 
     const/16 v1, 0x1e
 
-    .line 657
+    .line 663
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 658
+    .line 664
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
@@ -6759,17 +6977,47 @@
 .method public setModeSupportBackgroundPreview(Z)V
     .registers 4
 
-    .line 693
+    .line 699
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_16
 
     const/16 v1, 0x23
 
-    .line 694
+    .line 700
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 695
+    .line 701
+    iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
+
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p1
+
+    invoke-virtual {p0, v1, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
+
+    :cond_16
+    return-void
+.end method
+
+.method public setModeSupportBadgePreview(Z)V
+    .registers 4
+
+    .line 719
+    iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
+
+    if-eqz v0, :cond_16
+
+    const/16 v1, 0x35
+
+    .line 720
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
+
+    .line 721
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
@@ -6789,27 +7037,36 @@
 .method public setModeSupportSlavePreview(Z)V
     .registers 2
 
-    .line 676
+    .line 682
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 677
+    .line 683
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateSlaveSurfaceModeSupported(Z)V
 
     :cond_7
     return-void
 .end method
 
+.method public setPreviewSizeChangeCallback(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewSizeChangeListener;)V
+    .registers 2
+
+    .line 141
+    iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mPreviewSizeChangeCallback:Lcom/transsion/camera/app/common/IAppUIListener$IPreviewSizeChangeListener;
+
+    return-void
+.end method
+
 .method public setShot2ShotCallback(Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;)V
     .registers 2
 
-    .line 223
+    .line 229
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 224
+    .line 230
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->setShot2ShotCallback(Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;)V
 
     :cond_7
@@ -6819,7 +7076,7 @@
 .method public setSlavePreviewDisplay(Ljava/lang/Object;II)V
     .registers 10
 
-    .line 380
+    .line 386
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6844,12 +7101,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 381
+    .line 387
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_34
 
-    .line 382
+    .line 388
     new-instance v0, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
 
     const/4 v4, 0x1
@@ -6870,7 +7127,7 @@
 
     move-result-object p0
 
-    .line 383
+    .line 389
     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
 
     :cond_34
@@ -6880,7 +7137,7 @@
 .method public shutterSoundPlay(ILcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;)V
     .registers 3
 
-    .line 616
+    .line 622
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->handleShutterSoundPlay(ILcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;)V
 
     return-void
@@ -6889,7 +7146,7 @@
 .method public shutterSoundPlay(Ljava/lang/String;)V
     .registers 2
 
-    .line 612
+    .line 618
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->handleShutterSoundPlay(Ljava/lang/String;)V
 
     return-void
@@ -6898,17 +7155,17 @@
 .method public startContinuousShot(I)V
     .registers 3
 
-    .line 562
+    .line 568
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_18
 
-    .line 563
+    .line 569
     const-string v0, "[TranMemoryFlow] available memory when startContinuousShot:"
 
     invoke-static {v0}, Lcom/transsion/camera/utils/MemoryUtils;->logAvailMemoryAsync(Ljava/lang/String;)V
 
-    .line 564
+    .line 570
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     const/16 v0, 0xc
@@ -6930,14 +7187,14 @@
 .method public startPreview()V
     .registers 2
 
-    .line 492
+    .line 498
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_c
 
     const/4 v0, 0x7
 
-    .line 493
+    .line 499
     invoke-virtual {p0, v0}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
     move-result-object p0
@@ -6953,7 +7210,7 @@
 
     const/4 v0, 0x1
 
-    .line 593
+    .line 599
     invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->startRecording(Lcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;Z)V
 
     return-void
@@ -6962,19 +7219,19 @@
 .method public startRecording(Lcom/transsion/camera/adapter/CameraProxy$IMediaStartCallback;Z)V
     .registers 4
 
-    .line 597
+    .line 603
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_18
 
-    .line 598
+    .line 604
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object v0
 
     invoke-virtual {v0}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->startVideo()V
 
-    .line 599
+    .line 605
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     const/16 v0, 0x11
@@ -6983,10 +7240,10 @@
 
     move-result-object p0
 
-    .line 600
+    .line 606
     iput p2, p0, Landroid/os/Message;->arg1:I
 
-    .line 601
+    .line 607
     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
 
     :cond_18
@@ -6996,14 +7253,14 @@
 .method public stopContinuousShot()V
     .registers 2
 
-    .line 569
+    .line 575
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_d
 
     const/16 v0, 0xd
 
-    .line 570
+    .line 576
     invoke-virtual {p0, v0}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
     move-result-object p0
@@ -7017,14 +7274,14 @@
 .method public stopContinuousShotCount()V
     .registers 2
 
-    .line 581
+    .line 587
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_d
 
     const/16 v0, 0x20
 
-    .line 582
+    .line 588
     invoke-virtual {p0, v0}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
     move-result-object p0
@@ -7038,70 +7295,70 @@
 .method public stopFaceDetection()V
     .registers 3
 
-    .line 505
+    .line 511
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopFaceDetection"
+    const-string/jumbo v1, "stopFaceDetection"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 506
+    .line 512
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
-    if-eqz p0, :cond_14
+    if-eqz p0, :cond_15
 
     const/16 v0, 0x21
 
-    .line 507
+    .line 513
     invoke-virtual {p0, v0}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
     move-result-object p0
 
     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
 
-    :cond_14
+    :cond_15
     return-void
 .end method
 
 .method public stopPreview()V
     .registers 3
 
-    .line 498
+    .line 504
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopPreview"
+    const-string/jumbo v1, "stopPreview"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 499
+    .line 505
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
-    if-eqz p0, :cond_14
+    if-eqz p0, :cond_15
 
     const/16 v0, 0x8
 
-    .line 500
+    .line 506
     invoke-virtual {p0, v0}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
     move-result-object p0
 
     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
 
-    :cond_14
+    :cond_15
     return-void
 .end method
 
 .method public stopRecording()V
     .registers 2
 
-    .line 606
+    .line 612
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_d
 
     const/16 v0, 0x12
 
-    .line 607
+    .line 613
     invoke-virtual {p0, v0}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
     move-result-object p0
@@ -7115,14 +7372,14 @@
 .method public stopRepeatingRequest()V
     .registers 2
 
-    .line 556
+    .line 562
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_d
 
     const/16 v0, 0x9
 
-    .line 557
+    .line 563
     invoke-virtual {p0, v0}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
     move-result-object p0
@@ -7136,17 +7393,17 @@
 .method public switchDeviceParameters(Ljava/lang/String;)V
     .registers 4
 
-    .line 485
+    .line 491
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_11
 
     const/4 v1, 0x1
 
-    .line 486
+    .line 492
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 487
+    .line 493
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p0, v1, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
@@ -7162,14 +7419,14 @@
 .method public switchMode(Lcom/transsion/camera/app/common/mode/ICameraMode;)V
     .registers 5
 
-    .line 364
+    .line 370
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "switchMode, name:"
+    const-string/jumbo v2, "switchMode, name:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -7185,17 +7442,17 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 365
+    .line 371
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
-    if-eqz v0, :cond_2b
+    if-eqz v0, :cond_2c
 
     const/4 v1, 0x4
 
-    .line 366
+    .line 372
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 367
+    .line 373
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p0, v1, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
@@ -7204,21 +7461,21 @@
 
     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
 
-    :cond_2b
+    :cond_2c
     return-void
 .end method
 
 .method public switchToOffline(I)V
     .registers 5
 
-    .line 356
+    .line 362
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "switchToOfflineSession, offlineType\uff1a"
+    const-string/jumbo v2, "switchToOfflineSession, offlineType\uff1a"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -7230,12 +7487,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 357
+    .line 363
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
-    if-eqz v0, :cond_31
+    if-eqz v0, :cond_32
 
-    .line 358
+    .line 364
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object v0
@@ -7244,7 +7501,7 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->setSwitchingOffline(Z)V
 
-    .line 359
+    .line 365
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     const/16 v0, 0x2c
@@ -7259,31 +7516,31 @@
 
     invoke-virtual {p0, p1}, Landroid/os/Handler;->sendMessageAtFrontOfQueue(Landroid/os/Message;)Z
 
-    :cond_31
+    :cond_32
     return-void
 .end method
 
 .method public takePicture()V
     .registers 3
 
-    .line 518
+    .line 524
     sget-object v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "takePicture"
+    const-string/jumbo v1, "takePicture"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->iTrace(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 519
+    .line 525
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
-    if-eqz v0, :cond_1b
+    if-eqz v0, :cond_1c
 
-    .line 520
+    .line 526
     const-string v0, "[TranMemoryFlow] available memory when takePicture:"
 
     invoke-static {v0}, Lcom/transsion/camera/utils/MemoryUtils;->logAvailMemoryAsync(Ljava/lang/String;)V
 
-    .line 521
+    .line 527
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     const/16 v0, 0xa
@@ -7294,31 +7551,31 @@
 
     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
 
-    :cond_1b
+    :cond_1c
     return-void
 .end method
 
 .method public takePicture(Lcom/transsion/camera/app/common/mode/CameraDeviceControl$ICommandCallback;)V
     .registers 4
 
-    .line 526
+    .line 532
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_23
 
-    .line 527
+    .line 533
     const-string v0, "[TranMemoryFlow] available memory when takePicture:"
 
     invoke-static {v0}, Lcom/transsion/camera/utils/MemoryUtils;->logAvailMemoryAsync(Ljava/lang/String;)V
 
-    .line 528
+    .line 534
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     const/16 v1, 0xa
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 529
+    .line 535
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
@@ -7327,7 +7584,7 @@
 
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 530
+    .line 536
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     new-instance v0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl$$ExternalSyntheticLambda1;
@@ -7343,12 +7600,12 @@
 .method public takePictureEnded()V
     .registers 1
 
-    .line 740
+    .line 769
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_7
 
-    .line 741
+    .line 770
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->takePictureEnded()V
 
     :cond_7
@@ -7358,14 +7615,14 @@
 .method public tripodModeChanged(Z)V
     .registers 3
 
-    .line 2397
+    .line 2489
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_11
 
     const/16 v0, 0x2d
 
-    .line 2398
+    .line 2490
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object p1
@@ -7385,42 +7642,42 @@
 
     const/4 v0, 0x1
 
-    .line 176
+    .line 182
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mReleased:Z
 
-    .line 177
+    .line 183
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_10
 
     const/16 v1, 0x14
 
-    .line 178
+    .line 184
     invoke-virtual {v0, v1}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 181
+    .line 187
     :cond_10
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/setting/SettingManager;->beforeUnInit()V
 
-    .line 182
+    .line 188
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/setting/SettingManager;->unInit()V
 
-    .line 183
+    .line 189
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/setting/SettingManager;->setDispatchListener(Lcom/transsion/camera/app/common/setting/ISettingManager$DispatchListener;)V
 
-    .line 184
+    .line 190
     iput-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mContext:Landroid/content/Context;
 
     return-void
@@ -7429,14 +7686,14 @@
 .method public unRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
     .registers 3
 
-    .line 650
+    .line 656
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_d
 
     const/16 v0, 0x1b
 
-    .line 651
+    .line 657
     invoke-virtual {p0, v0, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
 
     move-result-object p0
@@ -7450,7 +7707,7 @@
 .method public unRegisterStateCallback(Lcom/transsion/camera/app/common/ICameraControl$ICameraStateCallback;)V
     .registers 2
 
-    .line 219
+    .line 225
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mStateCB:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {p0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
@@ -7461,12 +7718,12 @@
 .method public updateAuxPreviewSurface(Ljava/lang/Object;II)V
     .registers 10
 
-    .line 663
+    .line 669
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_17
 
-    .line 664
+    .line 670
     new-instance v0, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
 
     const/4 v4, 0x1
@@ -7487,7 +7744,7 @@
 
     move-result-object p0
 
-    .line 665
+    .line 671
     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
 
     :cond_17
@@ -7497,14 +7754,14 @@
 .method public updateAuxPreviewSurfaceStatus(Z)V
     .registers 3
 
-    .line 670
+    .line 676
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_11
 
     const/16 v0, 0x1d
 
-    .line 671
+    .line 677
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object p1
@@ -7522,12 +7779,12 @@
 .method public updateBackgroundPreviewSurface(Ljava/lang/Object;II)V
     .registers 10
 
-    .line 700
+    .line 706
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_17
 
-    .line 701
+    .line 707
     new-instance v0, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
 
     const/4 v4, 0x2
@@ -7548,7 +7805,7 @@
 
     move-result-object p0
 
-    .line 702
+    .line 708
     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
 
     :cond_17
@@ -7558,14 +7815,95 @@
 .method public updateBackgroundPreviewSurfaceStatus(Z)V
     .registers 3
 
-    .line 707
+    .line 713
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_11
 
     const/16 v0, 0x22
 
-    .line 708
+    .line 714
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p1
+
+    invoke-virtual {p0, v0, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
+
+    :cond_11
+    return-void
+.end method
+
+.method public updateBadgePreviewSurface(Ljava/lang/Object;II)V
+    .registers 11
+
+    .line 726
+    iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
+
+    if-eqz v0, :cond_18
+
+    .line 727
+    new-instance v1, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
+
+    const/4 v5, 0x1
+
+    const/4 v6, 0x0
+
+    move-object v2, p1
+
+    move v3, p2
+
+    move v4, p3
+
+    invoke-direct/range {v1 .. v6}, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;-><init>(Ljava/lang/Object;IIII)V
+
+    const/16 p1, 0x36
+
+    invoke-virtual {v0, p1, v1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
+
+    move-result-object p1
+
+    .line 728
+    invoke-virtual {p1}, Landroid/os/Message;->sendToTarget()V
+
+    goto :goto_19
+
+    :cond_18
+    move-object v2, p1
+
+    .line 730
+    :goto_19
+    iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
+
+    if-eqz p0, :cond_25
+
+    if-eqz v2, :cond_25
+
+    .line 731
+    move-object p1, v2
+
+    check-cast p1, Landroid/view/Surface;
+
+    invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->setBadgePreviewSurface(Landroid/view/Surface;)V
+
+    :cond_25
+    return-void
+.end method
+
+.method public updateBadgePreviewSurfaceStatus(Z)V
+    .registers 3
+
+    .line 736
+    iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
+
+    if-eqz p0, :cond_11
+
+    const/16 v0, 0x34
+
+    .line 737
     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object p1
@@ -7583,21 +7921,21 @@
 .method public updateRecordingHint(Z)V
     .registers 3
 
-    .line 2445
+    .line 2537
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mMainDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz v0, :cond_7
 
-    .line 2446
+    .line 2538
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateRecordingHint(Z)V
 
-    .line 2448
+    .line 2540
     :cond_7
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSlaveDevice:Lcom/transsion/camera/app/common/mode/SubDeviceControl;
 
     if-eqz p0, :cond_e
 
-    .line 2449
+    .line 2541
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/mode/SubDeviceControl;->updateRecordingHint(Z)V
 
     :cond_e
@@ -7607,7 +7945,7 @@
 .method public updateScreenFromeType(I)V
     .registers 2
 
-    .line 888
+    .line 917
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mSettingManager:Lcom/transsion/camera/app/common/setting/SettingManager;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingManager;->updateScreenFormType(I)V
@@ -7618,12 +7956,12 @@
 .method public updateSlavePreviewSurface(Ljava/lang/Object;II)V
     .registers 10
 
-    .line 686
+    .line 692
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_17
 
-    .line 687
+    .line 693
     new-instance v0, Lcom/transsion/camera/app/common/mode/SurfaceControlInfo;
 
     const/4 v4, 0x1
@@ -7644,7 +7982,7 @@
 
     move-result-object p0
 
-    .line 688
+    .line 694
     invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
 
     :cond_17
@@ -7654,14 +7992,14 @@
 .method public videoSnapShot(Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;)V
     .registers 3
 
-    .line 587
+    .line 593
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->mHandler:Landroid/os/Handler;
 
     if-eqz p0, :cond_d
 
     const/16 v0, 0x13
 
-    .line 588
+    .line 594
     invoke-virtual {p0, v0, p1}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
 
     move-result-object p0

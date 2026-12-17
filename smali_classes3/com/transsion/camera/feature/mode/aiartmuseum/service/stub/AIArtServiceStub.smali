@@ -142,7 +142,7 @@
     :catchall_35
     move-exception p0
 
-    goto :goto_49
+    goto :goto_4a
 
     .line 62
     :cond_37
@@ -160,7 +160,7 @@
 
     const/4 v0, 0x0
 
-    const-string v1, "success"
+    const-string/jumbo v1, "success"
 
     invoke-direct {p0, v0, v1, p3}, Lcom/transsion/camera/app/common/ai/AIResponse;-><init>(ILjava/lang/String;[B)V
 
@@ -169,11 +169,11 @@
     return-void
 
     .line 63
-    :goto_49
-    :try_start_49
+    :goto_4a
+    :try_start_4a
     monitor-exit v0
-    :try_end_4a
-    .catchall {:try_start_49 .. :try_end_4a} :catchall_35
+    :try_end_4b
+    .catchall {:try_start_4a .. :try_end_4b} :catchall_35
 
     throw p0
 .end method

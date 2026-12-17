@@ -1212,7 +1212,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "start, sBrightnessAPI: "
+    const-string/jumbo v2, "start, sBrightnessAPI: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1252,7 +1252,7 @@
     .line 135
     iget v0, p0, Lcom/transsion/camera/manager/ScreenBrightnessManager;->mActivityStartFlow:I
 
-    if-nez v0, :cond_43
+    if-nez v0, :cond_44
 
     const/4 v0, 0x1
 
@@ -1264,7 +1264,7 @@
 
     invoke-virtual {p0}, Lcom/transsion/camera/manager/BrightnessStrategy;->start()V
 
-    :cond_43
+    :cond_44
     return-void
 .end method
 
@@ -1278,7 +1278,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stop. mStopped: "
+    const-string/jumbo v2, "stop. mStopped: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1295,7 +1295,7 @@
     .line 162
     iget-boolean v0, p0, Lcom/transsion/camera/manager/ScreenBrightnessManager;->mStopped:Z
 
-    if-nez v0, :cond_22
+    if-nez v0, :cond_23
 
     const/4 v0, 0x1
 
@@ -1305,7 +1305,7 @@
     .line 164
     invoke-direct {p0}, Lcom/transsion/camera/manager/ScreenBrightnessManager;->doStop()V
 
-    :cond_22
+    :cond_23
     return-void
 .end method
 

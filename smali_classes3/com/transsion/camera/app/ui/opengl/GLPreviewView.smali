@@ -1277,7 +1277,7 @@
 
     const/4 v2, 0x1
 
-    if-ne v0, v2, :cond_59
+    if-ne v0, v2, :cond_5a
 
     .line 873
     iput v1, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->mFrameDrawState:I
@@ -1307,12 +1307,12 @@
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mGLSurfaceViewSetBackgroundOnPause:Z
 
-    if-eqz v0, :cond_44
+    if-eqz v0, :cond_45
 
     .line 879
     sget-object v0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v3, "surface setBackground, onDrawFrame"
+    const-string/jumbo v3, "surface setBackground, onDrawFrame"
 
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1335,7 +1335,7 @@
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->isSetBackground:Z
 
     .line 883
-    :cond_44
+    :cond_45
     sget-object v0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v3, "[PreviewPerformance] onDrawFrame done."
@@ -1345,13 +1345,13 @@
     .line 884
     iget-object v0, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->mListener:Lcom/transsion/camera/app/ui/opengl/GLPreviewView$SurfaceTextureListener;
 
-    if-eqz v0, :cond_52
+    if-eqz v0, :cond_53
 
     .line 885
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/opengl/GLPreviewView$SurfaceTextureListener;->onSurfaceTextureDrawn()V
 
     .line 888
-    :cond_52
+    :cond_53
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -1359,10 +1359,10 @@
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/CameraUtil;->putFbCameraState(Landroid/content/Context;I)V
 
     .line 890
-    :cond_59
+    :cond_5a
     iget v0, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->mFrameDrawState:I
 
-    if-ne v0, v1, :cond_8f
+    if-ne v0, v1, :cond_90
 
     iget v0, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->mDrawFrameCount:I
 
@@ -1372,7 +1372,7 @@
 
     const/4 v1, 0x3
 
-    if-gt v0, v1, :cond_8f
+    if-gt v0, v1, :cond_90
 
     .line 891
     sget-object v0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1402,7 +1402,7 @@
     .line 892
     iget v0, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->mDrawFrameCount:I
 
-    if-ne v0, v2, :cond_8f
+    if-ne v0, v2, :cond_90
 
     .line 893
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->eventTrack()V
@@ -1415,7 +1415,7 @@
     iput-wide v0, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->mFirstFrameTime:J
 
     .line 897
-    :cond_8f
+    :cond_90
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->showFps()V
 
     return-void
@@ -1616,12 +1616,12 @@
     .line 716
     iget-object v0, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->mRendererRequestThread:Landroid/os/HandlerThread;
 
-    if-eqz v0, :cond_1a
+    if-eqz v0, :cond_1b
 
     .line 717
     sget-object v0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopRenderRequestThread"
+    const-string/jumbo v1, "stopRenderRequestThread"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1639,7 +1639,7 @@
 
     invoke-virtual {p0}, Landroid/os/HandlerThread;->quitSafely()Z
 
-    :cond_1a
+    :cond_1b
     return-void
 .end method
 
@@ -1757,7 +1757,7 @@
 
     const/4 v3, 0x0
 
-    if-ne p1, v0, :cond_c0
+    if-ne p1, v0, :cond_c2
 
     .line 223
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
@@ -1766,7 +1766,7 @@
 
     iget-boolean p1, p1, Lcom/transsion/camera/app/common/CommonConfigUtil;->mGLSurfaceViewSetBackgroundOnPause:Z
 
-    if-eqz p1, :cond_d4
+    if-eqz p1, :cond_d6
 
     .line 224
     sget-object p1, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1775,7 +1775,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "surface setBackground, mFrameDrawState:"
+    const-string/jumbo v4, "surface setBackground, mFrameDrawState:"
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1794,7 +1794,7 @@
 
     const/4 v4, 0x2
 
-    if-ne v0, v4, :cond_b8
+    if-ne v0, v4, :cond_ba
 
     .line 226
     iget v0, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->mSurfaceWidth:I
@@ -1810,15 +1810,15 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "surface setBackground, background:"
+    const-string/jumbo v4, "surface setBackground, background:"
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    if-nez v0, :cond_91
+    if-nez v0, :cond_93
 
     move v2, v1
 
-    :cond_91
+    :cond_93
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -1827,14 +1827,14 @@
 
     invoke-static {p1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-eqz v0, :cond_b2
+    if-eqz v0, :cond_b4
 
     .line 228
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->isRecycled()Z
 
     move-result p1
 
-    if-nez p1, :cond_b2
+    if-nez p1, :cond_b4
 
     .line 229
     new-instance p1, Landroid/graphics/drawable/BitmapDrawable;
@@ -1850,53 +1850,53 @@
     .line 230
     invoke-virtual {p0, p1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_bd
+    goto :goto_bf
 
-    :cond_b2
+    :cond_b4
     const/high16 p1, -0x1000000
 
     .line 232
     invoke-virtual {p0, p1}, Landroid/view/View;->setBackgroundColor(I)V
 
-    goto :goto_bd
+    goto :goto_bf
 
-    :cond_b8
+    :cond_ba
     const/16 p1, 0x8
 
     .line 235
     invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
     .line 237
-    :goto_bd
+    :goto_bf
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->isSetBackground:Z
 
     return-void
 
-    :cond_c0
+    :cond_c2
     const/16 v0, 0xd4
 
-    if-ne p1, v0, :cond_d4
+    if-ne p1, v0, :cond_d6
 
     .line 240
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->isSetBackground:Z
 
-    if-eqz p1, :cond_cb
+    if-eqz p1, :cond_cd
 
     .line 241
     invoke-virtual {p0, v3}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 243
-    :cond_cb
+    :cond_cd
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
 
     move-result p1
 
-    if-eqz p1, :cond_d4
+    if-eqz p1, :cond_d6
 
     .line 244
     invoke-virtual {p0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    :cond_d4
+    :cond_d6
     return-void
 .end method
 
@@ -3052,14 +3052,14 @@
 
     iget-boolean v1, v1, Lcom/transsion/camera/app/common/CommonConfigUtil;->mGLSurfaceViewSetBackgroundOnPause:Z
 
-    if-eqz v1, :cond_2b
+    if-eqz v1, :cond_2c
 
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->isSetBackground:Z
 
-    if-eqz v1, :cond_2b
+    if-eqz v1, :cond_2c
 
     .line 334
-    const-string v1, "surface setBackground, onResume"
+    const-string/jumbo v1, "surface setBackground, onResume"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -3068,7 +3068,7 @@
     .line 335
     invoke-virtual {p0, v0}, Landroid/view/View;->setBackgroundColor(I)V
 
-    :cond_2b
+    :cond_2c
     return-void
 .end method
 
@@ -3114,14 +3114,14 @@
 
     iget-boolean v1, v1, Lcom/transsion/camera/app/common/CommonConfigUtil;->mGLSurfaceViewSetBackgroundOnPause:Z
 
-    if-eqz v1, :cond_1d
+    if-eqz v1, :cond_1e
 
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->isSetBackground:Z
 
-    if-eqz v1, :cond_1d
+    if-eqz v1, :cond_1e
 
     .line 373
-    const-string v1, "surface setBackground, onStop"
+    const-string/jumbo v1, "surface setBackground, onStop"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -3130,7 +3130,7 @@
     .line 374
     invoke-virtual {p0, v0}, Landroid/view/View;->setBackgroundColor(I)V
 
-    :cond_1d
+    :cond_1e
     return-void
 .end method
 
@@ -3462,11 +3462,11 @@
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mGLSurfaceViewSetBackgroundOnPause:Z
 
-    if-eqz v0, :cond_19
+    if-eqz v0, :cond_1a
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->mBackgroundDrawable:Landroid/graphics/drawable/BitmapDrawable;
 
-    if-eqz v0, :cond_19
+    if-eqz v0, :cond_1a
 
     .line 446
     invoke-static {v0}, Lcom/transsion/camera/utils/BitmapUtils;->releaseBitmapDrawable(Landroid/graphics/drawable/BitmapDrawable;)V
@@ -3479,11 +3479,11 @@
     .line 448
     sget-object p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "surface setBackground, release"
+    const-string/jumbo v0, "surface setBackground, release"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :cond_19
+    :cond_1a
     return-void
 .end method
 
@@ -3590,7 +3590,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startRenderRequest callbacker = "
+    const-string/jumbo v2, "startRenderRequest callbacker = "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3609,7 +3609,7 @@
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 150
-    const-string v0, "startRenderRequest"
+    const-string/jumbo v0, "startRenderRequest"
 
     invoke-static {v0}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
@@ -3624,13 +3624,13 @@
 
     const/4 v0, 0x0
 
-    if-nez p1, :cond_2e
+    if-nez p1, :cond_30
 
     .line 155
     iput v0, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->mFrameDrawState:I
 
     .line 157
-    :cond_2e
+    :cond_30
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->mNeedToStopRequest:Z
 
     .line 158
@@ -3642,9 +3642,9 @@
 
     move-result p1
 
-    if-eqz p1, :cond_47
+    if-eqz p1, :cond_49
 
-    if-eqz p2, :cond_47
+    if-eqz p2, :cond_49
 
     .line 159
     new-instance p1, Lcom/transsion/camera/app/ui/opengl/GLPreviewView$$ExternalSyntheticLambda9;
@@ -3655,14 +3655,14 @@
 
     invoke-virtual {p2, p1, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    goto :goto_4a
+    goto :goto_4c
 
     .line 161
-    :cond_47
+    :cond_49
     invoke-virtual {p0}, Landroid/opengl/GLSurfaceView;->requestRender()V
 
     .line 163
-    :goto_4a
+    :goto_4c
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
     return-void
@@ -3674,7 +3674,7 @@
     .line 124
     sget-object v0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopRenderRequest"
+    const-string/jumbo v1, "stopRenderRequest"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

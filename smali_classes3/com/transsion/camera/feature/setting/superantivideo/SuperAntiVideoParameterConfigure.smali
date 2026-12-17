@@ -138,7 +138,7 @@
 
     const/4 v1, -0x1
 
-    if-eqz v0, :cond_f7
+    if-eqz v0, :cond_f8
 
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideoParameterConfigure;->mSuperAntiVideo:Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;
 
@@ -150,7 +150,7 @@
 
     if-eq v0, v2, :cond_10
 
-    goto/16 :goto_f7
+    goto/16 :goto_f8
 
     .line 73
     :cond_10
@@ -162,7 +162,7 @@
 
     const-string v2, "com.transsion.camera.feature.mode.dualvideo.DualVideoModeEntry"
 
-    if-eqz v0, :cond_c6
+    if-eqz v0, :cond_c7
 
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideoParameterConfigure;->mSuperAntiVideo:Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;
 
@@ -190,7 +190,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_c6
+    if-nez v0, :cond_c7
 
     .line 76
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getDeviceID()Ljava/lang/String;
@@ -207,7 +207,7 @@
 
     if-eqz v0, :cond_44
 
-    goto/16 :goto_c6
+    goto/16 :goto_c7
 
     .line 83
     :cond_44
@@ -278,13 +278,13 @@
     .line 95
     :cond_87
     :goto_87
-    const-string v2, "super"
+    const-string/jumbo v2, "super"
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_a1
+    if-eqz v2, :cond_a2
 
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideoParameterConfigure;->mSuperAntiVideo:Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;
 
@@ -292,7 +292,7 @@
 
     move-result p0
 
-    if-eqz p0, :cond_a1
+    if-eqz p0, :cond_a2
 
     .line 96
     const-string p0, "[superantivideo] setAfFfMode on"
@@ -304,10 +304,10 @@
     .line 97
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraParameters;->setAfFfMode(I)V
 
-    goto :goto_aa
+    goto :goto_ab
 
     .line 99
-    :cond_a1
+    :cond_a2
     const-string p0, "[superantivideo] setAfFfMode off"
 
     invoke-static {v3, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
@@ -318,7 +318,7 @@
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraParameters;->setAfFfMode(I)V
 
     .line 102
-    :goto_aa
+    :goto_ab
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p0
@@ -345,8 +345,8 @@
     return v1
 
     .line 77
-    :cond_c6
-    :goto_c6
+    :cond_c7
+    :goto_c7
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideoParameterConfigure;->mSuperAntiVideo:Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getModeKey()Ljava/lang/String;
@@ -357,7 +357,7 @@
 
     move-result p0
 
-    if-eqz p0, :cond_f1
+    if-eqz p0, :cond_f2
 
     .line 78
     sget-object p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideoParameterConfigure;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -387,7 +387,7 @@
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 80
-    :cond_f1
+    :cond_f2
     const-string p0, "off"
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraParameters;->setSuperAntiVideoMode(Ljava/lang/String;)V
@@ -395,11 +395,11 @@
     return v1
 
     .line 70
-    :cond_f7
-    :goto_f7
+    :cond_f8
+    :goto_f8
     sget-object p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideoParameterConfigure;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p1, "super anti video is not support!!!"
+    const-string/jumbo p1, "super anti video is not support!!!"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

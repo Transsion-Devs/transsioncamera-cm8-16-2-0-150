@@ -31,7 +31,7 @@
 .method constructor <init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
     .registers 2
 
-    .line 3348
+    .line 3427
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -42,7 +42,7 @@
 .method private checkPreCapture()V
     .registers 4
 
-    .line 3410
+    .line 3489
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -81,7 +81,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3412
+    .line 3491
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->mPreAEDone:Z
 
     if-eqz v0, :cond_46
@@ -96,10 +96,10 @@
 
     const/4 v0, 0x1
 
-    .line 3413
+    .line 3492
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->mPreCaptureDone:Z
 
-    .line 3414
+    .line 3493
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmCapturePictureCallback(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
@@ -117,7 +117,7 @@
 .method public onAEPreCaptureDone()V
     .registers 4
 
-    .line 3357
+    .line 3436
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -128,10 +128,10 @@
 
     const/4 v0, 0x1
 
-    .line 3358
+    .line 3437
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->mPreAEDone:Z
 
-    .line 3359
+    .line 3438
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmReleased(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Z
@@ -140,7 +140,7 @@
 
     if-eqz v1, :cond_3e
 
-    .line 3361
+    .line 3440
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v1
@@ -149,15 +149,15 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3362
+    .line 3441
     iget-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->mPreCaptureDone:Z
 
     if-nez v1, :cond_3d
 
-    .line 3363
+    .line 3442
     iput-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->mPreCaptureDone:Z
 
-    .line 3364
+    .line 3443
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmCapturePictureCallback(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
@@ -170,7 +170,7 @@
 
     if-eqz v0, :cond_3d
 
-    .line 3365
+    .line 3444
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmCapturePictureCallback(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
@@ -188,7 +188,7 @@
     :cond_3d
     return-void
 
-    .line 3370
+    .line 3449
     :cond_3e
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->checkPreCapture()V
 
@@ -198,7 +198,7 @@
 .method public onAutoFocus(Z)V
     .registers 4
 
-    .line 3375
+    .line 3454
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -209,10 +209,10 @@
 
     const/4 p1, 0x1
 
-    .line 3376
+    .line 3455
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->mPreAFDone:Z
 
-    .line 3377
+    .line 3456
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmReleased(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Z
@@ -221,7 +221,7 @@
 
     if-eqz v0, :cond_3e
 
-    .line 3379
+    .line 3458
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -230,15 +230,15 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3380
+    .line 3459
     iget-boolean v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->mPreCaptureDone:Z
 
     if-nez v0, :cond_3d
 
-    .line 3381
+    .line 3460
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->mPreCaptureDone:Z
 
-    .line 3382
+    .line 3461
     iget-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmCapturePictureCallback(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
@@ -251,7 +251,7 @@
 
     if-eqz p1, :cond_3d
 
-    .line 3383
+    .line 3462
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmCapturePictureCallback(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
@@ -269,7 +269,7 @@
     :cond_3d
     return-void
 
-    .line 3389
+    .line 3468
     :cond_3e
     :try_start_3e
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
@@ -290,7 +290,7 @@
 
     if-nez v0, :cond_58
 
-    .line 3390
+    .line 3469
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {v0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$mdoCancelAutoFocus(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
@@ -302,7 +302,7 @@
 
     goto :goto_70
 
-    .line 3392
+    .line 3471
     :cond_58
     :goto_58
     iget-object v0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
@@ -313,10 +313,10 @@
 
     if-eqz v0, :cond_6c
 
-    .line 3393
+    .line 3472
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->mPreCaptureDone:Z
 
-    .line 3394
+    .line 3473
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -327,7 +327,7 @@
 
     return-void
 
-    .line 3397
+    .line 3476
     :cond_6c
     invoke-direct {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->checkPreCapture()V
     :try_end_6f
@@ -337,16 +337,16 @@
 
     return-void
 
-    .line 3399
+    .line 3478
     :goto_70
     iget-boolean v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->mPreCaptureDone:Z
 
     if-nez v1, :cond_8f
 
-    .line 3400
+    .line 3479
     iput-boolean p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->mPreCaptureDone:Z
 
-    .line 3401
+    .line 3480
     iget-object v1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {v1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmCapturePictureCallback(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
@@ -359,7 +359,7 @@
 
     if-eqz v1, :cond_8f
 
-    .line 3402
+    .line 3481
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$8;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmCapturePictureCallback(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/adapter/CameraProxy2Impl$CapturePictureCallback;
@@ -372,7 +372,7 @@
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;->onCaptureFailed(Z)V
 
-    .line 3405
+    .line 3484
     :cond_8f
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 

@@ -24,6 +24,8 @@
 
 .field private final mContext:Landroid/content/Context;
 
+.field private final mFrameBuffer:Lcom/transsion/camera/utils/DoubleBuffer;
+
 .field private mFullScreenFUDisplay2D:Lcom/transsion/camera/utils/gles/ProgramTexture2d;
 
 .field private mFullScreenFUDisplayOes:Lcom/transsion/camera/utils/gles/ProgramTextureOES;
@@ -60,11 +62,42 @@
 
 
 # direct methods
+.method public static synthetic $r8$lambda$biWdrzQb6VEXnL39maukW0c2fDo(I)[B
+    .registers 1
+
+    .line 62
+    new-array p0, p0, [B
+
+    return-object p0
+.end method
+
+.method public static synthetic $r8$lambda$xIHuQtHhgFwaqF83e4yKQboxGhY([B)Ljava/lang/Integer;
+    .registers 1
+
+    .line 62
+    array-length p0, p0
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method static bridge synthetic -$$Nest$fgetmAlgos(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)Ljava/util/HashMap;
     .registers 1
 
     .line 0
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mAlgos:Ljava/util/HashMap;
+
+    return-object p0
+.end method
+
+.method static bridge synthetic -$$Nest$fgetmFrameBuffer(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)Lcom/transsion/camera/utils/DoubleBuffer;
+    .registers 1
+
+    .line 0
+    iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mFrameBuffer:Lcom/transsion/camera/utils/DoubleBuffer;
 
     return-object p0
 .end method
@@ -159,9 +192,9 @@
 .end method
 
 .method public constructor <init>(Landroid/content/Context;Lcom/transsion/camera/app/common/manager/IScreenManager;)V
-    .registers 5
+    .registers 6
 
-    .line 63
+    .line 64
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 44
@@ -195,13 +228,28 @@
     .line 53
     iput v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mSensorOrientation:I
 
-    .line 64
-    iput-object p1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mContext:Landroid/content/Context;
+    .line 62
+    new-instance v0, Lcom/transsion/camera/utils/DoubleBuffer;
+
+    new-instance v1, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$$ExternalSyntheticLambda0;
+
+    invoke-direct {v1}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$$ExternalSyntheticLambda0;-><init>()V
+
+    new-instance v2, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$$ExternalSyntheticLambda1;
+
+    invoke-direct {v2}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$$ExternalSyntheticLambda1;-><init>()V
+
+    invoke-direct {v0, v1, v2}, Lcom/transsion/camera/utils/DoubleBuffer;-><init>(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+
+    iput-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mFrameBuffer:Lcom/transsion/camera/utils/DoubleBuffer;
 
     .line 65
-    iput-object p2, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mScreenManager:Lcom/transsion/camera/app/common/manager/IScreenManager;
+    iput-object p1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mContext:Landroid/content/Context;
 
     .line 66
+    iput-object p2, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mScreenManager:Lcom/transsion/camera/app/common/manager/IScreenManager;
+
+    .line 67
     new-instance p1, Lcom/transsion/camera/app/common/preview/algorithm/TextureManager;
 
     invoke-direct {p1}, Lcom/transsion/camera/app/common/preview/algorithm/TextureManager;-><init>()V
@@ -214,12 +262,12 @@
 .method private create2DProgram()V
     .registers 4
 
-    .line 475
+    .line 476
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGLProgram2D:Lcom/transsion/camera/app/ui/opengl/Texture2dProgram;
 
     if-nez v0, :cond_25
 
-    .line 476
+    .line 477
     new-instance v0, Lcom/transsion/camera/app/ui/opengl/Texture2dProgram;
 
     sget-object v1, Lcom/transsion/camera/app/ui/opengl/Texture2dProgram$ProgramType;->TEXTURE_2D:Lcom/transsion/camera/app/ui/opengl/Texture2dProgram$ProgramType;
@@ -228,7 +276,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGLProgram2D:Lcom/transsion/camera/app/ui/opengl/Texture2dProgram;
 
-    .line 477
+    .line 478
     sget-object v0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -256,32 +304,32 @@
 .method private createRecordingBuffer(III)I
     .registers 13
 
-    .line 343
+    .line 344
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->initProgram()V
 
-    .line 344
+    .line 345
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mtx:[F
 
     const/4 v1, 0x0
 
     invoke-static {v0, v1}, Landroid/opengl/Matrix;->setIdentityM([FI)V
 
-    .line 345
+    .line 346
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mOESMatrix:[F
 
     invoke-static {v0, v1}, Landroid/opengl/Matrix;->setIdentityM([FI)V
 
-    .line 346
+    .line 347
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->updateSensorOrientation()V
 
-    .line 347
+    .line 348
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mOESMatrix:[F
 
     iget-boolean v2, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mIsFacingBack:Z
 
     invoke-direct {p0, v0, v2, v1}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->flip([FZZ)[F
 
-    .line 348
+    .line 349
     iget-object v3, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mOESMatrix:[F
 
     iget v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mSensorOrientation:I
@@ -298,7 +346,7 @@
 
     invoke-static/range {v3 .. v8}, Landroid/opengl/Matrix;->rotateM([FIFFFF)V
 
-    .line 349
+    .line 350
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mFullScreenFUDisplayOes:Lcom/transsion/camera/utils/gles/ProgramTextureOES;
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mOESMatrix:[F
@@ -313,17 +361,17 @@
 .method private destory2DProgram()V
     .registers 2
 
-    .line 482
+    .line 483
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGLProgram2D:Lcom/transsion/camera/app/ui/opengl/Texture2dProgram;
 
     if-eqz v0, :cond_a
 
-    .line 483
+    .line 484
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/opengl/Texture2dProgram;->release()V
 
     const/4 v0, 0x0
 
-    .line 484
+    .line 485
     iput-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGLProgram2D:Lcom/transsion/camera/app/ui/opengl/Texture2dProgram;
 
     :cond_a
@@ -333,15 +381,20 @@
 .method private destoryResources()V
     .registers 2
 
-    .line 489
+    .line 490
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mTextureManager:Lcom/transsion/camera/app/common/preview/algorithm/TextureManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/preview/algorithm/TextureManager;->clear()V
 
-    .line 490
+    .line 491
     invoke-direct {p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->destory2DProgram()V
 
-    .line 491
+    .line 492
+    iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mFrameBuffer:Lcom/transsion/camera/utils/DoubleBuffer;
+
+    invoke-virtual {p0}, Lcom/transsion/camera/utils/DoubleBuffer;->clear()V
+
+    .line 493
     sget-object p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "destoryResources"
@@ -354,10 +407,10 @@
 .method private draw2DTexture(Landroid/graphics/SurfaceTexture;Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;II)V
     .registers 5
 
-    .line 470
+    .line 471
     invoke-direct {p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->create2DProgram()V
 
-    .line 471
+    .line 472
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGLProgram2D:Lcom/transsion/camera/app/ui/opengl/Texture2dProgram;
 
     iget p2, p2, Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;->texId:I
@@ -405,7 +458,7 @@
     :goto_13
     const/4 p3, 0x0
 
-    .line 364
+    .line 365
     invoke-static {p1, p3, p2, p0, v0}, Landroid/opengl/Matrix;->scaleM([FIFFF)V
 
     return-object p1
@@ -432,25 +485,25 @@
 
     return-object p0
 
-    .line 87
+    .line 88
     :cond_d
     const-string p0, "com.transsion.camera.base_business.transsionfilter_sdk.TranssionFilterAlgorithm"
 
     return-object p0
 
-    .line 85
+    .line 86
     :cond_10
     const-string p0, "com.transsion.camera.featurelibs.facebeauty.FaceBeautyAlgorithm"
 
     return-object p0
 
-    .line 83
+    .line 84
     :cond_13
     const-string p0, "com.transsion.algorithm.STBlurAlgorithm"
 
     return-object p0
 
-    .line 81
+    .line 82
     :cond_16
     const-string p0, "com.transsion.camera.featurelibs.makeup.MakeUpAlgorithm"
 
@@ -460,7 +513,7 @@
 .method private getFirstAlgo()Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;
     .registers 2
 
-    .line 425
+    .line 426
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessers:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->isEmpty()Z
@@ -469,7 +522,7 @@
 
     if-nez v0, :cond_16
 
-    .line 426
+    .line 427
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessers:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     const/4 v0, 0x0
@@ -482,7 +535,7 @@
 
     const/4 v0, 0x1
 
-    .line 427
+    .line 428
     invoke-interface {p0, v0}, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;->setPreProcessed(Z)V
 
     return-object p0
@@ -496,7 +549,7 @@
 .method private getNextAlgo()Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;
     .registers 3
 
-    .line 433
+    .line 434
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessers:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
@@ -516,7 +569,7 @@
 
     check-cast v0, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;
 
-    .line 434
+    .line 435
     invoke-interface {v0}, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;->getPreProcessed()Z
 
     move-result v1
@@ -525,7 +578,7 @@
 
     const/4 p0, 0x1
 
-    .line 435
+    .line 436
     invoke-interface {v0, p0}, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;->setPreProcessed(Z)V
 
     return-object v0
@@ -539,14 +592,14 @@
 .method private instanceAlgo(ILandroid/content/Context;Lcom/transsion/camera/app/common/manager/IScreenManager;)Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;
     .registers 5
 
-    .line 105
+    .line 106
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->isAlgoSupport(I)Z
 
     move-result v0
 
     if-eqz v0, :cond_15
 
-    .line 106
+    .line 107
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->getAlgoName(I)Ljava/lang/String;
 
     move-result-object p0
@@ -572,7 +625,7 @@
 .method private isAlgoSupport(I)Z
     .registers 3
 
-    .line 94
+    .line 95
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mContext:Landroid/content/Context;
 
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -581,7 +634,7 @@
 
     if-nez p1, :cond_f
 
-    .line 96
+    .line 97
     sget p1, Lcom/transsion/camera/app/common/R$bool;->make_up_algo_support:I
 
     invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getBoolean(I)Z
@@ -595,7 +648,7 @@
 
     if-ne p1, v0, :cond_19
 
-    .line 99
+    .line 100
     sget p1, Lcom/transsion/camera/app/common/R$bool;->stblur_algo_support:I
 
     invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getBoolean(I)Z
@@ -611,7 +664,7 @@
 .method private needPreviewFrame()Z
     .registers 2
 
-    .line 495
+    .line 497
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessers:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
@@ -633,7 +686,7 @@
 
     if-eqz v0, :cond_6
 
-    .line 496
+    .line 498
     invoke-interface {v0}, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;->needPreviewFrame()Z
 
     move-result v0
@@ -653,7 +706,7 @@
 .method private peekFirstAlgoToProcess(Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;II[FJI)Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;
     .registers 18
 
-    .line 391
+    .line 392
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessers:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->isEmpty()Z
@@ -664,7 +717,7 @@
 
     goto :goto_27
 
-    .line 395
+    .line 396
     :cond_9
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mTextureManager:Lcom/transsion/camera/app/common/preview/algorithm/TextureManager;
 
@@ -676,7 +729,7 @@
 
     goto :goto_27
 
-    .line 400
+    .line 401
     :cond_12
     invoke-direct {p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->getFirstAlgo()Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;
 
@@ -702,7 +755,7 @@
 
     const/4 p0, 0x0
 
-    .line 402
+    .line 403
     iput-boolean p0, v3, Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;->isIdle:Z
 
     return-object v3
@@ -715,7 +768,7 @@
 .method private peekNextAlgoToProcess(Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;II[FJI)Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;
     .registers 18
 
-    .line 410
+    .line 411
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mTextureManager:Lcom/transsion/camera/app/common/preview/algorithm/TextureManager;
 
     invoke-virtual {p0, p4, p3}, Lcom/transsion/camera/app/common/preview/algorithm/TextureManager;->getA2DTexture(II)Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;
@@ -741,7 +794,7 @@
 
     move/from16 v8, p8
 
-    .line 414
+    .line 415
     invoke-interface/range {v0 .. v8}, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;->process(Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;II[FJI)Z
 
     move-result p0
@@ -750,7 +803,7 @@
 
     const/4 p0, 0x0
 
-    .line 416
+    .line 417
     iput-boolean p0, v2, Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;->isIdle:Z
 
     return-object v2
@@ -763,7 +816,7 @@
 .method private resetStatusForNextFrame()V
     .registers 4
 
-    .line 463
+    .line 464
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessers:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
@@ -785,12 +838,12 @@
 
     const/4 v2, 0x0
 
-    .line 464
+    .line 465
     invoke-interface {v1, v2}, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;->setPreProcessed(Z)V
 
     goto :goto_6
 
-    .line 466
+    .line 467
     :cond_17
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mTextureManager:Lcom/transsion/camera/app/common/preview/algorithm/TextureManager;
 
@@ -804,7 +857,7 @@
 
     monitor-enter p0
 
-    .line 70
+    .line 71
     :try_start_1
     sget-object v0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -828,7 +881,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 71
+    .line 72
     array-length v0, p1
 
     const/4 v1, 0x0
@@ -838,7 +891,7 @@
 
     aget v2, p1, v1
 
-    .line 72
+    .line 73
     iget-object v3, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mAlgos:Ljava/util/HashMap;
 
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -851,7 +904,7 @@
 
     if-nez v3, :cond_41
 
-    .line 73
+    .line 74
     iget-object v3, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mAlgos:Ljava/util/HashMap;
 
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -883,7 +936,7 @@
 
     goto :goto_1d
 
-    .line 76
+    .line 77
     :cond_44
     monitor-exit p0
 
@@ -903,7 +956,7 @@
 .method public algoAvoidFrameHasDrawCheck(Z)Z
     .registers 3
 
-    .line 150
+    .line 151
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mHasTranssionFilterAlgo:Z
 
     if-eqz v0, :cond_6
@@ -912,7 +965,7 @@
 
     return p0
 
-    .line 152
+    .line 153
     :cond_6
     iget-boolean p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mHasMakeupAlgo:Z
 
@@ -937,7 +990,7 @@
 
     if-eqz v3, :cond_94
 
-    .line 272
+    .line 273
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessers:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->isEmpty()Z
@@ -948,23 +1001,23 @@
 
     goto/16 :goto_94
 
-    .line 275
+    .line 276
     :cond_11
     invoke-direct {p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->resetStatusForNextFrame()V
 
-    .line 276
+    .line 277
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v10
 
-    .line 277
+    .line 278
     sget-object v0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "algothimRender +"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->logDrawing(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 279
+    .line 280
     new-instance v1, Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;
 
     invoke-direct {v1, p2, v9, p3, v3}, Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;-><init>(IIII)V
@@ -979,14 +1032,14 @@
 
     move/from16 v7, p8
 
-    .line 280
+    .line 281
     invoke-direct/range {v0 .. v7}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->peekFirstAlgoToProcess(Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;II[FJI)Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;
 
     move-result-object p2
 
     move-object v2, p2
 
-    .line 283
+    .line 284
     :goto_31
     invoke-direct {p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->getNextAlgo()Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;
 
@@ -1006,7 +1059,7 @@
 
     move/from16 v8, p8
 
-    .line 284
+    .line 285
     invoke-direct/range {v0 .. v8}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->peekNextAlgoToProcess(Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;II[FJI)Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;
 
     move-result-object v2
@@ -1016,10 +1069,10 @@
     :cond_46
     move/from16 v4, p4
 
-    .line 287
+    .line 288
     invoke-static {v9, v9, p3, v4}, Landroid/opengl/GLES20;->glViewport(IIII)V
 
-    .line 288
+    .line 289
     iget p2, v2, Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;->texType:I
 
     const-string v1, "ms"
@@ -1028,18 +1081,18 @@
 
     if-ne p2, v5, :cond_76
 
-    .line 289
+    .line 290
     invoke-direct {p0, p1, v2, p3, v4}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->draw2DTexture(Landroid/graphics/SurfaceTexture;Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;II)V
 
-    .line 290
+    .line 291
     iput-boolean v5, v2, Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;->isTexToDraw:Z
 
-    .line 291
+    .line 292
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide p0
 
-    .line 292
+    .line 293
     sget-object p2, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p3, Ljava/lang/StringBuilder;
@@ -1064,13 +1117,13 @@
 
     return v5
 
-    .line 296
+    .line 297
     :cond_76
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide p0
 
-    .line 297
+    .line 298
     sget-object p2, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p3, Ljava/lang/StringBuilder;
@@ -1101,7 +1154,7 @@
 .method public algorithmRenderOffScreen(Landroid/graphics/SurfaceTexture;II)Z
     .registers 5
 
-    .line 303
+    .line 304
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mTextureManager:Lcom/transsion/camera/app/common/preview/algorithm/TextureManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/preview/algorithm/TextureManager;->getTexForDraw()Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;
@@ -1110,7 +1163,7 @@
 
     if-eqz v0, :cond_d
 
-    .line 305
+    .line 306
     invoke-direct {p0, p1, v0, p2, p3}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->draw2DTexture(Landroid/graphics/SurfaceTexture;Lcom/transsion/camera/app/common/preview/algorithm/MyTexture;II)V
 
     const/4 p0, 0x1
@@ -1123,10 +1176,10 @@
     return p0
 .end method
 
-.method public getYUVCallback()Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;
+.method public getYUVCallback()Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
     .registers 3
 
-    .line 387
+    .line 388
     new-instance v0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$YUVCallback;
 
     const/4 v1, 0x0
@@ -1139,25 +1192,25 @@
 .method public initProgram()V
     .registers 2
 
-    .line 443
+    .line 444
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mFullScreenFUDisplay2D:Lcom/transsion/camera/utils/gles/ProgramTexture2d;
 
     if-nez v0, :cond_b
 
-    .line 444
+    .line 445
     new-instance v0, Lcom/transsion/camera/utils/gles/ProgramTexture2d;
 
     invoke-direct {v0}, Lcom/transsion/camera/utils/gles/ProgramTexture2d;-><init>()V
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mFullScreenFUDisplay2D:Lcom/transsion/camera/utils/gles/ProgramTexture2d;
 
-    .line 446
+    .line 447
     :cond_b
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mFullScreenFUDisplayOes:Lcom/transsion/camera/utils/gles/ProgramTextureOES;
 
     if-nez v0, :cond_16
 
-    .line 447
+    .line 448
     new-instance v0, Lcom/transsion/camera/utils/gles/ProgramTextureOES;
 
     invoke-direct {v0}, Lcom/transsion/camera/utils/gles/ProgramTextureOES;-><init>()V
@@ -1171,7 +1224,7 @@
 .method public notifyCameraOperateAction(I)V
     .registers 3
 
-    .line 250
+    .line 251
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessers:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
@@ -1191,7 +1244,7 @@
 
     check-cast v0, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;
 
-    .line 251
+    .line 252
     invoke-interface {v0, p1}, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;->onCameraOperateAction(I)V
 
     goto :goto_6
@@ -1203,7 +1256,7 @@
 .method public onFirstSteadyFrame()V
     .registers 6
 
-    .line 241
+    .line 242
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mAlgos:Ljava/util/HashMap;
 
     const/4 v1, 0x0
@@ -1218,7 +1271,7 @@
 
     if-nez v0, :cond_1a
 
-    .line 242
+    .line 243
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mAlgos:Ljava/util/HashMap;
 
     iget-object v3, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mContext:Landroid/content/Context;
@@ -1231,7 +1284,7 @@
 
     invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 244
+    .line 245
     :cond_1a
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessers:Ljava/util/concurrent/CopyOnWriteArrayList;
 
@@ -1252,7 +1305,7 @@
 
     check-cast v0, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;
 
-    .line 245
+    .line 246
     invoke-interface {v0}, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;->onFirstSteadyFrame()V
 
     goto :goto_20
@@ -1264,7 +1317,7 @@
 .method public onModeInit([ILcom/transsion/camera/app/common/mode/IImageProcessor;Ljava/lang/String;Ljava/lang/String;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;Lcom/transsion/camera/app/common/preview/IPreviewOperator;)V
     .registers 15
 
-    .line 113
+    .line 114
     sget-object v0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1295,14 +1348,14 @@
 
     if-eqz p1, :cond_61
 
-    .line 114
+    .line 115
     array-length v3, p1
 
     if-nez v3, :cond_28
 
     goto :goto_61
 
-    .line 117
+    .line 118
     :cond_28
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -1330,13 +1383,13 @@
 
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 118
+    .line 119
     iput-object p6, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
-    .line 119
+    .line 120
     iput-object p5, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
-    .line 120
+    .line 121
     new-instance v0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$1;
 
     move-object v1, p0
@@ -1357,12 +1410,12 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessRunnable:Ljava/lang/Runnable;
 
-    .line 143
+    .line 144
     iget-object v1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz v1, :cond_61
 
-    .line 144
+    .line 145
     invoke-interface {v1, v0}, Lcom/transsion/camera/app/common/preview/IGLThreadRunnable;->executeInGLThread(Ljava/lang/Runnable;)V
 
     :cond_61
@@ -1373,19 +1426,19 @@
 .method public onModePaused()V
     .registers 3
 
-    .line 179
+    .line 180
     sget-object v0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onModePaused"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 180
+    .line 181
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz v0, :cond_13
 
-    .line 181
+    .line 182
     new-instance v1, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$3;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$3;-><init>(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)V
@@ -1399,19 +1452,19 @@
 .method public onModeResumed()V
     .registers 3
 
-    .line 207
+    .line 208
     sget-object v0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onModeResumed"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 208
+    .line 209
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz v0, :cond_13
 
-    .line 209
+    .line 210
     new-instance v1, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$5;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$5;-><init>(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)V
@@ -1425,19 +1478,19 @@
 .method public onModeUnInit()V
     .registers 3
 
-    .line 160
+    .line 161
     sget-object v0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onModeUnInit"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 161
+    .line 162
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz v0, :cond_13
 
-    .line 162
+    .line 163
     new-instance v1, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$2;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$2;-><init>(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)V
@@ -1447,7 +1500,7 @@
     :cond_13
     const/4 v0, 0x0
 
-    .line 175
+    .line 176
     iput-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     return-void
@@ -1456,7 +1509,7 @@
 .method public onOrientationChanged(I)V
     .registers 3
 
-    .line 505
+    .line 507
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessers:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
@@ -1476,7 +1529,7 @@
 
     check-cast v0, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;
 
-    .line 506
+    .line 508
     invoke-interface {v0, p1}, Lcom/transsion/camera/app/common/IAppUIListener$IOrientationListener;->onOrientationChanged(I)V
 
     goto :goto_6
@@ -1488,7 +1541,7 @@
 .method public onRecording(III)V
     .registers 5
 
-    .line 330
+    .line 331
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessers:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->isEmpty()Z
@@ -1499,7 +1552,7 @@
 
     goto :goto_19
 
-    .line 333
+    .line 334
     :cond_9
     invoke-direct {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->createRecordingBuffer(III)I
 
@@ -1509,13 +1562,13 @@
 
     goto :goto_19
 
-    .line 337
+    .line 338
     :cond_10
     iget-object p2, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mRecordCallback:Lcom/transsion/camera/app/common/mode/IRecordCallback;
 
     if-eqz p2, :cond_19
 
-    .line 338
+    .line 339
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mtx:[F
 
     invoke-interface {p2, p1, p0}, Lcom/transsion/camera/app/common/mode/IRecordCallback;->onRecording(I[F)V
@@ -1528,12 +1581,12 @@
 .method public onSettingReady()V
     .registers 3
 
-    .line 228
+    .line 229
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz v0, :cond_c
 
-    .line 229
+    .line 230
     new-instance v1, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$6;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$6;-><init>(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)V
@@ -1547,19 +1600,19 @@
 .method public onSurfaceCreated()V
     .registers 3
 
-    .line 257
+    .line 258
     sget-object v0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onSurfaceCreated"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 258
+    .line 259
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz v0, :cond_13
 
-    .line 259
+    .line 260
     new-instance v1, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$7;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$7;-><init>(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)V
@@ -1573,26 +1626,26 @@
 .method public onSurfaceDestroyed()V
     .registers 3
 
-    .line 313
+    .line 314
     sget-object v0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onSurfaceDestroyed"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 314
+    .line 315
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz v0, :cond_13
 
-    .line 315
+    .line 316
     new-instance v1, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$8;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$8;-><init>(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;)V
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/preview/IGLThreadRunnable;->executeInGLThread(Ljava/lang/Runnable;)V
 
-    .line 325
+    .line 326
     :cond_13
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->unInitProgram()V
 
@@ -1602,7 +1655,7 @@
 .method public previewViewTypeChanged()V
     .registers 3
 
-    .line 376
+    .line 377
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz v0, :cond_b
@@ -1611,10 +1664,10 @@
 
     if-eqz v1, :cond_b
 
-    .line 377
+    .line 378
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/preview/IGLThreadRunnable;->executeInGLThread(Ljava/lang/Runnable;)V
 
-    .line 379
+    .line 380
     :cond_b
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->onModeResumed()V
 
@@ -1624,10 +1677,10 @@
 .method public setRecordCallback(Lcom/transsion/camera/app/common/mode/IRecordCallback;)V
     .registers 3
 
-    .line 221
+    .line 222
     iput-object p1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mRecordCallback:Lcom/transsion/camera/app/common/mode/IRecordCallback;
 
-    .line 222
+    .line 223
     iget-object p0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mGpuProcessers:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {p0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
@@ -1647,7 +1700,7 @@
 
     check-cast v0, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;
 
-    .line 223
+    .line 224
     invoke-interface {v0, p1}, Lcom/transsion/camera/app/common/preview/algorithm/IGpuProcessor;->setRecordCallback(Lcom/transsion/camera/app/common/mode/IRecordCallback;)V
 
     goto :goto_8
@@ -1659,7 +1712,7 @@
 .method public setSupportPostAlgoDeferRequest(Z)V
     .registers 2
 
-    .line 383
+    .line 384
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mSupportPostAlgoDeferRequest:Z
 
     return-void
@@ -1668,29 +1721,29 @@
 .method public unInitProgram()V
     .registers 3
 
-    .line 452
+    .line 453
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mFullScreenFUDisplay2D:Lcom/transsion/camera/utils/gles/ProgramTexture2d;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_a
 
-    .line 453
+    .line 454
     invoke-virtual {v0}, Lcom/transsion/camera/utils/gles/core/Program;->release()V
 
-    .line 454
+    .line 455
     iput-object v1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mFullScreenFUDisplay2D:Lcom/transsion/camera/utils/gles/ProgramTexture2d;
 
-    .line 456
+    .line 457
     :cond_a
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mFullScreenFUDisplayOes:Lcom/transsion/camera/utils/gles/ProgramTextureOES;
 
     if-eqz v0, :cond_13
 
-    .line 457
+    .line 458
     invoke-virtual {v0}, Lcom/transsion/camera/utils/gles/core/Program;->release()V
 
-    .line 458
+    .line 459
     iput-object v1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mFullScreenFUDisplayOes:Lcom/transsion/camera/utils/gles/ProgramTextureOES;
 
     :cond_13
@@ -1700,7 +1753,7 @@
 .method public updatePreviewSize(Landroid/util/Size;Landroid/util/Size;)V
     .registers 6
 
-    .line 193
+    .line 194
     sget-object v0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1729,12 +1782,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 194
+    .line 195
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz v0, :cond_30
 
-    .line 195
+    .line 196
     new-instance v1, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$4;
 
     invoke-direct {v1, p0, p1, p2}, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager$4;-><init>(Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;Landroid/util/Size;Landroid/util/Size;)V
@@ -1748,24 +1801,24 @@
 .method public updateSensorOrientation()V
     .registers 3
 
-    .line 353
+    .line 354
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const/4 v1, 0x0
 
     if-nez v0, :cond_c
 
-    .line 354
+    .line 355
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mIsFacingBack:Z
 
     const/16 v0, 0x10e
 
-    .line 355
+    .line 356
     iput v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mSensorOrientation:I
 
     return-void
 
-    .line 358
+    .line 359
     :cond_c
     invoke-interface {v0}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getCameraFacing()I
 
@@ -1778,7 +1831,7 @@
     :cond_13
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mIsFacingBack:Z
 
-    .line 359
+    .line 360
     iget-object v0, p0, Lcom/transsion/camera/app/common/preview/algorithm/GpuAlgorithmManager;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getSensorOrientation()I

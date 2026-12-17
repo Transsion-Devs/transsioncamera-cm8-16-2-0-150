@@ -268,6 +268,15 @@
     throw p0
 .end method
 
+.method public setContext(Landroid/content/Context;)Lcom/transsion/camera/featurelibs/voicerecorder/VoiceRecognitionPipeline$Builder;
+    .registers 2
+
+    .line 294
+    iput-object p1, p0, Lcom/transsion/camera/featurelibs/voicerecorder/VoiceRecognitionPipeline$Builder;->context:Landroid/content/Context;
+
+    return-object p0
+.end method
+
 .method public setRecognitionCallback(Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;)Lcom/transsion/camera/featurelibs/voicerecorder/VoiceRecognitionPipeline$Builder;
     .registers 2
 

@@ -24,7 +24,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;I)V
     .registers 3
 
-    .line 1332
+    .line 1362
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$4;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     iput p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$4;->val$screenFormType:I
@@ -39,7 +39,7 @@
 .method public onAnimationCancel(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 1342
+    .line 1372
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationCancel(Landroid/animation/Animator;)V
 
     return-void
@@ -48,10 +48,10 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 3
 
-    .line 1335
+    .line 1365
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationEnd(Landroid/animation/Animator;)V
 
-    .line 1336
+    .line 1366
     invoke-static {}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -60,7 +60,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1337
+    .line 1367
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$4;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     iget p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$4;->val$screenFormType:I

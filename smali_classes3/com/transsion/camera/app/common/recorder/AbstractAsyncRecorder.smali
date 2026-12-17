@@ -88,15 +88,15 @@
 
     const-string v3, "operationPrepared"
 
-    const-string v4, "startStop"
+    const-string/jumbo v4, "startStop"
 
     const-string v5, "pauseResume"
 
-    const-string v6, "stop"
+    const-string/jumbo v6, "stop"
 
-    const-string v7, "startMediaRecorder"
+    const-string/jumbo v7, "startMediaRecorder"
 
-    const-string v8, "storageUnMounted"
+    const-string/jumbo v8, "storageUnMounted"
 
     filled-new-array/range {v2 .. v10}, [Ljava/lang/String;
 

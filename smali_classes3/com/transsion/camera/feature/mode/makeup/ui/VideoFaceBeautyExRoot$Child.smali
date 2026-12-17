@@ -70,22 +70,22 @@
 .method public constructor <init>(Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot;ILjava/lang/String;ILjava/lang/String;Z)V
     .registers 7
 
-    .line 1337
+    .line 1366
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/makeup/adapter/Item;-><init>()V
 
-    .line 1338
+    .line 1367
     iput p2, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Child;->featureId:I
 
-    .line 1339
+    .line 1368
     iput-object p3, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Child;->key:Ljava/lang/String;
 
-    .line 1340
+    .line 1369
     iput p4, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Child;->drawableId:I
 
-    .line 1341
+    .line 1370
     iput-object p5, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Child;->title:Ljava/lang/String;
 
-    .line 1342
+    .line 1371
     iput-boolean p6, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Child;->isSecondary:Z
 
     return-void
@@ -96,7 +96,7 @@
 .method public getType()I
     .registers 1
 
-    .line 1347
+    .line 1376
     iget-boolean p0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/VideoFaceBeautyExRoot$Child;->isSecondary:Z
 
     if-eqz p0, :cond_8

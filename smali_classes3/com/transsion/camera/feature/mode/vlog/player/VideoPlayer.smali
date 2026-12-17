@@ -669,7 +669,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "startProgressUpdater, isLooping: "
+    const-string/jumbo v3, "startProgressUpdater, isLooping: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -681,14 +681,14 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-nez v0, :cond_23
+    if-nez v0, :cond_24
 
     .line 133
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/player/VideoPlayer;->mProgressUpdater:Lcom/transsion/camera/feature/mode/vlog/player/VideoPlayer$ProgressUpdater;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/vlog/player/VideoPlayer$ProgressUpdater;->start()V
 
-    :cond_23
+    :cond_24
     return-void
 .end method
 
@@ -698,7 +698,7 @@
     .line 147
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/player/VideoPlayer;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopProgressUpdater "
+    const-string/jumbo v1, "stopProgressUpdater "
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

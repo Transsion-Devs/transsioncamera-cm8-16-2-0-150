@@ -2132,7 +2132,7 @@
 
     move-result v0
 
-    if-ge v2, v0, :cond_bf
+    if-ge v2, v0, :cond_c0
 
     .line 479
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/DetailGuideUI;->mDetailList:Ljava/util/List;
@@ -2147,7 +2147,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_bc
+    if-eqz v0, :cond_bd
 
     .line 481
     iget-object v3, p0, Lcom/transsion/camera/feature/imageryguide/ui/DetailGuideUI;->mContext:Landroid/content/Context;
@@ -2174,13 +2174,13 @@
 
     move-result-object v5
 
-    const-string v6, "string"
+    const-string/jumbo v6, "string"
 
     invoke-virtual {v3, v4, v6, v5}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v3
 
-    if-eqz v3, :cond_93
+    if-eqz v3, :cond_94
 
     .line 483
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/DetailGuideUI;->mContext:Landroid/content/Context;
@@ -2194,7 +2194,7 @@
     move-result-object v0
 
     .line 486
-    :cond_93
+    :cond_94
     iget-object v3, p0, Lcom/transsion/camera/feature/imageryguide/ui/DetailGuideUI;->mTabLayout:Lcom/transsion/widgetslib/widget/tablayout/TabLayout;
 
     invoke-virtual {v3}, Lcom/transsion/widgetslib/widget/tablayout/TabLayout;->newTab()Lcom/transsion/widgetslib/widget/tablayout/TabLayout$Tab;
@@ -2221,9 +2221,9 @@
 
     move-result v5
 
-    if-ne v5, v1, :cond_b3
+    if-ne v5, v1, :cond_b4
 
-    if-eqz v4, :cond_b3
+    if-eqz v4, :cond_b4
 
     const/4 v5, 0x4
 
@@ -2231,7 +2231,7 @@
     invoke-virtual {v4, v5}, Landroid/view/View;->setTextDirection(I)V
 
     .line 492
-    :cond_b3
+    :cond_b4
     iget-object v4, p0, Lcom/transsion/camera/feature/imageryguide/ui/DetailGuideUI;->mTabLayout:Lcom/transsion/widgetslib/widget/tablayout/TabLayout;
 
     invoke-virtual {v3, v0}, Lcom/transsion/widgetslib/widget/tablayout/TabLayout$Tab;->setText(Ljava/lang/CharSequence;)Lcom/transsion/widgetslib/widget/tablayout/TabLayout$Tab;
@@ -2240,13 +2240,13 @@
 
     invoke-virtual {v4, v0}, Lcom/transsion/widgetslib/widget/tablayout/TabLayout;->addTab(Lcom/transsion/widgetslib/widget/tablayout/TabLayout$Tab;)V
 
-    :cond_bc
+    :cond_bd
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_53
 
     .line 496
-    :cond_bf
+    :cond_c0
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/DetailGuideUI;->mTabLayout:Lcom/transsion/widgetslib/widget/tablayout/TabLayout;
 
     invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;

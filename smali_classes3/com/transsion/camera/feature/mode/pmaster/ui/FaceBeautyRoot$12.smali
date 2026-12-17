@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)V
     .registers 2
 
-    .line 2451
+    .line 2453
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$12;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-direct {p0}, Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;-><init>()V
@@ -35,15 +35,15 @@
 .method public getItemOffsets(Landroid/graphics/Rect;Landroid/view/View;Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$State;)V
     .registers 10
 
-    .line 2454
+    .line 2456
     invoke-super {p0, p1, p2, p3, p4}, Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;->getItemOffsets(Landroid/graphics/Rect;Landroid/view/View;Landroidx/recyclerview/widget/RecyclerView;Landroidx/recyclerview/widget/RecyclerView$State;)V
 
-    .line 2456
+    .line 2458
     invoke-virtual {p3, p2}, Landroidx/recyclerview/widget/RecyclerView;->getChildAdapterPosition(Landroid/view/View;)I
 
     move-result p2
 
-    .line 2457
+    .line 2459
     invoke-virtual {p3}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
 
     move-result-object p3
@@ -52,7 +52,7 @@
 
     goto :goto_14
 
-    .line 2461
+    .line 2463
     :cond_e
     invoke-virtual {p3}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->getItemCount()I
 
@@ -63,7 +63,7 @@
     :goto_14
     return-void
 
-    .line 2465
+    .line 2467
     :cond_15
     iget-object p4, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$12;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
@@ -77,7 +77,7 @@
 
     move-result p4
 
-    .line 2466
+    .line 2468
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$12;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-virtual {v0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -90,7 +90,7 @@
 
     move-result v0
 
-    .line 2467
+    .line 2469
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$12;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-virtual {v1}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -103,7 +103,7 @@
 
     move-result v1
 
-    .line 2468
+    .line 2470
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$12;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-virtual {v2}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
@@ -116,7 +116,7 @@
 
     move-result v2
 
-    .line 2469
+    .line 2471
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$12;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     # getter for: Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mOrientation:I
@@ -140,7 +140,7 @@
 
     if-nez p2, :cond_5e
 
-    .line 2484
+    .line 2486
     invoke-virtual {p1, p4, v2, v1, v4}, Landroid/graphics/Rect;->set(IIII)V
 
     return-void
@@ -150,12 +150,12 @@
 
     if-ne p2, p3, :cond_66
 
-    .line 2486
+    .line 2488
     invoke-virtual {p1, v1, v2, p4, v4}, Landroid/graphics/Rect;->set(IIII)V
 
     return-void
 
-    .line 2488
+    .line 2490
     :cond_66
     invoke-virtual {p1, v1, v2, v1, v4}, Landroid/graphics/Rect;->set(IIII)V
 
@@ -164,7 +164,7 @@
     :cond_6a
     if-nez p2, :cond_70
 
-    .line 2474
+    .line 2476
     invoke-virtual {p1, p4, v2, v1, v4}, Landroid/graphics/Rect;->set(IIII)V
 
     return-void
@@ -174,12 +174,12 @@
 
     if-ne p2, p3, :cond_78
 
-    .line 2476
+    .line 2478
     invoke-virtual {p1, v1, v2, v0, v4}, Landroid/graphics/Rect;->set(IIII)V
 
     return-void
 
-    .line 2478
+    .line 2480
     :cond_78
     invoke-virtual {p1, v1, v2, v1, v4}, Landroid/graphics/Rect;->set(IIII)V
 

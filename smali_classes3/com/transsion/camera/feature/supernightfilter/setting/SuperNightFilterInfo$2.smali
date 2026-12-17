@@ -34,7 +34,7 @@
 
     sget v2, Lcom/transsion/camera/feature/supernightfilter/R$string;->transsion_supernight_filter_orighin:I
 
-    const-string v3, "supernight_filter_off"
+    const-string/jumbo v3, "supernight_filter_off"
 
     invoke-direct {v0, v3, v1, v2}, Lcom/transsion/camera/app/ui/widget/FilterRecyclerViewAdapter$ItemInfo;-><init>(Ljava/lang/String;II)V
 
@@ -86,7 +86,7 @@
 
     sget v2, Lcom/transsion/camera/feature/supernightfilter/R$string;->transsion_supernight_filter_sunset:I
 
-    const-string v3, "sunset"
+    const-string/jumbo v3, "sunset"
 
     invoke-direct {v0, v3, v1, v2}, Lcom/transsion/camera/app/ui/widget/FilterRecyclerViewAdapter$ItemInfo;-><init>(Ljava/lang/String;II)V
 

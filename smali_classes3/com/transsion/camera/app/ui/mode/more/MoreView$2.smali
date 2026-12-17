@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/mode/more/MoreView;)V
     .registers 2
 
-    .line 1872
+    .line 1896
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$2;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
@@ -35,10 +35,10 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 4
 
-    .line 1875
+    .line 1899
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationEnd(Landroid/animation/Animator;)V
 
-    .line 1876
+    .line 1900
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$2;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmOrientation(Lcom/transsion/camera/app/ui/mode/more/MoreView;)I
@@ -49,7 +49,7 @@
 
     invoke-static {p1, v0, v1}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$mupdateLayoutParams(Lcom/transsion/camera/app/ui/mode/more/MoreView;IZ)V
 
-    .line 1877
+    .line 1901
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$2;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmMoreContainerZoomIn(Lcom/transsion/camera/app/ui/mode/more/MoreView;)Landroid/animation/ObjectAnimator;

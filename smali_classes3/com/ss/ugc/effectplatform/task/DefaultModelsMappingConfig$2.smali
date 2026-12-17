@@ -54,7 +54,7 @@
 
     const/4 v0, 0x0
 
-    if-eqz p1, :cond_9b
+    if-eqz p1, :cond_9d
 
     .line 125
     iget-object p0, p0, Lcom/ss/ugc/effectplatform/task/DefaultModelsMappingConfig$2;->$config:Lcom/ss/ugc/effectplatform/EffectConfig;
@@ -84,7 +84,7 @@
     move-object p0, v0
 
     :goto_19
-    if-eqz p0, :cond_9b
+    if-eqz p0, :cond_9d
 
     .line 127
     new-instance p1, Ljava/util/ArrayList;
@@ -96,7 +96,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_7f
+    if-nez v0, :cond_80
 
     .line 130
     invoke-virtual {p0}, Lcom/ss/ugc/effectplatform/model/net/DownloadableModelResponse;->getData()Lcom/ss/ugc/effectplatform/model/net/DownloadableModelResponse$Data;
@@ -194,21 +194,21 @@
     :cond_77
     new-instance p0, Ljava/lang/IllegalStateException;
 
-    const-string p1, "status_code == 0 but data == null, indicates there may be an internal server error"
+    const-string/jumbo p1, "status_code == 0 but data == null, indicates there may be an internal server error"
 
     invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
 
     throw p0
 
     .line 141
-    :cond_7f
+    :cond_80
     new-instance p0, Ljava/lang/IllegalStateException;
 
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "status code == "
+    const-string/jumbo v1, "status code == "
 
     invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -226,6 +226,6 @@
 
     throw p0
 
-    :cond_9b
+    :cond_9d
     return-object v0
 .end method

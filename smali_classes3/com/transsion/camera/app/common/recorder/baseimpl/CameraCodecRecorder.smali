@@ -50,12 +50,12 @@
     .line 31
     iget-object v0, p0, Lcom/transsion/camera/app/common/recorder/baseimpl/CameraCodecRecorder;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
 
-    if-nez v0, :cond_d
+    if-nez v0, :cond_e
 
     .line 33
     sget-object p0, Lcom/transsion/camera/app/common/recorder/baseimpl/CameraCodecRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p1, "startRecording cameraDeviceControl is null."
+    const-string/jumbo p1, "startRecording cameraDeviceControl is null."
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -63,7 +63,7 @@
 
     return p0
 
-    :cond_d
+    :cond_e
     const/4 v1, 0x1
 
     .line 37

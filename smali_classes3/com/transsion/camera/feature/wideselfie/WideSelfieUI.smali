@@ -392,24 +392,24 @@
 .method private stopIdleAnimation(Lcom/opensource/svgaplayer/SVGAImageView;)V
     .registers 2
 
-    if-nez p1, :cond_a
+    if-nez p1, :cond_b
 
     .line 151
     sget-object p0, Lcom/transsion/camera/feature/wideselfie/WideSelfieUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p1, "stopIdleAnimation view is null"
+    const-string/jumbo p1, "stopIdleAnimation view is null"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
     .line 154
-    :cond_a
+    :cond_b
     invoke-virtual {p1}, Lcom/opensource/svgaplayer/SVGAImageView;->isAnimating()Z
 
     move-result p0
 
-    if-eqz p0, :cond_18
+    if-eqz p0, :cond_19
 
     .line 155
     invoke-virtual {p1}, Lcom/opensource/svgaplayer/SVGAImageView;->stopAnimation()V
@@ -419,7 +419,7 @@
     .line 156
     invoke-virtual {p1, p0}, Landroid/view/View;->setVisibility(I)V
 
-    :cond_18
+    :cond_19
     return-void
 .end method
 

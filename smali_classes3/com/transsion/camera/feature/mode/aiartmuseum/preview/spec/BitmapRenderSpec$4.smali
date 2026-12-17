@@ -37,7 +37,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_glass"
+    const-string/jumbo v1, "style_glass"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -48,7 +48,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_graffiti"
+    const-string/jumbo v1, "style_graffiti"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -59,7 +59,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_malevich"
+    const-string/jumbo v1, "style_malevich"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -70,7 +70,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_embroidery"
+    const-string/jumbo v1, "style_embroidery"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -81,7 +81,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_monet"
+    const-string/jumbo v1, "style_monet"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -92,7 +92,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_van_gogh"
+    const-string/jumbo v1, "style_van_gogh"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -103,7 +103,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_anime"
+    const-string/jumbo v1, "style_anime"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -114,7 +114,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_picasso"
+    const-string/jumbo v1, "style_picasso"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -125,7 +125,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_stone"
+    const-string/jumbo v1, "style_stone"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -136,7 +136,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_wood_carve"
+    const-string/jumbo v1, "style_wood_carve"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -147,7 +147,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_tinga_tinga"
+    const-string/jumbo v1, "style_tinga_tinga"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -158,7 +158,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_babylon"
+    const-string/jumbo v1, "style_babylon"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -169,7 +169,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_frida_kahlo"
+    const-string/jumbo v1, "style_frida_kahlo"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -180,7 +180,7 @@
 
     move-result-object v0
 
-    const-string v1, "style_mondrian"
+    const-string/jumbo v1, "style_mondrian"
 
     invoke-virtual {p0, v1, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 

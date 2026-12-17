@@ -45,15 +45,15 @@
 
     move-result p0
 
-    if-nez p0, :cond_7
-
-    return-void
+    if-eqz p0, :cond_d
 
     .line 96
-    :cond_7
     invoke-static {}, Landroidx/emoji2/text/EmojiCompat;->get()Landroidx/emoji2/text/EmojiCompat;
 
-    const/4 p0, 0x0
+    move-result-object p0
 
-    throw p0
+    invoke-virtual {p0, p1}, Landroidx/emoji2/text/EmojiCompat;->updateEditorInfo(Landroid/view/inputmethod/EditorInfo;)V
+
+    :cond_d
+    return-void
 .end method

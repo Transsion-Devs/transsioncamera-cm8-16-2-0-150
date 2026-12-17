@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/widget/ProEditWatermark;)V
     .registers 2
 
-    .line 636
+    .line 641
     iput-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$1;->this$0:Lcom/transsion/camera/app/ui/widget/ProEditWatermark;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public afterTextChanged(Landroid/text/Editable;)V
     .registers 3
 
-    .line 652
+    .line 657
     invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
     move-result-object p1
@@ -47,7 +47,7 @@
 
     move-result-object p1
 
-    .line 653
+    .line 658
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$1;->this$0:Lcom/transsion/camera/app/ui/widget/ProEditWatermark;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/widget/ProEditWatermark;->-$$Nest$fgetmDialog(Lcom/transsion/camera/app/ui/widget/ProEditWatermark;)Lcom/transsion/widgetslib/dialog/InputDialog;
@@ -80,7 +80,7 @@
 .method public onTextChanged(Ljava/lang/CharSequence;III)V
     .registers 5
 
-    .line 644
+    .line 649
     iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$1;->this$0:Lcom/transsion/camera/app/ui/widget/ProEditWatermark;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/widget/ProEditWatermark;->-$$Nest$fgetmSettingStatusListener(Lcom/transsion/camera/app/ui/widget/ProEditWatermark;)Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;
@@ -89,7 +89,7 @@
 
     if-eqz p1, :cond_1e
 
-    .line 645
+    .line 650
     iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$1;->this$0:Lcom/transsion/camera/app/ui/widget/ProEditWatermark;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/widget/ProEditWatermark;->-$$Nest$fgetmSettingStatusListener(Lcom/transsion/camera/app/ui/widget/ProEditWatermark;)Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;
@@ -100,7 +100,7 @@
 
     invoke-interface {p1, p2}, Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;->onStatusChanged(Lcom/transsion/camera/app/common/IApp$State;)V
 
-    .line 646
+    .line 651
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProEditWatermark$1;->this$0:Lcom/transsion/camera/app/ui/widget/ProEditWatermark;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/widget/ProEditWatermark;->-$$Nest$fgetmSettingStatusListener(Lcom/transsion/camera/app/ui/widget/ProEditWatermark;)Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;

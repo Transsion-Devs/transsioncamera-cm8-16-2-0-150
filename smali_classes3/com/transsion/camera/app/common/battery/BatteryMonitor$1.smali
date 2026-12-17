@@ -63,11 +63,11 @@
 
     if-nez p1, :cond_20
 
-    goto/16 :goto_ef
+    goto/16 :goto_f1
 
     .line 127
     :cond_20
-    const-string p1, "status"
+    const-string/jumbo p1, "status"
 
     const/4 v0, 0x1
 
@@ -113,7 +113,7 @@
     invoke-static {v4, v6}, Lcom/transsion/camera/app/common/battery/BatteryMonitor;->-$$Nest$mupdateBatteryLevel(Lcom/transsion/camera/app/common/battery/BatteryMonitor;I)V
 
     .line 132
-    const-string v4, "temperature"
+    const-string/jumbo v4, "temperature"
 
     invoke-virtual {p2, v4, v2}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
@@ -133,54 +133,54 @@
 
     const/4 v6, 0x0
 
-    if-eqz v4, :cond_5a
+    if-eqz v4, :cond_5c
 
-    if-gtz p2, :cond_5a
+    if-gtz p2, :cond_5c
 
     move p2, v0
 
-    goto :goto_5b
+    goto :goto_5d
 
-    :cond_5a
+    :cond_5c
     move p2, v6
 
-    :goto_5b
+    :goto_5d
     const/4 v4, 0x2
 
-    if-eq p1, v4, :cond_70
+    if-eq p1, v4, :cond_72
 
     const/4 v7, 0x5
 
-    if-ne p1, v7, :cond_62
+    if-ne p1, v7, :cond_64
 
-    goto :goto_70
+    goto :goto_72
 
-    :cond_62
-    if-eq v1, v2, :cond_ef
+    :cond_64
+    if-eq v1, v2, :cond_f1
 
-    if-ne v3, v2, :cond_68
+    if-ne v3, v2, :cond_6a
 
-    goto/16 :goto_ef
+    goto/16 :goto_f1
 
-    :cond_68
+    :cond_6a
     const p1, 0x3e19b3d0    # 0.1501f
 
     cmpg-float p1, v5, p1
 
-    if-gtz p1, :cond_70
+    if-gtz p1, :cond_72
 
     move v0, v4
 
     .line 156
-    :cond_70
-    :goto_70
+    :cond_72
+    :goto_72
     iget-object p1, p0, Lcom/transsion/camera/app/common/battery/BatteryMonitor$1;->this$0:Lcom/transsion/camera/app/common/battery/BatteryMonitor;
 
     invoke-static {p1}, Lcom/transsion/camera/app/common/battery/BatteryMonitor;->-$$Nest$fgetmCurrentStatus(Lcom/transsion/camera/app/common/battery/BatteryMonitor;)I
 
     move-result p1
 
-    if-ne p1, v0, :cond_80
+    if-ne p1, v0, :cond_82
 
     iget-object p1, p0, Lcom/transsion/camera/app/common/battery/BatteryMonitor$1;->this$0:Lcom/transsion/camera/app/common/battery/BatteryMonitor;
 
@@ -188,10 +188,10 @@
 
     move-result p1
 
-    if-eq p1, p2, :cond_ef
+    if-eq p1, p2, :cond_f1
 
     .line 157
-    :cond_80
+    :cond_82
     invoke-static {}, Lcom/transsion/camera/app/common/battery/BatteryMonitor;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -281,7 +281,7 @@
 
     move-result-object p1
 
-    if-eqz p1, :cond_ef
+    if-eqz p1, :cond_f1
 
     .line 163
     iget-object p0, p0, Lcom/transsion/camera/app/common/battery/BatteryMonitor$1;->this$0:Lcom/transsion/camera/app/common/battery/BatteryMonitor;
@@ -292,7 +292,7 @@
 
     invoke-interface {p0, v6, v0, p2}, Lcom/transsion/camera/app/common/battery/IBatteryListener;->onBatteryStatusChanged(ZII)V
 
-    :cond_ef
-    :goto_ef
+    :cond_f1
+    :goto_f1
     return-void
 .end method

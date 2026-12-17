@@ -463,6 +463,39 @@
     return-object p0
 .end method
 
+.method public static varargs removeString([Ljava/lang/String;[Ljava/lang/String;)[Ljava/lang/String;
+    .registers 3
+
+    .line 164
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-static {p0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    .line 165
+    invoke-static {p1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object p0
+
+    invoke-interface {v0, p0}, Ljava/util/List;->removeAll(Ljava/util/Collection;)Z
+
+    const/4 p0, 0x0
+
+    .line 166
+    new-array p0, p0, [Ljava/lang/String;
+
+    invoke-interface {v0, p0}, Ljava/util/List;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, [Ljava/lang/String;
+
+    return-object p0
+.end method
+
 .method public static replaceString([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
     .registers 6
 

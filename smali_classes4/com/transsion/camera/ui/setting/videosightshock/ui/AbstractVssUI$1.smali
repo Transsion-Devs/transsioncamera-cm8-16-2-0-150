@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;)V
     .registers 2
 
-    .line 117
+    .line 132
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI$1;->this$0:Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;
 
     invoke-direct {p0}, Landroidx/recyclerview/widget/RecyclerView$OnScrollListener;-><init>()V
@@ -35,7 +35,7 @@
 .method public onScrollStateChanged(Landroidx/recyclerview/widget/RecyclerView;I)V
     .registers 4
 
-    .line 120
+    .line 135
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result v0
@@ -54,7 +54,7 @@
 
     if-eqz p2, :cond_1a
 
-    .line 121
+    .line 136
     iget-object p2, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI$1;->this$0:Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;
 
     invoke-static {p2}, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;->-$$Nest$fgetmVssItemAdapter(Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;)Lcom/transsion/camera/ui/setting/videosightshock/adapter/VideoSightShockItemAdapter;
@@ -63,7 +63,7 @@
 
     invoke-virtual {p2}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyDataSetChanged()V
 
-    .line 123
+    .line 138
     :cond_1a
     invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$LayoutManager;
 
@@ -71,7 +71,7 @@
 
     if-eqz p2, :cond_29
 
-    .line 124
+    .line 139
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI$1;->this$0:Lcom/transsion/camera/ui/setting/videosightshock/ui/AbstractVssUI;
 
     invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView;->getLayoutManager()Landroidx/recyclerview/widget/RecyclerView$LayoutManager;

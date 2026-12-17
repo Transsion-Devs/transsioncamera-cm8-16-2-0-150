@@ -1304,7 +1304,7 @@
 
     invoke-static {v3, v4}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-nez v1, :cond_b3
+    if-nez v1, :cond_b4
 
     .line 259
     new-instance v1, Ljava/io/File;
@@ -1332,26 +1332,26 @@
 
     move-result p1
 
-    if-nez p1, :cond_ae
+    if-nez p1, :cond_af
 
     .line 261
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/AbstractStorageOperator;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p1, "temp video file is not exist."
+    const-string/jumbo p1, "temp video file is not exist."
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return v2
 
     .line 264
-    :cond_ae
+    :cond_af
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
 
     move-result p0
 
     return p0
 
-    :cond_b3
+    :cond_b4
     return v1
 .end method
 
@@ -1373,7 +1373,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_55
+    if-eqz v0, :cond_56
 
     iget-object v0, p0, Lcom/transsion/camera/app/common/storage/ExternalStorageOperator;->mExternalCacheDir:Ljava/io/File;
 
@@ -1383,7 +1383,7 @@
 
     if-nez v0, :cond_16
 
-    goto :goto_55
+    goto :goto_56
 
     .line 135
     :cond_16
@@ -1429,7 +1429,7 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "storage getAvailableSpaceInDirectory : "
+    const-string/jumbo v6, "storage getAvailableSpaceInDirectory : "
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1440,12 +1440,12 @@
     move-result-object v5
 
     invoke-static {v0, v5}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_4b
-    .catch Ljava/lang/IllegalArgumentException; {:try_start_16 .. :try_end_4b} :catch_4c
+    :try_end_4c
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_16 .. :try_end_4c} :catch_4d
 
     return-wide v3
 
-    :catch_4c
+    :catch_4d
     move-exception v0
 
     .line 141
@@ -1458,11 +1458,11 @@
     return-wide v1
 
     .line 131
-    :cond_55
-    :goto_55
+    :cond_56
+    :goto_56
     iget-object p0, p0, Lcom/transsion/camera/app/common/storage/AbstractStorageOperator;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "storage path can not write"
+    const-string/jumbo v0, "storage path can not write"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

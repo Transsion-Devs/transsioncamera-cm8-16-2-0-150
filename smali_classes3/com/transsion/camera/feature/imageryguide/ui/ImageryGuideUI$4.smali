@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;)V
     .registers 2
 
-    .line 343
+    .line 345
     iput-object p1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$4;->this$0:Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;
 
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
@@ -35,7 +35,7 @@
 .method public onAnimationCancel(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 353
+    .line 355
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationCancel(Landroid/animation/Animator;)V
 
     return-void
@@ -44,15 +44,15 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 346
+    .line 348
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationEnd(Landroid/animation/Animator;)V
 
-    .line 347
+    .line 349
     iget-object p1, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$4;->this$0:Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->-$$Nest$mexit(Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;)V
 
-    .line 348
+    .line 350
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$4;->this$0:Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;
 
     const/4 p1, 0x1
@@ -65,7 +65,7 @@
 .method public onAnimationStart(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 358
+    .line 360
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationStart(Landroid/animation/Animator;)V
 
     return-void

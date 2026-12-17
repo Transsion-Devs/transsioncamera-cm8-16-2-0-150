@@ -1527,7 +1527,7 @@
 
     const-string/jumbo v3, "video_save_notification"
 
-    const-string v4, "string"
+    const-string/jumbo v4, "string"
 
     invoke-virtual {v1, v3, v4, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
@@ -1653,35 +1653,35 @@
 
     const/4 v3, 0x1
 
-    if-ne v2, v3, :cond_95
+    if-ne v2, v3, :cond_96
 
     .line 474
     const-string v2, "com.google.android.apps.photos"
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
-    goto :goto_a3
+    goto :goto_a4
 
-    :cond_95
+    :cond_96
     const/4 v4, 0x2
 
-    if-ne v2, v4, :cond_9e
+    if-ne v2, v4, :cond_9f
 
     .line 476
     const-string v2, "com.google.android.apps.photosgo"
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
-    goto :goto_a3
+    goto :goto_a4
 
     .line 478
-    :cond_9e
+    :cond_9f
     const-string v2, "com.gallery20"
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
     .line 481
-    :goto_a3
+    :goto_a4
     invoke-static {p1}, Landroidx/core/app/TaskStackBuilder;->create(Landroid/content/Context;)Landroidx/core/app/TaskStackBuilder;
 
     move-result-object p1
@@ -1777,36 +1777,36 @@
     const/4 v0, 0x1
 
     .line 256
-    const-string v1, "string"
+    const-string/jumbo v1, "string"
 
-    if-eq p1, v0, :cond_77
+    if-eq p1, v0, :cond_78
 
     const/4 v0, 0x2
 
-    if-eq p1, v0, :cond_61
+    if-eq p1, v0, :cond_62
 
     const/4 v0, 0x3
 
-    if-eq p1, v0, :cond_4b
+    if-eq p1, v0, :cond_4c
 
     const/4 v0, 0x4
 
-    if-eq p1, v0, :cond_61
+    if-eq p1, v0, :cond_62
 
     const/4 v0, 0x6
 
-    if-eq p1, v0, :cond_35
+    if-eq p1, v0, :cond_36
 
     const/4 v0, 0x7
 
-    if-eq p1, v0, :cond_2c
+    if-eq p1, v0, :cond_2d
 
     const/4 p1, 0x0
 
-    goto :goto_8c
+    goto :goto_8d
 
     .line 275
-    :cond_2c
+    :cond_2d
     sget p1, Lcom/transsion/camera/app/common/R$string;->can_not_use_storage:I
 
     .line 276
@@ -1816,10 +1816,10 @@
 
     move-result-object p1
 
-    goto :goto_8c
+    goto :goto_8d
 
     .line 271
-    :cond_35
+    :cond_36
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/dualvideo/CommonDualVideoUI;->mResources:Landroid/content/res/Resources;
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/dualvideo/CommonDualVideoUI;->mContext:Landroid/content/Context;
@@ -1841,10 +1841,10 @@
 
     move-result-object p1
 
-    goto :goto_8c
+    goto :goto_8d
 
     .line 267
-    :cond_4b
+    :cond_4c
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/dualvideo/CommonDualVideoUI;->mResources:Landroid/content/res/Resources;
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/dualvideo/CommonDualVideoUI;->mContext:Landroid/content/Context;
@@ -1866,10 +1866,10 @@
 
     move-result-object p1
 
-    goto :goto_8c
+    goto :goto_8d
 
     .line 263
-    :cond_61
+    :cond_62
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/dualvideo/CommonDualVideoUI;->mResources:Landroid/content/res/Resources;
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/dualvideo/CommonDualVideoUI;->mContext:Landroid/content/Context;
@@ -1891,10 +1891,10 @@
 
     move-result-object p1
 
-    goto :goto_8c
+    goto :goto_8d
 
     .line 258
-    :cond_77
+    :cond_78
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/dualvideo/CommonDualVideoUI;->mResources:Landroid/content/res/Resources;
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/dualvideo/CommonDualVideoUI;->mContext:Landroid/content/Context;
@@ -1917,7 +1917,7 @@
     move-result-object p1
 
     .line 281
-    :goto_8c
+    :goto_8d
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/dualvideo/CommonDualVideoUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V

@@ -1824,17 +1824,17 @@
 
     sget-object v1, Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;->VIDEO:Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;
 
-    if-ne v0, v1, :cond_2c
+    if-ne v0, v1, :cond_2d
 
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/focus/Focus;->mSuperAntVideoValue:Ljava/lang/String;
 
-    const-string v1, "super"
+    const-string/jumbo v1, "super"
 
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2c
+    if-eqz v0, :cond_2d
 
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/focus/Focus;->mWideCameraValue:Ljava/lang/String;
 
@@ -1845,7 +1845,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_28
+    if-nez v0, :cond_29
 
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
@@ -1859,19 +1859,19 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2c
+    if-eqz v0, :cond_2d
 
-    :cond_28
-    if-eqz p1, :cond_2c
+    :cond_29
+    if-eqz p1, :cond_2d
 
     const/4 p1, 0x1
 
-    goto :goto_2d
+    goto :goto_2e
 
-    :cond_2c
+    :cond_2d
     const/4 p1, 0x0
 
-    :goto_2d
+    :goto_2e
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/focus/Focus;->mAutoFocus:Z
 
     return p1

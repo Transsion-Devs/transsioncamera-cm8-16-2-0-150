@@ -733,7 +733,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_89
+    if-nez v2, :cond_8a
 
     .line 71
     sget-object v2, Lcom/transsion/camera/featurelibs/media/codec/encoder/MediaEncoder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -792,7 +792,7 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "startEncoderThread_"
+    const-string/jumbo v4, "startEncoderThread_"
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -834,7 +834,7 @@
     return-void
 
     .line 68
-    :cond_89
+    :cond_8a
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
     const-string v0, "MediaFormat mime is empty!"
@@ -856,12 +856,12 @@
     .line 201
     iget-object v1, p0, Lcom/transsion/camera/featurelibs/media/codec/encoder/MediaEncoder;->mEncoderHandler:Landroid/os/Handler;
 
-    if-eqz v1, :cond_17
+    if-eqz v1, :cond_18
 
     .line 203
     sget-object v2, Lcom/transsion/camera/featurelibs/media/codec/encoder/MediaEncoder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v3, "stopEncoderThread"
+    const-string/jumbo v3, "stopEncoderThread"
 
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -872,18 +872,18 @@
 
     invoke-virtual {v1}, Landroid/os/Looper;->quit()V
 
-    :cond_17
-    if-eqz v0, :cond_25
+    :cond_18
+    if-eqz v0, :cond_26
 
     .line 208
-    :try_start_19
+    :try_start_1a
     invoke-virtual {v0}, Landroid/media/MediaCodec;->release()V
-    :try_end_1c
-    .catch Ljava/lang/Exception; {:try_start_19 .. :try_end_1c} :catch_1d
+    :try_end_1d
+    .catch Ljava/lang/Exception; {:try_start_1a .. :try_end_1d} :catch_1e
 
-    goto :goto_25
+    goto :goto_26
 
-    :catch_1d
+    :catch_1e
     move-exception v0
 
     .line 210
@@ -893,8 +893,8 @@
 
     invoke-static {v1, v2, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    :cond_25
-    :goto_25
+    :cond_26
+    :goto_26
     const/4 v0, 0x0
 
     .line 213
@@ -1070,45 +1070,45 @@
     .line 108
     iget-object v0, p0, Lcom/transsion/camera/featurelibs/media/codec/encoder/MediaEncoder;->mMediaEncoder:Landroid/media/MediaCodec;
 
-    if-nez v0, :cond_f
+    if-nez v0, :cond_10
 
     .line 110
     sget-object p0, Lcom/transsion/camera/featurelibs/media/codec/encoder/MediaEncoder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "start mMediaEncoder is null"
+    const-string/jumbo v0, "start mMediaEncoder is null"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
     .line 114
-    :cond_f
-    :try_start_f
+    :cond_10
+    :try_start_10
     invoke-virtual {v0}, Landroid/media/MediaCodec;->start()V
-    :try_end_12
-    .catch Ljava/lang/Exception; {:try_start_f .. :try_end_12} :catch_13
+    :try_end_13
+    .catch Ljava/lang/Exception; {:try_start_10 .. :try_end_13} :catch_14
 
     return-void
 
-    :catch_13
+    :catch_14
     move-exception v1
 
     .line 116
     sget-object v2, Lcom/transsion/camera/featurelibs/media/codec/encoder/MediaEncoder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v3, "start exception"
+    const-string/jumbo v3, "start exception"
 
     invoke-static {v2, v3, v1}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     .line 117
     iget-object p0, p0, Lcom/transsion/camera/featurelibs/media/codec/encoder/MediaEncoder;->mEncoderListener:Lcom/transsion/camera/featurelibs/media/codec/encoder/IEncoderListener;
 
-    if-eqz p0, :cond_22
+    if-eqz p0, :cond_24
 
     .line 119
     invoke-interface {p0, v0, v1}, Lcom/transsion/camera/featurelibs/media/codec/encoder/IEncoderListener;->onError(Landroid/media/MediaCodec;Ljava/lang/Exception;)V
 
-    :cond_22
+    :cond_24
     return-void
 .end method
 
@@ -1132,44 +1132,44 @@
     invoke-virtual {v1, v2}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
     :cond_d
-    if-nez v0, :cond_17
+    if-nez v0, :cond_18
 
     .line 133
     sget-object p0, Lcom/transsion/camera/featurelibs/media/codec/encoder/MediaEncoder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "stop mMediaEncoder is null"
+    const-string/jumbo v0, "stop mMediaEncoder is null"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
     .line 137
-    :cond_17
-    :try_start_17
+    :cond_18
+    :try_start_18
     invoke-virtual {v0}, Landroid/media/MediaCodec;->stop()V
-    :try_end_1a
-    .catch Ljava/lang/Exception; {:try_start_17 .. :try_end_1a} :catch_1b
+    :try_end_1b
+    .catch Ljava/lang/Exception; {:try_start_18 .. :try_end_1b} :catch_1c
 
     return-void
 
-    :catch_1b
+    :catch_1c
     move-exception v1
 
     .line 139
     sget-object v2, Lcom/transsion/camera/featurelibs/media/codec/encoder/MediaEncoder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v3, "stop exception"
+    const-string/jumbo v3, "stop exception"
 
     invoke-static {v2, v3, v1}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     .line 140
     iget-object p0, p0, Lcom/transsion/camera/featurelibs/media/codec/encoder/MediaEncoder;->mEncoderListener:Lcom/transsion/camera/featurelibs/media/codec/encoder/IEncoderListener;
 
-    if-eqz p0, :cond_2a
+    if-eqz p0, :cond_2c
 
     .line 142
     invoke-interface {p0, v0, v1}, Lcom/transsion/camera/featurelibs/media/codec/encoder/IEncoderListener;->onError(Landroid/media/MediaCodec;Ljava/lang/Exception;)V
 
-    :cond_2a
+    :cond_2c
     return-void
 .end method

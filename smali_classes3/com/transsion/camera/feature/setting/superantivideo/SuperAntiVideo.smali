@@ -314,7 +314,7 @@
 
     const-string v8, "null"
 
-    if-eqz v5, :cond_c0
+    if-eqz v5, :cond_c1
 
     .line 274
     iget v5, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSuperAntiVideoRestrictionType:I
@@ -323,14 +323,14 @@
 
     const-string v10, "6_60"
 
-    if-ne v5, v9, :cond_66
+    if-ne v5, v9, :cond_67
 
     .line 275
     invoke-static {p1, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v2
 
-    if-nez v2, :cond_52
+    if-nez v2, :cond_53
 
     invoke-static {p1, v4}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
@@ -338,17 +338,17 @@
 
     if-eqz v2, :cond_39
 
-    goto :goto_52
+    goto :goto_53
 
     .line 279
     :cond_39
-    const-string v1, "super"
+    const-string/jumbo v1, "super"
 
     invoke-static {p1, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_d9
+    if-eqz p1, :cond_da
 
     .line 281
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/setting/SettingBase;->querySupportedEntryValue(Ljava/lang/String;)Ljava/util/List;
@@ -359,23 +359,23 @@
 
     move-result p0
 
-    if-eqz p0, :cond_4c
+    if-eqz p0, :cond_4d
 
-    goto :goto_4e
+    goto :goto_4f
 
     .line 282
-    :cond_4c
+    :cond_4d
     const-string v10, "6"
 
     .line 280
-    :goto_4e
+    :goto_4f
     invoke-virtual {p2, v0, v10, v8}, Lcom/transsion/camera/app/common/relation/Relation;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
 
-    :cond_52
-    :goto_52
-    if-eqz v3, :cond_d9
+    :cond_53
+    :goto_53
+    if-eqz v3, :cond_da
 
     .line 276
     invoke-static {v3}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
@@ -386,7 +386,7 @@
 
     move-result p0
 
-    if-nez p0, :cond_d9
+    if-nez p0, :cond_da
 
     .line 277
     invoke-static {v7}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -397,31 +397,31 @@
 
     return-void
 
-    :cond_66
-    if-nez v5, :cond_a6
+    :cond_67
+    if-nez v5, :cond_a7
 
     .line 285
     invoke-static {v1, v10}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_8c
+    if-eqz v5, :cond_8d
 
     .line 286
     invoke-static {p1, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v2
 
-    if-nez v2, :cond_7a
+    if-nez v2, :cond_7b
 
     invoke-static {p1, v4}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_8c
+    if-eqz v2, :cond_8d
 
     .line 287
-    :cond_7a
+    :cond_7b
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getCurrentCameraId()Ljava/lang/String;
 
     move-result-object p0
@@ -430,7 +430,7 @@
 
     move-result p0
 
-    if-eqz p0, :cond_8c
+    if-eqz p0, :cond_8d
 
     .line 288
     invoke-static {v7}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -442,14 +442,14 @@
     return-void
 
     .line 290
-    :cond_8c
+    :cond_8d
     invoke-static {p1, v6}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
 
-    if-nez p0, :cond_d9
+    if-nez p0, :cond_da
 
-    if-eqz v3, :cond_d9
+    if-eqz v3, :cond_da
 
     invoke-static {v3}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
 
@@ -459,7 +459,7 @@
 
     move-result p0
 
-    if-nez p0, :cond_d9
+    if-nez p0, :cond_da
 
     .line 291
     invoke-static {v7}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -471,14 +471,14 @@
     return-void
 
     .line 295
-    :cond_a6
+    :cond_a7
     invoke-static {p1, v6}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
 
-    if-nez p0, :cond_d9
+    if-nez p0, :cond_da
 
-    if-eqz v3, :cond_d9
+    if-eqz v3, :cond_da
 
     invoke-static {v3}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
 
@@ -488,7 +488,7 @@
 
     move-result p0
 
-    if-nez p0, :cond_d9
+    if-nez p0, :cond_da
 
     .line 296
     invoke-static {v7}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -500,14 +500,14 @@
     return-void
 
     .line 300
-    :cond_c0
+    :cond_c1
     invoke-static {p1, v6}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
 
-    if-nez p0, :cond_d9
+    if-nez p0, :cond_da
 
-    if-eqz v3, :cond_d9
+    if-eqz v3, :cond_da
 
     invoke-static {v3}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
 
@@ -517,7 +517,7 @@
 
     move-result p0
 
-    if-nez p0, :cond_d9
+    if-nez p0, :cond_da
 
     .line 301
     invoke-static {v7}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -526,7 +526,7 @@
 
     invoke-virtual {p2, v0, p0, v8}, Lcom/transsion/camera/app/common/relation/Relation;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    :cond_d9
+    :cond_da
     return-void
 .end method
 
@@ -667,7 +667,7 @@
 
     const/4 v4, -0x1
 
-    sparse-switch v0, :sswitch_data_160
+    sparse-switch v0, :sswitch_data_162
 
     goto :goto_45
 
@@ -752,23 +752,23 @@
     :goto_45
     const-string p1, "ai"
 
-    const-string v0, "super"
+    const-string/jumbo v0, "super"
 
     const-string v5, "on"
 
-    packed-switch v4, :pswitch_data_176
+    packed-switch v4, :pswitch_data_178
 
-    goto/16 :goto_159
+    goto/16 :goto_15a
 
     .line 537
-    :pswitch_50
+    :pswitch_51
     const-string p1, "begin"
 
     invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_159
+    if-eqz p1, :cond_15a
 
     .line 538
     iput-boolean v1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mRestoreDefault:Z
@@ -779,12 +779,12 @@
     return-void
 
     .line 543
-    :pswitch_5d
+    :pswitch_5e
     invoke-virtual {p2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p2
 
-    if-eqz p2, :cond_159
+    if-eqz p2, :cond_15a
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
@@ -794,48 +794,48 @@
 
     move-result p2
 
-    if-eqz p2, :cond_159
+    if-eqz p2, :cond_15a
 
     .line 544
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->aiEisExistCase()Z
 
     move-result p2
 
-    if-eqz p2, :cond_74
+    if-eqz p2, :cond_75
 
-    goto :goto_75
+    goto :goto_76
 
-    :cond_74
+    :cond_75
     move-object p1, v5
 
-    :goto_75
+    :goto_76
     invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->onValueChanged(Ljava/lang/String;)V
 
     return-void
 
     .line 592
-    :pswitch_79
+    :pswitch_7a
     iput-object p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSatStreamId:Ljava/lang/String;
 
     return-void
 
     .line 589
-    :pswitch_7c
+    :pswitch_7d
     iput-boolean v3, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mIsOnValueChanging:Z
 
     return-void
 
     .line 548
-    :pswitch_7f
+    :pswitch_80
     iget-boolean v1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSupportSuperAntiVideoV2:Z
 
     const-string v4, "key_video_quality"
 
-    if-eqz v1, :cond_a1
+    if-eqz v1, :cond_a2
 
     iget v1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSuperAntiVideoRestrictionType:I
 
-    if-nez v1, :cond_a1
+    if-nez v1, :cond_a2
 
     .line 549
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getCurrentCameraId()Ljava/lang/String;
@@ -846,7 +846,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_a1
+    if-eqz v1, :cond_a2
 
     .line 550
     invoke-virtual {p0, v4}, Lcom/transsion/camera/app/common/setting/SettingBase;->queryValue(Ljava/lang/String;)Ljava/lang/String;
@@ -859,19 +859,19 @@
 
     move-result v1
 
-    if-eqz v1, :cond_a1
+    if-eqz v1, :cond_a2
 
-    goto/16 :goto_159
+    goto/16 :goto_15a
 
     .line 553
-    :cond_a1
+    :cond_a2
     const-string v1, "null"
 
     invoke-static {p2, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_15a
+    if-eqz v1, :cond_15b
 
     .line 554
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getEntryValues()Ljava/util/List;
@@ -882,7 +882,7 @@
 
     move-result p2
 
-    if-ne p2, v2, :cond_c6
+    if-ne p2, v2, :cond_c7
 
     iget-object p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mManualValue:Ljava/lang/String;
 
@@ -890,27 +890,27 @@
 
     move-result p2
 
-    if-eqz p2, :cond_c6
+    if-eqz p2, :cond_c7
 
     .line 555
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->aiEisExistCase()Z
 
     move-result p2
 
-    if-eqz p2, :cond_c3
+    if-eqz p2, :cond_c4
 
     move-object p2, p1
 
-    goto :goto_c4
+    goto :goto_c5
 
-    :cond_c3
+    :cond_c4
     move-object p2, v5
 
-    :goto_c4
+    :goto_c5
     iput-object p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mManualValue:Ljava/lang/String;
 
     .line 557
-    :cond_c6
+    :cond_c7
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getEntryValues()Ljava/util/List;
 
     move-result-object p2
@@ -919,24 +919,24 @@
 
     move-result p2
 
-    if-eq p2, v2, :cond_d6
+    if-eq p2, v2, :cond_d7
 
     iget-boolean p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mIsBackCameraSuperAntiVideo:Z
 
-    if-eqz p2, :cond_d6
+    if-eqz p2, :cond_d7
 
     .line 558
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mManualValue:Ljava/lang/String;
 
     .line 560
-    :cond_d6
+    :cond_d7
     iget-object p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mManualValue:Ljava/lang/String;
 
     invoke-static {p2, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p2
 
-    if-eqz p2, :cond_f9
+    if-eqz p2, :cond_fa
 
     .line 561
     invoke-virtual {p0, v4}, Lcom/transsion/camera/app/common/setting/SettingBase;->queryValue(Ljava/lang/String;)Ljava/lang/String;
@@ -954,54 +954,54 @@
 
     move-result p2
 
-    if-nez p2, :cond_f9
+    if-nez p2, :cond_fa
 
     .line 563
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->aiEisExistCase()Z
 
     move-result p2
 
-    if-eqz p2, :cond_f6
+    if-eqz p2, :cond_f7
 
     move-object p2, p1
 
-    goto :goto_f7
+    goto :goto_f8
 
-    :cond_f6
+    :cond_f7
     move-object p2, v5
 
-    :goto_f7
+    :goto_f8
     iput-object p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mManualValue:Ljava/lang/String;
 
     .line 566
-    :cond_f9
+    :cond_fa
     iget-boolean p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mRestoreDefault:Z
 
-    if-eqz p2, :cond_114
+    if-eqz p2, :cond_115
 
     .line 567
     iget-boolean p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSupportAiAntiVideo:Z
 
-    if-eqz p2, :cond_103
+    if-eqz p2, :cond_104
 
     move-object p2, p1
 
-    goto :goto_104
+    goto :goto_105
 
-    :cond_103
+    :cond_104
     move-object p2, v5
 
-    :goto_104
+    :goto_105
     iput-object p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mManualValue:Ljava/lang/String;
 
     .line 568
     iget-boolean p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mIsSuperAntiVideoSupport:Z
 
-    if-nez p2, :cond_112
+    if-nez p2, :cond_113
 
     iget p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSupportType:I
 
-    if-eq p2, v2, :cond_112
+    if-eq p2, v2, :cond_113
 
     .line 569
     const-string p2, "off"
@@ -1009,26 +1009,26 @@
     iput-object p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mManualValue:Ljava/lang/String;
 
     .line 571
-    :cond_112
+    :cond_113
     iput-boolean v3, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mRestoreDefault:Z
 
     .line 573
-    :cond_114
+    :cond_115
     iget-object p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSuperAntiVideoMonitor:Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo$SuperAntiVideoMonitor;
 
     invoke-static {p2}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo$SuperAntiVideoMonitor;->-$$Nest$msize(Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo$SuperAntiVideoMonitor;)I
 
     move-result p2
 
-    if-nez p2, :cond_159
+    if-nez p2, :cond_15a
 
     iget-boolean p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mIsOnValueChanging:Z
 
-    if-nez p2, :cond_159
+    if-nez p2, :cond_15a
 
     iget-boolean p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mIsValueInitiated:Z
 
-    if-eqz p2, :cond_159
+    if-eqz p2, :cond_15a
 
     .line 574
     iget-object p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mManualValue:Ljava/lang/String;
@@ -1037,7 +1037,7 @@
 
     move-result p2
 
-    if-eqz p2, :cond_132
+    if-eqz p2, :cond_133
 
     .line 575
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mDefaultValue:Ljava/lang/String;
@@ -1047,12 +1047,12 @@
     return-void
 
     .line 577
-    :cond_132
+    :cond_133
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->isVssOpen()Z
 
     move-result p2
 
-    if-eqz p2, :cond_14c
+    if-eqz p2, :cond_14d
 
     iget-object p2, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mManualValue:Ljava/lang/String;
 
@@ -1060,7 +1060,7 @@
 
     move-result p2
 
-    if-eqz p2, :cond_14c
+    if-eqz p2, :cond_14d
 
     .line 578
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
@@ -1069,19 +1069,19 @@
 
     iget-boolean p2, p2, Lcom/transsion/camera/utils/CustomConfigUtil;->mSupportAiAntiVideo:Z
 
-    if-eqz p2, :cond_149
+    if-eqz p2, :cond_14a
 
-    goto :goto_14a
+    goto :goto_14b
 
-    :cond_149
+    :cond_14a
     move-object p1, v5
 
     .line 579
-    :goto_14a
+    :goto_14b
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mManualValue:Ljava/lang/String;
 
     .line 581
-    :cond_14c
+    :cond_14d
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->getSupport()Ljava/util/List;
 
     move-result-object p1
@@ -1094,19 +1094,21 @@
 
     invoke-direct {p0, p1}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->storeValue(Ljava/lang/String;)V
 
-    :cond_159
-    :goto_159
+    :cond_15a
+    :goto_15a
     return-void
 
     .line 585
-    :cond_15a
+    :cond_15b
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSuperAntiVideoMonitor:Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo$SuperAntiVideoMonitor;
 
     invoke-static {p0, p2}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo$SuperAntiVideoMonitor;->-$$Nest$maddAvoidKey(Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo$SuperAntiVideoMonitor;Ljava/lang/String;)V
 
     return-void
 
-    :sswitch_data_160
+    nop
+
+    :sswitch_data_162
     .sparse-switch
         -0x56bbd557 -> :sswitch_3b
         -0x267ab8f7 -> :sswitch_30
@@ -1115,13 +1117,13 @@
         0x60ee855f -> :sswitch_f
     .end sparse-switch
 
-    :pswitch_data_176
+    :pswitch_data_178
     .packed-switch 0x0
-        :pswitch_7f
-        :pswitch_7c
-        :pswitch_79
-        :pswitch_5d
-        :pswitch_50
+        :pswitch_80
+        :pswitch_7d
+        :pswitch_7a
+        :pswitch_5e
+        :pswitch_51
     .end packed-switch
 .end method
 
@@ -1162,10 +1164,10 @@
 
     move-result v0
 
-    if-eqz v0, :cond_12
+    if-eqz v0, :cond_13
 
     .line 308
-    const-string v0, "super"
+    const-string/jumbo v0, "super"
 
     invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
@@ -1174,7 +1176,7 @@
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mIsBackCameraSuperAntiVideo:Z
 
     .line 310
-    :cond_12
+    :cond_13
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getCurrentCameraId()Ljava/lang/String;
 
     move-result-object v0
@@ -1183,7 +1185,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_27
+    if-eqz v0, :cond_28
 
     const-string v0, "off"
 
@@ -1191,14 +1193,14 @@
 
     move-result p1
 
-    if-eqz p1, :cond_27
+    if-eqz p1, :cond_28
 
     const/4 p1, 0x0
 
     .line 311
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mIsBackCameraSuperAntiVideo:Z
 
-    :cond_27
+    :cond_28
     return-void
 .end method
 
@@ -1285,7 +1287,7 @@
 
     if-nez v0, :cond_5
 
-    goto :goto_5b
+    goto :goto_5c
 
     .line 488
     :cond_5
@@ -1308,14 +1310,14 @@
 
     move-result v1
 
-    const-string v2, "super"
+    const-string/jumbo v2, "super"
 
-    if-eqz v1, :cond_2b
+    if-eqz v1, :cond_2c
 
     .line 490
     iget p1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSuperAntiVideoRestrictionType:I
 
-    if-nez p1, :cond_5b
+    if-nez p1, :cond_5c
 
     .line 491
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
@@ -1326,7 +1328,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_5b
+    if-eqz p1, :cond_5c
 
     .line 492
     invoke-direct {p0, v0}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->storeValue(Ljava/lang/String;)V
@@ -1334,19 +1336,19 @@
     return-void
 
     .line 495
-    :cond_2b
+    :cond_2c
     const-string/jumbo v1, "value_zoom_tele"
 
     invoke-static {p1, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_5b
+    if-eqz p1, :cond_5c
 
     .line 496
     iget p1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSuperAntiVideoRestrictionType:I
 
-    if-nez p1, :cond_48
+    if-nez p1, :cond_49
 
     .line 497
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
@@ -1357,7 +1359,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_5b
+    if-eqz p1, :cond_5c
 
     .line 498
     const-string p1, "off"
@@ -1366,17 +1368,17 @@
 
     return-void
 
-    :cond_48
+    :cond_49
     const/4 v1, 0x1
 
-    if-eq p1, v1, :cond_4e
+    if-eq p1, v1, :cond_4f
 
     const/4 v1, 0x3
 
-    if-ne p1, v1, :cond_5b
+    if-ne p1, v1, :cond_5c
 
     .line 502
-    :cond_4e
+    :cond_4f
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
     move-result-object p1
@@ -1385,13 +1387,13 @@
 
     move-result p1
 
-    if-eqz p1, :cond_5b
+    if-eqz p1, :cond_5c
 
     .line 503
     invoke-direct {p0, v0}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->storeValue(Ljava/lang/String;)V
 
-    :cond_5b
-    :goto_5b
+    :cond_5c
+    :goto_5c
     return-void
 .end method
 
@@ -1901,23 +1903,23 @@
     move-result v1
 
     .line 142
-    const-string v2, "super"
+    const-string/jumbo v2, "super"
 
     const/4 v3, 0x2
 
-    if-eqz v1, :cond_47
+    if-eqz v1, :cond_48
 
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v1
 
-    if-lt v1, v3, :cond_47
+    if-lt v1, v3, :cond_48
 
     .line 143
     invoke-interface {p1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 145
-    :cond_47
+    :cond_48
     const-string v1, "on"
 
     invoke-interface {p1, v1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
@@ -1926,14 +1928,14 @@
 
     const/4 v4, 0x1
 
-    if-nez v1, :cond_5e
+    if-nez v1, :cond_5f
 
     .line 146
     invoke-interface {p1, v2}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-nez v1, :cond_5e
+    if-nez v1, :cond_5f
 
     const-string v1, "ai"
 
@@ -1942,18 +1944,18 @@
 
     move-result v1
 
-    if-eqz v1, :cond_64
+    if-eqz v1, :cond_65
 
-    :cond_5e
+    :cond_5f
     iget v1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSupportType:I
 
-    if-ne v1, v3, :cond_64
+    if-ne v1, v3, :cond_65
 
     .line 149
     iput-boolean v4, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mIsSuperAntiVideoSupport:Z
 
     .line 151
-    :cond_64
+    :cond_65
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setSupportedPlatformValues(Ljava/util/List;)V
 
     .line 152
@@ -1978,13 +1980,13 @@
 
     move-result p2
 
-    if-nez p2, :cond_7f
+    if-nez p2, :cond_80
 
     .line 158
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mManualValue:Ljava/lang/String;
 
     .line 160
-    :cond_7f
+    :cond_80
     iget-object p2, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const-string v0, "key_super_anti_video_manual_value"
@@ -2179,61 +2181,61 @@
 
     move-result-object v0
 
-    const-string v1, "super"
+    const-string/jumbo v1, "super"
 
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1f
+    if-eqz v0, :cond_20
 
     .line 357
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->aiEisExistCase()Z
 
     move-result v0
 
-    if-eqz v0, :cond_18
+    if-eqz v0, :cond_19
 
     const-string v0, "ai"
 
-    goto :goto_1a
+    goto :goto_1b
 
-    :catchall_16
+    :catchall_17
     move-exception p1
 
-    goto :goto_27
+    goto :goto_28
 
-    :cond_18
+    :cond_19
     const-string v0, "on"
 
     .line 358
-    :goto_1a
+    :goto_1b
     invoke-direct {p0, v0}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->storeValue(Ljava/lang/String;)V
 
     .line 359
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mManualValue:Ljava/lang/String;
 
     .line 361
-    :cond_1f
+    :cond_20
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->onModeClosed(Ljava/lang/String;)V
 
     const/4 p1, 0x0
 
     .line 362
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mIsModeSupport:Z
-    :try_end_25
-    .catchall {:try_start_1 .. :try_end_25} :catchall_16
+    :try_end_26
+    .catchall {:try_start_1 .. :try_end_26} :catchall_17
 
     .line 363
     monitor-exit p0
 
     return-void
 
-    :goto_27
-    :try_start_27
+    :goto_28
+    :try_start_28
     monitor-exit p0
-    :try_end_28
-    .catchall {:try_start_27 .. :try_end_28} :catchall_16
+    :try_end_29
+    .catchall {:try_start_28 .. :try_end_29} :catchall_17
 
     throw p1
 .end method
@@ -2460,7 +2462,7 @@
 
     if-nez v0, :cond_6
 
-    goto/16 :goto_201
+    goto/16 :goto_202
 
     .line 375
     :cond_6
@@ -2812,7 +2814,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_201
+    if-eqz v0, :cond_202
 
     .line 466
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->overrideValues(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
@@ -2821,20 +2823,20 @@
 
     :cond_14f
     :goto_14f
-    if-eqz p2, :cond_201
+    if-eqz p2, :cond_202
 
     .line 425
     invoke-static {p2, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p3
 
-    if-nez p3, :cond_201
+    if-nez p3, :cond_202
 
     invoke-direct {p0, p2}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->isValidValue(Ljava/lang/String;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_201
+    if-eqz p3, :cond_202
 
     .line 426
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2843,7 +2845,7 @@
 
     if-eqz p3, :cond_165
 
-    goto/16 :goto_201
+    goto/16 :goto_202
 
     .line 429
     :cond_165
@@ -2857,24 +2859,24 @@
 
     const/4 v7, 0x1
 
-    const-string v8, "super"
+    const-string/jumbo v8, "super"
 
-    if-eqz p3, :cond_1b2
+    if-eqz p3, :cond_1b3
 
     invoke-virtual {v0, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_1b2
+    if-eqz p3, :cond_1b3
 
     .line 430
     iget-boolean p1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSupportSuperAntiVideoV2:Z
 
-    if-eqz p1, :cond_184
+    if-eqz p1, :cond_185
 
     iget p1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSuperAntiVideoRestrictionType:I
 
-    if-nez p1, :cond_184
+    if-nez p1, :cond_185
 
     .line 431
     invoke-direct {p0, v1}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->storeValue(Ljava/lang/String;)V
@@ -2882,7 +2884,7 @@
     return-void
 
     .line 432
-    :cond_184
+    :cond_185
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSupportAntiVideoQuality:[Ljava/lang/String;
 
     invoke-static {p1}, Ljava/util/Optional;->ofNullable(Ljava/lang/Object;)Ljava/util/Optional;
@@ -2912,7 +2914,7 @@
 
     move-result p1
 
-    if-nez p1, :cond_1a7
+    if-nez p1, :cond_1a8
 
     .line 435
     iput-boolean v7, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mIsOnValueChanging:Z
@@ -2923,48 +2925,48 @@
     return-void
 
     .line 438
-    :cond_1a7
+    :cond_1a8
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->aiEisExistCase()Z
 
     move-result p1
 
-    if-eqz p1, :cond_1ae
+    if-eqz p1, :cond_1af
 
     move-object v2, v6
 
-    :cond_1ae
+    :cond_1af
     invoke-direct {p0, v2}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->storeValue(Ljava/lang/String;)V
 
     return-void
 
     .line 443
-    :cond_1b2
+    :cond_1b3
     invoke-virtual {p1, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_1bf
+    if-eqz p3, :cond_1c0
 
     invoke-virtual {v0, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_1bf
+    if-nez p3, :cond_1c0
 
-    goto :goto_201
+    goto :goto_202
 
     .line 447
-    :cond_1bf
+    :cond_1c0
     iget-boolean p3, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mAntiVideoRestrict4K30FPS:Z
 
-    if-eqz p3, :cond_1ee
+    if-eqz p3, :cond_1ef
 
     .line 448
     invoke-virtual {p1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_1ee
+    if-eqz p3, :cond_1ef
 
     .line 449
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
@@ -2975,7 +2977,7 @@
 
     move-result p3
 
-    if-nez p3, :cond_1dd
+    if-nez p3, :cond_1de
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
@@ -2985,10 +2987,10 @@
 
     move-result p3
 
-    if-eqz p3, :cond_1ee
+    if-eqz p3, :cond_1ef
 
     .line 450
-    :cond_1dd
+    :cond_1de
     invoke-virtual {p0, v3}, Lcom/transsion/camera/app/common/setting/SettingBase;->queryValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p3
@@ -2999,7 +3001,7 @@
 
     move-result p3
 
-    if-eqz p3, :cond_1ee
+    if-eqz p3, :cond_1ef
 
     .line 451
     iput-boolean v7, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mIsOnValueChanging:Z
@@ -3008,12 +3010,12 @@
     invoke-direct {p0, v1}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->storeValue(Ljava/lang/String;)V
 
     .line 456
-    :cond_1ee
+    :cond_1ef
     invoke-virtual {p1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_1f8
+    if-eqz p1, :cond_1f9
 
     .line 457
     invoke-direct {p0, p2}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->storeValueByZoomValue(Ljava/lang/String;)V
@@ -3021,18 +3023,18 @@
     return-void
 
     .line 460
-    :cond_1f8
+    :cond_1f9
     invoke-direct {p0, p2}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->isValidValue(Ljava/lang/String;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_201
+    if-eqz p1, :cond_202
 
     .line 461
     invoke-direct {p0, p2}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->storeValue(Ljava/lang/String;)V
 
-    :cond_201
-    :goto_201
+    :cond_202
+    :goto_202
     return-void
 .end method
 
@@ -3042,37 +3044,37 @@
     .line 195
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSupportSuperAntiVideoV2:Z
 
-    if-eqz v0, :cond_1c
+    if-eqz v0, :cond_1d
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
     move-result-object v0
 
-    const-string v1, "super"
+    const-string/jumbo v1, "super"
 
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1c
+    if-eqz v0, :cond_1d
 
     .line 196
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSupportAiAntiVideo:Z
 
-    if-eqz v0, :cond_17
+    if-eqz v0, :cond_18
 
     const-string v0, "ai"
 
-    goto :goto_19
+    goto :goto_1a
 
-    :cond_17
+    :cond_18
     const-string v0, "on"
 
-    :goto_19
+    :goto_1a
     invoke-virtual {p0, v0}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->onValueChanged(Ljava/lang/String;)V
 
     .line 198
-    :cond_1c
+    :cond_1d
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->pause()V
 
     return-void
@@ -3346,18 +3348,18 @@
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mIsTeleCamera:Z
 
     .line 514
-    const-string v2, "super"
+    const-string/jumbo v2, "super"
 
-    if-nez p1, :cond_57
+    if-nez p1, :cond_58
 
-    if-eqz v1, :cond_30
+    if-eqz v1, :cond_31
 
     iget-boolean p1, p0, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->mSuperAntiVideoSupportWide:Z
 
-    if-eqz p1, :cond_57
+    if-eqz p1, :cond_58
 
     .line 515
-    :cond_30
+    :cond_31
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object p1
@@ -3370,7 +3372,7 @@
 
     move-result p1
 
-    if-nez p1, :cond_57
+    if-nez p1, :cond_58
 
     .line 516
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
@@ -3385,30 +3387,30 @@
 
     move-result p1
 
-    if-nez p1, :cond_57
+    if-nez p1, :cond_58
 
     .line 517
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->superSupposeExistCase()Z
 
     move-result p1
 
-    if-nez p1, :cond_53
+    if-nez p1, :cond_54
 
-    goto :goto_57
+    goto :goto_58
 
     .line 520
-    :cond_53
+    :cond_54
     invoke-direct {p0, v0, v2}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->addEntryList(Ljava/util/List;Ljava/lang/String;)V
 
-    goto :goto_5a
+    goto :goto_5b
 
     .line 518
-    :cond_57
-    :goto_57
+    :cond_58
+    :goto_58
     invoke-direct {p0, v0, v2}, Lcom/transsion/camera/feature/setting/superantivideo/SuperAntiVideo;->deleteEntryList(Ljava/util/List;Ljava/lang/String;)V
 
     .line 522
-    :goto_5a
+    :goto_5b
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/setting/SettingBase;->setEntryValues(Ljava/util/List;)V
 
     return-void

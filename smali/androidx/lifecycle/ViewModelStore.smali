@@ -4,22 +4,22 @@
 
 
 # instance fields
-.field private final mMap:Ljava/util/HashMap;
+.field private final map:Ljava/util/Map;
 
 
 # direct methods
 .method public constructor <init>()V
     .registers 2
 
-    .line 38
+    .line 35
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 40
-    new-instance v0, Ljava/util/HashMap;
+    .line 37
+    new-instance v0, Ljava/util/LinkedHashMap;
 
-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+    invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    iput-object v0, p0, Landroidx/lifecycle/ViewModelStore;->mMap:Ljava/util/HashMap;
+    iput-object v0, p0, Landroidx/lifecycle/ViewModelStore;->map:Ljava/util/Map;
 
     return-void
 .end method
@@ -29,10 +29,10 @@
 .method public final clear()V
     .registers 3
 
-    .line 61
-    iget-object v0, p0, Landroidx/lifecycle/ViewModelStore;->mMap:Ljava/util/HashMap;
+    .line 68
+    iget-object v0, p0, Landroidx/lifecycle/ViewModelStore;->map:Ljava/util/Map;
 
-    invoke-virtual {v0}, Ljava/util/HashMap;->values()Ljava/util/Collection;
+    invoke-interface {v0}, Ljava/util/Map;->values()Ljava/util/Collection;
 
     move-result-object v0
 
@@ -53,27 +53,31 @@
 
     check-cast v1, Landroidx/lifecycle/ViewModel;
 
-    .line 62
-    invoke-virtual {v1}, Landroidx/lifecycle/ViewModel;->clear()V
+    .line 69
+    invoke-virtual {v1}, Landroidx/lifecycle/ViewModel;->clear$lifecycle_viewmodel_release()V
 
     goto :goto_a
 
-    .line 64
+    .line 71
     :cond_1a
-    iget-object p0, p0, Landroidx/lifecycle/ViewModelStore;->mMap:Ljava/util/HashMap;
+    iget-object p0, p0, Landroidx/lifecycle/ViewModelStore;->map:Ljava/util/Map;
 
-    invoke-virtual {p0}, Ljava/util/HashMap;->clear()V
+    invoke-interface {p0}, Ljava/util/Map;->clear()V
 
     return-void
 .end method
 
-.method final get(Ljava/lang/String;)Landroidx/lifecycle/ViewModel;
-    .registers 2
+.method public final get(Ljava/lang/String;)Landroidx/lifecycle/ViewModel;
+    .registers 3
 
-    .line 50
-    iget-object p0, p0, Landroidx/lifecycle/ViewModelStore;->mMap:Ljava/util/HashMap;
+    const-string v0, "key"
 
-    invoke-virtual {p0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 54
+    iget-object p0, p0, Landroidx/lifecycle/ViewModelStore;->map:Ljava/util/Map;
+
+    invoke-interface {p0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
@@ -82,15 +86,15 @@
     return-object p0
 .end method
 
-.method keys()Ljava/util/Set;
+.method public final keys()Ljava/util/Set;
     .registers 2
 
-    .line 54
+    .line 61
     new-instance v0, Ljava/util/HashSet;
 
-    iget-object p0, p0, Landroidx/lifecycle/ViewModelStore;->mMap:Ljava/util/HashMap;
+    iget-object p0, p0, Landroidx/lifecycle/ViewModelStore;->map:Ljava/util/Map;
 
-    invoke-virtual {p0}, Ljava/util/HashMap;->keySet()Ljava/util/Set;
+    invoke-interface {p0}, Ljava/util/Map;->keySet()Ljava/util/Set;
 
     move-result-object p0
 
@@ -99,23 +103,31 @@
     return-object v0
 .end method
 
-.method final put(Ljava/lang/String;Landroidx/lifecycle/ViewModel;)V
-    .registers 3
+.method public final put(Ljava/lang/String;Landroidx/lifecycle/ViewModel;)V
+    .registers 4
+
+    const-string v0, "key"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-string v0, "viewModel"
+
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 43
-    iget-object p0, p0, Landroidx/lifecycle/ViewModelStore;->mMap:Ljava/util/HashMap;
+    iget-object p0, p0, Landroidx/lifecycle/ViewModelStore;->map:Ljava/util/Map;
 
-    invoke-virtual {p0, p1, p2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {p0, p1, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
     check-cast p0, Landroidx/lifecycle/ViewModel;
 
-    if-eqz p0, :cond_d
+    if-eqz p0, :cond_17
 
-    .line 45
-    invoke-virtual {p0}, Landroidx/lifecycle/ViewModel;->onCleared()V
+    .line 44
+    invoke-virtual {p0}, Landroidx/lifecycle/ViewModel;->clear$lifecycle_viewmodel_release()V
 
-    :cond_d
+    :cond_17
     return-void
 .end method

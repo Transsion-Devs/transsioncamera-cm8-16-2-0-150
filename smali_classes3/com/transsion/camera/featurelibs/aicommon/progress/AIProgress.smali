@@ -585,7 +585,7 @@
     :try_start_1
     sget-object v0, Lcom/transsion/camera/featurelibs/aicommon/progress/AIProgress;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startProgress"
+    const-string/jumbo v1, "startProgress"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -618,21 +618,21 @@
     invoke-direct {v1, p0}, Lcom/transsion/camera/featurelibs/aicommon/progress/AIProgress$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/featurelibs/aicommon/progress/AIProgress;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-    :try_end_22
-    .catchall {:try_start_1 .. :try_end_22} :catchall_24
+    :try_end_23
+    .catchall {:try_start_1 .. :try_end_23} :catchall_25
 
     .line 69
     monitor-exit p0
 
     return-void
 
-    :catchall_24
+    :catchall_25
     move-exception v0
 
-    :try_start_25
+    :try_start_26
     monitor-exit p0
-    :try_end_26
-    .catchall {:try_start_25 .. :try_end_26} :catchall_24
+    :try_end_27
+    .catchall {:try_start_26 .. :try_end_27} :catchall_25
 
     throw v0
 .end method

@@ -32,7 +32,7 @@
 .method public final d(Ljava/lang/String;Ljava/lang/String;)V
     .registers 3
 
-    const-string p0, "tag"
+    const-string/jumbo p0, "tag"
 
     invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -47,7 +47,7 @@
     .registers 3
 
     .line 0
-    const-string p0, "tag"
+    const-string/jumbo p0, "tag"
 
     invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -62,7 +62,7 @@
     .registers 4
 
     .line 0
-    const-string p0, "tag"
+    const-string/jumbo p0, "tag"
 
     invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -80,7 +80,7 @@
 .method public final i(Ljava/lang/String;Ljava/lang/String;)V
     .registers 3
 
-    const-string p0, "tag"
+    const-string/jumbo p0, "tag"
 
     invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 

@@ -16,7 +16,7 @@
 .method public constructor <init>(Ljava/lang/String;)V
     .registers 3
 
-    const-string v0, "tag"
+    const-string/jumbo v0, "tag"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -58,7 +58,7 @@
 .method public final copy(Ljava/lang/String;)Lcom/ss/ugc/effectplatform/model/TagInfo;
     .registers 2
 
-    const-string p0, "tag"
+    const-string/jumbo p0, "tag"
 
     invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 

@@ -88,6 +88,8 @@
 
 .field private mAuxSurfaceShow:Z
 
+.field private mBadgeSurfaceModeSupport:Z
+
 .field private mBaseZoomRatio:I
 
 .field private mBottomCover:Landroid/view/View;
@@ -551,6 +553,15 @@
     return-void
 .end method
 
+.method static bridge synthetic -$$Nest$mdoSetBadgePreviewSize(Lcom/transsion/camera/app/ui/AbstractPreviewUI;II)V
+    .registers 3
+
+    .line 0
+    invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->doSetBadgePreviewSize(II)V
+
+    return-void
+.end method
+
 .method static bridge synthetic -$$Nest$mdoSetPreviewSize(Lcom/transsion/camera/app/ui/AbstractPreviewUI;II)V
     .registers 3
 
@@ -724,7 +735,7 @@
 .method static constructor <clinit>()V
     .registers 5
 
-    .line 107
+    .line 109
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "AbstractPreviewUI"
@@ -735,7 +746,7 @@
 
     const/16 v0, 0xc
 
-    .line 108
+    .line 110
     invoke-static {v0}, Lcom/transsion/camera/utils/UIUtils;->dp(I)I
 
     move-result v0
@@ -744,14 +755,14 @@
 
     const/16 v0, 0x13
 
-    .line 109
+    .line 111
     invoke-static {v0}, Lcom/transsion/camera/utils/UIUtils;->dp(I)I
 
     move-result v1
 
     sput v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->DVMODE_PREVIEW_COVER_LEFT_SIZE:I
 
-    .line 110
+    .line 112
     invoke-static {v0}, Lcom/transsion/camera/utils/UIUtils;->dp(I)I
 
     move-result v0
@@ -760,7 +771,7 @@
 
     const/16 v0, 0x28
 
-    .line 111
+    .line 113
     invoke-static {v0}, Lcom/transsion/camera/utils/UIUtils;->dp(I)I
 
     move-result v0
@@ -769,14 +780,14 @@
 
     const/16 v0, 0x14
 
-    .line 112
+    .line 114
     invoke-static {v0}, Lcom/transsion/camera/utils/UIUtils;->dp(I)I
 
     move-result v0
 
     sput v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->DVMODE_PREVIEW_COVER_BOTTOM_SIZE:I
 
-    .line 154
+    .line 157
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -795,7 +806,7 @@
     :goto_3d
     sput v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->ZOOM_RATIO_UNIT:F
 
-    .line 199
+    .line 203
     new-instance v0, Landroid/view/animation/PathInterpolator;
 
     const/high16 v1, 0x3e800000    # 0.25f
@@ -808,7 +819,7 @@
 
     sput-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->PATH_INTERPOLATOR:Landroid/view/animation/PathInterpolator;
 
-    .line 200
+    .line 204
     new-instance v0, Landroid/view/animation/PathInterpolator;
 
     const v1, 0x3ecccccd    # 0.4f
@@ -825,72 +836,72 @@
 .method public constructor <init>(Landroid/view/View;Lcom/transsion/camera/app/ui/ScreenManager;Lcom/transsion/camera/app/common/preview/algorithm/IAlgoRenderer;)V
     .registers 9
 
-    .line 249
+    .line 253
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     const/4 v0, 0x0
 
-    .line 128
+    .line 130
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mProjectAuxSurfaceSupport:Z
 
-    .line 130
+    .line 132
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIsSuperNightLiteUIShowing:Z
 
-    .line 136
+    .line 138
     new-instance v1, Landroid/graphics/Rect;
 
     invoke-direct {v1}, Landroid/graphics/Rect;-><init>()V
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAbsolutePreviewRect:Landroid/graphics/Rect;
 
-    .line 140
+    .line 142
     new-instance v1, Landroid/graphics/Rect;
 
     invoke-direct {v1}, Landroid/graphics/Rect;-><init>()V
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mRelativePreviewRect:Landroid/graphics/Rect;
 
-    .line 162
+    .line 165
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxSurfaceShow:Z
 
-    .line 164
+    .line 167
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mZoomValue:I
 
     const/16 v1, 0x140
 
-    .line 166
+    .line 169
     iput v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewWidth:I
 
     const/16 v1, 0xf0
 
-    .line 167
+    .line 170
     iput v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewHeight:I
 
-    .line 168
+    .line 171
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewMarginLeft:I
 
-    .line 169
+    .line 172
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewMarginTop:I
 
     const/4 v1, -0x1
 
-    .line 170
+    .line 173
     iput v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewMinSize:I
 
-    .line 171
+    .line 174
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewNeedBigger:Z
 
     const/4 v1, 0x1
 
-    .line 172
+    .line 175
     iput v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBaseZoomRatio:I
 
     const/high16 v2, 0x3f800000    # 1.0f
 
-    .line 173
+    .line 176
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mCurrentCameraZoomRatio:F
 
-    .line 174
+    .line 177
     sget v2, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->ZOOM_RATIO_UNIT:F
 
     float-to-int v2, v2
@@ -899,76 +910,79 @@
 
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxShowZoomValue:I
 
-    .line 177
+    .line 180
     sget-object v2, Lcom/transsion/camera/app/common/IAppUI$AnimationType;->NORMAL:Lcom/transsion/camera/app/common/IAppUI$AnimationType;
 
     iput-object v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationType:Lcom/transsion/camera/app/common/IAppUI$AnimationType;
 
-    .line 179
+    .line 182
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewSatSupport:Z
 
-    .line 180
+    .line 183
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxSurfaceModeSupport:Z
 
-    .line 181
+    .line 184
+    iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBadgeSurfaceModeSupport:Z
+
+    .line 185
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mExpandViewShow:Z
 
-    .line 182
+    .line 186
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIsLongFocusCamera:Z
 
-    .line 183
+    .line 187
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIsFrontCamera:Z
 
-    .line 189
+    .line 193
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
-    .line 190
+    .line 194
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginBottom:I
 
-    .line 191
+    .line 195
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
-    .line 192
+    .line 196
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginRight:I
 
-    .line 193
+    .line 197
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
 
-    .line 194
+    .line 198
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
 
-    .line 195
+    .line 199
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
-    .line 196
+    .line 200
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
 
-    .line 201
+    .line 205
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenFormType:I
 
-    .line 202
+    .line 206
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mLastScreenFormType:I
 
-    .line 209
+    .line 213
     sget-object v2, Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;->GL_SURFACE_VIEW:Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;
 
     iput-object v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewViewType:Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;
 
-    .line 213
+    .line 217
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mNeedShowCover:Z
 
-    .line 214
+    .line 218
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mForceHideCover:Z
 
-    .line 219
+    .line 223
     const-string v1, "off"
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSwitchPreviewValue:Ljava/lang/String;
 
-    .line 220
+    .line 224
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mReseFrameCallback:Z
 
-    .line 224
+    .line 228
     new-instance v1, Ljava/util/HashMap;
 
     const/4 v3, 0x2
@@ -977,62 +991,62 @@
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewControllerMap:Ljava/util/HashMap;
 
-    .line 235
+    .line 239
     new-instance v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda12;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda12;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIModuleTransfer:Lcom/transsion/camera/app/common/IModuleTransfer;
 
-    .line 247
+    .line 251
     new-instance v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda13;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda13;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mResetPrivacyMode:Ljava/lang/Runnable;
 
-    .line 1483
+    .line 1513
     new-instance v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI$6;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$6;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->AuxFadeInListener:Landroid/view/animation/Animation$AnimationListener;
 
-    .line 1502
+    .line 1532
     new-instance v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI$7;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$7;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->AuxFadeOutListener:Landroid/view/animation/Animation$AnimationListener;
 
-    .line 1522
+    .line 1552
     new-instance v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI$8;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$8;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->ExpandFadeInListener:Landroid/view/animation/Animation$AnimationListener;
 
-    .line 1539
+    .line 1569
     new-instance v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI$9;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$9;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->ExpandFadeOutListener:Landroid/view/animation/Animation$AnimationListener;
 
-    .line 1653
+    .line 1686
     new-instance v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;
 
     invoke-direct {v1, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
-    .line 250
+    .line 254
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mCameraRootView:Landroid/view/View;
 
-    .line 251
+    .line 255
     iput-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
-    .line 252
+    .line 256
     invoke-virtual {p1}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -1041,30 +1055,30 @@
 
     const/4 v1, 0x0
 
-    if-eqz p2, :cond_f3
+    if-eqz p2, :cond_f5
 
-    .line 254
+    .line 258
     invoke-virtual {p2}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
 
     move-result v3
 
     iput v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenFormType:I
 
-    .line 255
+    .line 259
     invoke-virtual {p2}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
 
     move-result v3
 
     iput v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mLastScreenFormType:I
 
-    .line 256
+    .line 260
     iget v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenFormType:I
 
     const/4 v4, 0x7
 
-    if-ne v4, v3, :cond_cc
+    if-ne v4, v3, :cond_ce
 
-    .line 257
+    .line 261
     new-instance v3, Lcom/transsion/camera/app/ui/PreviewStyle;
 
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -1075,14 +1089,14 @@
 
     iput-object v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewStyle:Lcom/transsion/camera/app/ui/PreviewStyle;
 
-    goto :goto_f3
+    goto :goto_f5
 
-    :cond_cc
+    :cond_ce
     const/4 v4, 0x6
 
-    if-ne v4, v3, :cond_f3
+    if-ne v4, v3, :cond_f5
 
-    .line 261
+    .line 265
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v3
@@ -1091,7 +1105,7 @@
 
     move-result-object v3
 
-    .line 259
+    .line 263
     const-string v4, "com.transsion.camera.app.ui.PreviewBackground"
 
     invoke-static {v4, v3}, Lcom/transsion/camera/utils/ReflectionUtils;->instance(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
@@ -1100,7 +1114,7 @@
 
     invoke-static {v3}, Landroidx/appcompat/app/ToolbarActionBar$$ExternalSyntheticThrowCCEIfNotNull0;->m(Ljava/lang/Object;)V
 
-    .line 262
+    .line 266
     new-instance v3, Lcom/transsion/camera/app/ui/PreviewStyle;
 
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -1111,60 +1125,60 @@
 
     iput-object v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewStyle:Lcom/transsion/camera/app/ui/PreviewStyle;
 
-    .line 263
+    .line 267
     invoke-virtual {v3, v1}, Lcom/transsion/camera/app/ui/PreviewStyle;->setModeTypeListener(Lcom/transsion/camera/app/ui/PreviewStyle$IModeTypeListener;)V
 
-    .line 264
+    .line 268
     iget-object v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewStyle:Lcom/transsion/camera/app/ui/PreviewStyle;
 
     invoke-virtual {v3, v1}, Lcom/transsion/camera/app/ui/PreviewStyle;->setPreviewStyleListener(Lcom/transsion/camera/app/ui/PreviewStyle$IPreviewStyleListener;)V
 
-    .line 267
-    :cond_f3
-    :goto_f3
+    .line 271
+    :cond_f5
+    :goto_f5
     iput-object p3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAlgoRenderer:Lcom/transsion/camera/app/common/preview/algorithm/IAlgoRenderer;
 
-    .line 268
+    .line 272
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->createAnimationManager(Landroid/view/View;Lcom/transsion/camera/app/ui/ScreenManager;)Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
-    .line 269
+    .line 273
     new-instance p1, Lcom/transsion/camera/app/ui/AbstractPreviewUI$OnLayoutChangeListenerImpl;
 
     invoke-direct {p1, p0, v1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$OnLayoutChangeListenerImpl;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;Lcom/transsion/camera/app/ui/AbstractPreviewUI-IA;)V
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mOnLayoutChangeListenerImpl:Lcom/transsion/camera/app/ui/AbstractPreviewUI$OnLayoutChangeListenerImpl;
 
-    .line 270
+    .line 274
     new-instance p1, Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-direct {p1}, Ljava/util/concurrent/CopyOnWriteArrayList;-><init>()V
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewRectListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
 
-    .line 271
+    .line 275
     new-instance p1, Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     invoke-direct {p1, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
-    .line 272
+    .line 276
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->registerPreviewRectListener(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;)V
 
-    .line 276
+    .line 280
     new-instance p1, Lcom/transsion/camera/app/ui/AbstractPreviewUI$OnTouchListenerImpl;
 
     invoke-direct {p1, p0, v1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$OnTouchListenerImpl;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;Lcom/transsion/camera/app/ui/AbstractPreviewUI-IA;)V
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewUITouchListener:Lcom/transsion/camera/app/ui/AbstractPreviewUI$OnTouchListenerImpl;
 
-    .line 277
+    .line 281
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewControllerMap:Ljava/util/HashMap;
 
     new-instance p2, Lcom/transsion/camera/app/ui/preview/GLSurfaceViewController;
@@ -1173,7 +1187,7 @@
 
     invoke-virtual {p1, v2, p2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 279
+    .line 283
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p1
@@ -1182,25 +1196,25 @@
 
     move-result p1
 
-    if-nez p1, :cond_13a
+    if-nez p1, :cond_13c
 
-    .line 280
+    .line 284
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p1
 
     iget-boolean p1, p1, Lcom/transsion/camera/utils/CustomConfigUtil;->mProductConfigHLGSupport:Z
 
-    if-eqz p1, :cond_139
+    if-eqz p1, :cond_13b
 
-    goto :goto_13a
+    goto :goto_13c
 
-    :cond_139
+    :cond_13b
     return-void
 
-    .line 281
-    :cond_13a
-    :goto_13a
+    .line 285
+    :cond_13c
+    :goto_13c
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewControllerMap:Ljava/util/HashMap;
 
     sget-object p1, Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;->SURFACE_VIEW:Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;
@@ -1217,7 +1231,7 @@
 .method private doSetAuxPreviewSize(II)V
     .registers 6
 
-    .line 902
+    .line 919
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1242,7 +1256,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 904
+    .line 921
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     if-eqz v1, :cond_33
@@ -1253,46 +1267,46 @@
 
     if-eqz v1, :cond_33
 
-    .line 905
+    .line 922
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 906
+    .line 923
     const-string v1, "doSetAuxPreviewSize auxPreview visible"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 908
+    .line 925
     :cond_33
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewNeedBigger:Z
 
     if-eqz v0, :cond_3b
 
-    .line 909
+    .line 926
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->makeAuxPreviewLarger(II)V
 
     goto :goto_3f
 
-    .line 911
+    .line 928
     :cond_3b
     iput p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewWidth:I
 
-    .line 912
+    .line 929
     iput p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewHeight:I
 
-    .line 915
+    .line 932
     :goto_3f
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updateAuxPreviewLayout()V
 
-    .line 916
+    .line 933
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {v0, p1, p2}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->setAuxPreviewSize(II)V
 
-    .line 917
+    .line 934
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updateLocateViewSize()V
 
     return-void
@@ -1301,7 +1315,7 @@
 .method private doSetBackgroundPreviewSize(II)V
     .registers 5
 
-    .line 996
+    .line 1013
     sget-object p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -1329,16 +1343,108 @@
     return-void
 .end method
 
+.method private doSetBadgePreviewSize(II)V
+    .registers 6
+
+    .line 1020
+    sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "doSetBadgePreviewSize width = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, ", height = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, ", BadgeManager.sIsFromBadgeCamera = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    sget-boolean v2, Lcom/transsion/camera/app/common/badge/AbstractBadgeServiceController;->sIsFromBadgeCamera:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v2, ", mBadgeSurfaceModeSupport = "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBadgeSurfaceModeSupport:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 1023
+    sget-boolean v1, Lcom/transsion/camera/app/common/badge/AbstractBadgeServiceController;->sIsFromBadgeCamera:Z
+
+    if-eqz v1, :cond_61
+
+    iget-boolean v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBadgeSurfaceModeSupport:Z
+
+    if-eqz v1, :cond_61
+
+    .line 1024
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "doSetBadgePreviewSize width: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, ", height: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 1025
+    iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
+
+    invoke-interface {p0}, Lcom/transsion/camera/app/common/IAppUI;->getBadgeManager()Lcom/transsion/camera/app/common/badge/BadgeManager;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_61
+
+    .line 1027
+    invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/common/badge/BadgeManager;->notifyPreviewConfigChanged(II)V
+
+    :cond_61
+    return-void
+.end method
+
 .method private doSetPreviewSize(II)V
     .registers 7
 
-    .line 969
+    .line 986
     iput p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewWidth:I
 
-    .line 970
+    .line 987
     iput p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewHeight:I
 
-    .line 971
+    .line 988
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1373,7 +1479,7 @@
 
     div-double/2addr v0, v2
 
-    .line 973
+    .line 990
     iget-wide v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
     invoke-static {v0, v1, v2, v3}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
@@ -1382,39 +1488,39 @@
 
     if-nez v2, :cond_3a
 
-    .line 974
+    .line 991
     invoke-virtual {p0, v0, v1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setPreviewAspectRatio(D)V
 
     const/4 v2, 0x1
 
-    .line 975
+    .line 992
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->needRectChangedAnimation(Z)V
 
-    .line 976
+    .line 993
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->doUpdatePreviewLayoutForRatio()V
 
-    .line 979
+    .line 996
     :cond_3a
     iget-boolean v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mNeedShowCover:Z
 
     if-eqz v2, :cond_42
 
-    .line 980
+    .line 997
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->showCover()V
 
     goto :goto_45
 
-    .line 982
+    .line 999
     :cond_42
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->hidePreviewCover()V
 
-    .line 985
+    .line 1002
     :goto_45
     iget-object v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {v2, p1, p2}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->setPreviewSize(II)V
 
-    .line 986
+    .line 1003
     iget-object v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     new-instance v3, Lcom/transsion/camera/app/ui/AbstractPreviewUI$3;
@@ -1425,7 +1531,7 @@
 
     invoke-virtual {v2, v3, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 992
+    .line 1009
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p0
@@ -1460,17 +1566,17 @@
 
     move-wide/from16 v1, p4
 
-    .line 1087
+    .line 1117
     iget v3, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
-    .line 1088
+    .line 1118
     iget v4, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mLastScreenFormType:I
 
     const/4 v5, 0x2
 
     if-ne v4, v5, :cond_16
 
-    .line 1089
+    .line 1119
     iget-object v3, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v3}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenWidth()I
@@ -1484,19 +1590,19 @@
     :cond_16
     move v8, v3
 
-    .line 1091
+    .line 1121
     iget v9, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
-    .line 1092
+    .line 1122
     iget v10, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginRight:I
 
-    .line 1093
+    .line 1123
     iget v11, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginBottom:I
 
-    .line 1094
+    .line 1124
     iget v12, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
 
-    .line 1095
+    .line 1125
     iget v3, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     sub-int v13, v3, v10
@@ -1507,7 +1613,7 @@
 
     if-eqz v3, :cond_34
 
-    .line 1097
+    .line 1127
     iget-wide v3, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
     invoke-static {v1, v2, v3, v4}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
@@ -1516,21 +1622,21 @@
 
     if-nez v3, :cond_34
 
-    .line 1098
+    .line 1128
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setPreviewAspectRatio(D)V
 
-    .line 1101
+    .line 1131
     :cond_34
     iget v1, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenFormType:I
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->getPreviewMarginInfo(I)V
 
-    .line 1103
+    .line 1133
     iget v1, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
     if-ne v7, v5, :cond_43
 
-    .line 1105
+    .line 1135
     iget-object v1, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/ui/ScreenManager;->getColumnPreviewStartMargin()I
@@ -1540,7 +1646,7 @@
     :cond_43
     move v14, v1
 
-    .line 1108
+    .line 1138
     sget-object v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1591,7 +1697,7 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1110
+    .line 1140
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -1626,7 +1732,7 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1112
+    .line 1142
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -1669,7 +1775,7 @@
 
     if-eq v7, v5, :cond_f4
 
-    .line 1116
+    .line 1146
     iget v1, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     iget v2, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
@@ -1684,12 +1790,12 @@
 
     invoke-direct/range {v0 .. v6}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updatePreviewContainerViewLayoutParams(IIIIII)V
 
-    .line 1119
+    .line 1149
     iget-object v1, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz v1, :cond_f4
 
-    .line 1120
+    .line 1150
     invoke-virtual {v1}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->resetRootParentLayout()V
 
     :cond_f4
@@ -1697,17 +1803,17 @@
 
     const/4 v15, 0x1
 
-    .line 1125
+    .line 1155
     invoke-virtual {v0, v15}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->needRectChangedAnimation(Z)V
 
-    .line 1126
+    .line 1156
     iget-object v1, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     invoke-virtual {v1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v1
 
-    .line 1127
+    .line 1157
     invoke-static {v1}, Lcom/transsion/camera/utils/FeatureSupport;->isOnlySupportTBHoverUI(Landroid/content/Context;)Z
 
     move-result v1
@@ -1716,7 +1822,7 @@
 
     move v1, v8
 
-    .line 1128
+    .line 1158
     iget-object v8, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationType:Lcom/transsion/camera/app/common/IAppUI$AnimationType;
 
     move v2, v9
@@ -1746,41 +1852,41 @@
 
     move v6, v14
 
-    .line 1131
+    .line 1161
     invoke-virtual/range {v0 .. v7}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->runUpdatePreviewAnimator(IIIIIII)V
 
     if-eqz p2, :cond_131
 
-    .line 1133
+    .line 1163
     iget-object v5, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz v5, :cond_131
 
     if-ne v7, v15, :cond_127
 
-    .line 1135
+    .line 1165
     iget v6, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     sub-int v13, v6, v3
 
-    .line 1137
+    .line 1167
     :cond_127
     iget-object v0, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
-    .line 1138
+    .line 1168
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenHeight()I
 
     move-result v0
 
     sub-int/2addr v0, v4
 
-    .line 1137
+    .line 1167
     invoke-virtual {v5, v1, v2, v13, v0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->resetTargetRect(IIII)V
 
     :cond_131
     return-void
 
-    .line 1142
+    .line 1172
     :cond_132
     invoke-direct/range {p0 .. p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->handleUpdatePreviewEnd(I)V
 
@@ -1790,14 +1896,14 @@
 .method private ensureInitDVModeCoverView()V
     .registers 3
 
-    .line 1855
+    .line 1890
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mDVModePreviewCover:Lcom/transsion/camera/app/ui/DVModePreviewCover;
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 1856
+    .line 1891
     :cond_5
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mCameraRootView:Landroid/view/View;
 
@@ -1817,14 +1923,14 @@
 .method private fadeInAuxPreview()V
     .registers 2
 
-    .line 579
+    .line 583
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxFadeInAnimator:Landroid/view/animation/Animation;
 
     invoke-virtual {v0, p0}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
 
-    .line 580
+    .line 584
     sget-object p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "[fadeInAuxPreview]"
@@ -1837,7 +1943,7 @@
 .method private fadeInExpandPreview()V
     .registers 2
 
-    .line 589
+    .line 593
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxExpandView:Landroid/view/View;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mExpandFadeInAnimator:Landroid/view/animation/Animation;
@@ -1850,14 +1956,14 @@
 .method private fadeOutAuxPreview()V
     .registers 2
 
-    .line 584
+    .line 588
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxFadeOutAnimator:Landroid/view/animation/Animation;
 
     invoke-virtual {v0, p0}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
 
-    .line 585
+    .line 589
     sget-object p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "[fadeOutAuxPreview]"
@@ -1870,7 +1976,7 @@
 .method private fadeOutExpandPreview()V
     .registers 2
 
-    .line 593
+    .line 597
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxExpandView:Landroid/view/View;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mExpandFadeOutAnimator:Landroid/view/animation/Animation;
@@ -1883,7 +1989,7 @@
 .method private getAuxPreviewModeSupport()Z
     .registers 1
 
-    .line 1480
+    .line 1510
     iget-boolean p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxSurfaceModeSupport:Z
 
     return p0
@@ -1892,7 +1998,7 @@
 .method private getAuxPreviewSurface()Landroid/view/View;
     .registers 1
 
-    .line 1460
+    .line 1490
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     return-object p0
@@ -1901,7 +2007,7 @@
 .method private getCameraPreviewType(Landroid/content/res/Resources;)I
     .registers 2
 
-    .line 1003
+    .line 1033
     sget p0, Lcom/transsion/camera/R$integer;->camera_preview_type:I
 
     invoke-virtual {p1, p0}, Landroid/content/res/Resources;->getInteger(I)I
@@ -1914,7 +2020,7 @@
 .method private getExpandView()Landroid/view/View;
     .registers 1
 
-    .line 1464
+    .line 1494
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxExpandView:Landroid/view/View;
 
     return-object p0
@@ -1923,7 +2029,7 @@
 .method private getExpandViewShow()Z
     .registers 1
 
-    .line 1468
+    .line 1498
     iget-boolean p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mExpandViewShow:Z
 
     return p0
@@ -1932,7 +2038,7 @@
 .method private handleUpdatePreviewEnd(I)V
     .registers 10
 
-    .line 1147
+    .line 1177
     sget-object v2, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1983,7 +2089,7 @@
 
     iget-object v4, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mRootView:Landroid/view/ViewGroup;
 
-    .line 1151
+    .line 1181
     invoke-virtual {v4}, Landroid/view/View;->getLeft()I
 
     move-result v4
@@ -1996,7 +2102,7 @@
 
     iget-object v4, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewContainerView:Landroid/view/ViewGroup;
 
-    .line 1152
+    .line 1182
     invoke-virtual {v4}, Landroid/view/View;->getRight()I
 
     move-result v4
@@ -2007,10 +2113,10 @@
 
     move-result-object v3
 
-    .line 1147
+    .line 1177
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1154
+    .line 1184
     iget-object v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     invoke-virtual {v2}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -2025,7 +2131,7 @@
 
     if-nez v2, :cond_6a
 
-    .line 1155
+    .line 1185
     invoke-virtual {p0, v7}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->needRectChangedAnimation(Z)V
 
     :cond_6a
@@ -2033,14 +2139,14 @@
 
     if-ne p1, v2, :cond_7e
 
-    .line 1158
+    .line 1188
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     iget v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
 
     iget-object v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
-    .line 1159
+    .line 1189
     invoke-virtual {v3}, Lcom/transsion/camera/app/ui/ScreenManager;->getColumnPreviewStartMargin()I
 
     move-result v3
@@ -2053,10 +2159,10 @@
 
     move-object v0, p0
 
-    .line 1158
+    .line 1188
     invoke-direct/range {v0 .. v6}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updatePreviewContainerViewLayoutParams(IIIIII)V
 
-    .line 1161
+    .line 1191
     :cond_7e
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
 
@@ -2072,7 +2178,7 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updatePreviewViewLayoutParams(IIIII)V
 
-    .line 1163
+    .line 1193
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
     neg-int v1, v1
@@ -2081,7 +2187,7 @@
 
     move-result v1
 
-    .line 1164
+    .line 1194
     const-string v2, "on"
 
     iget-object v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSwitchPreviewValue:Ljava/lang/String;
@@ -2092,7 +2198,7 @@
 
     if-eqz v2, :cond_a4
 
-    .line 1165
+    .line 1195
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginBottom:I
 
     neg-int v1, v1
@@ -2104,7 +2210,7 @@
     :cond_a4
     move v6, v1
 
-    .line 1167
+    .line 1197
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
     iget v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
@@ -2119,7 +2225,7 @@
 
     invoke-direct/range {v0 .. v6}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updatePreviewBottomCover(IIIIII)V
 
-    .line 1169
+    .line 1199
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
     iget v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
@@ -2132,12 +2238,12 @@
 
     invoke-virtual/range {v0 .. v5}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setPreViewCoverLayout(IIIII)V
 
-    .line 1171
+    .line 1201
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz v0, :cond_c7
 
-    .line 1172
+    .line 1202
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->resetRootParentLayout()V
 
     :cond_c7
@@ -2147,7 +2253,7 @@
 .method private hidePreviewCover()V
     .registers 3
 
-    .line 897
+    .line 914
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "hideCover"
@@ -2156,7 +2262,7 @@
 
     const/4 v0, 0x4
 
-    .line 898
+    .line 915
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setPreviewCoverVisibility(I)V
 
     return-void
@@ -2165,7 +2271,7 @@
 .method private initAuxViews()V
     .registers 3
 
-    .line 521
+    .line 525
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->getAuxPreviewView()Landroid/view/View;
@@ -2174,7 +2280,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
-    .line 522
+    .line 526
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->getAuxExpandView()Landroid/view/View;
@@ -2183,7 +2289,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxExpandView:Landroid/view/View;
 
-    .line 523
+    .line 527
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->getLocateAuxView()Landroid/view/View;
@@ -2194,21 +2300,21 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mLocateAuxView:Lcom/transsion/camera/app/ui/view/AuxLocateView;
 
-    .line 524
+    .line 528
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->needForceDoFrame()Z
 
     move-result v0
 
     if-eqz v0, :cond_27
 
-    .line 525
+    .line 529
     new-instance v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda14;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda14;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mFrameCallback:Landroid/view/Choreographer$FrameCallback;
 
-    .line 535
+    .line 539
     :cond_27
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxExpandView:Landroid/view/View;
 
@@ -2218,7 +2324,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 546
+    .line 550
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     new-instance v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI$2;
@@ -2227,7 +2333,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 557
+    .line 561
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -2242,7 +2348,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxFadeInAnimator:Landroid/view/animation/Animation;
 
-    .line 558
+    .line 562
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -2257,7 +2363,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxFadeOutAnimator:Landroid/view/animation/Animation;
 
-    .line 559
+    .line 563
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -2272,7 +2378,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mExpandFadeInAnimator:Landroid/view/animation/Animation;
 
-    .line 560
+    .line 564
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -2287,28 +2393,28 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mExpandFadeOutAnimator:Landroid/view/animation/Animation;
 
-    .line 562
+    .line 566
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxFadeInAnimator:Landroid/view/animation/Animation;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->AuxFadeInListener:Landroid/view/animation/Animation$AnimationListener;
 
     invoke-virtual {v0, v1}, Landroid/view/animation/Animation;->setAnimationListener(Landroid/view/animation/Animation$AnimationListener;)V
 
-    .line 563
+    .line 567
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxFadeOutAnimator:Landroid/view/animation/Animation;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->AuxFadeOutListener:Landroid/view/animation/Animation$AnimationListener;
 
     invoke-virtual {v0, v1}, Landroid/view/animation/Animation;->setAnimationListener(Landroid/view/animation/Animation$AnimationListener;)V
 
-    .line 564
+    .line 568
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mExpandFadeInAnimator:Landroid/view/animation/Animation;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->ExpandFadeInListener:Landroid/view/animation/Animation$AnimationListener;
 
     invoke-virtual {v0, v1}, Landroid/view/animation/Animation;->setAnimationListener(Landroid/view/animation/Animation$AnimationListener;)V
 
-    .line 565
+    .line 569
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mExpandFadeOutAnimator:Landroid/view/animation/Animation;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->ExpandFadeOutListener:Landroid/view/animation/Animation$AnimationListener;
@@ -2321,7 +2427,7 @@
 .method private initPreviewUI(Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;)V
     .registers 6
 
-    .line 730
+    .line 734
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewControllerMap:Ljava/util/HashMap;
 
     invoke-virtual {v0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -2332,12 +2438,12 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
-    .line 731
+    .line 735
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mProjectAuxSurfaceSupport:Z
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->setProjectAuxSupport(Z)V
 
-    .line 732
+    .line 736
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mInflater:Landroid/view/LayoutInflater;
@@ -2358,7 +2464,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mRootView:Landroid/view/ViewGroup;
 
-    .line 733
+    .line 737
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {p1}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->getPreviewView()Landroid/view/View;
@@ -2367,7 +2473,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
-    .line 734
+    .line 738
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mRootView:Landroid/view/ViewGroup;
 
     sget v0, Lcom/transsion/camera/R$id;->preview_content_container:I
@@ -2380,7 +2486,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewContainerView:Landroid/view/ViewGroup;
 
-    .line 735
+    .line 739
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {p1}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->getPreviewOperator()Lcom/transsion/camera/app/common/preview/IPreviewOperator;
@@ -2389,7 +2495,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
-    .line 736
+    .line 740
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewWidth:I
@@ -2398,7 +2504,7 @@
 
     invoke-interface {p1, v0, v1}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->setPreviewSize(II)V
 
-    .line 737
+    .line 741
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewWidth:I
@@ -2407,17 +2513,17 @@
 
     invoke-interface {p1, v0, v1}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->setFixedSize(II)V
 
-    .line 738
+    .line 742
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz p1, :cond_5a
 
-    .line 739
+    .line 743
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->setPreviewController(Lcom/transsion/camera/app/ui/preview/IPreviewController;)V
 
-    .line 741
+    .line 745
     :cond_5a
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
@@ -2431,7 +2537,7 @@
 
     if-eqz p1, :cond_69
 
-    .line 742
+    .line 746
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->initAuxViews()V
 
     :cond_69
@@ -2441,7 +2547,7 @@
 .method private isScreen16by10With16by9Preview()Z
     .registers 5
 
-    .line 1177
+    .line 1207
     invoke-static {}, Lcom/transsion/camera/utils/ScreenUtils;->getScreenRatio()D
 
     move-result-wide v0
@@ -2489,7 +2595,7 @@
 
     int-to-float p1, p3
 
-    .line 1066
+    .line 1096
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
     sub-int/2addr v0, p3
@@ -2504,7 +2610,7 @@
 
     int-to-float p1, p4
 
-    .line 1067
+    .line 1097
     iget p3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginBottom:I
 
     sub-int/2addr p3, p4
@@ -2517,7 +2623,7 @@
 
     float-to-int v5, p1
 
-    .line 1068
+    .line 1098
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenWidth()I
@@ -2532,7 +2638,7 @@
 
     invoke-direct/range {v1 .. v7}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updatePreviewBottomCover(IIIIII)V
 
-    .line 1069
+    .line 1099
     iput p2, v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBottomCoverHeight:I
 
     return-void
@@ -2541,7 +2647,7 @@
 .method private synthetic lambda$initAuxViews$2(J)V
     .registers 3
 
-    .line 526
+    .line 530
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2560,12 +2666,12 @@
 
     invoke-static {p1}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 527
+    .line 531
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mReseFrameCallback:Z
 
     if-eqz p1, :cond_22
 
-    .line 528
+    .line 532
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     const/16 p1, 0x8
@@ -2574,7 +2680,7 @@
 
     goto :goto_28
 
-    .line 530
+    .line 534
     :cond_22
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
@@ -2582,7 +2688,7 @@
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 532
+    .line 536
     :goto_28
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
@@ -2592,7 +2698,7 @@
 .method private synthetic lambda$new$0(Z)V
     .registers 3
 
-    .line 236
+    .line 240
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->getPreviewViewCover()Landroid/view/View;
@@ -2606,12 +2712,12 @@
     :cond_9
     if-eqz p1, :cond_1d
 
-    .line 241
+    .line 245
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object p1
 
-    .line 242
+    .line 246
     sget v0, Lcom/transsion/camera/R$color;->screen_supply_color:I
 
     invoke-virtual {p1, v0}, Landroid/content/Context;->getColor(I)I
@@ -2629,7 +2735,7 @@
     :cond_1d
     const/4 p1, 0x0
 
-    .line 244
+    .line 248
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setPreviewCoverBackgroundTintList(Landroid/content/res/ColorStateList;)V
 
     return-void
@@ -2640,7 +2746,7 @@
 
     const/4 v0, 0x0
 
-    .line 247
+    .line 251
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->notifyPrivacyModeChange(Z)V
 
     return-void
@@ -2649,7 +2755,7 @@
 .method private synthetic lambda$runUpdatePreviewAnimator$10(Landroid/animation/ValueAnimator;)V
     .registers 2
 
-    .line 1320
+    .line 1350
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -2676,7 +2782,7 @@
 .method private synthetic lambda$runUpdatePreviewAnimator$11(Landroid/animation/ValueAnimator;)V
     .registers 3
 
-    .line 1324
+    .line 1354
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -2697,14 +2803,14 @@
 
     iput p1, v0, Landroid/widget/FrameLayout$LayoutParams;->width:I
 
-    .line 1325
+    .line 1355
     sget-object p1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "runUpdatePreviewAnimator: "
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1326
+    .line 1356
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     invoke-virtual {p0}, Landroid/view/View;->requestLayout()V
@@ -2715,7 +2821,7 @@
 .method private synthetic lambda$runUpdatePreviewAnimator$7(Landroid/animation/ValueAnimator;)V
     .registers 2
 
-    .line 1308
+    .line 1338
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -2742,7 +2848,7 @@
 .method private synthetic lambda$runUpdatePreviewAnimator$8(Landroid/animation/ValueAnimator;)V
     .registers 2
 
-    .line 1312
+    .line 1342
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -2769,7 +2875,7 @@
 .method private synthetic lambda$runUpdatePreviewAnimator$9(Landroid/animation/ValueAnimator;)V
     .registers 2
 
-    .line 1316
+    .line 1346
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -2796,7 +2902,7 @@
 .method private synthetic lambda$runUpdatePreviewHoverAnimator$12(Lcom/transsion/camera/app/common/IAppUI$AnimationType;Landroid/graphics/RectF;Landroid/animation/ValueAnimator;)V
     .registers 15
 
-    .line 1389
+    .line 1419
     const-string v0, "leftMargin"
 
     invoke-virtual {p3, v0}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
@@ -2809,7 +2915,7 @@
 
     move-result v2
 
-    .line 1390
+    .line 1420
     const-string/jumbo v0, "topMargin"
 
     invoke-virtual {p3, v0}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
@@ -2822,7 +2928,7 @@
 
     move-result v3
 
-    .line 1391
+    .line 1421
     const-string v0, "rightMargin"
 
     invoke-virtual {p3, v0}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
@@ -2835,7 +2941,7 @@
 
     move-result v4
 
-    .line 1392
+    .line 1422
     const-string v0, "bottomMargin"
 
     invoke-virtual {p3, v0}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
@@ -2848,7 +2954,7 @@
 
     move-result v5
 
-    .line 1393
+    .line 1423
     const-string/jumbo v0, "width"
 
     invoke-virtual {p3, v0}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
@@ -2861,7 +2967,7 @@
 
     move-result v6
 
-    .line 1394
+    .line 1424
     const-string v0, "bottomCoverHeight"
 
     invoke-virtual {p3, v0}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
@@ -2888,7 +2994,7 @@
 
     move-object v1, p0
 
-    .line 1395
+    .line 1425
     invoke-direct/range {v1 .. v6}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updatePreviewViewLayoutParams(IIIII)V
 
     move v10, v6
@@ -2903,12 +3009,12 @@
 
     move v5, v10
 
-    .line 1397
+    .line 1427
     sget-object p0, Lcom/transsion/camera/app/common/IAppUI$AnimationType;->NORMAL:Lcom/transsion/camera/app/common/IAppUI$AnimationType;
 
     if-eq p1, p0, :cond_af
 
-    .line 1398
+    .line 1428
     const-string p0, "leftSize"
 
     invoke-virtual {p3, p0}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
@@ -2925,7 +3031,7 @@
 
     add-float/2addr p0, p1
 
-    .line 1399
+    .line 1429
     const-string p1, "rightSize"
 
     invoke-virtual {p3, p1}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
@@ -2942,7 +3048,7 @@
 
     add-float/2addr p1, v0
 
-    .line 1400
+    .line 1430
     const-string/jumbo v0, "topSize"
 
     invoke-virtual {p3, v0}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
@@ -2959,7 +3065,7 @@
 
     add-float/2addr v0, v8
 
-    .line 1401
+    .line 1431
     const-string v8, "bottomSize"
 
     invoke-virtual {p3, v8}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
@@ -2980,15 +3086,15 @@
 
     add-float/2addr v8, v9
 
-    .line 1402
+    .line 1432
     invoke-virtual {p2, p0, v0, p1, v8}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 1403
+    .line 1433
     iget-object p0, v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mDVModePreviewCover:Lcom/transsion/camera/app/ui/DVModePreviewCover;
 
     if-eqz p0, :cond_af
 
-    .line 1404
+    .line 1434
     const-string p1, "roundSize"
 
     invoke-virtual {p3, p1}, Landroid/animation/ValueAnimator;->getAnimatedValue(Ljava/lang/String;)Ljava/lang/Object;
@@ -3003,11 +3109,11 @@
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/ui/DVModePreviewCover;->updateParams(FLandroid/graphics/RectF;)V
 
-    .line 1408
+    .line 1438
     :cond_af
     invoke-direct/range {v1 .. v7}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updatePreviewBottomCover(IIIIII)V
 
-    .line 1410
+    .line 1440
     invoke-virtual/range {v1 .. v6}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setPreViewCoverLayout(IIIII)V
 
     return-void
@@ -3016,7 +3122,7 @@
 .method private synthetic lambda$screenShot$13()V
     .registers 5
 
-    .line 1892
+    .line 1927
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     const/4 v1, 0x0
@@ -3025,7 +3131,7 @@
 
     move-result-object v0
 
-    .line 1893
+    .line 1928
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     invoke-virtual {v1}, Landroid/view/View;->getRootView()Landroid/view/View;
@@ -3052,12 +3158,12 @@
 
     move-result-object v1
 
-    .line 1895
+    .line 1930
     new-instance v2, Lcom/transsion/camera/app/ui/AbstractPreviewUI$11;
 
     invoke-direct {v2, p0, v0, v1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$11;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;Landroid/graphics/Bitmap;Landroid/graphics/Bitmap;)V
 
-    .line 1926
+    .line 1961
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -3084,7 +3190,7 @@
 .method private synthetic lambda$screenShot$14()V
     .registers 3
 
-    .line 1931
+    .line 1966
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     const/4 v1, 0x1
@@ -3093,7 +3199,7 @@
 
     move-result-object v0
 
-    .line 1932
+    .line 1967
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -3108,7 +3214,7 @@
 .method private synthetic lambda$setAuxPreviewLensSupport$3()V
     .registers 2
 
-    .line 715
+    .line 719
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     const/4 v0, 0x0
@@ -3121,7 +3227,7 @@
 .method private synthetic lambda$setAuxPreviewModeSupport$5()V
     .registers 2
 
-    .line 782
+    .line 786
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     const/4 v0, 0x0
@@ -3134,7 +3240,7 @@
 .method private synthetic lambda$updateSwitchCameraUI$4()V
     .registers 2
 
-    .line 770
+    .line 774
     sget-object v0, Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;->GL_SURFACE_VIEW:Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updatePreviewViewType(Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;)V
@@ -3155,12 +3261,12 @@
 
     div-double/2addr v0, v2
 
-    .line 922
+    .line 939
     iget v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewMinSize:I
 
     if-ge p2, v2, :cond_12
 
-    .line 923
+    .line 940
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewHeight:I
 
     int-to-double p1, v2
@@ -3169,16 +3275,16 @@
 
     double-to-int p1, p1
 
-    .line 924
+    .line 941
     iput p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewWidth:I
 
     return-void
 
-    .line 926
+    .line 943
     :cond_12
     iput p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewHeight:I
 
-    .line 927
+    .line 944
     iput p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewWidth:I
 
     return-void
@@ -3187,12 +3293,12 @@
 .method private needForceDoFrame()Z
     .registers 4
 
-    .line 513
+    .line 517
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIntentParser:Lcom/transsion/camera/app/intent/IntentParser;
 
     if-eqz v0, :cond_2a
 
-    .line 514
+    .line 518
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3215,7 +3321,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 515
+    .line 519
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIntentParser:Lcom/transsion/camera/app/intent/IntentParser;
 
     iget-object p0, p0, Lcom/transsion/camera/app/intent/IntentParser;->mLaunchSource:Ljava/lang/String;
@@ -3237,7 +3343,7 @@
 .method private notifyPreviewRectChanged()V
     .registers 3
 
-    .line 1007
+    .line 1037
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewRectListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
@@ -3257,7 +3363,7 @@
 
     check-cast v1, Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;
 
-    .line 1008
+    .line 1038
     invoke-direct {p0, v1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->notifyPreviewRectChanged(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;)V
 
     goto :goto_6
@@ -3269,21 +3375,21 @@
 .method private notifyPreviewRectChanged(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;)V
     .registers 8
 
-    .line 1013
+    .line 1043
     new-instance v0, Landroid/graphics/Rect;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAbsolutePreviewRect:Landroid/graphics/Rect;
 
     invoke-direct {v0, v1}, Landroid/graphics/Rect;-><init>(Landroid/graphics/Rect;)V
 
-    .line 1014
+    .line 1044
     new-instance v1, Landroid/graphics/Rect;
 
     iget-object v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mRelativePreviewRect:Landroid/graphics/Rect;
 
     invoke-direct {v1, v2}, Landroid/graphics/Rect;-><init>(Landroid/graphics/Rect;)V
 
-    .line 1015
+    .line 1045
     iget-wide v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
     const-wide v4, 0x3ff5555555555555L    # 1.3333333333333333
@@ -3294,7 +3400,7 @@
 
     if-eqz v2, :cond_42
 
-    .line 1016
+    .line 1046
     iget v2, v1, Landroid/graphics/Rect;->top:I
 
     iget v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBottomCoverHeight:I
@@ -3303,28 +3409,28 @@
 
     iput v2, v0, Landroid/graphics/Rect;->top:I
 
-    .line 1017
+    .line 1047
     iget v2, v0, Landroid/graphics/Rect;->bottom:I
 
     sub-int/2addr v2, v3
 
     iput v2, v0, Landroid/graphics/Rect;->bottom:I
 
-    .line 1018
+    .line 1048
     iget v2, v1, Landroid/graphics/Rect;->top:I
 
     add-int/2addr v2, v3
 
     iput v2, v1, Landroid/graphics/Rect;->top:I
 
-    .line 1019
+    .line 1049
     iget v2, v1, Landroid/graphics/Rect;->bottom:I
 
     sub-int/2addr v2, v3
 
     iput v2, v1, Landroid/graphics/Rect;->bottom:I
 
-    .line 1020
+    .line 1050
     const-string v2, "on"
 
     iget-object v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSwitchPreviewValue:Ljava/lang/String;
@@ -3335,7 +3441,7 @@
 
     if-eqz v2, :cond_42
 
-    .line 1021
+    .line 1051
     iget v2, v0, Landroid/graphics/Rect;->bottom:I
 
     iget p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBottomCoverHeight:I
@@ -3344,7 +3450,7 @@
 
     iput v2, v0, Landroid/graphics/Rect;->bottom:I
 
-    .line 1024
+    .line 1054
     :cond_42
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
@@ -3358,11 +3464,11 @@
 
     if-eqz p0, :cond_51
 
-    .line 1025
+    .line 1055
     :cond_4e
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;->onAbsolutePreviewRectChanged(Landroid/graphics/Rect;)V
 
-    .line 1027
+    .line 1057
     :cond_51
     invoke-virtual {v1}, Landroid/graphics/Rect;->width()I
 
@@ -3381,7 +3487,7 @@
     :cond_5e
     return-void
 
-    .line 1028
+    .line 1058
     :cond_5f
     :goto_5f
     invoke-interface {p1, v1}, Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;->onRelativePreviewRectChanged(Landroid/graphics/Rect;)V
@@ -3392,14 +3498,14 @@
 .method private notifyPrivacyModeChange(Z)V
     .registers 5
 
-    .line 2020
+    .line 2055
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIsPrivacyModeEnable:Z
 
     if-ne v0, p1, :cond_5
 
     return-void
 
-    .line 2023
+    .line 2058
     :cond_5
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -3421,10 +3527,10 @@
 
     invoke-static {v0}, Lcom/transsion/camera/utils/debug/TraceUtil;->begin(Ljava/lang/String;)V
 
-    .line 2024
+    .line 2059
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setPrivacyModeEnable(Z)V
 
-    .line 2029
+    .line 2064
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3457,10 +3563,10 @@
 
     const/4 p1, 0x1
 
-    .line 2035
+    .line 2070
     invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->onPrivacyModeChange(ZF)V
 
-    .line 2036
+    .line 2071
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->getAppUI()Lcom/transsion/camera/app/common/IAppUI;
 
     move-result-object p0
@@ -3486,16 +3592,16 @@
 
     check-cast v1, Lcom/transsion/camera/app/common/IPrivacyCallback;
 
-    .line 2037
+    .line 2072
     invoke-interface {v1, p1, v0}, Lcom/transsion/camera/app/common/IPrivacyCallback;->onPrivacyModeChange(ZF)V
 
     goto :goto_54
 
-    .line 2041
+    .line 2076
     :cond_64
     invoke-virtual {p0, v2, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->onPrivacyModeChange(ZF)V
 
-    .line 2042
+    .line 2077
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->getAppUI()Lcom/transsion/camera/app/common/IAppUI;
 
     move-result-object p0
@@ -3521,12 +3627,12 @@
 
     check-cast p1, Lcom/transsion/camera/app/common/IPrivacyCallback;
 
-    .line 2043
+    .line 2078
     invoke-interface {p1, v2, v0}, Lcom/transsion/camera/app/common/IPrivacyCallback;->onPrivacyModeChange(ZF)V
 
     goto :goto_73
 
-    .line 2046
+    .line 2081
     :cond_83
     invoke-static {}, Lcom/transsion/camera/utils/debug/TraceUtil;->end()V
 
@@ -3536,73 +3642,104 @@
 .method private onInterceptPrivacyModeChangeAction(I)Z
     .registers 6
 
-    .line 2097
+    .line 2132
+    iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
+
+    if-eqz v0, :cond_9
+
+    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    goto :goto_a
+
+    :cond_9
+    const/4 v0, 0x0
+
+    .line 2133
+    :goto_a
+    invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
+
+    move-result-object v1
+
+    iget-boolean v1, v1, Lcom/transsion/camera/utils/CustomConfigUtil;->mSecureCameraSupportPrivacy:Z
+
+    const/4 v2, 0x1
+
+    if-nez v1, :cond_18
+
+    instance-of v0, v0, Lcom/transsion/camera/app/SecureCameraActivity;
+
+    if-eqz v0, :cond_18
+
+    return v2
+
+    .line 2136
+    :cond_18
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
 
     iget-boolean v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSupportUI5PrivacyMode:Z
 
-    const/4 v1, 0x1
+    if-nez v0, :cond_28
 
-    if-nez v0, :cond_11
-
-    .line 2098
+    .line 2137
     sget-object p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "onInterceptPrivacyModeChangeAction: not support privacy mode"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    return v1
+    return v2
 
-    .line 2101
-    :cond_11
+    .line 2140
+    :cond_28
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
 
     iget-boolean v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSupportPauseImmediately:Z
 
-    const/4 v2, 0x0
+    const/4 v1, 0x0
 
-    if-eqz v0, :cond_23
+    if-eqz v0, :cond_3a
 
     const/4 v0, 0x3
 
-    .line 2102
+    .line 2141
     invoke-static {v0}, Lcom/transsion/camera/utils/CameraUtil$PlatformLevel;->isHigherPlatform(I)Z
 
     move-result v0
 
-    if-eqz v0, :cond_22
+    if-eqz v0, :cond_39
 
-    goto :goto_23
+    goto :goto_3a
 
-    :cond_22
-    return v2
+    :cond_39
+    return v1
 
-    :cond_23
-    :goto_23
+    :cond_3a
+    :goto_3a
     const/16 v0, 0x9
 
-    .line 2103
+    .line 2142
     const-string v3, "onInterceptPrivacyModeChangeAction: intercept "
 
-    if-eq p1, v0, :cond_47
+    if-eq p1, v0, :cond_5e
 
     const/16 p0, 0x1a0
 
-    if-eq p1, p0, :cond_32
+    if-eq p1, p0, :cond_49
 
     const/16 p0, 0x1a1
 
-    if-eq p1, p0, :cond_32
+    if-eq p1, p0, :cond_49
 
-    return v2
+    return v1
 
-    .line 2106
-    :cond_32
+    .line 2145
+    :cond_49
     sget-object p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -3619,29 +3756,29 @@
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    return v1
+    return v2
 
-    .line 2109
-    :cond_47
+    .line 2148
+    :cond_5e
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
-    if-eqz p0, :cond_71
+    if-eqz p0, :cond_88
 
-    .line 2110
+    .line 2149
     invoke-interface {p0}, Lcom/transsion/camera/app/common/IAppUI;->getRecentKeyMonitor()Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;
 
     move-result-object p0
 
-    if-eqz p0, :cond_71
+    if-eqz p0, :cond_88
 
-    .line 2111
+    .line 2150
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;->isInvalidKeyEventFromSetting()Z
 
     move-result p0
 
-    if-nez p0, :cond_71
+    if-nez p0, :cond_88
 
-    .line 2112
+    .line 2151
     sget-object p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -3662,16 +3799,16 @@
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    return v1
-
-    :cond_71
     return v2
+
+    :cond_88
+    return v1
 .end method
 
 .method private onPrivacyModeChange(I)V
     .registers 5
 
-    .line 2061
+    .line 2096
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->onInterceptPrivacyModeChangeAction(I)Z
 
     move-result v0
@@ -3680,7 +3817,7 @@
 
     goto :goto_54
 
-    .line 2064
+    .line 2099
     :cond_7
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -3748,48 +3885,48 @@
 
     goto :goto_54
 
-    .line 2071
+    .line 2106
     :pswitch_4d
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mGoingToGallery:Z
 
     if-nez p1, :cond_54
 
-    .line 2072
+    .line 2107
     invoke-direct {p0, v2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->notifyPrivacyModeChange(Z)V
 
     :cond_54
     :goto_54
     return-void
 
-    .line 2068
+    .line 2103
     :cond_55
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mGoingToGallery:Z
 
     return-void
 
-    .line 2084
+    .line 2119
     :cond_58
     :pswitch_58
     invoke-direct {p0, v2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->notifyPrivacyModeChange(Z)V
 
     return-void
 
-    .line 2076
+    .line 2111
     :cond_5c
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mGoingToGallery:Z
 
     if-nez p1, :cond_63
 
-    .line 2077
+    .line 2112
     invoke-direct {p0, v2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->notifyPrivacyModeChange(Z)V
 
-    .line 2079
+    .line 2114
     :cond_63
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mGoingToGallery:Z
 
     return-void
 
-    .line 2089
+    .line 2124
     :cond_66
     :pswitch_66
     invoke-direct {p0, v1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->notifyPrivacyModeChange(Z)V
@@ -3807,7 +3944,7 @@
 .method private setExpandViewShow(Z)V
     .registers 2
 
-    .line 1472
+    .line 1502
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mExpandViewShow:Z
 
     return-void
@@ -3816,12 +3953,12 @@
 .method private setPreviewCoverBackgroundTintList(Landroid/content/res/ColorStateList;)V
     .registers 4
 
-    .line 2179
+    .line 2218
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewCoverState:Lcom/transsion/camera/app/common/ui/helper/ViewState;
 
     if-eqz v0, :cond_17
 
-    .line 2180
+    .line 2219
     new-instance v1, Lcom/transsion/camera/app/common/ui/helper/ViewState$Builder;
 
     invoke-direct {v1, v0}, Lcom/transsion/camera/app/common/ui/helper/ViewState$Builder;-><init>(Lcom/transsion/camera/app/common/ui/helper/ViewState;)V
@@ -3830,12 +3967,12 @@
 
     new-array v0, v0, [Ljava/lang/Runnable;
 
-    .line 2181
+    .line 2220
     invoke-virtual {v1, p1, v0}, Lcom/transsion/camera/app/common/ui/helper/ViewState$Builder;->setBackgroundTintList(Landroid/content/res/ColorStateList;[Ljava/lang/Runnable;)Lcom/transsion/camera/app/common/ui/helper/ViewState$Builder;
 
     move-result-object p1
 
-    .line 2182
+    .line 2221
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/ui/helper/ViewState$Builder;->build()Lcom/transsion/camera/app/common/ui/helper/ViewState;
 
     move-result-object p1
@@ -3844,7 +3981,7 @@
 
     return-void
 
-    .line 2185
+    .line 2224
     :cond_17
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->getPreviewController()Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
@@ -3856,7 +3993,7 @@
 
     if-eqz p0, :cond_24
 
-    .line 2187
+    .line 2226
     invoke-virtual {p0, p1}, Landroid/view/View;->setBackgroundTintList(Landroid/content/res/ColorStateList;)V
 
     :cond_24
@@ -3866,12 +4003,12 @@
 .method private setPreviewCoverVisibility(I)V
     .registers 5
 
-    .line 2157
+    .line 2196
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewCoverState:Lcom/transsion/camera/app/common/ui/helper/ViewState;
 
     if-eqz v0, :cond_17
 
-    .line 2158
+    .line 2197
     new-instance v1, Lcom/transsion/camera/app/common/ui/helper/ViewState$Builder;
 
     invoke-direct {v1, v0}, Lcom/transsion/camera/app/common/ui/helper/ViewState$Builder;-><init>(Lcom/transsion/camera/app/common/ui/helper/ViewState;)V
@@ -3880,12 +4017,12 @@
 
     new-array v0, v0, [Ljava/lang/Runnable;
 
-    .line 2159
+    .line 2198
     invoke-virtual {v1, p1, v0}, Lcom/transsion/camera/app/common/ui/helper/ViewState$Builder;->setVisibility(I[Ljava/lang/Runnable;)Lcom/transsion/camera/app/common/ui/helper/ViewState$Builder;
 
     move-result-object p1
 
-    .line 2160
+    .line 2199
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/ui/helper/ViewState$Builder;->build()Lcom/transsion/camera/app/common/ui/helper/ViewState;
 
     move-result-object p1
@@ -3894,7 +4031,7 @@
 
     return-void
 
-    .line 2163
+    .line 2202
     :cond_17
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->getPreviewController()Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
@@ -3908,7 +4045,7 @@
 
     if-eqz p1, :cond_3d
 
-    .line 2165
+    .line 2204
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v1
@@ -3919,7 +4056,7 @@
 
     if-eqz v1, :cond_3d
 
-    .line 2166
+    .line 2205
     new-instance v1, Landroid/os/Handler;
 
     invoke-direct {v1}, Landroid/os/Handler;-><init>()V
@@ -3934,7 +4071,7 @@
 
     return-void
 
-    .line 2173
+    .line 2212
     :cond_3d
     invoke-virtual {v0, p1}, Landroid/view/View;->setVisibility(I)V
 
@@ -3945,7 +4082,7 @@
 .method private setPrivacyModeEnable(Z)V
     .registers 5
 
-    .line 2126
+    .line 2165
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3964,7 +4101,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2127
+    .line 2166
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIsPrivacyModeEnable:Z
 
     return-void
@@ -3973,14 +4110,14 @@
 .method private showCover()V
     .registers 10
 
-    .line 863
+    .line 880
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "showCover"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 864
+    .line 881
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
@@ -3993,7 +4130,7 @@
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
-    .line 865
+    .line 882
     invoke-virtual {v1}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
 
     move-result v1
@@ -4004,7 +4141,7 @@
 
     goto :goto_3a
 
-    .line 869
+    .line 886
     :cond_1a
     iget v4, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
@@ -4022,10 +4159,10 @@
 
     const/4 p0, 0x0
 
-    .line 870
+    .line 887
     invoke-direct {v3, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setPreviewCoverVisibility(I)V
 
-    .line 871
+    .line 888
     iget-object v0, v3, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->getPreviewViewCover()Landroid/view/View;
@@ -4036,13 +4173,13 @@
 
     if-eqz v0, :cond_39
 
-    .line 873
+    .line 890
     invoke-virtual {v0, p0}, Landroid/view/View;->setVisibility(I)V
 
     :cond_39
     return-void
 
-    .line 866
+    .line 883
     :cond_3a
     :goto_3a
     const-string p0, "showCover not need"
@@ -4055,14 +4192,14 @@
 .method private updateAuxPreview()V
     .registers 3
 
-    .line 1649
+    .line 1682
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     const/16 v1, 0x65
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 1650
+    .line 1683
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     invoke-virtual {p0, v1}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
@@ -4077,29 +4214,29 @@
 .method private updateAuxPreviewByZoom()V
     .registers 4
 
-    .line 1699
+    .line 1732
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mZoomValue:I
 
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxShowZoomValue:I
 
     if-lt v0, v1, :cond_2b
 
-    .line 1700
+    .line 1733
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxSurfaceShow:Z
 
     const/4 v1, 0x1
 
     if-nez v0, :cond_11
 
-    .line 1701
+    .line 1734
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxSurfaceShow:Z
 
-    .line 1702
+    .line 1735
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updateAuxPreview()V
 
     goto :goto_21
 
-    .line 1704
+    .line 1737
     :cond_11
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
@@ -4107,7 +4244,7 @@
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 1705
+    .line 1738
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->obtainMessage(I)Landroid/os/Message;
@@ -4116,13 +4253,13 @@
 
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 1707
+    .line 1740
     :goto_21
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSurfaceStatusListener:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;
 
     if-eqz p0, :cond_40
 
-    .line 1708
+    .line 1741
     sget-object v0, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->AUX:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
 
     invoke-interface {p0, v0, v1}, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;->surfaceShow(Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;Z)V
@@ -4132,28 +4269,28 @@
     :cond_2b
     if-ge v0, v1, :cond_40
 
-    .line 1711
+    .line 1744
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxSurfaceShow:Z
 
     if-eqz v0, :cond_40
 
-    .line 1712
+    .line 1745
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSurfaceStatusListener:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_3b
 
-    .line 1713
+    .line 1746
     sget-object v2, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->AUX:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
 
     invoke-interface {v0, v2, v1}, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;->surfaceShow(Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;Z)V
 
-    .line 1715
+    .line 1748
     :cond_3b
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxSurfaceShow:Z
 
-    .line 1716
+    .line 1749
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updateAuxPreview()V
 
     :cond_40
@@ -4163,19 +4300,19 @@
 .method private updateAuxPreviewLayout()V
     .registers 6
 
-    .line 932
+    .line 949
     new-instance v0, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;-><init>()V
 
-    .line 933
+    .line 950
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
     const/4 v2, 0x0
 
     if-nez v1, :cond_19
 
-    .line 934
+    .line 951
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewMarginLeft:I
 
     iget-object v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
@@ -4192,7 +4329,7 @@
 
     goto :goto_21
 
-    .line 936
+    .line 953
     :cond_19
     iget v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewMarginLeft:I
 
@@ -4202,13 +4339,13 @@
 
     invoke-virtual {v0, v3, v1, v2, v2}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;->setMargins(IIII)Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;
 
-    .line 938
+    .line 955
     :goto_21
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
     if-eqz v1, :cond_32
 
-    .line 939
+    .line 956
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewHeight:I
 
     iget v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewWidth:I
@@ -4221,7 +4358,7 @@
 
     invoke-virtual {v1, v2}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;->update(Landroid/view/View;)V
 
-    .line 941
+    .line 958
     :cond_32
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxExpandView:Landroid/view/View;
 
@@ -4229,7 +4366,7 @@
 
     const v1, 0x7fffffff
 
-    .line 942
+    .line 959
     invoke-virtual {v0, v1, v1}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;->setSize(II)Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;
 
     move-result-object v0
@@ -4245,12 +4382,12 @@
 .method private updateLocateViewSize()V
     .registers 7
 
-    .line 947
+    .line 964
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mZoomValue:I
 
     if-eqz v0, :cond_a3
 
-    .line 949
+    .line 966
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewSatSupport:Z
 
     if-nez v0, :cond_1a
@@ -4263,7 +4400,7 @@
 
     goto :goto_1a
 
-    .line 952
+    .line 969
     :cond_f
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mZoomValue:I
 
@@ -4282,7 +4419,7 @@
 
     goto :goto_26
 
-    .line 950
+    .line 967
     :cond_1a
     :goto_1a
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mZoomValue:I
@@ -4301,7 +4438,7 @@
 
     goto :goto_17
 
-    .line 955
+    .line 972
     :goto_26
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewHeight:I
 
@@ -4309,14 +4446,14 @@
 
     div-float/2addr v1, v0
 
-    .line 956
+    .line 973
     iget v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewWidth:I
 
     int-to-float v2, v2
 
     div-float/2addr v2, v0
 
-    .line 957
+    .line 974
     sget-object v3, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -4359,7 +4496,7 @@
 
     invoke-static {v3, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 959
+    .line 976
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mLocateAuxView:Lcom/transsion/camera/app/ui/view/AuxLocateView;
 
     if-eqz v0, :cond_7e
@@ -4372,14 +4509,14 @@
 
     if-nez v0, :cond_7e
 
-    .line 960
+    .line 977
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mLocateAuxView:Lcom/transsion/camera/app/ui/view/AuxLocateView;
 
     const/4 v3, 0x0
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 961
+    .line 978
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mLocateAuxView:Lcom/transsion/camera/app/ui/view/AuxLocateView;
 
     iget v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewWidth:I
@@ -4390,7 +4527,7 @@
 
     return-void
 
-    .line 963
+    .line 980
     :cond_7e
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -4435,22 +4572,22 @@
 .method private updatePreviewBottomCover(IIIIII)V
     .registers 11
 
-    .line 1439
+    .line 1469
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBottomCover:Landroid/view/View;
 
     if-eqz v0, :cond_46
 
-    .line 1440
+    .line 1470
     iput p6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBottomCoverHeight:I
 
-    .line 1441
+    .line 1471
     invoke-virtual {v0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
 
     check-cast v0, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 1442
+    .line 1472
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     const-string v2, "on"
@@ -4463,27 +4600,27 @@
 
     if-eqz v1, :cond_1b
 
-    .line 1443
+    .line 1473
     invoke-virtual {v0, p1, p2, p3, v3}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
     goto :goto_1e
 
-    .line 1445
+    .line 1475
     :cond_1b
     invoke-virtual {v0, p1, v3, p3, p4}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
-    .line 1447
+    .line 1477
     :goto_1e
     iput p5, v0, Landroid/widget/FrameLayout$LayoutParams;->width:I
 
-    .line 1448
+    .line 1478
     invoke-static {p6, v3}, Ljava/lang/Math;->max(II)I
 
     move-result p1
 
     iput p1, v0, Landroid/widget/FrameLayout$LayoutParams;->height:I
 
-    .line 1449
+    .line 1479
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     invoke-static {v2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -4494,7 +4631,7 @@
 
     const/16 p1, 0x31
 
-    .line 1450
+    .line 1480
     iput p1, v0, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
     goto :goto_37
@@ -4502,16 +4639,16 @@
     :cond_33
     const/16 p1, 0x51
 
-    .line 1452
+    .line 1482
     iput p1, v0, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    .line 1454
+    .line 1484
     :goto_37
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBottomCover:Landroid/view/View;
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1455
+    .line 1485
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBottomCover:Landroid/view/View;
 
     if-lez p6, :cond_41
@@ -4531,32 +4668,32 @@
 .method private updatePreviewContainerViewLayoutParams(IIIIII)V
     .registers 8
 
-    .line 1950
+    .line 1985
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewContainerView:Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_1e
 
-    .line 1951
+    .line 1986
     new-instance v0, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;-><init>()V
 
-    .line 1952
+    .line 1987
     invoke-virtual {v0, p1, p2}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;->setSize(II)Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;
 
     move-result-object p1
 
-    .line 1953
+    .line 1988
     invoke-virtual {p1, p3, p4, p5, p6}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;->setMargins(IIII)Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;
 
     move-result-object p1
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewContainerView:Landroid/view/ViewGroup;
 
-    .line 1954
+    .line 1989
     invoke-virtual {p1, p0}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;->update(Landroid/view/View;)V
 
-    .line 1955
+    .line 1990
     sget-object p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string/jumbo p1, "updatePreviewContainerViewLayoutParams: "
@@ -4570,21 +4707,21 @@
 .method private updatePreviewController(Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;)V
     .registers 4
 
-    .line 721
+    .line 725
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mParent:Landroid/view/ViewGroup;
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->removeAllViews()V
 
-    .line 722
+    .line 726
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->initPreviewUI(Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;)V
 
-    .line 723
+    .line 727
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->doUpdatePreviewLayoutForRatio()V
 
-    .line 724
+    .line 728
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setupViews()V
 
-    .line 725
+    .line 729
     sget-object p1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -4619,32 +4756,32 @@
 .method private updatePreviewViewLayoutParams(IIIII)V
     .registers 7
 
-    .line 1939
+    .line 1974
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     if-eqz v0, :cond_35
 
-    .line 1940
+    .line 1975
     new-instance v0, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;-><init>()V
 
-    .line 1941
+    .line 1976
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;->setWidth(I)Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;
 
     move-result-object p1
 
-    .line 1942
+    .line 1977
     invoke-virtual {p1, p2, p3, p4, p5}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;->setMargins(IIII)Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;
 
     move-result-object p1
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
-    .line 1943
+    .line 1978
     invoke-virtual {p1, p0}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;->update(Landroid/view/View;)V
 
-    .line 1944
+    .line 1979
     sget-object p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p1, Ljava/lang/StringBuilder;
@@ -4676,7 +4813,7 @@
 .method private updateShowZoomValue()V
     .registers 4
 
-    .line 569
+    .line 573
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result v0
@@ -4689,7 +4826,7 @@
 
     const/high16 v0, 0x41a00000    # 20.0f
 
-    .line 570
+    .line 574
     sget v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->ZOOM_RATIO_UNIT:F
 
     mul-float/2addr v1, v0
@@ -4704,7 +4841,7 @@
 
     goto :goto_1d
 
-    .line 572
+    .line 576
     :cond_16
     sget v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->ZOOM_RATIO_UNIT:F
 
@@ -4714,7 +4851,7 @@
 
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxShowZoomValue:I
 
-    .line 574
+    .line 578
     :goto_1d
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -4768,7 +4905,7 @@
 .method public cameraOperateAction(I)V
     .registers 5
 
-    .line 391
+    .line 395
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->onPrivacyModeChange(I)V
 
     const/16 v0, 0x6d
@@ -4796,45 +4933,45 @@
 
     if-ne p1, v0, :cond_28
 
-    .line 402
+    .line 406
     :cond_19
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->showCover()V
 
     goto :goto_28
 
-    .line 395
+    .line 399
     :cond_1d
     :goto_1d
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mNeedShowCover:Z
 
-    .line 396
+    .line 400
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mForceHideCover:Z
 
     if-eqz v0, :cond_28
 
-    .line 397
+    .line 401
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->hidePreviewCover()V
 
-    .line 398
+    .line 402
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mForceHideCover:Z
 
-    .line 404
+    .line 408
     :cond_28
     :goto_28
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz v0, :cond_2f
 
-    .line 405
+    .line 409
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->cameraOperateAction(I)V
 
-    .line 407
+    .line 411
     :cond_2f
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     if-eqz v0, :cond_36
 
-    .line 408
+    .line 412
     invoke-interface {v0, p1}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->cameraOperateAction(I)V
 
     :cond_36
@@ -4858,19 +4995,19 @@
 
     goto :goto_5b
 
-    .line 418
+    .line 422
     :cond_48
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIsSuperNightLiteUIShowing:Z
 
     return-void
 
-    .line 415
+    .line 419
     :cond_4b
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIsSuperNightLiteUIShowing:Z
 
     return-void
 
-    .line 424
+    .line 428
     :cond_4e
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
@@ -4882,14 +5019,14 @@
 
     if-eqz p1, :cond_5b
 
-    .line 425
+    .line 429
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setEnable(Z)V
 
     :cond_5b
     :goto_5b
     return-void
 
-    .line 421
+    .line 425
     :cond_5c
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIsSuperNightLiteUIShowing:Z
 
@@ -4916,7 +5053,7 @@
 .method protected createAnimationManager(Landroid/view/View;Lcom/transsion/camera/app/ui/ScreenManager;)Lcom/transsion/camera/app/ui/anim/AnimationManager;
     .registers 3
 
-    .line 287
+    .line 291
     new-instance p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ui/anim/AnimationManager;-><init>(Landroid/view/View;Lcom/transsion/camera/app/ui/ScreenManager;)V
@@ -4927,12 +5064,12 @@
 .method public currentDisplayStyle()I
     .registers 1
 
-    .line 840
+    .line 857
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewStyle:Lcom/transsion/camera/app/ui/PreviewStyle;
 
     if-eqz p0, :cond_9
 
-    .line 841
+    .line 858
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/PreviewStyle;->currentStyle()I
 
     move-result p0
@@ -4948,17 +5085,17 @@
 .method protected doUpdatePreviewLayoutForRatio()V
     .registers 11
 
-    .line 1033
+    .line 1063
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewUIRectAnimator:Landroid/animation/ValueAnimator;
 
     invoke-static {v1}, Lcom/transsion/camera/utils/AnimationUtils;->stopAnimator(Landroid/animation/Animator;)V
 
-    .line 1034
+    .line 1064
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenFormType:I
 
     invoke-virtual {p0, v1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->getPreviewMarginInfo(I)V
 
-    .line 1036
+    .line 1066
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -4967,13 +5104,13 @@
 
     check-cast v1, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 1037
+    .line 1067
     iget v6, v1, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 1038
+    .line 1068
     iget v7, v1, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
-    .line 1039
+    .line 1069
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
 
     iget v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
@@ -4988,19 +5125,19 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updatePreviewViewLayoutParams(IIIII)V
 
-    .line 1041
+    .line 1071
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewStyle:Lcom/transsion/camera/app/ui/PreviewStyle;
 
     if-eqz v1, :cond_2f
 
-    .line 1042
+    .line 1072
     iget v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
 
     iget v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
 
     invoke-virtual {v1, v2, v3}, Lcom/transsion/camera/app/ui/PreviewStyle;->setPreviewSize(II)V
 
-    .line 1045
+    .line 1075
     :cond_2f
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
@@ -5014,7 +5151,7 @@
 
     if-eqz v1, :cond_a0
 
-    .line 1046
+    .line 1076
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSkipBottomCoverAnim:Z
 
     const-string v2, "on"
@@ -5023,7 +5160,7 @@
 
     if-eqz v1, :cond_6e
 
-    .line 1047
+    .line 1077
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
     if-ltz v1, :cond_4a
@@ -5032,13 +5169,13 @@
 
     if-gez v3, :cond_9e
 
-    .line 1048
+    .line 1078
     :cond_4a
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
 
     move-result v1
 
-    .line 1049
+    .line 1079
     iget-object v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     invoke-static {v2, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -5047,7 +5184,7 @@
 
     if-eqz v2, :cond_5c
 
-    .line 1050
+    .line 1080
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginBottom:I
 
     invoke-static {v1}, Ljava/lang/Math;->abs(I)I
@@ -5057,14 +5194,14 @@
     :cond_5c
     move v6, v1
 
-    .line 1052
+    .line 1082
     iget v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
     iget v4, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginBottom:I
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
-    .line 1053
+    .line 1083
     invoke-virtual {v1}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenWidth()I
 
     move-result v5
@@ -5075,7 +5212,7 @@
 
     move-object v0, p0
 
-    .line 1052
+    .line 1082
     invoke-direct/range {v0 .. v6}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updatePreviewBottomCover(IIIIII)V
 
     goto :goto_9e
@@ -5090,7 +5227,7 @@
     :cond_72
     move v1, v8
 
-    .line 1057
+    .line 1087
     :goto_73
     iget v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
@@ -5103,7 +5240,7 @@
     :cond_79
     move v3, v8
 
-    .line 1058
+    .line 1088
     :goto_7a
     iget-object v4, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSwitchPreviewValue:Ljava/lang/String;
 
@@ -5122,7 +5259,7 @@
     :cond_86
     move v1, v8
 
-    .line 1060
+    .line 1090
     :goto_87
     iget v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginBottom:I
 
@@ -5141,7 +5278,7 @@
     :goto_8f
     move v2, v1
 
-    .line 1064
+    .line 1094
     iget-object v9, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     new-instance v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda6;
@@ -5158,12 +5295,12 @@
 
     invoke-virtual {v9, v1}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->rectAnimationListener(Lcom/transsion/camera/app/ui/IAnimProgressListener;)V
 
-    .line 1072
+    .line 1102
     :cond_9e
     :goto_9e
     iput-boolean v8, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSkipBottomCoverAnim:Z
 
-    .line 1074
+    .line 1104
     :cond_a0
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
@@ -5179,7 +5316,7 @@
 
     invoke-virtual/range {v0 .. v5}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setPreViewCoverLayout(IIIII)V
 
-    .line 1075
+    .line 1105
     sget-object v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -5208,7 +5345,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
-    .line 1076
+    .line 1106
     invoke-virtual {v3}, Lcom/transsion/camera/app/ui/ScreenManager;->getTopBarHeight()I
 
     move-result v3
@@ -5221,7 +5358,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
-    .line 1077
+    .line 1107
     invoke-virtual {v3}, Lcom/transsion/camera/app/ui/ScreenManager;->getModePlusBottomBarHeight()I
 
     move-result v3
@@ -5274,7 +5411,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
-    .line 1082
+    .line 1112
     invoke-virtual {v3}, Landroid/view/View;->getWidth()I
 
     move-result v3
@@ -5287,7 +5424,7 @@
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
-    .line 1083
+    .line 1113
     invoke-virtual {v0}, Landroid/view/View;->getHeight()I
 
     move-result v0
@@ -5298,7 +5435,7 @@
 
     move-result-object v0
 
-    .line 1075
+    .line 1105
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
@@ -5307,7 +5444,7 @@
 .method public getAppUI()Lcom/transsion/camera/app/common/IAppUI;
     .registers 1
 
-    .line 2004
+    .line 2039
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     return-object p0
@@ -5316,7 +5453,7 @@
 .method protected getAuxSurfaceShow()Z
     .registers 1
 
-    .line 1476
+    .line 1506
     iget-boolean p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxSurfaceShow:Z
 
     return p0
@@ -5333,7 +5470,7 @@
 .method public getPreviewController()Lcom/transsion/camera/app/ui/preview/IPreviewController;
     .registers 1
 
-    .line 1968
+    .line 2003
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     return-object p0
@@ -5342,7 +5479,7 @@
 .method public getPreviewLayoutRatio()D
     .registers 3
 
-    .line 691
+    .line 695
     iget-wide v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
     return-wide v0
@@ -5351,7 +5488,7 @@
 .method protected getPreviewMarginInfo(I)V
     .registers 15
 
-    .line 1181
+    .line 1211
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenWidth()I
@@ -5370,7 +5507,7 @@
 
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
 
-    .line 1182
+    .line 1212
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenWidth()I
@@ -5389,7 +5526,7 @@
 
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
-    .line 1183
+    .line 1213
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
@@ -5408,7 +5545,7 @@
 
     if-eq v1, v0, :cond_213
 
-    .line 1186
+    .line 1216
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->isScreen16by10With16by9Preview()Z
 
     move-result v0
@@ -5417,7 +5554,7 @@
 
     goto/16 :goto_213
 
-    .line 1195
+    .line 1225
     :cond_3a
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
@@ -5425,7 +5562,7 @@
 
     int-to-double v4, v0
 
-    .line 1196
+    .line 1226
     iget-wide v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
     mul-double/2addr v4, v6
@@ -5442,7 +5579,7 @@
 
     if-ne p1, v1, :cond_7b
 
-    .line 1198
+    .line 1228
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenWidth()I
@@ -5451,7 +5588,7 @@
 
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
-    .line 1199
+    .line 1229
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenHeight()I
@@ -5460,17 +5597,17 @@
 
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
 
-    .line 1200
+    .line 1230
     iget v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     if-ge v6, v0, :cond_71
 
-    .line 1201
+    .line 1231
     iput v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
 
     int-to-double v6, v6
 
-    .line 1202
+    .line 1232
     iget-wide v8, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
     mul-double/2addr v6, v8
@@ -5481,7 +5618,7 @@
 
     if-le v6, v0, :cond_87
 
-    .line 1204
+    .line 1234
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
 
     int-to-double v6, v0
@@ -5490,18 +5627,18 @@
 
     double-to-int v0, v6
 
-    .line 1205
+    .line 1235
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
 
     goto :goto_87
 
-    .line 1208
+    .line 1238
     :cond_71
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
 
     int-to-double v6, v0
 
-    .line 1209
+    .line 1239
     iget-wide v8, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
     div-double/2addr v6, v8
@@ -5517,7 +5654,7 @@
 
     if-ne p1, v4, :cond_87
 
-    .line 1213
+    .line 1243
     :cond_7f
     div-int/2addr v0, v3
 
@@ -5529,10 +5666,10 @@
 
     double-to-int v0, v8
 
-    .line 1214
+    .line 1244
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
 
-    .line 1217
+    .line 1247
     :cond_87
     :goto_87
     iget-wide v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
@@ -5541,43 +5678,43 @@
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
-    .line 1218
+    .line 1248
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getTopBarHeight()I
 
     move-result v9
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
-    .line 1219
+    .line 1249
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getModePlusBottomBarHeight()I
 
     move-result v10
 
     iget v11, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
 
-    .line 1217
+    .line 1247
     invoke-static/range {v6 .. v11}, Lcom/transsion/camera/utils/CameraUtil;->getTopMargin(DIIII)I
 
     move-result v0
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginTop(I)V
 
-    .line 1220
+    .line 1250
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
-    .line 1221
+    .line 1251
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginRight:I
 
     const/4 v0, 0x3
 
     const-wide/high16 v6, 0x3ff0000000000000L    # 1.0
 
-    .line 1222
+    .line 1252
     const-string v8, "on"
 
     if-ne p1, v0, :cond_102
 
-    .line 1223
+    .line 1253
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
 
     div-int/2addr v0, v3
@@ -5586,14 +5723,14 @@
 
     mul-double/2addr v9, v6
 
-    .line 1224
+    .line 1254
     iget v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     int-to-double v11, v6
 
     div-double/2addr v9, v11
 
-    .line 1225
+    .line 1255
     iget-wide v11, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
     cmpl-double v7, v11, v9
@@ -5602,14 +5739,14 @@
 
     const-wide v6, 0x3ff5555560000000L    # 1.3333333730697632
 
-    .line 1226
+    .line 1256
     invoke-static {v11, v12, v6, v7}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
 
     move-result v6
 
     if-eqz v6, :cond_ce
 
-    .line 1227
+    .line 1257
     iget v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
 
     sub-int v6, v0, v6
@@ -5620,13 +5757,13 @@
 
     goto :goto_f2
 
-    .line 1229
+    .line 1259
     :cond_ce
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
 
     int-to-double v6, v0
 
-    .line 1230
+    .line 1260
     iget-wide v9, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
     div-double/2addr v6, v9
@@ -5635,10 +5772,10 @@
 
     iput v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
 
-    .line 1231
+    .line 1261
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginTop(I)V
 
-    .line 1232
+    .line 1262
     iget v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     iget v7, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
@@ -5651,7 +5788,7 @@
 
     goto :goto_f2
 
-    .line 1235
+    .line 1265
     :cond_e3
     iput v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
 
@@ -5661,20 +5798,20 @@
 
     double-to-int v6, v6
 
-    .line 1236
+    .line 1266
     iput v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
 
-    .line 1237
+    .line 1267
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
     sub-int v6, v0, v6
 
-    .line 1238
+    .line 1268
     div-int/2addr v6, v3
 
     invoke-virtual {p0, v6}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginTop(I)V
 
-    .line 1240
+    .line 1270
     :goto_f2
     iget-object v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSwitchPreviewValue:Ljava/lang/String;
 
@@ -5684,7 +5821,7 @@
 
     if-eqz v6, :cond_183
 
-    .line 1241
+    .line 1271
     iget v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
     add-int/2addr v6, v0
@@ -5696,7 +5833,7 @@
     :cond_102
     if-ne p1, v3, :cond_123
 
-    .line 1244
+    .line 1274
     iget-wide v9, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
     const-wide v11, 0x3ff25d4c3b2a1908L    # 1.1477777777777778
@@ -5709,14 +5846,14 @@
 
     iget-wide v9, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
-    .line 1245
+    .line 1275
     invoke-static {v9, v10, v6, v7}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
 
     move-result v0
 
     if-eqz v0, :cond_183
 
-    .line 1246
+    .line 1276
     :cond_119
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
@@ -5731,10 +5868,10 @@
     :cond_123
     if-ne p1, v5, :cond_140
 
-    .line 1249
+    .line 1279
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
-    .line 1250
+    .line 1280
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     iget v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
@@ -5743,7 +5880,7 @@
 
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginRight:I
 
-    .line 1251
+    .line 1281
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     invoke-static {v8, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -5752,7 +5889,7 @@
 
     if-eqz v0, :cond_183
 
-    .line 1252
+    .line 1282
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     iget v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
@@ -5761,7 +5898,7 @@
 
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
-    .line 1253
+    .line 1283
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginRight:I
 
     goto :goto_183
@@ -5769,7 +5906,7 @@
     :cond_140
     if-ne p1, v4, :cond_15d
 
-    .line 1256
+    .line 1286
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     iget v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
@@ -5778,10 +5915,10 @@
 
     iput v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
-    .line 1257
+    .line 1287
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginRight:I
 
-    .line 1258
+    .line 1288
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     invoke-static {v8, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -5790,10 +5927,10 @@
 
     if-eqz v0, :cond_183
 
-    .line 1259
+    .line 1289
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginLeft:I
 
-    .line 1260
+    .line 1290
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     iget v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
@@ -5807,7 +5944,7 @@
     :cond_15d
     if-nez p1, :cond_183
 
-    .line 1263
+    .line 1293
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -5816,7 +5953,7 @@
 
     if-nez v0, :cond_183
 
-    .line 1264
+    .line 1294
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result v0
@@ -5831,7 +5968,7 @@
 
     if-eqz v0, :cond_183
 
-    .line 1265
+    .line 1295
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
     iget-object v6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mResources:Landroid/content/res/Resources;
@@ -5846,7 +5983,7 @@
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginTop(I)V
 
-    .line 1269
+    .line 1299
     :cond_183
     :goto_183
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
@@ -5863,10 +6000,10 @@
 
     if-ne p1, v1, :cond_1b8
 
-    .line 1271
+    .line 1301
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginTop(I)V
 
-    .line 1272
+    .line 1302
     iget p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
@@ -5879,15 +6016,15 @@
 
     sub-int/2addr p1, v0
 
-    .line 1273
+    .line 1303
     div-int/2addr p1, v3
 
     iput p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginRight:I
 
-    .line 1274
+    .line 1304
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginBottom(I)V
 
-    .line 1275
+    .line 1305
     iget p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
 
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
@@ -5896,12 +6033,12 @@
 
     sub-int/2addr v0, p1
 
-    .line 1276
+    .line 1306
     div-int/2addr v0, v3
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginTop(I)V
 
-    .line 1277
+    .line 1307
     iget p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
 
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
@@ -5919,7 +6056,7 @@
 
     if-ne p1, v4, :cond_212
 
-    .line 1281
+    .line 1311
     :cond_1bc
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
 
@@ -5931,7 +6068,7 @@
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginTop(I)V
 
-    .line 1282
+    .line 1312
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
 
     iget v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
@@ -5942,7 +6079,7 @@
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginBottom(I)V
 
-    .line 1283
+    .line 1313
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSwitchPreviewValue:Ljava/lang/String;
 
     invoke-static {v8, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -5955,7 +6092,7 @@
 
     const-wide v2, 0x3ffc71c71c71c71cL    # 1.7777777777777777
 
-    .line 1284
+    .line 1314
     invoke-static {v0, v1, v2, v3}, Lcom/transsion/camera/utils/CameraUtil;->isSameAspectRatio(DD)Z
 
     move-result v0
@@ -5964,7 +6101,7 @@
 
     if-ne p1, v5, :cond_1fc
 
-    .line 1286
+    .line 1316
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mResources:Landroid/content/res/Resources;
 
     sget v0, Lcom/transsion/camera/R$dimen;->lf_hover_16_9_preview_top_margin:I
@@ -5975,7 +6112,7 @@
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginBottom(I)V
 
-    .line 1287
+    .line 1317
     iget p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
 
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
@@ -5990,7 +6127,7 @@
 
     return-void
 
-    .line 1289
+    .line 1319
     :cond_1fc
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mResources:Landroid/content/res/Resources;
 
@@ -6002,7 +6139,7 @@
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginTop(I)V
 
-    .line 1290
+    .line 1320
     iget p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
 
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetHeight:I
@@ -6018,7 +6155,7 @@
     :cond_212
     return-void
 
-    .line 1187
+    .line 1217
     :cond_213
     :goto_213
     iget p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenHeight:I
@@ -6027,7 +6164,7 @@
 
     int-to-double v0, p1
 
-    .line 1188
+    .line 1218
     iget-wide v4, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
     div-double/2addr v0, v4
@@ -6036,13 +6173,13 @@
 
     iput p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
 
-    .line 1189
+    .line 1219
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginTop(I)V
 
-    .line 1190
+    .line 1220
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->setMarginBottom(I)V
 
-    .line 1191
+    .line 1221
     iget p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenWidth:I
 
     iget v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
@@ -6061,7 +6198,7 @@
 .method public getPreviewOperator()Lcom/transsion/camera/app/common/preview/IPreviewOperator;
     .registers 2
 
-    .line 298
+    .line 302
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewControllerMap:Ljava/util/HashMap;
 
     sget-object v0, Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;->GL_SURFACE_VIEW:Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;
@@ -6082,7 +6219,7 @@
 .method public getPreviewSurfaceType()I
     .registers 1
 
-    .line 292
+    .line 296
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->getPreviewSurfaceType()I
@@ -6095,7 +6232,7 @@
 .method public getPreviewView()Landroid/view/View;
     .registers 1
 
-    .line 1960
+    .line 1995
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     return-object p0
@@ -6104,7 +6241,7 @@
 .method protected getScreenManager()Lcom/transsion/camera/app/common/manager/IScreenManager;
     .registers 1
 
-    .line 2012
+    .line 2047
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     return-object p0
@@ -6113,7 +6250,7 @@
 .method public hideCustomPreviewCover()V
     .registers 1
 
-    .line 816
+    .line 833
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->hideCustomPreviewCover()V
@@ -6124,23 +6261,23 @@
 .method public inflateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Landroid/view/View;
     .registers 7
 
-    .line 447
+    .line 451
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mInflater:Landroid/view/LayoutInflater;
 
-    .line 448
+    .line 452
     iput-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mParent:Landroid/view/ViewGroup;
 
-    .line 449
+    .line 453
     invoke-virtual {p2}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    .line 450
+    .line 454
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->getCameraPreviewType(Landroid/content/res/Resources;)I
 
     move-result v1
 
-    .line 451
+    .line 455
     sget v2, Lcom/transsion/camera/R$dimen;->aux_preview_left_margin:I
 
     invoke-virtual {v0, v2}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
@@ -6149,7 +6286,7 @@
 
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewMarginLeft:I
 
-    .line 452
+    .line 456
     sget v2, Lcom/transsion/camera/R$dimen;->aux_preview_top_margin:I
 
     invoke-virtual {v0, v2}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
@@ -6158,7 +6295,7 @@
 
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewMarginTop:I
 
-    .line 453
+    .line 457
     sget v2, Lcom/transsion/camera/R$integer;->aux_base_zoom_ratio:I
 
     invoke-virtual {v0, v2}, Landroid/content/res/Resources;->getInteger(I)I
@@ -6167,7 +6304,7 @@
 
     iput v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBaseZoomRatio:I
 
-    .line 454
+    .line 458
     sget v2, Lcom/transsion/camera/R$integer;->aux_preview_min_size:I
 
     invoke-virtual {v0, v2}, Landroid/content/res/Resources;->getInteger(I)I
@@ -6187,11 +6324,11 @@
     :cond_31
     const/4 v0, 0x0
 
-    .line 455
+    .line 459
     :goto_32
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewNeedBigger:Z
 
-    .line 456
+    .line 460
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object v0
@@ -6208,7 +6345,7 @@
 
     if-eq v1, v0, :cond_50
 
-    .line 465
+    .line 469
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewControllerMap:Ljava/util/HashMap;
 
     sget-object v1, Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;->SURFACE_VIEW:Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;
@@ -6223,7 +6360,7 @@
 
     goto :goto_64
 
-    .line 459
+    .line 463
     :cond_50
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewControllerMap:Ljava/util/HashMap;
 
@@ -6239,7 +6376,7 @@
 
     goto :goto_64
 
-    .line 462
+    .line 466
     :cond_5d
     new-instance v0, Lcom/transsion/camera/app/ui/preview/TextureViewController;
 
@@ -6247,7 +6384,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
-    .line 468
+    .line 472
     :goto_64
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -6257,12 +6394,12 @@
 
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mProjectAuxSurfaceSupport:Z
 
-    .line 469
+    .line 473
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {v1, v0}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->setProjectAuxSupport(Z)V
 
-    .line 470
+    .line 474
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     new-instance v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI$SurfaceStatusListenerImpl;
@@ -6275,14 +6412,14 @@
 
     move-result-object p1
 
-    .line 471
+    .line 475
     move-object p2, p1
 
     check-cast p2, Landroid/view/ViewGroup;
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mRootView:Landroid/view/ViewGroup;
 
-    .line 472
+    .line 476
     sget v0, Lcom/transsion/camera/R$id;->preview_content_container:I
 
     invoke-virtual {p2, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -6293,7 +6430,7 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewContainerView:Landroid/view/ViewGroup;
 
-    .line 473
+    .line 477
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {p2}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->getPreviewView()Landroid/view/View;
@@ -6302,7 +6439,7 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
-    .line 475
+    .line 479
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {p2}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
@@ -6313,7 +6450,7 @@
 
     if-ne v0, p2, :cond_a5
 
-    .line 476
+    .line 480
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewStyle:Lcom/transsion/camera/app/ui/PreviewStyle;
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
@@ -6322,7 +6459,7 @@
 
     goto :goto_ae
 
-    .line 477
+    .line 481
     :cond_a5
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
@@ -6334,7 +6471,7 @@
 
     if-eq v0, p2, :cond_104
 
-    .line 483
+    .line 487
     :goto_ae
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
@@ -6344,15 +6481,15 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
-    .line 485
+    .line 489
     iget-boolean p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mProjectAuxSurfaceSupport:Z
 
     if-eqz p2, :cond_bd
 
-    .line 486
+    .line 490
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->initAuxViews()V
 
-    .line 489
+    .line 493
     :cond_bd
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -6364,7 +6501,7 @@
 
     if-eqz p2, :cond_e2
 
-    .line 490
+    .line 494
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mCameraRootView:Landroid/view/View;
 
     sget v0, Lcom/transsion/camera/R$id;->preview_bottom_cover:I
@@ -6377,13 +6514,13 @@
 
     if-eqz p2, :cond_e2
 
-    .line 492
+    .line 496
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSkipBottomCoverAnim:Z
 
-    .line 493
+    .line 497
     invoke-virtual {p2}, Landroid/view/ViewStub;->inflate()Landroid/view/View;
 
-    .line 494
+    .line 498
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mCameraRootView:Landroid/view/View;
 
     sget v0, Lcom/transsion/camera/R$id;->preview_bottom_cover_view:I
@@ -6394,25 +6531,25 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBottomCover:Landroid/view/View;
 
-    .line 498
+    .line 502
     :cond_e2
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz p2, :cond_f2
 
-    .line 499
+    .line 503
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-virtual {p2, v0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->setPreviewController(Lcom/transsion/camera/app/ui/preview/IPreviewController;)V
 
-    .line 500
+    .line 504
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-virtual {p2, v0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->setAppUI(Lcom/transsion/camera/app/common/IAppUI;)V
 
-    .line 502
+    .line 506
     :cond_f2
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
@@ -6422,7 +6559,7 @@
 
     if-eqz p2, :cond_103
 
-    .line 503
+    .line 507
     invoke-static {}, Lcom/transsion/camera/app/common/ModuleTransferManager;->getTransferManager()Lcom/transsion/camera/app/common/ModuleTransferManager;
 
     move-result-object p2
@@ -6434,7 +6571,7 @@
     :cond_103
     return-object p1
 
-    .line 478
+    .line 482
     :cond_104
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewStyle:Lcom/transsion/camera/app/ui/PreviewStyle;
 
@@ -6442,19 +6579,19 @@
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/app/ui/PreviewStyle;->setPreviewView(Landroid/view/View;)V
 
-    .line 479
+    .line 483
     throw v3
 .end method
 
 .method public needBuildBlurCoverView(Z)V
     .registers 2
 
-    .line 804
+    .line 821
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz p0, :cond_7
 
-    .line 805
+    .line 822
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->needBuildBlurCoverView(Z)V
 
     :cond_7
@@ -6464,7 +6601,7 @@
 .method public needRectChangedAnimation(Z)V
     .registers 2
 
-    .line 696
+    .line 700
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->needRectChangedAnimation(Z)V
@@ -6475,19 +6612,19 @@
 .method public onDestroy()V
     .registers 3
 
-    .line 381
+    .line 385
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     instance-of v1, v0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;
 
     if-eqz v1, :cond_b
 
-    .line 382
+    .line 386
     check-cast v0, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/opengl/GLPreviewView;->releaseResource()V
 
-    .line 384
+    .line 388
     :cond_b
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewControllerMap:Ljava/util/HashMap;
 
@@ -6512,7 +6649,7 @@
 
     check-cast v0, Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
-    .line 385
+    .line 389
     invoke-interface {v0}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->getPreviewOperator()Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     move-result-object v0
@@ -6528,7 +6665,7 @@
 .method public onDoubleTap()Z
     .registers 4
 
-    .line 827
+    .line 844
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6553,7 +6690,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 828
+    .line 845
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
@@ -6566,7 +6703,7 @@
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
-    .line 829
+    .line 846
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
 
     move-result v0
@@ -6579,13 +6716,13 @@
 
     return p0
 
-    .line 832
+    .line 849
     :cond_30
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewStyle:Lcom/transsion/camera/app/ui/PreviewStyle;
 
     if-eqz p0, :cond_37
 
-    .line 833
+    .line 850
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/PreviewStyle;->changeStyle()V
 
     :cond_37
@@ -6597,12 +6734,12 @@
 .method public onEnterAnimationComplete()V
     .registers 2
 
-    .line 821
+    .line 838
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->hidePreviewCover()V
 
     const/4 v0, 0x0
 
-    .line 822
+    .line 839
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mNeedShowCover:Z
 
     return-void
@@ -6611,15 +6748,15 @@
 .method public onPause(Z)V
     .registers 4
 
-    .line 340
+    .line 344
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz v0, :cond_7
 
-    .line 341
+    .line 345
     invoke-interface {v0, p1}, Lcom/transsion/camera/app/common/preview/IPreviewOperator;->onPause(Z)V
 
-    .line 346
+    .line 350
     :cond_7
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewView:Landroid/view/View;
 
@@ -6631,37 +6768,37 @@
 
     if-eqz v1, :cond_1e
 
-    .line 347
+    .line 351
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
     const/4 p1, 0x0
 
-    .line 348
+    .line 352
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxSurfaceShow:Z
 
-    .line 349
+    .line 353
     sget-object p1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "[onPause] mAuxPreviewView gone"
 
     invoke-static {p1, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 351
+    .line 355
     :cond_1e
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxExpandView:Landroid/view/View;
 
     if-eqz p1, :cond_25
 
-    .line 352
+    .line 356
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
     :cond_25
     const/4 p1, 0x1
 
-    .line 354
+    .line 358
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mNeedShowCover:Z
 
-    .line 356
+    .line 360
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimatorSet:Landroid/animation/AnimatorSet;
 
     if-eqz p1, :cond_43
@@ -6672,19 +6809,19 @@
 
     if-eqz p1, :cond_43
 
-    .line 357
+    .line 361
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimatorSet:Landroid/animation/AnimatorSet;
 
     invoke-virtual {p1}, Landroid/animation/AnimatorSet;->cancel()V
 
-    .line 358
+    .line 362
     sget-object p1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "onPause onAnimationCancel"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 359
+    .line 363
     iget p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenFormType:I
 
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->handleUpdatePreviewEnd(I)V
@@ -6692,10 +6829,10 @@
     :cond_43
     const/4 p1, 0x0
 
-    .line 361
+    .line 365
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimatorSet:Landroid/animation/AnimatorSet;
 
-    .line 362
+    .line 366
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTimerStatus:Ljava/lang/String;
 
     return-void
@@ -6704,7 +6841,7 @@
 .method public onPrivacyModeChange(ZF)V
     .registers 6
 
-    .line 2132
+    .line 2171
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6729,19 +6866,19 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2133
+    .line 2172
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     instance-of v1, v0, Lcom/transsion/camera/app/common/IPrivacyCallback;
 
     if-eqz v1, :cond_29
 
-    .line 2134
+    .line 2173
     check-cast v0, Lcom/transsion/camera/app/common/IPrivacyCallback;
 
     invoke-interface {v0, p1, p2}, Lcom/transsion/camera/app/common/IPrivacyCallback;->onPrivacyModeChange(ZF)V
 
-    .line 2136
+    .line 2175
     :cond_29
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->getPreviewController()Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
@@ -6757,12 +6894,12 @@
 
     if-eqz p1, :cond_55
 
-    .line 2139
+    .line 2178
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewCoverState:Lcom/transsion/camera/app/common/ui/helper/ViewState;
 
     if-nez p1, :cond_45
 
-    .line 2140
+    .line 2179
     new-instance p1, Lcom/transsion/camera/app/common/ui/helper/ViewState$Builder;
 
     invoke-direct {p1, v0}, Lcom/transsion/camera/app/common/ui/helper/ViewState$Builder;-><init>(Landroid/view/View;)V
@@ -6773,26 +6910,26 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewCoverState:Lcom/transsion/camera/app/common/ui/helper/ViewState;
 
-    .line 2142
+    .line 2181
     :cond_45
     invoke-virtual {v0, p2}, Landroid/view/View;->setAlpha(F)V
 
     const/4 p0, 0x0
 
-    .line 2143
+    .line 2182
     invoke-virtual {v0, p0}, Landroid/view/View;->setVisibility(I)V
 
     const/high16 p0, -0x1000000
 
-    .line 2144
+    .line 2183
     invoke-virtual {v0, p0}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 2145
+    .line 2184
     invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundTintList(Landroid/content/res/ColorStateList;)V
 
     return-void
 
-    .line 2147
+    .line 2186
     :cond_55
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewCoverState:Lcom/transsion/camera/app/common/ui/helper/ViewState;
 
@@ -6800,11 +6937,11 @@
 
     goto :goto_5f
 
-    .line 2150
+    .line 2189
     :cond_5a
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/common/ui/helper/ViewState;->restore(Landroid/view/View;)V
 
-    .line 2151
+    .line 2190
     iput-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewCoverState:Lcom/transsion/camera/app/common/ui/helper/ViewState;
 
     :cond_5f
@@ -6815,7 +6952,7 @@
 .method public onResume()V
     .registers 3
 
-    .line 323
+    .line 327
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->needForceDoFrame()Z
 
     move-result v0
@@ -6828,10 +6965,10 @@
 
     const/4 v0, 0x1
 
-    .line 324
+    .line 328
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mReseFrameCallback:Z
 
-    .line 325
+    .line 329
     invoke-static {}, Landroid/view/Choreographer;->getInstance()Landroid/view/Choreographer;
 
     move-result-object v0
@@ -6840,22 +6977,22 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Choreographer;->postFrameCallback(Landroid/view/Choreographer$FrameCallback;)V
 
-    .line 327
+    .line 331
     :cond_16
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz v0, :cond_1d
 
-    .line 328
+    .line 332
     invoke-interface {v0}, Lcom/transsion/camera/app/common/preview/IPreviewOperator;->onResume()V
 
-    .line 333
+    .line 337
     :cond_1d
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz p0, :cond_24
 
-    .line 334
+    .line 338
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->onResume()V
 
     :cond_24
@@ -6865,7 +7002,7 @@
 .method public onScreenFormChanged(I)V
     .registers 5
 
-    .line 673
+    .line 677
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -6892,20 +7029,20 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 674
+    .line 678
     iput p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenFormType:I
 
     const/4 v0, 0x1
 
-    .line 675
+    .line 679
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mForceHideCover:Z
 
-    .line 676
+    .line 680
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz p0, :cond_2c
 
-    .line 677
+    .line 681
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->onScreenFormChanged(I)V
 
     :cond_2c
@@ -6915,7 +7052,7 @@
 .method public onStart()V
     .registers 3
 
-    .line 311
+    .line 315
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->needForceDoFrame()Z
 
     move-result v0
@@ -6928,10 +7065,10 @@
 
     const/4 v0, 0x0
 
-    .line 312
+    .line 316
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mReseFrameCallback:Z
 
-    .line 313
+    .line 317
     invoke-static {}, Landroid/view/Choreographer;->getInstance()Landroid/view/Choreographer;
 
     move-result-object v0
@@ -6940,13 +7077,13 @@
 
     invoke-virtual {v0, v1}, Landroid/view/Choreographer;->postFrameCallback(Landroid/view/Choreographer$FrameCallback;)V
 
-    .line 315
+    .line 319
     :cond_16
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz p0, :cond_1d
 
-    .line 316
+    .line 320
     invoke-interface {p0}, Lcom/transsion/camera/app/common/preview/IPreviewOperator;->onStart()V
 
     :cond_1d
@@ -6956,12 +7093,12 @@
 .method public onStop()V
     .registers 1
 
-    .line 367
+    .line 371
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz p0, :cond_7
 
-    .line 368
+    .line 372
     invoke-interface {p0}, Lcom/transsion/camera/app/common/preview/IPreviewOperator;->onStop()V
 
     :cond_7
@@ -6973,7 +7110,7 @@
 
     const/4 v0, 0x1
 
-    .line 748
+    .line 752
     invoke-virtual {p0, p2, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->checkUsage(II)Z
 
     move-result p2
@@ -6982,18 +7119,18 @@
 
     const/4 p2, 0x0
 
-    .line 749
+    .line 753
     iput p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mZoomValue:I
 
-    .line 750
+    .line 754
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz p2, :cond_11
 
-    .line 751
+    .line 755
     invoke-virtual {p2, p1}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->onSwitchMode(Ljava/lang/String;)V
 
-    .line 753
+    .line 757
     :cond_11
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
@@ -7007,7 +7144,7 @@
 
     iget-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
-    .line 754
+    .line 758
     invoke-virtual {p2}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
 
     move-result p2
@@ -7016,7 +7153,7 @@
 
     if-ne v0, p2, :cond_28
 
-    .line 755
+    .line 759
     :cond_23
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewStyle:Lcom/transsion/camera/app/ui/PreviewStyle;
 
@@ -7029,12 +7166,12 @@
 .method public onTopChanged(Z)V
     .registers 2
 
-    .line 374
+    .line 378
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewOperator:Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     if-eqz p0, :cond_7
 
-    .line 375
+    .line 379
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/preview/IPreviewOperator;->onTopChanged(Z)V
 
     :cond_7
@@ -7046,7 +7183,7 @@
 
     if-eqz p1, :cond_12
 
-    .line 650
+    .line 654
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewRectListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->contains(Ljava/lang/Object;)Z
@@ -7055,12 +7192,12 @@
 
     if-nez v0, :cond_12
 
-    .line 651
+    .line 655
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewRectListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 652
+    .line 656
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->notifyPreviewRectChanged(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;)V
 
     :cond_12
@@ -7070,7 +7207,7 @@
 .method public resetRootParentLayout()V
     .registers 10
 
-    .line 852
+    .line 869
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenWidth()I
@@ -7087,7 +7224,7 @@
 
     move-result v4
 
-    .line 853
+    .line 870
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenWidth()I
@@ -7104,7 +7241,7 @@
 
     move-result v3
 
-    .line 854
+    .line 871
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getScreenFormType()I
@@ -7115,7 +7252,7 @@
 
     if-ne v0, v1, :cond_31
 
-    .line 856
+    .line 873
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenManager:Lcom/transsion/camera/app/ui/ScreenManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ScreenManager;->getColumnPreviewStartMargin()I
@@ -7141,15 +7278,15 @@
 
     move-object v2, p0
 
-    .line 855
+    .line 872
     invoke-direct/range {v2 .. v8}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updatePreviewContainerViewLayoutParams(IIIIII)V
 
-    .line 857
+    .line 874
     iget-object p0, v2, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz p0, :cond_41
 
-    .line 858
+    .line 875
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->resetRootParentLayout()V
 
     :cond_41
@@ -7159,7 +7296,7 @@
 .method public runUpdatePreviewAnimator(IIIIIII)V
     .registers 11
 
-    .line 1298
+    .line 1328
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimatorSet:Landroid/animation/AnimatorSet;
 
     if-eqz v0, :cond_1b
@@ -7170,17 +7307,17 @@
 
     if-eqz v0, :cond_1b
 
-    .line 1299
+    .line 1329
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimatorSet:Landroid/animation/AnimatorSet;
 
     invoke-virtual {v0}, Landroid/animation/Animator;->removeAllListeners()V
 
-    .line 1300
+    .line 1330
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimatorSet:Landroid/animation/AnimatorSet;
 
     invoke-virtual {v0}, Landroid/animation/AnimatorSet;->cancel()V
 
-    .line 1301
+    .line 1331
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "runUpdatePreviewAnimator onAnimationCancel, not handleUpdatePreviewEnd"
@@ -7190,10 +7327,10 @@
     :cond_1b
     const/4 v0, 0x0
 
-    .line 1303
+    .line 1333
     iput-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimatorSet:Landroid/animation/AnimatorSet;
 
-    .line 1305
+    .line 1335
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -7212,7 +7349,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1306
+    .line 1336
     filled-new-array {p1, p6}, [I
 
     move-result-object p1
@@ -7221,14 +7358,14 @@
 
     move-result-object p1
 
-    .line 1307
+    .line 1337
     new-instance p6, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda0;
 
     invoke-direct {p6, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     invoke-virtual {p1, p6}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 1310
+    .line 1340
     iget p6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
     filled-new-array {p2, p6}, [I
@@ -7239,14 +7376,14 @@
 
     move-result-object p2
 
-    .line 1311
+    .line 1341
     new-instance p6, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda1;
 
     invoke-direct {p6, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda1;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     invoke-virtual {p2, p6}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 1314
+    .line 1344
     iget p6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginRight:I
 
     filled-new-array {p3, p6}, [I
@@ -7257,14 +7394,14 @@
 
     move-result-object p3
 
-    .line 1315
+    .line 1345
     new-instance p6, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda2;
 
     invoke-direct {p6, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda2;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     invoke-virtual {p3, p6}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 1318
+    .line 1348
     iget p6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginBottom:I
 
     filled-new-array {p4, p6}, [I
@@ -7275,14 +7412,14 @@
 
     move-result-object p4
 
-    .line 1319
+    .line 1349
     new-instance p6, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda3;
 
     invoke-direct {p6, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda3;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     invoke-virtual {p4, p6}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 1322
+    .line 1352
     iget p6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
 
     filled-new-array {p5, p6}, [I
@@ -7293,14 +7430,14 @@
 
     move-result-object p5
 
-    .line 1323
+    .line 1353
     new-instance p6, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda4;
 
     invoke-direct {p6, p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda4;-><init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     invoke-virtual {p5, p6}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 1328
+    .line 1358
     new-instance p6, Landroid/animation/AnimatorSet;
 
     invoke-direct {p6}, Landroid/animation/AnimatorSet;-><init>()V
@@ -7309,17 +7446,17 @@
 
     const-wide/16 v1, 0x190
 
-    .line 1329
+    .line 1359
     invoke-virtual {p6, v1, v2}, Landroid/animation/AnimatorSet;->setDuration(J)Landroid/animation/AnimatorSet;
 
-    .line 1330
+    .line 1360
     iget-object p6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimatorSet:Landroid/animation/AnimatorSet;
 
     sget-object v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->FOLD_PATH_INTERPOLATOR:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {p6, v1}, Landroid/animation/AnimatorSet;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 1331
+    .line 1361
     iget-object p6, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimatorSet:Landroid/animation/AnimatorSet;
 
     const/4 v1, 0x5
@@ -7348,7 +7485,7 @@
 
     invoke-virtual {p6, v1}, Landroid/animation/AnimatorSet;->playTogether([Landroid/animation/Animator;)V
 
-    .line 1332
+    .line 1362
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimatorSet:Landroid/animation/AnimatorSet;
 
     new-instance p2, Lcom/transsion/camera/app/ui/AbstractPreviewUI$4;
@@ -7357,12 +7494,12 @@
 
     invoke-virtual {p1, p2}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    .line 1345
+    .line 1375
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimatorSet:Landroid/animation/AnimatorSet;
 
     invoke-virtual {p1}, Landroid/animation/AnimatorSet;->start()V
 
-    .line 1346
+    .line 1376
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -7401,17 +7538,17 @@
 
     move-object/from16 v4, p8
 
-    .line 1352
+    .line 1382
     iget-object v5, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewUIRectAnimator:Landroid/animation/ValueAnimator;
 
     invoke-static {v5}, Lcom/transsion/camera/utils/AnimationUtils;->stopAnimator(Landroid/animation/Animator;)V
 
     const/4 v5, 0x0
 
-    .line 1353
+    .line 1383
     iput-object v5, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewUIRectAnimator:Landroid/animation/ValueAnimator;
 
-    .line 1354
+    .line 1384
     sget-object v5, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v6, Ljava/lang/StringBuilder;
@@ -7468,7 +7605,7 @@
 
     invoke-static {v5, v6}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1357
+    .line 1387
     const-string v5, "leftMargin"
 
     move/from16 v6, p1
@@ -7481,7 +7618,7 @@
 
     move-result-object v6
 
-    .line 1358
+    .line 1388
     iget v3, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
     filled-new-array {v1, v3}, [I
@@ -7494,7 +7631,7 @@
 
     move-result-object v7
 
-    .line 1359
+    .line 1389
     iget v3, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginRight:I
 
     move/from16 v5, p3
@@ -7509,7 +7646,7 @@
 
     move-result-object v8
 
-    .line 1360
+    .line 1390
     iget v3, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginBottom:I
 
     filled-new-array {v2, v3}, [I
@@ -7522,7 +7659,7 @@
 
     move-result-object v9
 
-    .line 1361
+    .line 1391
     iget v3, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mTargetWidth:I
 
     move/from16 v5, p5
@@ -7546,7 +7683,7 @@
     :cond_9e
     const/4 v1, 0x0
 
-    .line 1363
+    .line 1393
     :goto_9f
     iget v5, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
@@ -7559,7 +7696,7 @@
     :cond_a5
     const/4 v5, 0x0
 
-    .line 1364
+    .line 1394
     :goto_a6
     const-string v11, "on"
 
@@ -7580,7 +7717,7 @@
     :cond_b4
     const/4 v1, 0x0
 
-    .line 1366
+    .line 1396
     :goto_b5
     iget v2, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginBottom:I
 
@@ -7595,7 +7732,7 @@
     :cond_bc
     const/4 v5, 0x0
 
-    .line 1368
+    .line 1398
     :cond_bd
     :goto_bd
     const-string v2, "bottomCoverHeight"
@@ -7608,7 +7745,7 @@
 
     move-result-object v11
 
-    .line 1369
+    .line 1399
     sget-object v1, Lcom/transsion/camera/app/common/IAppUI$AnimationType;->ENTER_DV:Lcom/transsion/camera/app/common/IAppUI$AnimationType;
 
     const/4 v5, 0x2
@@ -7629,7 +7766,7 @@
 
     if-ne v4, v1, :cond_12b
 
-    .line 1370
+    .line 1400
     sget v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->DVMODE_PREVIEW_COVER_ROUND_SIZE:I
 
     int-to-float v1, v1
@@ -7646,7 +7783,7 @@
 
     move-result-object v1
 
-    .line 1371
+    .line 1401
     sget v2, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->DVMODE_PREVIEW_COVER_LEFT_SIZE:I
 
     int-to-float v2, v2
@@ -7661,7 +7798,7 @@
 
     move-result-object v2
 
-    .line 1372
+    .line 1402
     sget v3, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->DVMODE_PREVIEW_COVER_TOP_SIZE:I
 
     int-to-float v3, v3
@@ -7676,7 +7813,7 @@
 
     move-result-object v14
 
-    .line 1373
+    .line 1403
     sget v3, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->DVMODE_PREVIEW_COVER_RIGHT_SIZE:I
 
     int-to-float v3, v3
@@ -7691,7 +7828,7 @@
 
     move-result-object v15
 
-    .line 1374
+    .line 1404
     sget v3, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->DVMODE_PREVIEW_COVER_BOTTOM_SIZE:I
 
     int-to-float v3, v3
@@ -7710,7 +7847,7 @@
 
     move-object v13, v2
 
-    .line 1375
+    .line 1405
     filled-new-array/range {v6 .. v16}, [Landroid/animation/PropertyValuesHolder;
 
     move-result-object v1
@@ -7726,12 +7863,12 @@
     :cond_12b
     const/16 p3, 0x0
 
-    .line 1376
+    .line 1406
     sget-object v1, Lcom/transsion/camera/app/common/IAppUI$AnimationType;->EXIT_DV:Lcom/transsion/camera/app/common/IAppUI$AnimationType;
 
     if-ne v4, v1, :cond_17f
 
-    .line 1377
+    .line 1407
     sget v1, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->DVMODE_PREVIEW_COVER_ROUND_SIZE:I
 
     int-to-float v1, v1
@@ -7746,7 +7883,7 @@
 
     move-result-object v1
 
-    .line 1378
+    .line 1408
     sget v2, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->DVMODE_PREVIEW_COVER_LEFT_SIZE:I
 
     int-to-float v2, v2
@@ -7761,7 +7898,7 @@
 
     move-result-object v2
 
-    .line 1379
+    .line 1409
     sget v3, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->DVMODE_PREVIEW_COVER_TOP_SIZE:I
 
     int-to-float v3, v3
@@ -7776,7 +7913,7 @@
 
     move-result-object v14
 
-    .line 1380
+    .line 1410
     sget v3, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->DVMODE_PREVIEW_COVER_RIGHT_SIZE:I
 
     int-to-float v3, v3
@@ -7791,7 +7928,7 @@
 
     move-result-object v15
 
-    .line 1381
+    .line 1411
     sget v3, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->DVMODE_PREVIEW_COVER_BOTTOM_SIZE:I
 
     int-to-float v3, v3
@@ -7810,7 +7947,7 @@
 
     move-object v13, v2
 
-    .line 1382
+    .line 1412
     filled-new-array/range {v6 .. v16}, [Landroid/animation/PropertyValuesHolder;
 
     move-result-object v1
@@ -7836,7 +7973,7 @@
 
     move-object/from16 p6, v11
 
-    .line 1384
+    .line 1414
     filled-new-array/range {p1 .. p6}, [Landroid/animation/PropertyValuesHolder;
 
     move-result-object v1
@@ -7847,16 +7984,16 @@
 
     iput-object v1, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewUIRectAnimator:Landroid/animation/ValueAnimator;
 
-    .line 1386
+    .line 1416
     :goto_195
     new-instance v1, Landroid/graphics/RectF;
 
     invoke-direct {v1}, Landroid/graphics/RectF;-><init>()V
 
-    .line 1387
+    .line 1417
     invoke-direct {v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->ensureInitDVModeCoverView()V
 
-    .line 1388
+    .line 1418
     iget-object v2, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewUIRectAnimator:Landroid/animation/ValueAnimator;
 
     new-instance v3, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda7;
@@ -7865,21 +8002,21 @@
 
     invoke-virtual {v2, v3}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 1412
+    .line 1442
     iget-object v1, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewUIRectAnimator:Landroid/animation/ValueAnimator;
 
     const-wide/16 v2, 0x190
 
     invoke-virtual {v1, v2, v3}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 1413
+    .line 1443
     iget-object v1, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewUIRectAnimator:Landroid/animation/ValueAnimator;
 
     sget-object v2, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->PATH_INTERPOLATOR:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {v1, v2}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 1414
+    .line 1444
     iget-object v1, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewUIRectAnimator:Landroid/animation/ValueAnimator;
 
     new-instance v2, Lcom/transsion/camera/app/ui/AbstractPreviewUI$5;
@@ -7888,7 +8025,7 @@
 
     invoke-virtual {v1, v2}, Landroid/animation/Animator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    .line 1435
+    .line 1465
     iget-object v0, v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewUIRectAnimator:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->start()V
@@ -7899,7 +8036,7 @@
 .method public screenShot()V
     .registers 5
 
-    .line 1879
+    .line 1914
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isLaunchWithDeveloperMode()Z
 
     move-result v0
@@ -7908,13 +8045,13 @@
 
     goto :goto_40
 
-    .line 1882
+    .line 1917
     :cond_7
     invoke-static {}, Lcom/transsion/camera/utils/tuning/TuningFeatureApi;->getInstance()Lcom/transsion/camera/utils/tuning/TuningFeatureApi;
 
     move-result-object v0
 
-    .line 1883
+    .line 1918
     invoke-interface {v0}, Lcom/transsion/camera/utils/tuning/ITuningFeatureApi$IScreenShot;->isEnable()Z
 
     move-result v1
@@ -7929,7 +8066,7 @@
 
     goto :goto_41
 
-    .line 1888
+    .line 1923
     :cond_18
     invoke-interface {v0}, Lcom/transsion/camera/utils/tuning/ITuningFeatureApi$IScreenShot;->isScreen()Z
 
@@ -7937,7 +8074,7 @@
 
     if-eqz v1, :cond_2c
 
-    .line 1889
+    .line 1924
     invoke-static {}, Lcom/transsion/camera/utils/threads/WorkThreadPools;->getInstance()Lcom/transsion/camera/utils/threads/WorkThreadPools;
 
     move-result-object v1
@@ -7950,7 +8087,7 @@
 
     invoke-virtual {v1, v2, v3}, Lcom/transsion/camera/utils/threads/WorkThreadPools;->execute(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 1929
+    .line 1964
     :cond_2c
     invoke-interface {v0}, Lcom/transsion/camera/utils/tuning/ITuningFeatureApi$IScreenShot;->isPreview()Z
 
@@ -7958,7 +8095,7 @@
 
     if-eqz v0, :cond_40
 
-    .line 1930
+    .line 1965
     invoke-static {}, Lcom/transsion/camera/utils/threads/WorkThreadPools;->getInstance()Lcom/transsion/camera/utils/threads/WorkThreadPools;
 
     move-result-object v0
@@ -7975,7 +8112,7 @@
     :goto_40
     return-void
 
-    .line 1884
+    .line 1919
     :cond_41
     :goto_41
     sget-object p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -7990,7 +8127,7 @@
 .method public setAnimationType(Lcom/transsion/camera/app/common/IAppUI$AnimationType;)V
     .registers 2
 
-    .line 1844
+    .line 1879
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationType:Lcom/transsion/camera/app/common/IAppUI$AnimationType;
 
     return-void
@@ -7999,7 +8136,7 @@
 .method public setAppUI(Lcom/transsion/camera/app/common/IAppUI;)V
     .registers 2
 
-    .line 509
+    .line 513
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     return-void
@@ -8008,10 +8145,10 @@
 .method public setAuxPreviewLensSupport(ZLjava/lang/String;)V
     .registers 3
 
-    .line 709
+    .line 713
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxPreviewSatSupport:Z
 
-    .line 710
+    .line 714
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object p1
@@ -8022,13 +8159,13 @@
 
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIsLongFocusCamera:Z
 
-    .line 711
+    .line 715
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updateShowZoomValue()V
 
-    .line 712
+    .line 716
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updateAuxPreviewByZoom()V
 
-    .line 713
+    .line 717
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxSurfaceShow:Z
 
     if-nez p1, :cond_24
@@ -8037,7 +8174,7 @@
 
     if-eqz p1, :cond_24
 
-    .line 714
+    .line 718
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     new-instance p2, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda5;
@@ -8053,10 +8190,10 @@
 .method public setAuxPreviewModeSupport(ZLjava/lang/String;)V
     .registers 3
 
-    .line 776
+    .line 780
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxSurfaceModeSupport:Z
 
-    .line 777
+    .line 781
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object p1
@@ -8067,13 +8204,13 @@
 
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIsLongFocusCamera:Z
 
-    .line 778
+    .line 782
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updateShowZoomValue()V
 
-    .line 779
+    .line 783
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updateAuxPreviewByZoom()V
 
-    .line 780
+    .line 784
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAuxSurfaceShow:Z
 
     if-nez p1, :cond_24
@@ -8082,7 +8219,7 @@
 
     if-eqz p1, :cond_24
 
-    .line 781
+    .line 785
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     new-instance p2, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda9;
@@ -8098,7 +8235,7 @@
 .method public setAuxPreviewSize(II)V
     .registers 6
 
-    .line 701
+    .line 705
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8123,14 +8260,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 703
+    .line 707
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     const/16 v1, 0x66
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 704
+    .line 708
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     invoke-virtual {p0, v1, p1, p2}, Landroid/os/Handler;->obtainMessage(III)Landroid/os/Message;
@@ -8151,7 +8288,7 @@
 .method public setBackgroundPreviewSize(II)V
     .registers 6
 
-    .line 789
+    .line 793
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8176,14 +8313,70 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 791
+    .line 795
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     const/16 v1, 0x69
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 792
+    .line 796
+    iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
+
+    invoke-virtual {p0, v1, p1, p2}, Landroid/os/Handler;->obtainMessage(III)Landroid/os/Message;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/os/Message;->sendToTarget()V
+
+    return-void
+.end method
+
+.method public setBadgePreviewModeSupport(Z)V
+    .registers 2
+
+    .line 816
+    iput-boolean p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mBadgeSurfaceModeSupport:Z
+
+    return-void
+.end method
+
+.method public setBadgePreviewSize(II)V
+    .registers 6
+
+    .line 808
+    sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "setBadgePreviewSize through message width: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, ", height: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 810
+    iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
+
+    const/16 v1, 0x6a
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
+
+    .line 811
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     invoke-virtual {p0, v1, p1, p2}, Landroid/os/Handler;->obtainMessage(III)Landroid/os/Message;
@@ -8198,10 +8391,10 @@
 .method public setDVModeCoverVisible(Z)V
     .registers 2
 
-    .line 1849
+    .line 1884
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->ensureInitDVModeCoverView()V
 
-    .line 1850
+    .line 1885
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mDVModePreviewCover:Lcom/transsion/camera/app/ui/DVModePreviewCover;
 
     if-nez p0, :cond_8
@@ -8218,7 +8411,7 @@
     :cond_c
     const/16 p1, 0x8
 
-    .line 1851
+    .line 1886
     :goto_e
     invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
@@ -8228,12 +8421,12 @@
 .method public setEnable(Z)V
     .registers 2
 
-    .line 435
+    .line 439
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewContainerView:Landroid/view/ViewGroup;
 
     if-eqz p0, :cond_7
 
-    .line 436
+    .line 440
     invoke-virtual {p0, p1}, Landroid/view/View;->setEnabled(Z)V
 
     :cond_7
@@ -8243,7 +8436,7 @@
 .method public setIntentParser(Lcom/transsion/camera/app/intent/IntentParser;)V
     .registers 2
 
-    .line 442
+    .line 446
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mIntentParser:Lcom/transsion/camera/app/intent/IntentParser;
 
     return-void
@@ -8252,7 +8445,7 @@
 .method public setMarginBottom(I)V
     .registers 2
 
-    .line 1984
+    .line 2019
     iput p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginBottom:I
 
     return-void
@@ -8261,7 +8454,7 @@
 .method public setMarginTop(I)V
     .registers 2
 
-    .line 1976
+    .line 2011
     iput p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mMarginTop:I
 
     return-void
@@ -8270,7 +8463,7 @@
 .method public setOnTouchListener(Landroid/view/View$OnTouchListener;)V
     .registers 2
 
-    .line 645
+    .line 649
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mOnTouchListener:Landroid/view/View$OnTouchListener;
 
     return-void
@@ -8279,7 +8472,7 @@
 .method protected setPreViewCoverLayout(IIIII)V
     .registers 7
 
-    .line 887
+    .line 904
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->getPreviewViewCover()Landroid/view/View;
@@ -8288,22 +8481,22 @@
 
     if-eqz p0, :cond_18
 
-    .line 889
+    .line 906
     new-instance v0, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;-><init>()V
 
-    .line 890
+    .line 907
     invoke-virtual {v0, p5}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;->setWidth(I)Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;
 
     move-result-object p5
 
-    .line 891
+    .line 908
     invoke-virtual {p5, p1, p2, p3, p4}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;->setMargins(IIII)Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;
 
     move-result-object p1
 
-    .line 892
+    .line 909
     invoke-virtual {p1, p0}, Lcom/transsion/camera/app/ui/layout/LayoutParamsUpdater;->update(Landroid/view/View;)V
 
     :cond_18
@@ -8313,7 +8506,7 @@
 .method protected setPreviewAspectRatio(D)V
     .registers 3
 
-    .line 2016
+    .line 2051
     iput-wide p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewAspectRatio:D
 
     return-void
@@ -8322,7 +8515,7 @@
 .method public setPreviewSize(II)V
     .registers 6
 
-    .line 665
+    .line 669
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8347,14 +8540,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 667
+    .line 671
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     const/16 v1, 0x64
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 668
+    .line 672
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     invoke-virtual {p0, v1, p1, p2}, Landroid/os/Handler;->obtainMessage(III)Landroid/os/Message;
@@ -8369,42 +8562,42 @@
 .method public setSettingController(Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;)V
     .registers 4
 
-    .line 598
+    .line 602
     invoke-interface {p1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getStatusMonitor()Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
-    .line 599
+    .line 603
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz v0, :cond_f
 
     if-eqz p1, :cond_f
 
-    .line 600
+    .line 604
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->setRingScreenLightResponderListener(Lcom/transsion/camera/app/common/setting/StatusMonitor;)V
 
-    .line 602
+    .line 606
     :cond_f
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz p1, :cond_30
 
-    .line 603
+    .line 607
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mProjectAuxSurfaceSupport:Z
 
     if-eqz v0, :cond_1e
 
-    .line 604
+    .line 608
     const-string v0, "key_camera_zoom"
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 606
+    .line 610
     :cond_1e
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -8414,7 +8607,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 607
+    .line 611
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_fold_switch_preview"
@@ -8430,7 +8623,7 @@
 .method public setSurfaceStatusListener(Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;)V
     .registers 2
 
-    .line 637
+    .line 641
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mSurfaceStatusListener:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;
 
     return-void
@@ -8439,14 +8632,14 @@
 .method public setupViews()V
     .registers 3
 
-    .line 613
+    .line 617
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mRootView:Landroid/view/ViewGroup;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewUITouchListener:Lcom/transsion/camera/app/ui/AbstractPreviewUI$OnTouchListenerImpl;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
-    .line 614
+    .line 618
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mOnLayoutChangeListenerImpl:Lcom/transsion/camera/app/ui/AbstractPreviewUI$OnLayoutChangeListenerImpl;
@@ -8459,7 +8652,7 @@
 .method public showCustomPreviewCover(Landroid/graphics/Bitmap;)V
     .registers 2
 
-    .line 811
+    .line 828
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->showCustomPreviewCover(Landroid/graphics/Bitmap;)V
@@ -8470,7 +8663,7 @@
 .method public switchAnimIsRunning()Z
     .registers 1
 
-    .line 2193
+    .line 2232
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz p0, :cond_c
@@ -8494,7 +8687,7 @@
 .method public unInit()V
     .registers 4
 
-    .line 619
+    .line 623
     invoke-static {}, Lcom/transsion/camera/app/common/ModuleTransferManager;->getTransferManager()Lcom/transsion/camera/app/common/ModuleTransferManager;
 
     move-result-object v0
@@ -8503,24 +8696,24 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/ModuleTransferManager;->unregisterTransferListener(Lcom/transsion/camera/app/common/IModuleTransfer;)V
 
-    .line 620
+    .line 624
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz v0, :cond_2a
 
-    .line 621
+    .line 625
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mProjectAuxSurfaceSupport:Z
 
     if-eqz v1, :cond_18
 
-    .line 622
+    .line 626
     const-string v1, "key_camera_zoom"
 
     iget-object v2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 624
+    .line 628
     :cond_18
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
@@ -8530,7 +8723,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 625
+    .line 629
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v1, "key_fold_switch_preview"
@@ -8539,7 +8732,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 627
+    .line 631
     :cond_2a
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
@@ -8547,22 +8740,22 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 628
+    .line 632
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewView:Landroid/view/View;
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mOnLayoutChangeListenerImpl:Lcom/transsion/camera/app/ui/AbstractPreviewUI$OnLayoutChangeListenerImpl;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    .line 629
+    .line 633
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz v0, :cond_43
 
-    .line 630
+    .line 634
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->unregisterPreviewRectListener(Lcom/transsion/camera/app/common/IAppUIListener$IPreviewRectListener;)V
 
-    .line 631
+    .line 635
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->unInit()V
@@ -8576,7 +8769,7 @@
 
     if-eqz p1, :cond_f
 
-    .line 658
+    .line 662
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewRectListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->contains(Ljava/lang/Object;)Z
@@ -8585,7 +8778,7 @@
 
     if-eqz v0, :cond_f
 
-    .line 659
+    .line 663
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewRectListeners:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {p0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->remove(Ljava/lang/Object;)Z
@@ -8597,7 +8790,7 @@
 .method public updateCurrentCamera(Ljava/lang/String;)V
     .registers 2
 
-    .line 847
+    .line 864
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
     move-result p1
@@ -8610,7 +8803,7 @@
 .method public updatePreviewLayout(ZZD)V
     .registers 13
 
-    .line 683
+    .line 687
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8649,7 +8842,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 685
+    .line 689
     iget v3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenFormType:I
 
     move-object v2, p0
@@ -8662,7 +8855,7 @@
 
     invoke-direct/range {v2 .. v7}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->doUpdatePreviewLayout(IZZD)V
 
-    .line 686
+    .line 690
     iget p0, v2, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mScreenFormType:I
 
     iput p0, v2, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mLastScreenFormType:I
@@ -8673,7 +8866,7 @@
 .method public updatePreviewViewType(Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;)V
     .registers 5
 
-    .line 879
+    .line 896
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -8700,15 +8893,15 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 880
+    .line 897
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewViewType:Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;
 
     if-eq v0, p1, :cond_29
 
-    .line 881
+    .line 898
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->updatePreviewController(Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;)V
 
-    .line 882
+    .line 899
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mPreviewViewType:Lcom/transsion/camera/utils/SettingInfo$PreviewViewType;
 
     :cond_29
@@ -8718,15 +8911,15 @@
 .method public updateSwitchCameraUI(Ljava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    .line 766
+    .line 770
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mAnimationManager:Lcom/transsion/camera/app/ui/anim/AnimationManager;
 
     if-eqz v0, :cond_7
 
-    .line 767
+    .line 771
     invoke-virtual {v0, p1, p2}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->setCameraId(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 769
+    .line 773
     :cond_7
     invoke-static {p2}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
@@ -8734,7 +8927,7 @@
 
     if-eqz p1, :cond_17
 
-    .line 770
+    .line 774
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
 
     new-instance p2, Lcom/transsion/camera/app/ui/AbstractPreviewUI$$ExternalSyntheticLambda8;

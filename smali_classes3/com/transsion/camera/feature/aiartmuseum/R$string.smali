@@ -168,7 +168,7 @@
 
 .field public static ai_art_museum_watermark:I = 0x7f130089
 
-.field public static selling_point_description_ai_art_museum:I = 0x7f1304b8
+.field public static selling_point_description_ai_art_museum:I = 0x7f1304c9
 
 
 # direct methods

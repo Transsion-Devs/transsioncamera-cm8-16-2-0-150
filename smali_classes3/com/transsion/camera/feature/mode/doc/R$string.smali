@@ -14,9 +14,9 @@
 
 
 # static fields
-.field public static doc_mode_tips:I = 0x7f13027c
+.field public static doc_mode_tips:I = 0x7f13028d
 
-.field public static doc_mode_tips_correcting:I = 0x7f13027d
+.field public static doc_mode_tips_correcting:I = 0x7f13028e
 
 
 # direct methods

@@ -663,7 +663,7 @@
     const/4 v0, 0x0
 
     :goto_15
-    if-ge v0, p1, :cond_32
+    if-ge v0, p1, :cond_33
 
     aget v1, p0, v0
 
@@ -674,7 +674,7 @@
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "supported color format: "
+    const-string/jumbo v4, "supported color format: "
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -690,7 +690,7 @@
 
     goto :goto_15
 
-    :cond_32
+    :cond_33
     return-void
 .end method
 
@@ -849,7 +849,7 @@
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_15
+    if-nez v0, :cond_16
 
     .line 180
     invoke-direct {p0, p3, p4}, Lcom/transsion/camera/feature/mode/video/node/impl/encoder/MediaAvcVideoEncoder;->startEncoder(II)Z
@@ -858,19 +858,19 @@
 
     iput-boolean p3, p0, Lcom/transsion/camera/feature/mode/video/node/impl/encoder/MediaAvcVideoEncoder;->mStarted:Z
 
-    if-nez p3, :cond_15
+    if-nez p3, :cond_16
 
     .line 182
     sget-object p0, Lcom/transsion/camera/feature/mode/video/node/impl/encoder/MediaAvcVideoEncoder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string p1, "start Encoder And Muxer failed"
+    const-string/jumbo p1, "start Encoder And Muxer failed"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return v1
 
     .line 187
-    :cond_15
+    :cond_16
     invoke-direct {p0, p2}, Lcom/transsion/camera/feature/mode/video/node/impl/encoder/MediaAvcVideoEncoder;->calculatePTU(I)J
 
     move-result-wide p3
@@ -880,19 +880,19 @@
 
     move-result p1
 
-    if-eqz p1, :cond_27
+    if-eqz p1, :cond_28
 
     invoke-direct {p0, p2}, Lcom/transsion/camera/feature/mode/video/node/impl/encoder/MediaAvcVideoEncoder;->muxerInternal(I)Z
 
     move-result p0
 
-    if-eqz p0, :cond_27
+    if-eqz p0, :cond_28
 
     const/4 p0, 0x1
 
     return p0
 
-    :cond_27
+    :cond_28
     return v1
 .end method
 
@@ -1052,10 +1052,10 @@
     :try_start_10
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/video/node/impl/encoder/MediaAvcVideoEncoder;->mVideoEncoder:Landroid/media/MediaCodec;
 
-    if-eqz v2, :cond_2f
+    if-eqz v2, :cond_31
 
     .line 139
-    const-string v2, "stop VideoEncoder start"
+    const-string/jumbo v2, "stop VideoEncoder start"
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1073,32 +1073,32 @@
     iput-object v1, p0, Lcom/transsion/camera/feature/mode/video/node/impl/encoder/MediaAvcVideoEncoder;->mVideoEncoder:Landroid/media/MediaCodec;
 
     .line 143
-    const-string v2, "stop VideoEncoder end"
+    const-string/jumbo v2, "stop VideoEncoder end"
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_2a
-    .catch Ljava/lang/Exception; {:try_start_10 .. :try_end_2a} :catch_2b
+    :try_end_2c
+    .catch Ljava/lang/Exception; {:try_start_10 .. :try_end_2c} :catch_2d
 
-    goto :goto_2f
+    goto :goto_31
 
-    :catch_2b
+    :catch_2d
     move-exception v0
 
     .line 146
     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 
     .line 149
-    :cond_2f
-    :goto_2f
-    :try_start_2f
+    :cond_31
+    :goto_31
+    :try_start_31
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/video/node/impl/encoder/MediaAvcVideoEncoder;->mMediaMuxer:Landroid/media/MediaMuxer;
 
-    if-eqz v0, :cond_50
+    if-eqz v0, :cond_54
 
     .line 150
     sget-object v0, Lcom/transsion/camera/feature/mode/video/node/impl/encoder/MediaAvcVideoEncoder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v2, "stop MediaMuxer start"
+    const-string/jumbo v2, "stop MediaMuxer start"
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1116,21 +1116,21 @@
     iput-object v1, p0, Lcom/transsion/camera/feature/mode/video/node/impl/encoder/MediaAvcVideoEncoder;->mMediaMuxer:Landroid/media/MediaMuxer;
 
     .line 154
-    const-string p0, "stop MediaMuxer end"
+    const-string/jumbo p0, "stop MediaMuxer end"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_4b
-    .catch Ljava/lang/Exception; {:try_start_2f .. :try_end_4b} :catch_4c
+    :try_end_4f
+    .catch Ljava/lang/Exception; {:try_start_31 .. :try_end_4f} :catch_50
 
-    goto :goto_50
+    goto :goto_54
 
-    :catch_4c
+    :catch_50
     move-exception p0
 
     .line 157
     invoke-virtual {p0}, Ljava/lang/Throwable;->printStackTrace()V
 
-    :cond_50
-    :goto_50
+    :cond_54
+    :goto_54
     return-void
 .end method

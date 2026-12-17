@@ -18,6 +18,12 @@
 
 .field private mBackgroundSurface:Ljava/lang/Object;
 
+.field private mBadgePreviewHeight:I
+
+.field private mBadgePreviewSurface:Landroid/view/Surface;
+
+.field private mBadgePreviewWidth:I
+
 .field private mDataFlowType:I
 
 .field private mDirty:Z
@@ -106,7 +112,7 @@
 .method private isAuxPreviewDifferent(Ljava/lang/Object;II)Z
     .registers 6
 
-    .line 207
+    .line 222
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxSurface:Ljava/lang/Object;
 
     const/4 v1, 0x0
@@ -120,7 +126,7 @@
     :cond_8
     if-ne v0, p1, :cond_14
 
-    .line 210
+    .line 225
     iget p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxPreviewWidth:I
 
     if-ne p1, p2, :cond_14
@@ -144,7 +150,7 @@
 .method private isBackgroundPreviewDifferent(Ljava/lang/Object;II)Z
     .registers 6
 
-    .line 214
+    .line 229
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBackgroundSurface:Ljava/lang/Object;
 
     const/4 v1, 0x0
@@ -158,12 +164,50 @@
     :cond_8
     if-ne v0, p1, :cond_14
 
-    .line 217
+    .line 232
     iget p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBackgroundPreviewWidth:I
 
     if-ne p1, p2, :cond_14
 
     iget p0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBackgroundPreviewHeight:I
+
+    if-eq p0, p3, :cond_13
+
+    goto :goto_14
+
+    :cond_13
+    return v1
+
+    :cond_14
+    :goto_14
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method private isBadgePreviewDifferent(Ljava/lang/Object;II)Z
+    .registers 6
+
+    .line 236
+    iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_8
+
+    if-nez p1, :cond_8
+
+    return v1
+
+    :cond_8
+    if-ne v0, p1, :cond_14
+
+    .line 239
+    iget p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBadgePreviewWidth:I
+
+    if-ne p1, p2, :cond_14
+
+    iget p0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBadgePreviewHeight:I
 
     if-eq p0, p3, :cond_13
 
@@ -186,7 +230,7 @@
 
     if-nez p1, :cond_b
 
-    .line 388
+    .line 411
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "[isSizeMatch] preview size is null"
@@ -195,7 +239,7 @@
 
     return v0
 
-    .line 391
+    .line 414
     :cond_b
     iget-object v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -223,7 +267,7 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 392
+    .line 415
     invoke-virtual {p1}, Landroid/util/Size;->getWidth()I
 
     move-result v4
@@ -242,10 +286,10 @@
 
     move-result-object v2
 
-    .line 391
+    .line 414
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 393
+    .line 416
     iget v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPreviewWidth:I
 
     invoke-virtual {p1}, Landroid/util/Size;->getWidth()I
@@ -273,7 +317,7 @@
 .method private isSurfaceInfoDifferent(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/SurfaceInfo;Lcom/transsion/camera/app/common/mode/SurfaceInfo;)Z
     .registers 6
 
-    .line 235
+    .line 257
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -306,7 +350,7 @@
 
     if-eqz p2, :cond_36
 
-    .line 237
+    .line 259
     invoke-virtual {p2}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;->hasSurface()Z
 
     move-result p0
@@ -315,7 +359,7 @@
 
     goto :goto_36
 
-    .line 240
+    .line 262
     :cond_2f
     invoke-virtual {p3, p2}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;->equals(Ljava/lang/Object;)Z
 
@@ -325,7 +369,7 @@
 
     return p0
 
-    .line 238
+    .line 260
     :cond_36
     :goto_36
     invoke-virtual {p3}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;->hasSurface()Z
@@ -340,7 +384,7 @@
 
     monitor-enter p0
 
-    .line 383
+    .line 406
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPreview:Ljava/lang/Object;
 
@@ -385,7 +429,7 @@
 
     monitor-enter p0
 
-    .line 397
+    .line 420
     :try_start_1
     iget v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mOutputType:I
     :try_end_3
@@ -403,13 +447,13 @@
 
     goto :goto_d
 
-    .line 401
+    .line 424
     :cond_b
     monitor-exit p0
 
     return v2
 
-    .line 399
+    .line 422
     :cond_d
     :goto_d
     :try_start_d
@@ -445,7 +489,7 @@
 .method public channelReadyForUpdate(Landroid/util/Size;)Z
     .registers 5
 
-    .line 374
+    .line 397
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -476,14 +520,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 375
+    .line 398
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_37
 
-    .line 376
+    .line 399
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->previewReadyForUpdate(Landroid/util/Size;)Z
 
     move-result p1
@@ -511,18 +555,18 @@
 
     const/4 v0, 0x1
 
-    .line 66
+    .line 69
     :try_start_2
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
     const/4 v0, 0x0
 
-    .line 67
+    .line 70
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
     :try_end_7
     .catchall {:try_start_2 .. :try_end_7} :catchall_9
 
-    .line 68
+    .line 71
     monitor-exit p0
 
     return-void
@@ -541,7 +585,7 @@
 .method public hasSetDataChannel()Z
     .registers 1
 
-    .line 62
+    .line 65
     iget-boolean p0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
     return p0
@@ -550,7 +594,7 @@
 .method public isPostAlgoSurfaceReady()Z
     .registers 1
 
-    .line 322
+    .line 344
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
     if-eqz p0, :cond_6
@@ -568,7 +612,7 @@
 .method public isPreviewDifferent(Ljava/lang/Object;II)Z
     .registers 6
 
-    .line 221
+    .line 243
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPreview:Ljava/lang/Object;
 
     const/4 v1, 0x0
@@ -582,7 +626,7 @@
     :cond_8
     if-ne v0, p1, :cond_14
 
-    .line 224
+    .line 246
     iget p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPreviewWidth:I
 
     if-ne p1, p2, :cond_14
@@ -606,7 +650,7 @@
 .method public isSlavePreviewDifferent(Ljava/lang/Object;II)Z
     .registers 6
 
-    .line 228
+    .line 250
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mSlavePreview:Ljava/lang/Object;
 
     const/4 v1, 0x0
@@ -620,7 +664,7 @@
     :cond_8
     if-ne v0, p1, :cond_14
 
-    .line 231
+    .line 253
     iget p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mSlavePreviewWidth:I
 
     if-ne p1, p2, :cond_14
@@ -644,7 +688,7 @@
 .method public isVideoSurfaceDifferent(Landroid/view/Surface;II)Z
     .registers 6
 
-    .line 150
+    .line 153
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurface:Landroid/view/Surface;
 
     const/4 v1, 0x0
@@ -658,7 +702,7 @@
     :cond_8
     if-ne v0, p1, :cond_14
 
-    .line 153
+    .line 156
     iget p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurfaceWidth:I
 
     if-ne p1, p2, :cond_14
@@ -680,13 +724,13 @@
 .end method
 
 .method public declared-synchronized requestDataChannel()Lcom/transsion/camera/adapter/CameraDataChannel;
-    .registers 22
+    .registers 23
 
     move-object/from16 v1, p0
 
     monitor-enter p0
 
-    .line 326
+    .line 348
     :try_start_3
     iget-object v0, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -696,10 +740,10 @@
 
     const/4 v0, 0x0
 
-    .line 327
+    .line 349
     iput-boolean v0, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
-    .line 332
+    .line 354
     iget-object v2, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPreview:Ljava/lang/Object;
 
     instance-of v3, v2, Landroid/graphics/SurfaceTexture;
@@ -708,7 +752,7 @@
 
     if-eqz v3, :cond_21
 
-    .line 334
+    .line 356
     new-instance v2, Landroid/view/Surface;
 
     iget-object v3, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPreview:Ljava/lang/Object;
@@ -722,18 +766,18 @@
     :catchall_1e
     move-exception v0
 
-    goto/16 :goto_d8
+    goto/16 :goto_cd
 
-    .line 335
+    .line 357
     :cond_21
     instance-of v3, v2, Landroid/view/SurfaceHolder;
 
     if-eqz v3, :cond_2c
 
-    .line 336
+    .line 358
     check-cast v2, Landroid/view/SurfaceHolder;
 
-    .line 337
+    .line 359
     invoke-interface {v2}, Landroid/view/SurfaceHolder;->getSurface()Landroid/view/Surface;
 
     move-result-object v2
@@ -748,18 +792,18 @@
 
     const/4 v0, 0x1
 
-    .line 340
+    .line 362
     :cond_30
     iput-boolean v0, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
-    .line 342
+    .line 364
     iget-object v0, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mSlavePreview:Ljava/lang/Object;
 
     instance-of v0, v0, Landroid/graphics/SurfaceTexture;
 
     if-eqz v0, :cond_43
 
-    .line 343
+    .line 365
     new-instance v0, Landroid/view/Surface;
 
     iget-object v3, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mSlavePreview:Ljava/lang/Object;
@@ -775,13 +819,13 @@
     :cond_43
     move-object v5, v4
 
-    .line 346
+    .line 368
     :goto_44
     iget-object v0, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxSurface:Ljava/lang/Object;
 
     instance-of v0, v0, Landroid/graphics/SurfaceTexture;
 
-    if-eqz v0, :cond_64
+    if-eqz v0, :cond_55
 
     iget-object v0, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxSurface:Ljava/lang/Object;
 
@@ -789,16 +833,16 @@
 
     iget v3, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxPreviewWidth:I
 
-    if-lez v3, :cond_59
+    if-lez v3, :cond_aux_buffer_skip
 
     iget v8, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxPreviewHeight:I
 
-    if-lez v8, :cond_59
+    if-lez v8, :cond_aux_buffer_skip
 
     invoke-virtual {v0, v3, v8}, Landroid/graphics/SurfaceTexture;->setDefaultBufferSize(II)V
 
-    .line 347
-    :cond_59
+    .line 369
+    :cond_aux_buffer_skip
     new-instance v0, Landroid/view/Surface;
 
     iget-object v3, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxSurface:Ljava/lang/Object;
@@ -809,20 +853,20 @@
 
     move-object v6, v0
 
-    goto :goto_65
+    goto :goto_56
 
-    :cond_64
+    :cond_55
     move-object v6, v4
 
-    .line 349
-    :goto_65
+    .line 371
+    :goto_56
     iget-object v0, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBackgroundSurface:Ljava/lang/Object;
 
     instance-of v0, v0, Landroid/graphics/SurfaceTexture;
 
-    if-eqz v0, :cond_78
+    if-eqz v0, :cond_69
 
-    .line 350
+    .line 372
     new-instance v0, Landroid/view/Surface;
 
     iget-object v3, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBackgroundSurface:Ljava/lang/Object;
@@ -835,124 +879,124 @@
 
     move-object v0, v4
 
-    :goto_76
+    :goto_67
     move-object v4, v2
 
-    goto :goto_7b
+    goto :goto_6c
 
-    :cond_78
+    :cond_69
     move-object v0, v4
 
     move-object v7, v0
 
-    goto :goto_76
+    goto :goto_67
 
-    .line 352
-    :goto_7b
+    .line 374
+    :goto_6c
     new-instance v2, Lcom/transsion/camera/adapter/CameraDataChannel;
 
     iget v3, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mOutputType:I
 
     iget-object v8, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurface:Landroid/view/Surface;
 
-    .line 359
+    .line 381
     iget-object v9, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mImageSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
-    if-nez v9, :cond_87
+    if-nez v9, :cond_78
 
     move-object v9, v0
 
-    goto :goto_8b
+    goto :goto_7c
 
-    :cond_87
+    :cond_78
     invoke-virtual {v9}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;->getBGSurface()Lcom/transsion/camera/adapter/IBGSurface;
 
     move-result-object v9
 
-    .line 360
-    :goto_8b
+    .line 382
+    :goto_7c
     iget-object v10, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mQcomJpegSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
-    if-nez v10, :cond_91
+    if-nez v10, :cond_82
 
     move-object v10, v0
 
-    goto :goto_95
+    goto :goto_86
 
-    :cond_91
+    :cond_82
     invoke-virtual {v10}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;->getBGSurface()Lcom/transsion/camera/adapter/IBGSurface;
 
     move-result-object v10
 
-    .line 361
-    :goto_95
+    .line 383
+    :goto_86
     iget-object v11, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mYuvImageSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
-    if-nez v11, :cond_9b
+    if-nez v11, :cond_8c
 
     move-object v11, v0
 
-    goto :goto_9f
+    goto :goto_90
 
-    :cond_9b
+    :cond_8c
     invoke-virtual {v11}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;->getBGSurface()Lcom/transsion/camera/adapter/IBGSurface;
 
     move-result-object v11
 
-    .line 362
-    :goto_9f
+    .line 384
+    :goto_90
     iget-object v12, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mThumbnailSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
-    if-nez v12, :cond_a5
+    if-nez v12, :cond_96
 
     move-object v12, v0
 
-    goto :goto_a9
+    goto :goto_9a
 
-    :cond_a5
+    :cond_96
     invoke-virtual {v12}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;->getSurface()Landroid/view/Surface;
 
     move-result-object v12
 
-    .line 363
-    :goto_a9
+    .line 385
+    :goto_9a
     iget-object v13, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mFastThumbSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
-    if-nez v13, :cond_af
+    if-nez v13, :cond_a0
 
     move-object v13, v0
 
-    goto :goto_b3
+    goto :goto_a4
 
-    :cond_af
+    :cond_a0
     invoke-virtual {v13}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;->getSurface()Landroid/view/Surface;
 
     move-result-object v13
 
-    .line 364
-    :goto_b3
+    .line 386
+    :goto_a4
     iget-object v14, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
-    if-nez v14, :cond_b8
+    if-nez v14, :cond_a9
 
     move-object v14, v0
 
-    :cond_b8
+    :cond_a9
     iget-object v15, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPostAlgoSensorIds:[I
 
-    .line 365
+    .line 387
     iget-object v0, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mRawImageSurfaces:[Landroid/view/Surface;
 
-    if-nez v0, :cond_c1
+    if-nez v0, :cond_b2
 
     const/16 v16, 0x0
 
-    goto :goto_c3
+    goto :goto_b4
 
-    :cond_c1
+    :cond_b2
     move-object/from16 v16, v0
 
-    :goto_c3
+    :goto_b4
     iget v0, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoFrameRate:I
 
     move/from16 v17, v0
@@ -969,20 +1013,24 @@
 
     move/from16 v20, v0
 
-    invoke-direct/range {v2 .. v20}, Lcom/transsion/camera/adapter/CameraDataChannel;-><init>(ILandroid/view/Surface;Landroid/view/Surface;Landroid/view/Surface;Landroid/view/Surface;Landroid/view/Surface;Lcom/transsion/camera/adapter/IBGSurface;Lcom/transsion/camera/adapter/IBGSurface;Lcom/transsion/camera/adapter/IBGSurface;Landroid/view/Surface;Landroid/view/Surface;[Landroid/view/Surface;[I[Landroid/view/Surface;IIIZ)V
-    :try_end_d6
-    .catchall {:try_start_3 .. :try_end_d6} :catchall_1e
+    iget-object v0, v1, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBadgePreviewSurface:Landroid/view/Surface;
 
-    .line 352
+    move-object/from16 v21, v0
+
+    invoke-direct/range {v2 .. v21}, Lcom/transsion/camera/adapter/CameraDataChannel;-><init>(ILandroid/view/Surface;Landroid/view/Surface;Landroid/view/Surface;Landroid/view/Surface;Landroid/view/Surface;Lcom/transsion/camera/adapter/IBGSurface;Lcom/transsion/camera/adapter/IBGSurface;Lcom/transsion/camera/adapter/IBGSurface;Landroid/view/Surface;Landroid/view/Surface;[Landroid/view/Surface;[I[Landroid/view/Surface;IIIZLandroid/view/Surface;)V
+    :try_end_cb
+    .catchall {:try_start_3 .. :try_end_cb} :catchall_1e
+
+    .line 374
     monitor-exit p0
 
     return-object v2
 
-    :goto_d8
-    :try_start_d8
+    :goto_cd
+    :try_start_cd
     monitor-exit p0
-    :try_end_d9
-    .catchall {:try_start_d8 .. :try_end_d9} :catchall_1e
+    :try_end_ce
+    .catchall {:try_start_cd .. :try_end_ce} :catchall_1e
 
     throw v0
 .end method
@@ -994,89 +1042,89 @@
 
     const/4 v0, 0x0
 
-    .line 71
+    .line 74
     :try_start_2
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPreview:Ljava/lang/Object;
 
-    .line 72
+    .line 75
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mSlavePreview:Ljava/lang/Object;
 
     const/4 v1, 0x0
 
-    .line 73
+    .line 76
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPreviewWidth:I
 
-    .line 74
+    .line 77
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPreviewHeight:I
 
-    .line 75
+    .line 78
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxPreviewWidth:I
 
-    .line 76
+    .line 79
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxPreviewHeight:I
 
-    .line 77
+    .line 80
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBackgroundPreviewWidth:I
 
-    .line 78
+    .line 81
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBackgroundPreviewHeight:I
 
-    .line 79
+    .line 82
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mSlavePreviewWidth:I
 
-    .line 80
+    .line 83
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mSlavePreviewHeight:I
 
-    .line 81
+    .line 84
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxSurface:Ljava/lang/Object;
 
-    .line 82
+    .line 85
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBackgroundSurface:Ljava/lang/Object;
 
-    .line 83
+    .line 86
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurface:Landroid/view/Surface;
 
     const/4 v2, 0x1
 
-    .line 84
+    .line 87
     iput-boolean v2, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mIsPrepareSuccess:Z
 
-    .line 85
+    .line 88
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurfaceWidth:I
 
-    .line 86
+    .line 89
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurfaceHeight:I
 
-    .line 87
+    .line 90
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
-    .line 89
+    .line 92
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mImageSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
-    .line 90
+    .line 93
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mQcomJpegSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
-    .line 91
+    .line 94
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mYuvImageSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
-    .line 92
+    .line 95
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mThumbnailSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
-    .line 93
+    .line 96
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mFastThumbSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
-    .line 94
+    .line 97
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
-    .line 95
+    .line 98
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mRawImageSurfaces:[Landroid/view/Surface;
 
-    .line 96
+    .line 99
     iput-boolean v2, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
     :try_end_36
     .catchall {:try_start_2 .. :try_end_36} :catchall_38
 
-    .line 97
+    .line 100
     monitor-exit p0
 
     return-void
@@ -1099,13 +1147,13 @@
 
     const/4 v0, 0x0
 
-    .line 129
+    .line 132
     :try_start_2
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
     :try_end_4
     .catchall {:try_start_2 .. :try_end_4} :catchall_6
 
-    .line 130
+    .line 133
     monitor-exit p0
 
     return-void
@@ -1124,7 +1172,7 @@
 .method public setTagValue(Ljava/lang/String;)V
     .registers 4
 
-    .line 58
+    .line 61
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -1151,7 +1199,7 @@
 
     monitor-enter p0
 
-    .line 157
+    .line 160
     :try_start_1
     invoke-direct {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->isAuxPreviewDifferent(Ljava/lang/Object;II)Z
 
@@ -1159,7 +1207,7 @@
 
     if-eqz v0, :cond_55
 
-    .line 158
+    .line 161
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1214,13 +1262,13 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 160
+    .line 163
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxSurface:Ljava/lang/Object;
 
-    .line 161
+    .line 164
     iput p2, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxPreviewWidth:I
 
-    .line 162
+    .line 165
     iput p3, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mAuxPreviewHeight:I
     :try_end_52
     .catchall {:try_start_1 .. :try_end_52} :catchall_53
@@ -1232,7 +1280,7 @@
 
     goto :goto_57
 
-    .line 166
+    .line 169
     :cond_55
     :goto_55
     monitor-exit p0
@@ -1253,7 +1301,7 @@
 
     monitor-enter p0
 
-    .line 169
+    .line 172
     :try_start_1
     invoke-direct {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->isBackgroundPreviewDifferent(Ljava/lang/Object;II)Z
 
@@ -1261,7 +1309,7 @@
 
     if-eqz v0, :cond_55
 
-    .line 170
+    .line 173
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1316,13 +1364,13 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 174
+    .line 177
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBackgroundSurface:Ljava/lang/Object;
 
-    .line 175
+    .line 178
     iput p2, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBackgroundPreviewWidth:I
 
-    .line 176
+    .line 179
     iput p3, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBackgroundPreviewHeight:I
     :try_end_52
     .catchall {:try_start_1 .. :try_end_52} :catchall_53
@@ -1334,7 +1382,7 @@
 
     goto :goto_57
 
-    .line 178
+    .line 181
     :cond_55
     :goto_55
     monitor-exit p0
@@ -1350,48 +1398,152 @@
     throw p1
 .end method
 
+.method public declared-synchronized updateBadgePreviewSurface(Ljava/lang/Object;II)V
+    .registers 7
+
+    monitor-enter p0
+
+    .line 184
+    :try_start_1
+    invoke-direct {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->isBadgePreviewDifferent(Ljava/lang/Object;II)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_57
+
+    .line 185
+    iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string/jumbo v2, "updateBadgePreviewSurface mBadgeSurface: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v2, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, ", mBadgePreviewWidth: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v2, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBadgePreviewWidth:I
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, ", mBadgePreviewHeight: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v2, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBadgePreviewHeight:I
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, ", newBadgeSurface: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v2, ", width: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, ", height: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 189
+    check-cast p1, Landroid/view/Surface;
+
+    iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBadgePreviewSurface:Landroid/view/Surface;
+
+    .line 190
+    iput p2, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBadgePreviewWidth:I
+
+    .line 191
+    iput p3, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mBadgePreviewHeight:I
+    :try_end_54
+    .catchall {:try_start_1 .. :try_end_54} :catchall_55
+
+    goto :goto_57
+
+    :catchall_55
+    move-exception p1
+
+    goto :goto_59
+
+    .line 193
+    :cond_57
+    :goto_57
+    monitor-exit p0
+
+    return-void
+
+    :goto_59
+    :try_start_59
+    monitor-exit p0
+    :try_end_5a
+    .catchall {:try_start_59 .. :try_end_5a} :catchall_55
+
+    throw p1
+.end method
+
 .method public declared-synchronized updateDataFlowType(I)V
     .registers 5
 
     monitor-enter p0
 
-    .line 115
+    .line 118
     :try_start_1
     iget v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDataFlowType:I
 
     if-eq v0, p1, :cond_32
 
-    .line 116
+    .line 119
     iput p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDataFlowType:I
 
     const/4 v0, 0x0
 
-    .line 117
+    .line 120
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurface:Landroid/view/Surface;
 
     const/4 v0, 0x1
 
-    .line 118
+    .line 121
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mIsPrepareSuccess:Z
 
     const/4 v1, 0x0
 
-    .line 119
+    .line 122
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoFrameRate:I
 
-    .line 120
+    .line 123
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurfaceWidth:I
 
-    .line 121
+    .line 124
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurfaceHeight:I
 
-    .line 122
+    .line 125
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
-    .line 123
+    .line 126
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
-    .line 124
+    .line 127
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1419,7 +1571,7 @@
 
     goto :goto_34
 
-    .line 126
+    .line 129
     :cond_32
     :goto_32
     monitor-exit p0
@@ -1440,13 +1592,13 @@
 
     monitor-enter p0
 
-    .line 285
+    .line 307
     :try_start_1
     new-instance v0, Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
     invoke-direct {v0, p2, p3, p4, p1}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;-><init>(IIILandroid/view/Surface;)V
 
-    .line 286
+    .line 308
     const-string p1, "fastThumb"
 
     iget-object p4, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mFastThumbSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
@@ -1457,20 +1609,20 @@
 
     if-eqz p1, :cond_3a
 
-    .line 287
+    .line 309
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mFastThumbSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
     const/4 p1, 0x0
 
-    .line 288
+    .line 310
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
     const/4 p1, 0x1
 
-    .line 289
+    .line 311
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
-    .line 290
+    .line 312
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p4, Ljava/lang/StringBuilder;
@@ -1504,7 +1656,7 @@
 
     goto :goto_3c
 
-    .line 292
+    .line 314
     :cond_3a
     :goto_3a
     monitor-exit p0
@@ -1525,13 +1677,13 @@
 
     monitor-enter p0
 
-    .line 244
+    .line 266
     :try_start_1
     new-instance v0, Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
     invoke-direct {v0, p2, p3, p4, p1}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;-><init>(IIILcom/transsion/camera/adapter/IBGSurface;)V
 
-    .line 245
+    .line 267
     const-string p1, "jpeg"
 
     iget-object p4, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mImageSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
@@ -1542,20 +1694,20 @@
 
     if-eqz p1, :cond_3a
 
-    .line 246
+    .line 268
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mImageSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
     const/4 p1, 0x0
 
-    .line 247
+    .line 269
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
     const/4 p1, 0x1
 
-    .line 248
+    .line 270
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
-    .line 249
+    .line 271
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p4, Ljava/lang/StringBuilder;
@@ -1589,7 +1741,7 @@
 
     goto :goto_3c
 
-    .line 251
+    .line 273
     :cond_3a
     :goto_3a
     monitor-exit p0
@@ -1610,26 +1762,26 @@
 
     monitor-enter p0
 
-    .line 295
+    .line 317
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
     if-eq v0, p1, :cond_2d
 
-    .line 296
+    .line 318
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPostAlgoSurfaces:[Landroid/view/Surface;
 
     const/4 p1, 0x0
 
-    .line 297
+    .line 319
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
     const/4 p1, 0x1
 
-    .line 298
+    .line 320
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
-    .line 299
+    .line 321
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -1663,7 +1815,7 @@
 
     goto :goto_2f
 
-    .line 301
+    .line 323
     :cond_2d
     :goto_2d
     monitor-exit p0
@@ -1684,16 +1836,16 @@
 
     monitor-enter p0
 
-    .line 313
+    .line 335
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPostAlgoSensorIds:[I
 
     if-eq v0, p1, :cond_25
 
-    .line 314
+    .line 336
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPostAlgoSensorIds:[I
 
-    .line 315
+    .line 337
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -1716,7 +1868,7 @@
     :try_end_20
     .catchall {:try_start_1 .. :try_end_20} :catchall_23
 
-    .line 316
+    .line 338
     monitor-exit p0
 
     const/4 p0, 0x1
@@ -1728,7 +1880,7 @@
 
     goto :goto_28
 
-    .line 318
+    .line 340
     :cond_25
     monitor-exit p0
 
@@ -1750,7 +1902,7 @@
 
     monitor-enter p0
 
-    .line 181
+    .line 196
     :try_start_1
     invoke-virtual {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->isPreviewDifferent(Ljava/lang/Object;II)Z
 
@@ -1760,7 +1912,7 @@
 
     if-eqz v0, :cond_7b
 
-    .line 182
+    .line 197
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1815,24 +1967,24 @@
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 184
+    .line 199
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPreview:Ljava/lang/Object;
 
-    .line 185
+    .line 200
     iput p2, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPreviewWidth:I
 
-    .line 186
+    .line 201
     iput p3, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mPreviewHeight:I
 
-    .line 187
+    .line 202
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
     const/4 p1, 0x1
 
-    .line 188
+    .line 203
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
-    .line 189
+    .line 204
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1859,7 +2011,7 @@
     :try_end_77
     .catchall {:try_start_1 .. :try_end_77} :catchall_79
 
-    .line 190
+    .line 205
     monitor-exit p0
 
     return p1
@@ -1869,7 +2021,7 @@
 
     goto :goto_7d
 
-    .line 192
+    .line 207
     :cond_7b
     monitor-exit p0
 
@@ -1889,13 +2041,13 @@
 
     monitor-enter p0
 
-    .line 254
+    .line 276
     :try_start_1
     new-instance v0, Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
     invoke-direct {v0, p2, p3, p4, p1}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;-><init>(IIILcom/transsion/camera/adapter/IBGSurface;)V
 
-    .line 255
+    .line 277
     const-string p1, "jpeg"
 
     iget-object p4, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mQcomJpegSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
@@ -1906,20 +2058,20 @@
 
     if-eqz p1, :cond_3a
 
-    .line 256
+    .line 278
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mQcomJpegSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
     const/4 p1, 0x0
 
-    .line 257
+    .line 279
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
     const/4 p1, 0x1
 
-    .line 258
+    .line 280
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
-    .line 259
+    .line 281
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p4, Ljava/lang/StringBuilder;
@@ -1953,7 +2105,7 @@
 
     goto :goto_3c
 
-    .line 261
+    .line 283
     :cond_3a
     :goto_3a
     monitor-exit p0
@@ -1974,26 +2126,26 @@
 
     monitor-enter p0
 
-    .line 304
+    .line 326
     :try_start_1
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mRawImageSurfaces:[Landroid/view/Surface;
 
     if-eq v0, p1, :cond_2d
 
-    .line 305
+    .line 327
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mRawImageSurfaces:[Landroid/view/Surface;
 
     const/4 p1, 0x0
 
-    .line 306
+    .line 328
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
     const/4 p1, 0x1
 
-    .line 307
+    .line 329
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
-    .line 308
+    .line 330
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -2027,7 +2179,7 @@
 
     goto :goto_2f
 
-    .line 310
+    .line 332
     :cond_2d
     :goto_2d
     monitor-exit p0
@@ -2048,7 +2200,7 @@
 
     monitor-enter p0
 
-    .line 196
+    .line 211
     :try_start_1
     invoke-virtual {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->isSlavePreviewDifferent(Ljava/lang/Object;II)Z
 
@@ -2056,7 +2208,7 @@
 
     if-eqz v0, :cond_74
 
-    .line 197
+    .line 212
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2111,16 +2263,16 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 199
+    .line 214
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mSlavePreview:Ljava/lang/Object;
 
-    .line 200
+    .line 215
     iput p2, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mSlavePreviewWidth:I
 
-    .line 201
+    .line 216
     iput p3, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mSlavePreviewHeight:I
 
-    .line 202
+    .line 217
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -2154,7 +2306,7 @@
 
     goto :goto_76
 
-    .line 204
+    .line 219
     :cond_74
     :goto_74
     monitor-exit p0
@@ -2175,13 +2327,13 @@
 
     monitor-enter p0
 
-    .line 275
+    .line 297
     :try_start_1
     new-instance v0, Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
     invoke-direct {v0, p2, p3, p4, p1}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;-><init>(IIILandroid/view/Surface;)V
 
-    .line 276
+    .line 298
     const-string/jumbo p1, "thumbnail"
 
     iget-object p4, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mThumbnailSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
@@ -2192,20 +2344,20 @@
 
     if-eqz p1, :cond_3b
 
-    .line 277
+    .line 299
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mThumbnailSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
     const/4 p1, 0x0
 
-    .line 278
+    .line 300
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
     const/4 p1, 0x1
 
-    .line 279
+    .line 301
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
-    .line 280
+    .line 302
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p4, Ljava/lang/StringBuilder;
@@ -2239,7 +2391,7 @@
 
     goto :goto_3d
 
-    .line 282
+    .line 304
     :cond_3b
     :goto_3b
     monitor-exit p0
@@ -2260,43 +2412,43 @@
 
     monitor-enter p0
 
-    .line 100
+    .line 103
     :try_start_1
     iget v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mOutputType:I
 
     if-eq v0, p1, :cond_32
 
-    .line 101
+    .line 104
     iput p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mOutputType:I
 
     const/4 v0, 0x0
 
-    .line 103
+    .line 106
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurface:Landroid/view/Surface;
 
     const/4 v0, 0x1
 
-    .line 104
+    .line 107
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mIsPrepareSuccess:Z
 
     const/4 v1, 0x0
 
-    .line 105
+    .line 108
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoFrameRate:I
 
-    .line 106
+    .line 109
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurfaceWidth:I
 
-    .line 107
+    .line 110
     iput v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurfaceHeight:I
 
-    .line 108
+    .line 111
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
-    .line 109
+    .line 112
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
-    .line 110
+    .line 113
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2324,7 +2476,7 @@
 
     goto :goto_34
 
-    .line 112
+    .line 115
     :cond_32
     :goto_32
     monitor-exit p0
@@ -2345,7 +2497,7 @@
 
     monitor-enter p0
 
-    .line 134
+    .line 137
     :try_start_1
     invoke-virtual {p0, p1, p3, p4}, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->isVideoSurfaceDifferent(Landroid/view/Surface;II)Z
 
@@ -2355,30 +2507,30 @@
 
     if-eqz v0, :cond_42
 
-    .line 135
+    .line 138
     iput p2, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoFrameRate:I
 
-    .line 136
+    .line 139
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurface:Landroid/view/Surface;
 
-    .line 137
+    .line 140
     iput-boolean p5, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mIsPrepareSuccess:Z
 
-    .line 138
+    .line 141
     iput p3, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurfaceWidth:I
 
-    .line 139
+    .line 142
     iput p4, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mVideoSurfaceHeight:I
 
-    .line 140
+    .line 143
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
     const/4 p1, 0x1
 
-    .line 141
+    .line 144
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
-    .line 142
+    .line 145
     iget-object p5, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -2411,7 +2563,7 @@
     :try_end_3e
     .catchall {:try_start_1 .. :try_end_3e} :catchall_40
 
-    .line 144
+    .line 147
     monitor-exit p0
 
     return p1
@@ -2421,7 +2573,7 @@
 
     goto :goto_44
 
-    .line 146
+    .line 149
     :cond_42
     monitor-exit p0
 
@@ -2441,13 +2593,13 @@
 
     monitor-enter p0
 
-    .line 265
+    .line 287
     :try_start_1
     new-instance v0, Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
     invoke-direct {v0, p2, p3, p4, p1}, Lcom/transsion/camera/app/common/mode/SurfaceInfo;-><init>(IIILcom/transsion/camera/adapter/IBGSurface;)V
 
-    .line 266
+    .line 288
     const-string/jumbo p1, "yuv"
 
     iget-object p4, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mYuvImageSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
@@ -2458,20 +2610,20 @@
 
     if-eqz p1, :cond_3b
 
-    .line 267
+    .line 289
     iput-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mYuvImageSurfaceInfo:Lcom/transsion/camera/app/common/mode/SurfaceInfo;
 
     const/4 p1, 0x0
 
-    .line 268
+    .line 290
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mHasRequestedDataChannel:Z
 
     const/4 p1, 0x1
 
-    .line 269
+    .line 291
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->mDirty:Z
 
-    .line 270
+    .line 292
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraOutputSurface;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p4, Ljava/lang/StringBuilder;
@@ -2505,7 +2657,7 @@
 
     goto :goto_3d
 
-    .line 272
+    .line 294
     :cond_3b
     :goto_3b
     monitor-exit p0

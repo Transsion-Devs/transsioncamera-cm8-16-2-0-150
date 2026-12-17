@@ -1307,13 +1307,13 @@
     .registers 3
 
     .line 692
-    const-string v0, "star"
+    const-string/jumbo v0, "star"
 
     invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_c
+    if-eqz v0, :cond_d
 
     .line 693
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/LongExposureSettingUI;->hideScrollerView()V
@@ -1321,7 +1321,7 @@
     return-void
 
     .line 695
-    :cond_c
+    :cond_d
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/LongExposureSettingUI;->showScrollerView()V
 
     .line 696
@@ -1644,7 +1644,7 @@
 
     sparse-switch v1, :sswitch_data_60
 
-    goto :goto_3d
+    goto :goto_3e
 
     :sswitch_11
     const-string v1, "lightpainting"
@@ -1655,12 +1655,12 @@
 
     if-nez p1, :cond_1a
 
-    goto :goto_3d
+    goto :goto_3e
 
     :cond_1a
     const/4 v2, 0x3
 
-    goto :goto_3d
+    goto :goto_3e
 
     :sswitch_1c
     const-string v1, "flowingwater"
@@ -1671,12 +1671,12 @@
 
     if-nez p1, :cond_25
 
-    goto :goto_3d
+    goto :goto_3e
 
     :cond_25
     const/4 v2, 0x2
 
-    goto :goto_3d
+    goto :goto_3e
 
     :sswitch_27
     const-string/jumbo v1, "traffic"
@@ -1687,34 +1687,34 @@
 
     if-nez p1, :cond_31
 
-    goto :goto_3d
+    goto :goto_3e
 
     :cond_31
     const/4 v2, 0x1
 
-    goto :goto_3d
+    goto :goto_3e
 
     :sswitch_33
-    const-string v1, "stellartrack"
+    const-string/jumbo v1, "stellartrack"
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_3c
+    if-nez p1, :cond_3d
 
-    goto :goto_3d
+    goto :goto_3e
 
-    :cond_3c
+    :cond_3d
     const/4 v2, 0x0
 
-    :goto_3d
+    :goto_3e
     packed-switch v2, :pswitch_data_72
 
     return-object v0
 
     .line 756
-    :pswitch_41
+    :pswitch_42
     sget-object p1, Lcom/transsion/camera/utils/SettingInfo;->LONG_EXPOSURE_PICTRACE_DATA:[Ljava/lang/String;
 
     invoke-static {p1}, Ljava/util/stream/Stream;->of([Ljava/lang/Object;)Ljava/util/stream/Stream;
@@ -1730,7 +1730,7 @@
     return-object v0
 
     .line 759
-    :pswitch_50
+    :pswitch_51
     sget-object p1, Lcom/transsion/camera/utils/SettingInfo;->LONG_EXPOSURE_STELLAR_DATA:[Ljava/lang/String;
 
     invoke-static {p1}, Ljava/util/stream/Stream;->of([Ljava/lang/Object;)Ljava/util/stream/Stream;
@@ -1745,8 +1745,6 @@
 
     return-object v0
 
-    nop
-
     :sswitch_data_60
     .sparse-switch
         -0x7e5d776a -> :sswitch_33
@@ -1757,10 +1755,10 @@
 
     :pswitch_data_72
     .packed-switch 0x0
-        :pswitch_50
-        :pswitch_41
-        :pswitch_41
-        :pswitch_41
+        :pswitch_51
+        :pswitch_42
+        :pswitch_42
+        :pswitch_42
     .end packed-switch
 .end method
 
@@ -2143,7 +2141,7 @@
 
     if-nez v0, :cond_5
 
-    goto :goto_47
+    goto :goto_48
 
     :cond_5
     const/4 v1, 0x1
@@ -2181,13 +2179,13 @@
     .line 240
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/LongExposureSettingUI;->mCurrentScene:Ljava/lang/String;
 
-    const-string v1, "star"
+    const-string/jumbo v1, "star"
 
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_47
+    if-nez v0, :cond_48
 
     .line 241
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/LongExposureSettingUI;->mCurrentScene:Ljava/lang/String;
@@ -2217,8 +2215,8 @@
 
     invoke-virtual {p0, v0, v1, v2}, Lcom/transsion/camera/app/ui/widget/ScrollerRulerView;->updateScope(Ljava/util/List;Ljava/lang/String;I)V
 
-    :cond_47
-    :goto_47
+    :cond_48
+    :goto_48
     return-void
 .end method
 
@@ -2486,6 +2484,15 @@
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/setting/ISetting;->onValueChanged(Ljava/lang/String;)V
 
     :cond_39
+    return-void
+.end method
+
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
+
     return-void
 .end method
 

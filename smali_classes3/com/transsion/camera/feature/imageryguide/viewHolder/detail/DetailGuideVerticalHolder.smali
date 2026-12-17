@@ -300,7 +300,7 @@
 
     move-result-object v6
 
-    if-eqz v6, :cond_64
+    if-eqz v6, :cond_65
 
     .line 117
     iget-object v7, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mContext:Landroid/content/Context;
@@ -315,13 +315,13 @@
 
     move-result-object v8
 
-    const-string v9, "string"
+    const-string/jumbo v9, "string"
 
     invoke-virtual {v7, v6, v9, v8}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v7
 
-    if-eqz v7, :cond_64
+    if-eqz v7, :cond_65
 
     .line 119
     iget-object v6, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mContext:Landroid/content/Context;
@@ -335,24 +335,24 @@
     move-result-object v6
 
     .line 122
-    :cond_64
+    :cond_65
     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     const/4 v1, 0x0
 
     const/16 v7, 0x8
 
-    if-eqz v6, :cond_6e
+    if-eqz v6, :cond_6f
 
     move v8, v1
 
-    goto :goto_6f
+    goto :goto_70
 
-    :cond_6e
+    :cond_6f
     move v8, v7
 
     .line 123
-    :goto_6f
+    :goto_70
     invoke-virtual {v0, v8}, Landroid/view/View;->setVisibility(I)V
 
     .line 125
@@ -360,14 +360,14 @@
 
     move-result-object v0
 
-    if-nez v0, :cond_8c
+    if-nez v0, :cond_8d
 
     .line 126
     invoke-virtual {v5}, Lcom/transsion/camera/feature/imageryguide/bean/DetailItemBean;->isImgVideoLoadingFailed()Z
 
     move-result v0
 
-    if-eqz v0, :cond_85
+    if-eqz v0, :cond_86
 
     .line 127
     invoke-virtual {v3, v1}, Landroid/widget/ImageView;->setVisibility(I)V
@@ -375,19 +375,19 @@
     .line 128
     invoke-virtual {v4, v7}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_c6
+    goto :goto_c7
 
     .line 130
-    :cond_85
+    :cond_86
     invoke-virtual {v3, v7}, Landroid/widget/ImageView;->setVisibility(I)V
 
     .line 131
     invoke-virtual {v4, v1}, Landroid/view/View;->setVisibility(I)V
 
-    goto :goto_c6
+    goto :goto_c7
 
     .line 134
-    :cond_8c
+    :cond_8d
     invoke-virtual {v4, v7}, Landroid/view/View;->setVisibility(I)V
 
     .line 135
@@ -450,7 +450,7 @@
     invoke-virtual {v0, v2}, Lcom/bumptech/glide/RequestBuilder;->into(Landroid/widget/ImageView;)Lcom/bumptech/glide/request/target/ViewTarget;
 
     .line 143
-    :goto_c6
+    :goto_c7
     sget-object v0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -645,11 +645,11 @@
 
     move-result-object p2
 
-    const-string v0, "string"
+    const-string/jumbo v0, "string"
 
     const/4 v1, 0x1
 
-    if-eqz p2, :cond_55
+    if-eqz p2, :cond_56
 
     .line 66
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mContext:Landroid/content/Context;
@@ -681,7 +681,7 @@
 
     move-result-object v2
 
-    if-eqz p2, :cond_3b
+    if-eqz p2, :cond_3c
 
     .line 69
     iget-object v2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mContext:Landroid/content/Context;
@@ -695,7 +695,7 @@
     move-result-object v2
 
     .line 71
-    :cond_3b
+    :cond_3c
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mVerticalTitle:Landroid/widget/TextView;
 
     invoke-virtual {p2, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -709,7 +709,7 @@
 
     move-result p2
 
-    if-ne p2, v1, :cond_55
+    if-ne p2, v1, :cond_56
 
     .line 73
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mVerticalTitle:Landroid/widget/TextView;
@@ -724,7 +724,7 @@
     invoke-virtual {p2, v2}, Landroid/view/View;->setTextDirection(I)V
 
     .line 78
-    :cond_55
+    :cond_56
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mVerticalTitle:Landroid/widget/TextView;
 
     invoke-interface {p1}, Ljava/util/List;->size()I
@@ -733,16 +733,16 @@
 
     const/4 v3, 0x0
 
-    if-le v2, v1, :cond_60
+    if-le v2, v1, :cond_61
 
     move v2, v3
 
-    goto :goto_62
+    goto :goto_63
 
-    :cond_60
+    :cond_61
     const/16 v2, 0x8
 
-    :goto_62
+    :goto_63
     invoke-virtual {p2, v2}, Landroid/view/View;->setVisibility(I)V
 
     .line 79
@@ -774,7 +774,7 @@
 
     move-result-object p2
 
-    if-eqz p2, :cond_b9
+    if-eqz p2, :cond_ba
 
     .line 83
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mContext:Landroid/content/Context;
@@ -806,7 +806,7 @@
 
     move-result-object v0
 
-    if-eqz p2, :cond_aa
+    if-eqz p2, :cond_ab
 
     .line 86
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mContext:Landroid/content/Context;
@@ -820,14 +820,14 @@
     move-result-object v0
 
     .line 88
-    :cond_aa
+    :cond_ab
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mVerticalDescription:Landroid/widget/TextView;
 
     invoke-virtual {p2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     const/4 p2, -0x1
 
-    if-eq p1, p2, :cond_b9
+    if-eq p1, p2, :cond_ba
 
     .line 90
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mContext:Landroid/content/Context;
@@ -837,7 +837,7 @@
     invoke-static {p2, v0, p1}, Lcom/transsion/camera/utils/UIUtils;->replaceTextViewWithIcon(Landroid/content/Context;Landroid/widget/TextView;I)V
 
     .line 94
-    :cond_b9
+    :cond_ba
     iget-object p1, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mVerticalImgLinearLayout:Landroid/widget/LinearLayout;
 
     invoke-virtual {p1}, Landroid/view/ViewGroup;->removeAllViews()V
@@ -845,7 +845,7 @@
     move p1, v3
 
     .line 95
-    :goto_bf
+    :goto_c0
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mDetailBean:Lcom/transsion/camera/feature/imageryguide/bean/DetailBean;
 
     invoke-virtual {p2}, Lcom/transsion/camera/feature/imageryguide/bean/DetailBean;->getDetailItemBeanList()Ljava/util/List;
@@ -856,7 +856,7 @@
 
     move-result p2
 
-    if-ge p1, p2, :cond_108
+    if-ge p1, p2, :cond_109
 
     .line 96
     iget-object p2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mContext:Landroid/content/Context;
@@ -901,7 +901,7 @@
 
     sub-int/2addr v2, v1
 
-    if-eq p1, v2, :cond_102
+    if-eq p1, v2, :cond_103
 
     .line 101
     iget-object v2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/detail/DetailGuideVerticalHolder;->mContext:Landroid/content/Context;
@@ -919,13 +919,13 @@
     invoke-virtual {v0, v3, v3, v3, v2}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
 
     .line 103
-    :cond_102
+    :cond_103
     invoke-virtual {p2, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     add-int/lit8 p1, p1, 0x1
 
-    goto :goto_bf
+    goto :goto_c0
 
-    :cond_108
+    :cond_109
     return-void
 .end method

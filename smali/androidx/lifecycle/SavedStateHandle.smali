@@ -3,88 +3,120 @@
 .source "SourceFile"
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/lifecycle/SavedStateHandle$Companion;
+    }
+.end annotation
+
+
 # static fields
 .field private static final ACCEPTABLE_CLASSES:[Ljava/lang/Class;
 
+.field public static final Companion:Landroidx/lifecycle/SavedStateHandle$Companion;
+
 
 # instance fields
-.field private final mLiveDatas:Ljava/util/Map;
+.field private final flows:Ljava/util/Map;
 
-.field final mRegular:Ljava/util/Map;
+.field private final liveDatas:Ljava/util/Map;
 
-.field private final mSavedStateProvider:Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;
+.field private final regular:Ljava/util/Map;
 
-.field final mSavedStateProviders:Ljava/util/Map;
+.field private final savedStateProvider:Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;
+
+.field private final savedStateProviders:Ljava/util/Map;
 
 
 # direct methods
+.method public static synthetic $r8$lambda$eeLDsk5Qp_lgSAYrhUViF2PFB0k(Landroidx/lifecycle/SavedStateHandle;)Landroid/os/Bundle;
+    .registers 1
+
+    .line 0
+    invoke-static {p0}, Landroidx/lifecycle/SavedStateHandle;->savedStateProvider$lambda$0(Landroidx/lifecycle/SavedStateHandle;)Landroid/os/Bundle;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method static constructor <clinit>()V
-    .registers 30
+    .registers 31
 
-    .line 407
-    const-class v28, Landroid/util/Size;
+    new-instance v0, Landroidx/lifecycle/SavedStateHandle$Companion;
 
-    .line 408
-    const-class v29, Landroid/util/SizeF;
+    const/4 v1, 0x0
 
-    sget-object v1, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+    invoke-direct {v0, v1}, Landroidx/lifecycle/SavedStateHandle$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 
-    const-class v2, [Z
+    sput-object v0, Landroidx/lifecycle/SavedStateHandle;->Companion:Landroidx/lifecycle/SavedStateHandle$Companion;
 
-    sget-object v3, Ljava/lang/Double;->TYPE:Ljava/lang/Class;
+    .line 478
+    const-class v29, Landroid/util/Size;
 
-    const-class v4, [D
+    .line 482
+    const-class v30, Landroid/util/SizeF;
 
-    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    sget-object v2, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
 
-    const-class v6, [I
+    const-class v3, [Z
 
-    sget-object v7, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
+    sget-object v4, Ljava/lang/Double;->TYPE:Ljava/lang/Class;
 
-    const-class v8, [J
+    const-class v5, [D
 
-    const-class v9, Ljava/lang/String;
+    sget-object v6, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    const-class v10, [Ljava/lang/String;
+    const-class v7, [I
 
-    const-class v11, Landroid/os/Binder;
+    sget-object v8, Ljava/lang/Long;->TYPE:Ljava/lang/Class;
 
-    const-class v12, Landroid/os/Bundle;
+    const-class v9, [J
 
-    sget-object v13, Ljava/lang/Byte;->TYPE:Ljava/lang/Class;
+    const-class v10, Ljava/lang/String;
 
-    const-class v14, [B
+    const-class v11, [Ljava/lang/String;
 
-    sget-object v15, Ljava/lang/Character;->TYPE:Ljava/lang/Class;
+    const-class v12, Landroid/os/Binder;
 
-    const-class v16, [C
+    const-class v13, Landroid/os/Bundle;
 
-    const-class v17, Ljava/lang/CharSequence;
+    sget-object v14, Ljava/lang/Byte;->TYPE:Ljava/lang/Class;
 
-    const-class v18, [Ljava/lang/CharSequence;
+    const-class v15, [B
 
-    const-class v19, Ljava/util/ArrayList;
+    sget-object v16, Ljava/lang/Character;->TYPE:Ljava/lang/Class;
 
-    sget-object v20, Ljava/lang/Float;->TYPE:Ljava/lang/Class;
+    const-class v17, [C
 
-    const-class v21, [F
+    const-class v18, Ljava/lang/CharSequence;
 
-    const-class v22, Landroid/os/Parcelable;
+    const-class v19, [Ljava/lang/CharSequence;
 
-    const-class v23, [Landroid/os/Parcelable;
+    const-class v20, Ljava/util/ArrayList;
 
-    const-class v24, Ljava/io/Serializable;
+    sget-object v21, Ljava/lang/Float;->TYPE:Ljava/lang/Class;
 
-    sget-object v25, Ljava/lang/Short;->TYPE:Ljava/lang/Class;
+    const-class v22, [F
 
-    const-class v26, [S
+    const-class v23, Landroid/os/Parcelable;
 
-    const-class v27, Landroid/util/SparseArray;
+    const-class v24, [Landroid/os/Parcelable;
 
-    filled-new-array/range {v1 .. v29}, [Ljava/lang/Class;
+    const-class v25, Ljava/io/Serializable;
+
+    sget-object v26, Ljava/lang/Short;->TYPE:Ljava/lang/Class;
+
+    const-class v27, [S
+
+    const-class v28, Landroid/util/SparseArray;
+
+    filled-new-array/range {v2 .. v30}, [Ljava/lang/Class;
 
     move-result-object v0
 
+    .line 449
     sput-object v0, Landroidx/lifecycle/SavedStateHandle;->ACCEPTABLE_CLASSES:[Ljava/lang/Class;
 
     return-void
@@ -93,320 +125,357 @@
 .method public constructor <init>()V
     .registers 2
 
-    .line 104
+    .line 86
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 58
-    new-instance v0, Ljava/util/HashMap;
+    .line 50
+    new-instance v0, Ljava/util/LinkedHashMap;
 
-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+    invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->mSavedStateProviders:Ljava/util/Map;
+    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->regular:Ljava/util/Map;
 
-    .line 59
-    new-instance v0, Ljava/util/HashMap;
+    .line 51
+    new-instance v0, Ljava/util/LinkedHashMap;
 
-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+    invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->mLiveDatas:Ljava/util/Map;
+    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->savedStateProviders:Ljava/util/Map;
 
-    .line 64
-    new-instance v0, Landroidx/lifecycle/SavedStateHandle$1;
+    .line 52
+    new-instance v0, Ljava/util/LinkedHashMap;
 
-    invoke-direct {v0, p0}, Landroidx/lifecycle/SavedStateHandle$1;-><init>(Landroidx/lifecycle/SavedStateHandle;)V
+    invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->mSavedStateProvider:Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;
+    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->liveDatas:Ljava/util/Map;
 
-    .line 105
-    new-instance v0, Ljava/util/HashMap;
+    .line 53
+    new-instance v0, Ljava/util/LinkedHashMap;
 
-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+    invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->mRegular:Ljava/util/Map;
+    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->flows:Ljava/util/Map;
+
+    .line 55
+    new-instance v0, Landroidx/lifecycle/SavedStateHandle$$ExternalSyntheticLambda0;
+
+    invoke-direct {v0, p0}, Landroidx/lifecycle/SavedStateHandle$$ExternalSyntheticLambda0;-><init>(Landroidx/lifecycle/SavedStateHandle;)V
+
+    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->savedStateProvider:Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;
 
     return-void
 .end method
 
 .method public constructor <init>(Ljava/util/Map;)V
-    .registers 3
+    .registers 4
 
-    .line 97
+    const-string v0, "initialState"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 79
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 58
-    new-instance v0, Ljava/util/HashMap;
+    .line 50
+    new-instance v0, Ljava/util/LinkedHashMap;
 
-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+    invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->mSavedStateProviders:Ljava/util/Map;
+    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->regular:Ljava/util/Map;
 
-    .line 59
-    new-instance v0, Ljava/util/HashMap;
+    .line 51
+    new-instance v1, Ljava/util/LinkedHashMap;
 
-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+    invoke-direct {v1}, Ljava/util/LinkedHashMap;-><init>()V
 
-    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->mLiveDatas:Ljava/util/Map;
+    iput-object v1, p0, Landroidx/lifecycle/SavedStateHandle;->savedStateProviders:Ljava/util/Map;
 
-    .line 64
-    new-instance v0, Landroidx/lifecycle/SavedStateHandle$1;
+    .line 52
+    new-instance v1, Ljava/util/LinkedHashMap;
 
-    invoke-direct {v0, p0}, Landroidx/lifecycle/SavedStateHandle$1;-><init>(Landroidx/lifecycle/SavedStateHandle;)V
+    invoke-direct {v1}, Ljava/util/LinkedHashMap;-><init>()V
 
-    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->mSavedStateProvider:Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;
+    iput-object v1, p0, Landroidx/lifecycle/SavedStateHandle;->liveDatas:Ljava/util/Map;
 
-    .line 98
-    new-instance v0, Ljava/util/HashMap;
+    .line 53
+    new-instance v1, Ljava/util/LinkedHashMap;
 
-    invoke-direct {v0, p1}, Ljava/util/HashMap;-><init>(Ljava/util/Map;)V
+    invoke-direct {v1}, Ljava/util/LinkedHashMap;-><init>()V
 
-    iput-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->mRegular:Ljava/util/Map;
+    iput-object v1, p0, Landroidx/lifecycle/SavedStateHandle;->flows:Ljava/util/Map;
+
+    .line 55
+    new-instance v1, Landroidx/lifecycle/SavedStateHandle$$ExternalSyntheticLambda0;
+
+    invoke-direct {v1, p0}, Landroidx/lifecycle/SavedStateHandle$$ExternalSyntheticLambda0;-><init>(Landroidx/lifecycle/SavedStateHandle;)V
+
+    iput-object v1, p0, Landroidx/lifecycle/SavedStateHandle;->savedStateProvider:Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;
+
+    .line 80
+    invoke-interface {v0, p1}, Ljava/util/Map;->putAll(Ljava/util/Map;)V
 
     return-void
 .end method
 
-.method static createHandle(Landroid/os/Bundle;Landroid/os/Bundle;)Landroidx/lifecycle/SavedStateHandle;
+.method public static final synthetic access$getACCEPTABLE_CLASSES$cp()[Ljava/lang/Class;
+    .registers 1
+
+    .line 49
+    sget-object v0, Landroidx/lifecycle/SavedStateHandle;->ACCEPTABLE_CLASSES:[Ljava/lang/Class;
+
+    return-object v0
+.end method
+
+.method private static final savedStateProvider$lambda$0(Landroidx/lifecycle/SavedStateHandle;)Landroid/os/Bundle;
     .registers 6
 
-    if-nez p0, :cond_a
+    const-string v0, "this$0"
 
-    if-nez p1, :cond_a
+    invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 111
-    new-instance p0, Landroidx/lifecycle/SavedStateHandle;
+    .line 58
+    iget-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->savedStateProviders:Ljava/util/Map;
 
-    invoke-direct {p0}, Landroidx/lifecycle/SavedStateHandle;-><init>()V
+    invoke-static {v0}, Lkotlin/collections/MapsKt;->toMap(Ljava/util/Map;)Ljava/util/Map;
 
-    return-object p0
+    move-result-object v0
 
-    .line 114
-    :cond_a
-    new-instance v0, Ljava/util/HashMap;
+    .line 59
+    invoke-interface {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
 
-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+    move-result-object v0
 
-    if-eqz p1, :cond_2d
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
 
-    .line 116
-    invoke-virtual {p1}, Landroid/os/BaseBundle;->keySet()Ljava/util/Set;
+    move-result-object v0
 
-    move-result-object v1
-
-    invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
-    move-result-object v1
-
-    :goto_19
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_2d
-
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/String;
-
-    .line 117
-    invoke-virtual {p1, v2}, Landroid/os/BaseBundle;->get(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v3
-
-    invoke-interface {v0, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    goto :goto_19
-
-    :cond_2d
-    if-nez p0, :cond_35
-
-    .line 122
-    new-instance p0, Landroidx/lifecycle/SavedStateHandle;
-
-    invoke-direct {p0, v0}, Landroidx/lifecycle/SavedStateHandle;-><init>(Ljava/util/Map;)V
-
-    return-object p0
-
-    .line 125
-    :cond_35
-    const-string p1, "keys"
-
-    invoke-virtual {p0, p1}, Landroid/os/Bundle;->getParcelableArrayList(Ljava/lang/String;)Ljava/util/ArrayList;
-
-    move-result-object p1
-
-    .line 126
-    const-string v1, "values"
-
-    invoke-virtual {p0, v1}, Landroid/os/Bundle;->getParcelableArrayList(Ljava/lang/String;)Ljava/util/ArrayList;
-
-    move-result-object p0
-
-    if-eqz p1, :cond_6c
-
-    if-eqz p0, :cond_6c
-
-    .line 127
-    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
+    :goto_13
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    invoke-virtual {p0}, Ljava/util/ArrayList;->size()I
+    if-eqz v1, :cond_33
 
-    move-result v2
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    if-ne v1, v2, :cond_6c
+    move-result-object v1
 
-    const/4 v1, 0x0
+    check-cast v1, Ljava/util/Map$Entry;
 
-    .line 130
-    :goto_50
-    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
-
-    move-result v2
-
-    if-ge v1, v2, :cond_66
-
-    .line 131
-    invoke-virtual {p1, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Ljava/lang/String;
 
-    invoke-virtual {p0, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v1
 
-    invoke-interface {v0, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    check-cast v1, Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;
 
-    add-int/lit8 v1, v1, 0x1
+    .line 60
+    invoke-interface {v1}, Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;->saveState()Landroid/os/Bundle;
 
-    goto :goto_50
+    move-result-object v1
 
-    .line 133
-    :cond_66
-    new-instance p0, Landroidx/lifecycle/SavedStateHandle;
+    .line 61
+    invoke-virtual {p0, v2, v1}, Landroidx/lifecycle/SavedStateHandle;->set(Ljava/lang/String;Ljava/lang/Object;)V
 
-    invoke-direct {p0, v0}, Landroidx/lifecycle/SavedStateHandle;-><init>(Ljava/util/Map;)V
+    goto :goto_13
 
-    return-object p0
+    .line 64
+    :cond_33
+    iget-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->regular:Ljava/util/Map;
 
-    .line 128
-    :cond_6c
-    new-instance p0, Ljava/lang/IllegalStateException;
+    invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
 
-    const-string p1, "Invalid bundle passed as restored state"
+    move-result-object v0
 
-    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+    .line 65
+    new-instance v1, Ljava/util/ArrayList;
 
-    throw p0
-.end method
+    invoke-interface {v0}, Ljava/util/Set;->size()I
 
-.method private static validateValue(Ljava/lang/Object;)V
-    .registers 5
+    move-result v2
 
-    if-nez p0, :cond_3
+    invoke-direct {v1, v2}, Ljava/util/ArrayList;-><init>(I)V
 
-    goto :goto_11
+    .line 66
+    new-instance v2, Ljava/util/ArrayList;
 
-    .line 266
-    :cond_3
-    sget-object v0, Landroidx/lifecycle/SavedStateHandle;->ACCEPTABLE_CLASSES:[Ljava/lang/Class;
-
-    array-length v1, v0
-
-    const/4 v2, 0x0
-
-    :goto_7
-    if-ge v2, v1, :cond_15
-
-    aget-object v3, v0, v2
-
-    .line 267
-    invoke-virtual {v3, p0}, Ljava/lang/Class;->isInstance(Ljava/lang/Object;)Z
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
     move-result v3
 
-    if-eqz v3, :cond_12
+    invoke-direct {v2, v3}, Ljava/util/ArrayList;-><init>(I)V
 
-    :goto_11
-    return-void
+    .line 67
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
 
-    :cond_12
-    add-int/lit8 v2, v2, 0x1
+    move-result-object v0
 
-    goto :goto_7
+    :goto_4f
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
-    .line 271
-    :cond_15
-    new-instance v0, Ljava/lang/IllegalArgumentException;
+    move-result v3
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    if-eqz v3, :cond_68
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    const-string v2, "Can\'t put value with type "
+    move-result-object v3
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    check-cast v3, Ljava/lang/String;
 
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    .line 68
+    invoke-virtual {v1, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 69
+    iget-object v4, p0, Landroidx/lifecycle/SavedStateHandle;->regular:Ljava/util/Map;
+
+    invoke-interface {v4, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_4f
+
+    .line 71
+    :cond_68
+    const-string p0, "keys"
+
+    invoke-static {p0, v1}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
 
     move-result-object p0
 
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    const-string v0, "values"
 
-    const-string p0, " into saved state"
+    invoke-static {v0, v2}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
 
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v0
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    filled-new-array {p0, v0}, [Lkotlin/Pair;
 
     move-result-object p0
 
-    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    invoke-static {p0}, Landroidx/core/os/BundleKt;->bundleOf([Lkotlin/Pair;)Landroid/os/Bundle;
 
-    throw v0
+    move-result-object p0
+
+    return-object p0
 .end method
 
 
 # virtual methods
-.method savedStateProvider()Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;
+.method public final savedStateProvider()Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;
     .registers 1
 
-    .line 138
-    iget-object p0, p0, Landroidx/lifecycle/SavedStateHandle;->mSavedStateProvider:Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;
+    .line 90
+    iget-object p0, p0, Landroidx/lifecycle/SavedStateHandle;->savedStateProvider:Landroidx/savedstate/SavedStateRegistry$SavedStateProvider;
 
     return-object p0
 .end method
 
-.method public set(Ljava/lang/String;Ljava/lang/Object;)V
-    .registers 4
+.method public final set(Ljava/lang/String;Ljava/lang/Object;)V
+    .registers 5
 
-    .line 251
-    invoke-static {p2}, Landroidx/lifecycle/SavedStateHandle;->validateValue(Ljava/lang/Object;)V
+    const-string v0, "key"
 
-    .line 253
-    iget-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->mLiveDatas:Ljava/util/Map;
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 289
+    sget-object v0, Landroidx/lifecycle/SavedStateHandle;->Companion:Landroidx/lifecycle/SavedStateHandle$Companion;
+
+    invoke-virtual {v0, p2}, Landroidx/lifecycle/SavedStateHandle$Companion;->validateValue(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_35
+
+    .line 295
+    iget-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->liveDatas:Ljava/util/Map;
 
     invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
+    instance-of v1, v0, Landroidx/lifecycle/MutableLiveData;
+
+    if-eqz v1, :cond_1a
+
     check-cast v0, Landroidx/lifecycle/MutableLiveData;
 
-    if-eqz v0, :cond_11
+    goto :goto_1b
 
-    .line 256
+    :cond_1a
+    const/4 v0, 0x0
+
+    :goto_1b
+    if-eqz v0, :cond_21
+
+    .line 298
     invoke-virtual {v0, p2}, Landroidx/lifecycle/MutableLiveData;->setValue(Ljava/lang/Object;)V
 
+    goto :goto_26
+
+    .line 300
+    :cond_21
+    iget-object v0, p0, Landroidx/lifecycle/SavedStateHandle;->regular:Ljava/util/Map;
+
+    invoke-interface {v0, p1, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 302
+    :goto_26
+    iget-object p0, p0, Landroidx/lifecycle/SavedStateHandle;->flows:Ljava/util/Map;
+
+    invoke-interface {p0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lkotlinx/coroutines/flow/MutableStateFlow;
+
+    if-nez p0, :cond_31
+
     return-void
 
-    .line 258
-    :cond_11
-    iget-object p0, p0, Landroidx/lifecycle/SavedStateHandle;->mRegular:Ljava/util/Map;
-
-    invoke-interface {p0, p1, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    :cond_31
+    invoke-interface {p0, p2}, Lkotlinx/coroutines/flow/MutableStateFlow;->setValue(Ljava/lang/Object;)V
 
     return-void
+
+    .line 290
+    :cond_35
+    new-instance p0, Ljava/lang/IllegalArgumentException;
+
+    .line 291
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v0, "Can\'t put value with type "
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {p2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object p2
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string p2, " into saved state"
+
+    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 290
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p0
 .end method

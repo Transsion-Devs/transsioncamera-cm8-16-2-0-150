@@ -1294,7 +1294,7 @@
     .line 288
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/helper/VideoFrameHelper;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopGetFrame"
+    const-string/jumbo v1, "stopGetFrame"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

@@ -47,7 +47,7 @@
 .method public onFloatingShutterButtonMove(II)V
     .registers 4
 
-    .line 345
+    .line 357
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmAppUI(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Lcom/transsion/camera/app/common/IAppUI;
@@ -56,7 +56,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 346
+    .line 358
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmAppUI(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Lcom/transsion/camera/app/common/IAppUI;
@@ -72,7 +72,7 @@
 .method public onLeaveAfterSwipeUp()V
     .registers 2
 
-    .line 352
+    .line 364
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmAppUI(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Lcom/transsion/camera/app/common/IAppUI;
@@ -81,7 +81,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 353
+    .line 365
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmAppUI(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Lcom/transsion/camera/app/common/IAppUI;
@@ -381,7 +381,7 @@
 .method public onShutterClick(II)V
     .registers 6
 
-    .line 388
+    .line 400
     invoke-static {}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -438,7 +438,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 389
+    .line 401
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmIsIntentPhotoModeSaving(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Z
@@ -449,7 +449,7 @@
 
     goto/16 :goto_177
 
-    .line 392
+    .line 404
     :cond_4c
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
@@ -489,7 +489,7 @@
 
     move-result-object v0
 
-    .line 393
+    .line 405
     invoke-static {v0}, Lcom/transsion/camera/utils/FeatureSupport;->isSupportFoldUI(Landroid/content/Context;)Z
 
     move-result v0
@@ -511,7 +511,7 @@
 
     goto/16 :goto_178
 
-    .line 397
+    .line 409
     :cond_86
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
@@ -527,14 +527,14 @@
 
     if-eqz v0, :cond_a4
 
-    .line 398
+    .line 410
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/ModeManager;->isLivePhotoMediaRecorderPrepared()Z
 
     move-result v0
 
     if-nez v0, :cond_a4
 
-    .line 399
+    .line 411
     invoke-static {}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -545,7 +545,7 @@
 
     return-void
 
-    .line 402
+    .line 414
     :cond_a4
     invoke-static {}, Lcom/transsion/camera/app/common/storage/BackgroundStorageManagerProxy;->getInstance()Lcom/transsion/camera/app/common/storage/BackgroundStorageManagerProxy;
 
@@ -557,7 +557,7 @@
 
     if-nez v0, :cond_b8
 
-    .line 403
+    .line 415
     invoke-static {}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -568,7 +568,7 @@
 
     return-void
 
-    .line 406
+    .line 418
     :cond_b8
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
@@ -578,7 +578,7 @@
 
     if-eqz v0, :cond_df
 
-    .line 407
+    .line 419
     invoke-static {}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -607,7 +607,7 @@
 
     return-void
 
-    .line 411
+    .line 423
     :cond_df
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -627,7 +627,7 @@
 
     move-result-object v0
 
-    .line 412
+    .line 424
     const-string v1, "com.transsion.camera.feature.mode.video.VideoModeEntry"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -642,7 +642,7 @@
 
     move-result-object v0
 
-    .line 413
+    .line 425
     const-string v1, "com.transsion.camera.feature.mode.video.TimeLapseVideoModeEntry"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -657,7 +657,7 @@
 
     move-result-object v0
 
-    .line 414
+    .line 426
     const-string v1, "com.transsion.camera.feature.mode.video.SlowMotionModeEntry"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -672,7 +672,7 @@
 
     move-result-object v0
 
-    .line 415
+    .line 427
     const-string v1, "com.transsion.camera.feature.mode.video.IntentVideoModeEntry"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -683,7 +683,7 @@
 
     goto :goto_177
 
-    .line 419
+    .line 431
     :cond_123
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
@@ -701,7 +701,7 @@
 
     goto :goto_177
 
-    .line 422
+    .line 434
     :cond_132
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
@@ -711,7 +711,7 @@
 
     if-eqz v0, :cond_143
 
-    .line 423
+    .line 435
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmShutterHook(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;
@@ -720,7 +720,7 @@
 
     invoke-interface {v0, p1, p2}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->onShutterClick(II)Z
 
-    .line 425
+    .line 437
     :cond_143
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
@@ -736,7 +736,7 @@
 
     move-result-object p0
 
-    .line 427
+    .line 439
     :cond_151
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
@@ -744,28 +744,28 @@
 
     if-eqz v0, :cond_177
 
-    .line 428
+    .line 440
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/util/Map$Entry;
 
-    .line 429
+    .line 441
     invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;
 
-    .line 431
+    .line 443
     invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/lang/String;
 
-    .line 430
+    .line 442
     invoke-static {v0}, Lcom/transsion/camera/utils/PriorityConcurrentSkipListMap;->getPriorityByKey(Ljava/lang/String;)I
 
     move-result v0
@@ -774,7 +774,7 @@
 
     if-eqz v1, :cond_151
 
-    .line 434
+    .line 446
     invoke-interface {v1, p1, p2}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->onShutterClick(II)Z
 
     move-result v0
@@ -785,7 +785,7 @@
     :goto_177
     return-void
 
-    .line 394
+    .line 406
     :cond_178
     :goto_178
     invoke-static {}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -836,7 +836,7 @@
 .method public onShutterDown()V
     .registers 4
 
-    .line 370
+    .line 382
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmInSwitchingDevice(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Z
@@ -845,7 +845,7 @@
 
     if-eqz v0, :cond_27
 
-    .line 371
+    .line 383
     invoke-static {}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -874,7 +874,7 @@
 
     return-void
 
-    .line 374
+    .line 386
     :cond_27
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
@@ -887,7 +887,7 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$ICameraOperationControl;->notifyRawActionToAppUI(I)V
 
-    .line 375
+    .line 387
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmShutterListeners(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Lcom/transsion/camera/utils/PriorityConcurrentSkipListMap;
@@ -902,7 +902,7 @@
 
     move-result-object p0
 
-    .line 377
+    .line 389
     :cond_40
     :goto_40
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
@@ -911,14 +911,14 @@
 
     if-eqz v0, :cond_58
 
-    .line 378
+    .line 390
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/util/Map$Entry;
 
-    .line 379
+    .line 391
     invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v0
@@ -927,7 +927,7 @@
 
     if-eqz v0, :cond_40
 
-    .line 381
+    .line 393
     invoke-interface {v0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->onShutterDown()V
 
     goto :goto_40
@@ -939,7 +939,7 @@
 .method public onShutterLongClick(II)V
     .registers 5
 
-    .line 442
+    .line 454
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmIsIntentPhotoModeSaving(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Z
@@ -950,7 +950,7 @@
 
     goto/16 :goto_a8
 
-    .line 445
+    .line 457
     :cond_a
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
@@ -964,7 +964,7 @@
 
     if-eq p1, v0, :cond_3c
 
-    .line 446
+    .line 458
     invoke-static {}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p2
@@ -999,7 +999,7 @@
 
     return-void
 
-    .line 449
+    .line 461
     :cond_3c
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
@@ -1009,7 +1009,7 @@
 
     if-eqz v0, :cond_63
 
-    .line 450
+    .line 462
     invoke-static {}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -1038,7 +1038,7 @@
 
     return-void
 
-    .line 453
+    .line 465
     :cond_63
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
@@ -1048,7 +1048,7 @@
 
     if-eqz v0, :cond_74
 
-    .line 454
+    .line 466
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmShutterHook(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;
@@ -1057,7 +1057,7 @@
 
     invoke-interface {v0, p1, p2}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->onShutterLongClick(II)Z
 
-    .line 456
+    .line 468
     :cond_74
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
@@ -1073,7 +1073,7 @@
 
     move-result-object p0
 
-    .line 458
+    .line 470
     :cond_82
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
@@ -1081,28 +1081,28 @@
 
     if-eqz v0, :cond_a8
 
-    .line 459
+    .line 471
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/util/Map$Entry;
 
-    .line 460
+    .line 472
     invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;
 
-    .line 462
+    .line 474
     invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/lang/String;
 
-    .line 461
+    .line 473
     invoke-static {v0}, Lcom/transsion/camera/utils/PriorityConcurrentSkipListMap;->getPriorityByKey(Ljava/lang/String;)I
 
     move-result v0
@@ -1111,7 +1111,7 @@
 
     if-eqz v1, :cond_82
 
-    .line 465
+    .line 477
     invoke-interface {v1, p1, p2}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->onShutterLongClick(II)Z
 
     move-result v0
@@ -1193,7 +1193,7 @@
 .method public onSwipeTouchDown()V
     .registers 2
 
-    .line 365
+    .line 377
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     const/4 v0, 0x0
@@ -1206,17 +1206,69 @@
 .method public onSwipeTouchUp()V
     .registers 3
 
-    .line 359
+    .line 371
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     const/4 v1, 0x1
 
     invoke-static {v0, v1}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fputmFloatingShutterHideEnd(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;Z)V
 
-    .line 360
+    .line 372
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
 
     invoke-static {p0, v1}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fputmSwipeTouchUp(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;Z)V
 
+    return-void
+.end method
+
+.method public pauseResumeRecording()V
+    .registers 2
+
+    .line 344
+    iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ShutterUIManager$ShutterListenerImpl;->this$0:Lcom/transsion/camera/app/ui/manager/ShutterUIManager;
+
+    invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/ShutterUIManager;->-$$Nest$fgetmShutterListeners(Lcom/transsion/camera/app/ui/manager/ShutterUIManager;)Lcom/transsion/camera/utils/PriorityConcurrentSkipListMap;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/util/AbstractMap;->entrySet()Ljava/util/Set;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    .line 346
+    :cond_e
+    :goto_e
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_26
+
+    .line 347
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/Map$Entry;
+
+    .line 348
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;
+
+    if-eqz v0, :cond_e
+
+    .line 350
+    invoke-interface {v0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
+
+    goto :goto_e
+
+    :cond_26
     return-void
 .end method

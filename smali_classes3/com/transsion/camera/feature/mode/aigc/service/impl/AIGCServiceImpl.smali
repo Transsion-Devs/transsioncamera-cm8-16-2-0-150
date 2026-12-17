@@ -397,7 +397,7 @@
 
     move-result-object p1
 
-    const-string v0, "templateCode"
+    const-string/jumbo v0, "templateCode"
 
     invoke-interface {p0, v0, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 

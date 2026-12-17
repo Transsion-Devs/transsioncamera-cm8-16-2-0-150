@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;)V
     .registers 2
 
-    .line 759
+    .line 770
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public bridge synthetic onStatusChanged(Ljava/lang/String;Ljava/lang/Object;)V
     .registers 3
 
-    .line 759
+    .line 770
     check-cast p2, Ljava/lang/String;
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;->onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
@@ -49,7 +49,7 @@
 .method public onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
     .registers 8
 
-    .line 762
+    .line 773
     sget-object v0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -74,7 +74,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 763
+    .line 774
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
@@ -89,9 +89,9 @@
 
     const/4 v4, -0x1
 
-    sparse-switch v0, :sswitch_data_8a
+    sparse-switch v0, :sswitch_data_a8
 
-    goto :goto_58
+    goto :goto_63
 
     :sswitch_2d
     const-string v0, "key_shutter_sound"
@@ -102,12 +102,12 @@
 
     if-nez p1, :cond_36
 
-    goto :goto_58
+    goto :goto_63
 
     :cond_36
-    move v4, v3
+    const/4 v4, 0x4
 
-    goto :goto_58
+    goto :goto_63
 
     :sswitch_38
     const-string v0, "key_start_gesture_self_timer"
@@ -118,12 +118,12 @@
 
     if-nez p1, :cond_41
 
-    goto :goto_58
+    goto :goto_63
 
     :cond_41
-    move v4, v1
+    move v4, v3
 
-    goto :goto_58
+    goto :goto_63
 
     :sswitch_43
     const-string v0, "key_self_timer"
@@ -134,12 +134,12 @@
 
     if-nez p1, :cond_4c
 
-    goto :goto_58
+    goto :goto_63
 
     :cond_4c
-    move v4, v2
+    move v4, v1
 
-    goto :goto_58
+    goto :goto_63
 
     :sswitch_4e
     const-string v0, "key_start_self_timer"
@@ -150,18 +150,34 @@
 
     if-nez p1, :cond_57
 
-    goto :goto_58
+    goto :goto_63
 
     :cond_57
+    move v4, v2
+
+    goto :goto_63
+
+    :sswitch_59
+    const-string v0, "key_stop_self_timer"
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_62
+
+    goto :goto_63
+
+    :cond_62
     const/4 v4, 0x0
 
-    :goto_58
-    packed-switch v4, :pswitch_data_9c
+    :goto_63
+    packed-switch v4, :pswitch_data_be
 
-    return-void
+    goto :goto_a7
 
-    .line 765
-    :pswitch_5c
+    .line 776
+    :pswitch_67
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     const-string v0, "on"
@@ -172,62 +188,87 @@
 
     invoke-static {p1, p2}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->-$$Nest$fputmSoundEnable(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;Z)V
 
-    .line 766
+    .line 777
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     invoke-static {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->-$$Nest$mloadSelfTimerSoundIfNeed(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;)V
 
     return-void
 
-    .line 776
-    :pswitch_6d
+    .line 787
+    :pswitch_78
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     invoke-static {p1, v3}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->-$$Nest$fputmCurrentPriority(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;I)V
 
-    .line 777
+    .line 788
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     invoke-static {p0, p2, v1}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->-$$Nest$mstartSelfTimerImmediately(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;Ljava/lang/String;I)V
 
     return-void
 
-    .line 769
-    :pswitch_78
+    .line 780
+    :pswitch_83
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     invoke-static {p0, p2}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->-$$Nest$monSelfTimerStatusChanged(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;Ljava/lang/String;)V
 
     return-void
 
-    .line 772
-    :pswitch_7e
+    .line 783
+    :pswitch_89
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     invoke-static {p1, v3}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->-$$Nest$fputmCurrentPriority(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;I)V
 
-    .line 773
+    .line 784
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     invoke-static {p0, p2, v2}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->-$$Nest$mstartSelfTimerImmediately(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;Ljava/lang/String;I)V
 
     return-void
 
-    nop
+    .line 791
+    :pswitch_94
+    iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
-    :sswitch_data_8a
+    invoke-static {p1}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->-$$Nest$fgetmSelfTimerState(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;)Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string p2, "self_timer_start"
+
+    invoke-virtual {p2, p1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_a7
+
+    .line 792
+    iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$1;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
+
+    invoke-static {p0, v2}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->-$$Nest$minterruptTimerDirectly(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;Z)V
+
+    :cond_a7
+    :goto_a7
+    return-void
+
+    :sswitch_data_a8
     .sparse-switch
+        -0x1bf080f1 -> :sswitch_59
         0x2cf55e6f -> :sswitch_4e
         0x30a2e672 -> :sswitch_43
         0x5d403225 -> :sswitch_38
         0x6467fc5d -> :sswitch_2d
     .end sparse-switch
 
-    :pswitch_data_9c
+    :pswitch_data_be
     .packed-switch 0x0
-        :pswitch_7e
+        :pswitch_94
+        :pswitch_89
+        :pswitch_83
         :pswitch_78
-        :pswitch_6d
-        :pswitch_5c
+        :pswitch_67
     .end packed-switch
 .end method

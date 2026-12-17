@@ -28,7 +28,7 @@
     invoke-direct {p0}, Landroidx/collection/ArrayMap;-><init>()V
 
     .line 40
-    const-string v0, "supernight_filter_off"
+    const-string/jumbo v0, "supernight_filter_off"
 
     const/4 v1, 0x0
 

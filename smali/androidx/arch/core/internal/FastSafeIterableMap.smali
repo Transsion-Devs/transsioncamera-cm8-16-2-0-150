@@ -4,17 +4,17 @@
 
 
 # instance fields
-.field private mHashMap:Ljava/util/HashMap;
+.field private final mHashMap:Ljava/util/HashMap;
 
 
 # direct methods
 .method public constructor <init>()V
     .registers 2
 
-    .line 35
+    .line 36
     invoke-direct {p0}, Landroidx/arch/core/internal/SafeIterableMap;-><init>()V
 
-    .line 37
+    .line 38
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
@@ -29,14 +29,14 @@
 .method public ceil(Ljava/lang/Object;)Ljava/util/Map$Entry;
     .registers 3
 
-    .line 75
+    .line 79
     invoke-virtual {p0, p1}, Landroidx/arch/core/internal/FastSafeIterableMap;->contains(Ljava/lang/Object;)Z
 
     move-result v0
 
     if-eqz v0, :cond_11
 
-    .line 76
+    .line 80
     iget-object p0, p0, Landroidx/arch/core/internal/FastSafeIterableMap;->mHashMap:Ljava/util/HashMap;
 
     invoke-virtual {p0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -58,7 +58,7 @@
 .method public contains(Ljava/lang/Object;)Z
     .registers 2
 
-    .line 66
+    .line 69
     iget-object p0, p0, Landroidx/arch/core/internal/FastSafeIterableMap;->mHashMap:Ljava/util/HashMap;
 
     invoke-virtual {p0, p1}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
@@ -71,7 +71,7 @@
 .method protected get(Ljava/lang/Object;)Landroidx/arch/core/internal/SafeIterableMap$Entry;
     .registers 2
 
-    .line 41
+    .line 44
     iget-object p0, p0, Landroidx/arch/core/internal/FastSafeIterableMap;->mHashMap:Ljava/util/HashMap;
 
     invoke-virtual {p0, p1}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -86,19 +86,19 @@
 .method public putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
     .registers 4
 
-    .line 46
+    .line 49
     invoke-virtual {p0, p1}, Landroidx/arch/core/internal/FastSafeIterableMap;->get(Ljava/lang/Object;)Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     move-result-object v0
 
     if-eqz v0, :cond_9
 
-    .line 48
+    .line 51
     iget-object p0, v0, Landroidx/arch/core/internal/SafeIterableMap$Entry;->mValue:Ljava/lang/Object;
 
     return-object p0
 
-    .line 50
+    .line 53
     :cond_9
     iget-object v0, p0, Landroidx/arch/core/internal/FastSafeIterableMap;->mHashMap:Ljava/util/HashMap;
 
@@ -116,12 +116,12 @@
 .method public remove(Ljava/lang/Object;)Ljava/lang/Object;
     .registers 3
 
-    .line 56
+    .line 59
     invoke-super {p0, p1}, Landroidx/arch/core/internal/SafeIterableMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 57
+    .line 60
     iget-object p0, p0, Landroidx/arch/core/internal/FastSafeIterableMap;->mHashMap:Ljava/util/HashMap;
 
     invoke-virtual {p0, p1}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;

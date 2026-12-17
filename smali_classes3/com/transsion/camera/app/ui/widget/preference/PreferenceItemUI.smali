@@ -375,7 +375,7 @@
     .line 494
     array-length v0, v0
 
-    if-nez v0, :cond_49
+    if-nez v0, :cond_4a
 
     .line 495
     sget-object v0, Lcom/transsion/camera/app/ui/widget/preference/PreferenceItemUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -384,7 +384,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "support value is null! "
+    const-string/jumbo v3, "support value is null! "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -402,7 +402,7 @@
 
     return v1
 
-    :cond_49
+    :cond_4a
     const/4 p0, 0x1
 
     return p0

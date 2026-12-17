@@ -805,7 +805,7 @@
 
     iget-boolean v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsLivePhotoAIFrameSelectionSupport:Z
 
-    if-eqz v0, :cond_53
+    if-eqz v0, :cond_54
 
     .line 398
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/livephoto/LiveMediaRecorder;->mBstAIFrameSlFilterGuard:Ljava/lang/Object;
@@ -839,7 +839,7 @@
     :catchall_2d
     move-exception p0
 
-    goto :goto_51
+    goto :goto_52
 
     .line 403
     :cond_2f
@@ -861,7 +861,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "start: isInitSuccess: "
+    const-string/jumbo v3, "start: isInitSuccess: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -878,14 +878,14 @@
 
     return-void
 
-    :goto_51
+    :goto_52
     monitor-exit v0
-    :try_end_52
-    .catchall {:try_start_19 .. :try_end_52} :catchall_2d
+    :try_end_53
+    .catchall {:try_start_19 .. :try_end_53} :catchall_2d
 
     throw p0
 
-    :cond_53
+    :cond_54
     return-void
 .end method
 

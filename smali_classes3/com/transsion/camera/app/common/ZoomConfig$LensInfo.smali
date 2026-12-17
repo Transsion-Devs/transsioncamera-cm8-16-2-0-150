@@ -33,6 +33,8 @@
 
 .field private mStartRatio:I
 
+.field private mZoomRatio:I
+
 
 # direct methods
 .method static bridge synthetic -$$Nest$fgetmCameraId(Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;)Ljava/lang/String;
@@ -70,7 +72,7 @@
 
     const/4 v0, 0x0
 
-    .line 296
+    .line 297
     new-array v0, v0, [Ljava/lang/String;
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mFocalLength:[Ljava/lang/String;
@@ -83,7 +85,7 @@
 .method public containsRatio(I)Z
     .registers 6
 
-    .line 368
+    .line 378
     iget v0, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mStartRatio:I
 
     iget v1, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mEndRatio:I
@@ -101,7 +103,7 @@
     :cond_b
     return v2
 
-    .line 372
+    .line 382
     :cond_c
     iget-boolean p0, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mIsEndRatioIncluding:Z
 
@@ -130,7 +132,7 @@
 .method public getBaseRatio()I
     .registers 1
 
-    .line 313
+    .line 323
     iget p0, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mBaseRatio:I
 
     return p0
@@ -139,7 +141,7 @@
 .method public getCameraId()Ljava/lang/String;
     .registers 1
 
-    .line 355
+    .line 365
     iget-object p0, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mCameraId:Ljava/lang/String;
 
     return-object p0
@@ -148,7 +150,7 @@
 .method public getCurrentRatio()I
     .registers 1
 
-    .line 337
+    .line 347
     iget p0, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mCurrentRatio:I
 
     return p0
@@ -157,7 +159,7 @@
 .method public getFixedRatio()I
     .registers 1
 
-    .line 346
+    .line 356
     iget p0, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mFixedRatio:I
 
     return p0
@@ -166,7 +168,7 @@
 .method public getFocalLengths()[Ljava/lang/String;
     .registers 1
 
-    .line 364
+    .line 374
     iget-object p0, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mFocalLength:[Ljava/lang/String;
 
     return-object p0
@@ -175,7 +177,7 @@
 .method public getLensType()I
     .registers 1
 
-    .line 304
+    .line 305
     iget p0, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mLensType:I
 
     return p0
@@ -184,8 +186,17 @@
 .method public getStartRatio()I
     .registers 1
 
-    .line 328
+    .line 338
     iget p0, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mStartRatio:I
+
+    return p0
+.end method
+
+.method public getZoomRatio()I
+    .registers 1
+
+    .line 309
+    iget p0, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mZoomRatio:I
 
     return p0
 .end method
@@ -193,7 +204,7 @@
 .method public setBaseRatio(I)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
     .registers 2
 
-    .line 308
+    .line 318
     iput p1, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mBaseRatio:I
 
     return-object p0
@@ -202,7 +213,7 @@
 .method public setCameraId(Ljava/lang/String;)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
     .registers 2
 
-    .line 350
+    .line 360
     iput-object p1, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mCameraId:Ljava/lang/String;
 
     return-object p0
@@ -211,7 +222,7 @@
 .method public setCurrentRatio(I)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
     .registers 2
 
-    .line 332
+    .line 342
     iput p1, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mCurrentRatio:I
 
     return-object p0
@@ -220,7 +231,7 @@
 .method public setFixedRatio(I)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
     .registers 2
 
-    .line 341
+    .line 351
     iput p1, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mFixedRatio:I
 
     return-object p0
@@ -229,7 +240,7 @@
 .method public varargs setFocalLength([Ljava/lang/String;)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
     .registers 2
 
-    .line 359
+    .line 369
     iput-object p1, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mFocalLength:[Ljava/lang/String;
 
     return-object p0
@@ -238,7 +249,7 @@
 .method public setLensType(I)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
     .registers 2
 
-    .line 299
+    .line 300
     iput p1, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mLensType:I
 
     return-object p0
@@ -249,7 +260,7 @@
 
     const/4 v0, 0x0
 
-    .line 317
+    .line 327
     invoke-virtual {p0, p1, p2, v0}, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->setRatioRange(IIZ)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
 
     move-result-object p0
@@ -260,14 +271,23 @@
 .method public setRatioRange(IIZ)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
     .registers 4
 
-    .line 321
+    .line 331
     iput p1, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mStartRatio:I
 
-    .line 322
+    .line 332
     iput p2, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mEndRatio:I
 
-    .line 323
+    .line 333
     iput-boolean p3, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mIsEndRatioIncluding:Z
+
+    return-object p0
+.end method
+
+.method public setZoomRatio(I)Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;
+    .registers 2
+
+    .line 313
+    iput p1, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mZoomRatio:I
 
     return-object p0
 .end method
@@ -275,7 +295,7 @@
 .method public toString()Ljava/lang/String;
     .registers 3
 
-    .line 380
+    .line 390
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -285,6 +305,22 @@
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     iget v1, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mLensType:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, ", mZoomRatio="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v1, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mZoomRatio:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, ", mBaseRatio="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v1, p0, Lcom/transsion/camera/app/common/ZoomConfig$LensInfo;->mBaseRatio:I
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 

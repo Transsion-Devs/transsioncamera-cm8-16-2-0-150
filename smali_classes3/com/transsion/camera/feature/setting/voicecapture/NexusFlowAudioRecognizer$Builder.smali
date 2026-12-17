@@ -17,8 +17,6 @@
 # instance fields
 .field private callback:Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;
 
-.field private context:Landroid/content/Context;
-
 .field private initLanguage:Ljava/lang/String;
 
 .field private sessionLanguage:Ljava/lang/String;
@@ -30,15 +28,6 @@
 
     .line 0
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;->callback:Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;
-
-    return-object p0
-.end method
-
-.method static bridge synthetic -$$Nest$fgetcontext(Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;)Landroid/content/Context;
-    .registers 1
-
-    .line 0
-    iget-object p0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;->context:Landroid/content/Context;
 
     return-object p0
 .end method
@@ -64,15 +53,15 @@
 .method public constructor <init>()V
     .registers 2
 
-    .line 239
+    .line 277
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 240
+    .line 278
     const-string v0, "ENGLISH"
 
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;->initLanguage:Ljava/lang/String;
 
-    .line 241
+    .line 279
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;->sessionLanguage:Ljava/lang/String;
 
     return-void
@@ -83,7 +72,7 @@
 .method public build()Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;
     .registers 3
 
-    .line 266
+    .line 298
     new-instance v0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer;
 
     const/4 v1, 0x0
@@ -96,17 +85,8 @@
 .method public setCallback(Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;)Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;
     .registers 2
 
-    .line 261
+    .line 293
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;->callback:Lcom/transsion/camera/featurelibs/voicerecorder/IRecognitionCallback;
-
-    return-object p0
-.end method
-
-.method public setContext(Landroid/content/Context;)Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;
-    .registers 2
-
-    .line 256
-    iput-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/NexusFlowAudioRecognizer$Builder;->context:Landroid/content/Context;
 
     return-object p0
 .end method
@@ -118,7 +98,7 @@
 
     goto :goto_5
 
-    .line 246
+    .line 283
     :cond_3
     const-string p1, "ENGLISH"
 
@@ -135,7 +115,7 @@
 
     goto :goto_5
 
-    .line 251
+    .line 288
     :cond_3
     const-string p1, "ENGLISH"
 

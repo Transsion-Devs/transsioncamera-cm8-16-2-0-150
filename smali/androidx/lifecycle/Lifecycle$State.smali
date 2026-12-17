@@ -29,10 +29,30 @@
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .registers 7
+.method private static final synthetic $values()[Landroidx/lifecycle/Lifecycle$State;
+    .registers 5
 
-    .line 253
+    sget-object v0, Landroidx/lifecycle/Lifecycle$State;->DESTROYED:Landroidx/lifecycle/Lifecycle$State;
+
+    sget-object v1, Landroidx/lifecycle/Lifecycle$State;->INITIALIZED:Landroidx/lifecycle/Lifecycle$State;
+
+    sget-object v2, Landroidx/lifecycle/Lifecycle$State;->CREATED:Landroidx/lifecycle/Lifecycle$State;
+
+    sget-object v3, Landroidx/lifecycle/Lifecycle$State;->STARTED:Landroidx/lifecycle/Lifecycle$State;
+
+    sget-object v4, Landroidx/lifecycle/Lifecycle$State;->RESUMED:Landroidx/lifecycle/Lifecycle$State;
+
+    filled-new-array {v0, v1, v2, v3, v4}, [Landroidx/lifecycle/Lifecycle$State;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static constructor <clinit>()V
+    .registers 3
+
+    .line 259
     new-instance v0, Landroidx/lifecycle/Lifecycle$State;
 
     const-string v1, "DESTROYED"
@@ -43,52 +63,51 @@
 
     sput-object v0, Landroidx/lifecycle/Lifecycle$State;->DESTROYED:Landroidx/lifecycle/Lifecycle$State;
 
-    .line 260
-    new-instance v1, Landroidx/lifecycle/Lifecycle$State;
+    .line 266
+    new-instance v0, Landroidx/lifecycle/Lifecycle$State;
 
-    const-string v2, "INITIALIZED"
+    const-string v1, "INITIALIZED"
 
-    const/4 v3, 0x1
+    const/4 v2, 0x1
 
-    invoke-direct {v1, v2, v3}, Landroidx/lifecycle/Lifecycle$State;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Landroidx/lifecycle/Lifecycle$State;-><init>(Ljava/lang/String;I)V
 
-    sput-object v1, Landroidx/lifecycle/Lifecycle$State;->INITIALIZED:Landroidx/lifecycle/Lifecycle$State;
+    sput-object v0, Landroidx/lifecycle/Lifecycle$State;->INITIALIZED:Landroidx/lifecycle/Lifecycle$State;
 
-    .line 270
-    new-instance v2, Landroidx/lifecycle/Lifecycle$State;
+    .line 276
+    new-instance v0, Landroidx/lifecycle/Lifecycle$State;
 
-    const-string v3, "CREATED"
+    const-string v1, "CREATED"
 
-    const/4 v4, 0x2
+    const/4 v2, 0x2
 
-    invoke-direct {v2, v3, v4}, Landroidx/lifecycle/Lifecycle$State;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Landroidx/lifecycle/Lifecycle$State;-><init>(Ljava/lang/String;I)V
 
-    sput-object v2, Landroidx/lifecycle/Lifecycle$State;->CREATED:Landroidx/lifecycle/Lifecycle$State;
-
-    .line 280
-    new-instance v3, Landroidx/lifecycle/Lifecycle$State;
-
-    const-string v4, "STARTED"
-
-    const/4 v5, 0x3
-
-    invoke-direct {v3, v4, v5}, Landroidx/lifecycle/Lifecycle$State;-><init>(Ljava/lang/String;I)V
-
-    sput-object v3, Landroidx/lifecycle/Lifecycle$State;->STARTED:Landroidx/lifecycle/Lifecycle$State;
+    sput-object v0, Landroidx/lifecycle/Lifecycle$State;->CREATED:Landroidx/lifecycle/Lifecycle$State;
 
     .line 286
-    new-instance v4, Landroidx/lifecycle/Lifecycle$State;
+    new-instance v0, Landroidx/lifecycle/Lifecycle$State;
 
-    const-string v5, "RESUMED"
+    const-string v1, "STARTED"
 
-    const/4 v6, 0x4
+    const/4 v2, 0x3
 
-    invoke-direct {v4, v5, v6}, Landroidx/lifecycle/Lifecycle$State;-><init>(Ljava/lang/String;I)V
+    invoke-direct {v0, v1, v2}, Landroidx/lifecycle/Lifecycle$State;-><init>(Ljava/lang/String;I)V
 
-    sput-object v4, Landroidx/lifecycle/Lifecycle$State;->RESUMED:Landroidx/lifecycle/Lifecycle$State;
+    sput-object v0, Landroidx/lifecycle/Lifecycle$State;->STARTED:Landroidx/lifecycle/Lifecycle$State;
 
-    .line 246
-    filled-new-array {v0, v1, v2, v3, v4}, [Landroidx/lifecycle/Lifecycle$State;
+    .line 292
+    new-instance v0, Landroidx/lifecycle/Lifecycle$State;
+
+    const-string v1, "RESUMED"
+
+    const/4 v2, 0x4
+
+    invoke-direct {v0, v1, v2}, Landroidx/lifecycle/Lifecycle$State;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Landroidx/lifecycle/Lifecycle$State;->RESUMED:Landroidx/lifecycle/Lifecycle$State;
+
+    invoke-static {}, Landroidx/lifecycle/Lifecycle$State;->$values()[Landroidx/lifecycle/Lifecycle$State;
 
     move-result-object v0
 
@@ -100,7 +119,7 @@
 .method private constructor <init>(Ljava/lang/String;I)V
     .registers 3
 
-    .line 247
+    .line 253
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
@@ -109,7 +128,6 @@
 .method public static valueOf(Ljava/lang/String;)Landroidx/lifecycle/Lifecycle$State;
     .registers 2
 
-    .line 246
     const-class v0, Landroidx/lifecycle/Lifecycle$State;
 
     invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
@@ -124,10 +142,9 @@
 .method public static values()[Landroidx/lifecycle/Lifecycle$State;
     .registers 1
 
-    .line 246
     sget-object v0, Landroidx/lifecycle/Lifecycle$State;->$VALUES:[Landroidx/lifecycle/Lifecycle$State;
 
-    invoke-virtual {v0}, [Landroidx/lifecycle/Lifecycle$State;->clone()Ljava/lang/Object;
+    invoke-virtual {v0}, [Ljava/lang/Object;->clone()Ljava/lang/Object;
 
     move-result-object v0
 
@@ -138,21 +155,25 @@
 
 
 # virtual methods
-.method public isAtLeast(Landroidx/lifecycle/Lifecycle$State;)Z
-    .registers 2
+.method public final isAtLeast(Landroidx/lifecycle/Lifecycle$State;)Z
+    .registers 3
 
-    .line 295
+    const-string v0, "state"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 301
     invoke-virtual {p0, p1}, Ljava/lang/Enum;->compareTo(Ljava/lang/Enum;)I
 
     move-result p0
 
-    if-ltz p0, :cond_8
+    if-ltz p0, :cond_d
 
     const/4 p0, 0x1
 
     return p0
 
-    :cond_8
+    :cond_d
     const/4 p0, 0x0
 
     return p0

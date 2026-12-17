@@ -5,6 +5,7 @@
 # interfaces
 .implements Landroidx/lifecycle/LifecycleOwner;
 .implements Landroidx/lifecycle/ViewModelStoreOwner;
+.implements Landroidx/lifecycle/HasDefaultViewModelProviderFactory;
 .implements Landroidx/savedstate/SavedStateRegistryOwner;
 .implements Landroidx/activity/OnBackPressedDispatcherOwner;
 .implements Landroidx/activity/result/ActivityResultRegistryOwner;

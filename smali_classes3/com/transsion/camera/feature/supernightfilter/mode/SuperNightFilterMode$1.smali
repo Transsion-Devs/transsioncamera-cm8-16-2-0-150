@@ -42,14 +42,14 @@
 
     move-result v0
 
-    if-eqz v0, :cond_13
+    if-eqz v0, :cond_14
 
     .line 129
     invoke-static {}, Lcom/transsion/camera/feature/supernightfilter/mode/SuperNightFilterMode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
 
-    const-string p1, "surfaceDestroy,draw return"
+    const-string/jumbo p1, "surfaceDestroy,draw return"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -58,7 +58,7 @@
     return p0
 
     .line 132
-    :cond_13
+    :cond_14
     iget-object p0, p0, Lcom/transsion/camera/feature/supernightfilter/mode/SuperNightFilterMode$1;->this$0:Lcom/transsion/camera/feature/supernightfilter/mode/SuperNightFilterMode;
 
     invoke-static {p0, p1, p2, p4, p3}, Lcom/transsion/camera/feature/supernightfilter/mode/SuperNightFilterMode;->-$$Nest$mdrawPreview(Lcom/transsion/camera/feature/supernightfilter/mode/SuperNightFilterMode;Landroid/graphics/SurfaceTexture;III)Z
@@ -116,7 +116,7 @@
 
     move-result-object p0
 
-    const-string p1, "surfaceCreatedCallback()"
+    const-string/jumbo p1, "surfaceCreatedCallback()"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -131,7 +131,7 @@
 
     move-result-object p1
 
-    const-string v0, "surfaceDestroycallback"
+    const-string/jumbo v0, "surfaceDestroycallback"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

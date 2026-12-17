@@ -22,14 +22,14 @@
 .method constructor <init>(Lcom/transsion/camera/app/common/mode/ModeManager;)V
     .registers 3
 
-    .line 213
+    .line 216
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
     move-result-object v0
 
     invoke-direct {p0, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 214
+    .line 217
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -44,10 +44,10 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 4
 
-    .line 219
+    .line 222
     invoke-super {p0, p1}, Landroid/os/Handler;->handleMessage(Landroid/os/Message;)V
 
-    .line 221
+    .line 224
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/ModeManager$MainHandler;->mModeCache:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -58,7 +58,7 @@
 
     if-nez p0, :cond_17
 
-    .line 223
+    .line 226
     invoke-static {}, Lcom/transsion/camera/app/common/mode/ModeManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -69,7 +69,7 @@
 
     return-void
 
-    .line 227
+    .line 230
     :cond_17
     iget v0, p1, Landroid/os/Message;->what:I
 
@@ -83,7 +83,7 @@
 
     if-eq v0, v1, :cond_3c
 
-    .line 241
+    .line 244
     invoke-static {}, Lcom/transsion/camera/app/common/mode/ModeManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -108,13 +108,13 @@
 
     return-void
 
-    .line 237
+    .line 240
     :cond_3c
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/ModeManager;->-$$Nest$mhandlerPreviewViewChanged(Lcom/transsion/camera/app/common/mode/ModeManager;)V
 
     return-void
 
-    .line 233
+    .line 236
     :cond_40
     iget-object p1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
@@ -124,7 +124,7 @@
 
     return-void
 
-    .line 229
+    .line 232
     :cond_48
     iget-object v0, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 

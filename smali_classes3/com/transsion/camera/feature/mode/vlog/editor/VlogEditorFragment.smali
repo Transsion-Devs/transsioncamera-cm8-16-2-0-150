@@ -808,9 +808,9 @@
     .line 84
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/AbstractReviewFragment;->mActivity:Landroid/app/Activity;
 
-    new-instance v1, Landroidx/window/layout/WindowInfoTrackerImpl$windowLayoutInfo$1$$ExternalSyntheticLambda1;
+    new-instance v1, Landroidx/profileinstaller/ProfileInstallReceiver$$ExternalSyntheticLambda0;
 
-    invoke-direct {v1}, Landroidx/window/layout/WindowInfoTrackerImpl$windowLayoutInfo$1$$ExternalSyntheticLambda1;-><init>()V
+    invoke-direct {v1}, Landroidx/profileinstaller/ProfileInstallReceiver$$ExternalSyntheticLambda0;-><init>()V
 
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/vlog/editor/VlogEditorFragment;->mLayoutStateChangeCB:Lcom/transsion/camera/feature/mode/vlog/editor/VlogEditorFragment$LayoutStateChangeCallback;
 

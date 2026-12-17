@@ -170,52 +170,52 @@
 
     move-result-object p1
 
-    if-eqz p1, :cond_20
+    if-eqz p1, :cond_21
 
     .line 88
     new-instance v4, Lcom/transsion/camera/app/common/ai/AIResponse;
 
-    const-string v5, "success"
+    const-string/jumbo v5, "success"
 
     const/4 v6, 0x0
 
     invoke-direct {v4, v6, v5, p1}, Lcom/transsion/camera/app/common/ai/AIResponse;-><init>(ILjava/lang/String;[B)V
 
-    goto :goto_26
+    goto :goto_27
 
-    :catchall_1b
+    :catchall_1c
     move-exception p1
 
-    goto :goto_73
+    goto :goto_74
 
-    :catch_1d
+    :catch_1e
     move-exception p1
 
     move-object v4, v2
 
-    goto :goto_33
+    goto :goto_34
 
     .line 90
-    :cond_20
+    :cond_21
     new-instance v4, Lcom/transsion/camera/app/common/ai/AIResponse;
 
     const/4 p1, 0x2
 
     invoke-direct {v4, p1, v0, v2}, Lcom/transsion/camera/app/common/ai/AIResponse;-><init>(ILjava/lang/String;[B)V
-    :try_end_26
-    .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_26} :catch_1d
-    .catchall {:try_start_5 .. :try_end_26} :catchall_1b
+    :try_end_27
+    .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_27} :catch_1e
+    .catchall {:try_start_5 .. :try_end_27} :catchall_1c
 
     .line 93
-    :goto_26
-    :try_start_26
+    :goto_27
+    :try_start_27
     invoke-interface {p2, p3, v4}, Lcom/transsion/camera/featurelibs/aicommon/service/IAIService$IRequestCallBack;->onResponse(Lcom/transsion/camera/app/common/ai/AIRequest;Lcom/transsion/camera/app/common/ai/AIResponse;)V
-    :try_end_29
-    .catch Ljava/lang/Exception; {:try_start_26 .. :try_end_29} :catch_32
-    .catchall {:try_start_26 .. :try_end_29} :catchall_1b
+    :try_end_2a
+    .catch Ljava/lang/Exception; {:try_start_27 .. :try_end_2a} :catch_33
+    .catchall {:try_start_27 .. :try_end_2a} :catchall_1c
 
     .line 109
-    :goto_29
+    :goto_2a
     invoke-static {v3, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 110
@@ -225,12 +225,12 @@
 
     return-void
 
-    :catch_32
+    :catch_33
     move-exception p1
 
     .line 95
-    :goto_33
-    :try_start_33
+    :goto_34
+    :try_start_34
     sget-object v3, Lcom/transsion/camera/feature/mode/aiartmuseum/service/impl/AIArtServiceImpl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -256,7 +256,7 @@
     .line 97
     instance-of v5, p1, Ljava/util/concurrent/ExecutionException;
 
-    if-eqz v5, :cond_6f
+    if-eqz v5, :cond_70
 
     .line 98
     invoke-virtual {p1}, Ljava/lang/Throwable;->getCause()Ljava/lang/Throwable;
@@ -266,7 +266,7 @@
     .line 99
     instance-of v5, p1, Lcom/gallery20/sdk/ai_art/network/AIArtProcessException;
 
-    if-eqz v5, :cond_6f
+    if-eqz v5, :cond_70
 
     .line 100
     check-cast p1, Lcom/gallery20/sdk/ai_art/network/AIArtProcessException;
@@ -282,7 +282,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_6f
+    if-eqz p1, :cond_70
 
     .line 102
     new-instance v4, Lcom/transsion/camera/app/common/ai/AIResponse;
@@ -292,15 +292,15 @@
     invoke-direct {v4, p1, v0, v2}, Lcom/transsion/camera/app/common/ai/AIResponse;-><init>(ILjava/lang/String;[B)V
 
     .line 107
-    :cond_6f
+    :cond_70
     invoke-interface {p2, p3, v4}, Lcom/transsion/camera/featurelibs/aicommon/service/IAIService$IRequestCallBack;->onResponse(Lcom/transsion/camera/app/common/ai/AIRequest;Lcom/transsion/camera/app/common/ai/AIResponse;)V
-    :try_end_72
-    .catchall {:try_start_33 .. :try_end_72} :catchall_1b
+    :try_end_73
+    .catchall {:try_start_34 .. :try_end_73} :catchall_1c
 
-    goto :goto_29
+    goto :goto_2a
 
     .line 109
-    :goto_73
+    :goto_74
     sget-object p2, Lcom/transsion/camera/feature/mode/aiartmuseum/service/impl/AIArtServiceImpl;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     invoke-static {p2, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V

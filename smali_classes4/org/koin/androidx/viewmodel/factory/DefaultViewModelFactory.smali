@@ -118,6 +118,28 @@
     return-object p0
 .end method
 
+.method public bridge synthetic create(Ljava/lang/Class;Landroidx/lifecycle/viewmodel/CreationExtras;)Landroidx/lifecycle/ViewModel;
+    .registers 3
+
+    .line 0
+    invoke-super {p0, p1, p2}, Landroidx/lifecycle/ViewModelProvider$Factory;->create(Ljava/lang/Class;Landroidx/lifecycle/viewmodel/CreationExtras;)Landroidx/lifecycle/ViewModel;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public bridge synthetic create(Lkotlin/reflect/KClass;Landroidx/lifecycle/viewmodel/CreationExtras;)Landroidx/lifecycle/ViewModel;
+    .registers 3
+
+    .line 0
+    invoke-super {p0, p1, p2}, Landroidx/lifecycle/ViewModelProvider$Factory;->create(Lkotlin/reflect/KClass;Landroidx/lifecycle/viewmodel/CreationExtras;)Landroidx/lifecycle/ViewModel;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method public final getParameters()Lorg/koin/androidx/viewmodel/ViewModelParameter;
     .registers 1
     .annotation system Ldalvik/annotation/Signature;

@@ -4152,7 +4152,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startHidePopSettingAnimation: "
+    const-string/jumbo v2, "startHidePopSettingAnimation: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4178,12 +4178,12 @@
 
     const/4 v2, 0x1
 
-    if-eq v0, v2, :cond_4d
+    if-eq v0, v2, :cond_4e
 
     .line 1500
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/PopSettingUI;->mTreasureBoxSupport:Z
 
-    if-eqz v0, :cond_52
+    if-eqz v0, :cond_53
 
     .line 1501
     iget-object v0, p0, Lcom/transsion/camera/app/ui/PopSettingUI;->mPopSettingContainer:Lcom/transsion/camera/app/ui/popsetting/PopSettingContainer;
@@ -4193,14 +4193,14 @@
     const/4 v0, 0x0
 
     .line 1502
-    :goto_37
+    :goto_38
     iget-object v1, p0, Lcom/transsion/camera/app/ui/PopSettingUI;->mTBItemHideAlphaAnimatorList:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->size()I
 
     move-result v1
 
-    if-ge v0, v1, :cond_52
+    if-ge v0, v1, :cond_53
 
     .line 1503
     iget-object v1, p0, Lcom/transsion/camera/app/ui/PopSettingUI;->mTBItemHideAlphaAnimatorList:Ljava/util/List;
@@ -4215,19 +4215,19 @@
 
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_37
+    goto :goto_38
 
     .line 1507
-    :cond_4d
+    :cond_4e
     iget-object v0, p0, Lcom/transsion/camera/app/ui/PopSettingUI;->mPopSettingContainer:Lcom/transsion/camera/app/ui/popsetting/PopSettingContainer;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setPivotX(F)V
 
     .line 1510
-    :cond_52
+    :cond_53
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/PopSettingUI;->mTreasureBoxSupport:Z
 
-    if-eqz v0, :cond_5b
+    if-eqz v0, :cond_5c
 
     .line 1511
     iget-object v0, p0, Lcom/transsion/camera/app/ui/PopSettingUI;->mHidePopSettingAnimator:Landroid/animation/Animator;
@@ -4235,7 +4235,7 @@
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/ui/PopSettingUI;->prepareHidePopSettingAnimation(Landroid/animation/Animator;)V
 
     .line 1513
-    :cond_5b
+    :cond_5c
     iget-object p0, p0, Lcom/transsion/camera/app/ui/PopSettingUI;->mHidePopSettingAnimator:Landroid/animation/Animator;
 
     invoke-virtual {p0}, Landroid/animation/Animator;->start()V

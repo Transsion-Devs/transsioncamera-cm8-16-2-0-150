@@ -3,7 +3,7 @@
 .source "SourceFile"
 
 # interfaces
-.implements Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;
+.implements Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/common/mode/CommonPhotoMode;)V
     .registers 2
 
-    .line 923
+    .line 930
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$2;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,29 +35,42 @@
 
 
 # virtual methods
-.method public onPreviewFrame(Landroid/media/Image;II)V
-    .registers 12
+.method public onPreviewFrame(Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
+    .registers 10
 
-    .line 926
+    .line 933
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$2;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/mode/CameraMode;->supportPostAlgoDeferRequest()Z
 
     move-result v0
 
-    if-eqz v0, :cond_2e
+    if-eqz v0, :cond_37
 
-    .line 927
-    invoke-static {p1}, Lcom/transsion/camera/utils/CameraUtil;->getNV21Buffer(Landroid/media/Image;)[B
+    .line 934
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getData()[B
 
     move-result-object v2
 
-    .line 928
+    if-nez v2, :cond_f
+
+    goto :goto_37
+
+    .line 938
+    :cond_f
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->getInstance()Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;
 
     move-result-object v1
 
-    invoke-virtual {p1}, Landroid/media/Image;->getTimestamp()J
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getWidth()I
+
+    move-result v3
+
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getHeight()I
+
+    move-result v4
+
+    invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;->getTimestamp()J
 
     move-result-wide v5
 
@@ -67,7 +80,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_29
+    if-eqz p1, :cond_32
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$2;->this$0:Lcom/transsion/camera/app/common/mode/CommonPhotoMode;
 
@@ -75,27 +88,24 @@
 
     move-result p0
 
-    if-eqz p0, :cond_29
+    if-eqz p0, :cond_32
 
     const/4 p0, 0x1
 
-    :goto_25
+    :goto_30
     move v7, p0
 
-    move v3, p2
+    goto :goto_34
 
-    move v4, p3
-
-    goto :goto_2b
-
-    :cond_29
+    :cond_32
     const/4 p0, 0x0
 
-    goto :goto_25
+    goto :goto_30
 
-    :goto_2b
+    :goto_34
     invoke-virtual/range {v1 .. v7}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->cacheBuffer([BIIJZ)V
 
-    :cond_2e
+    :cond_37
+    :goto_37
     return-void
 .end method

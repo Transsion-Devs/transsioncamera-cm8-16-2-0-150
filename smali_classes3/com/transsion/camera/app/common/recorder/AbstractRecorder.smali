@@ -118,7 +118,7 @@
     .line 33
     sget-object p0, Lcom/transsion/camera/app/common/recorder/AbstractRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "startStop"
+    const-string/jumbo v0, "startStop"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -131,7 +131,7 @@
     .line 50
     sget-object p0, Lcom/transsion/camera/app/common/recorder/AbstractRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "storageUnMount"
+    const-string/jumbo v0, "storageUnMount"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

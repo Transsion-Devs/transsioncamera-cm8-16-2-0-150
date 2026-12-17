@@ -869,6 +869,21 @@
     return-void
 .end method
 
+.method public triggerCameraSwitchClick()V
+    .registers 1
+
+    .line 306
+    iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/CameraSwitcherUIManager;->mCameraSwitcherView:Landroid/view/View;
+
+    if-eqz p0, :cond_7
+
+    .line 307
+    invoke-virtual {p0}, Landroid/view/View;->performClick()Z
+
+    :cond_7
+    return-void
+.end method
+
 .method public unInit()V
     .registers 2
 

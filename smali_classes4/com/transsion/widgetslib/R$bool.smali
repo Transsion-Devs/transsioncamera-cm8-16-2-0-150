@@ -18,15 +18,15 @@
 
 .field public static abc_config_actionMenuItemAllCaps:I = 0x7f050001
 
-.field public static mtrl_btn_textappearance_all_caps:I = 0x7f05013b
+.field public static mtrl_btn_textappearance_all_caps:I = 0x7f05013e
 
-.field public static os_custom_platform_color:I = 0x7f050143
+.field public static os_custom_platform_color:I = 0x7f050146
 
-.field public static os_custom_theme:I = 0x7f050144
+.field public static os_custom_theme:I = 0x7f050147
 
-.field public static os_flag_refs_pad_value:I = 0x7f050145
+.field public static os_flag_refs_pad_value:I = 0x7f050148
 
-.field public static os_is_light_status_bar:I = 0x7f050146
+.field public static os_is_light_status_bar:I = 0x7f050149
 
 
 # direct methods

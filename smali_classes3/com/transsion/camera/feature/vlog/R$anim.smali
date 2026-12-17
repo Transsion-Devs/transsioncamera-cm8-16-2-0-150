@@ -14,7 +14,7 @@
 
 
 # static fields
-.field public static vlog_interpolator_common:I = 0x7f01008d
+.field public static vlog_interpolator_common:I = 0x7f01008f
 
 
 # direct methods

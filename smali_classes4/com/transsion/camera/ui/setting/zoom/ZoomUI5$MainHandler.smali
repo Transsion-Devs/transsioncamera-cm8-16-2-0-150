@@ -22,7 +22,7 @@
 .method private constructor <init>(Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;)V
     .registers 2
 
-    .line 233
+    .line 236
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$MainHandler;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
     invoke-direct {p0}, Landroid/os/Handler;-><init>()V
@@ -44,18 +44,18 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 3
 
-    .line 236
+    .line 239
     iget v0, p1, Landroid/os/Message;->what:I
 
     packed-switch v0, :pswitch_data_40
 
     return-void
 
-    .line 251
+    .line 254
     :pswitch_6
     iget p0, p1, Landroid/os/Message;->arg1:I
 
-    .line 252
+    .line 255
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p1
@@ -72,19 +72,19 @@
 
     div-float/2addr p0, v0
 
-    .line 254
+    .line 257
     invoke-static {p0}, Ljava/lang/String;->valueOf(F)Ljava/lang/String;
 
     move-result-object p0
 
     const/16 v0, 0x30
 
-    .line 252
+    .line 255
     invoke-virtual {p1, v0, p0}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setClickIconId(ILjava/lang/String;)V
 
     return-void
 
-    .line 248
+    .line 251
     :pswitch_1e
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$MainHandler;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
@@ -92,7 +92,7 @@
 
     return-void
 
-    .line 245
+    .line 248
     :pswitch_24
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$MainHandler;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
@@ -103,10 +103,10 @@
     :pswitch_2a
     const/16 p1, 0x67
 
-    .line 238
+    .line 241
     invoke-virtual {p0, p1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 239
+    .line 242
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$MainHandler;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
     invoke-static {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;->-$$Nest$fgetmDefaultViewState(Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;)I
@@ -117,7 +117,7 @@
 
     return-void
 
-    .line 242
+    .line 245
     :pswitch_39
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$MainHandler;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 

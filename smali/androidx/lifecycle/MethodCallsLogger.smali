@@ -4,22 +4,22 @@
 
 
 # instance fields
-.field private mCalledMethods:Ljava/util/Map;
+.field private final calledMethods:Ljava/util/Map;
 
 
 # direct methods
 .method public constructor <init>()V
     .registers 2
 
-    .line 28
+    .line 20
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 29
+    .line 22
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
-    iput-object v0, p0, Landroidx/lifecycle/MethodCallsLogger;->mCalledMethods:Ljava/util/Map;
+    iput-object v0, p0, Landroidx/lifecycle/MethodCallsLogger;->calledMethods:Ljava/util/Map;
 
     return-void
 .end method

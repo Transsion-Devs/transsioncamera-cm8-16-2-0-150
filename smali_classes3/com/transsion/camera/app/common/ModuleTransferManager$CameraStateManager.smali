@@ -26,12 +26,12 @@
 .method public constructor <init>(Lcom/transsion/camera/app/common/ModuleTransferManager;)V
     .registers 14
 
-    .line 210
+    .line 250
     iput-object p1, p0, Lcom/transsion/camera/app/common/ModuleTransferManager$CameraStateManager;->this$0:Lcom/transsion/camera/app/common/ModuleTransferManager;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 215
+    .line 255
     const-string v10, "TimeLapseVideoModeEntry"
 
     const-string v11, "MakeUpModeEntry"
@@ -74,7 +74,7 @@
 .method public addCameraChangeListener(Lcom/transsion/camera/app/common/ModuleTransferManager$OnCameraChangeListener;)V
     .registers 2
 
-    .line 231
+    .line 271
     iput-object p1, p0, Lcom/transsion/camera/app/common/ModuleTransferManager$CameraStateManager;->mOnCameraChangeListener:Lcom/transsion/camera/app/common/ModuleTransferManager$OnCameraChangeListener;
 
     return-void
@@ -87,7 +87,7 @@
 
     move v1, v0
 
-    .line 247
+    .line 287
     :goto_2
     iget-object v2, p0, Lcom/transsion/camera/app/common/ModuleTransferManager$CameraStateManager;->mSupportModeList:Ljava/util/List;
 
@@ -97,7 +97,7 @@
 
     if-ge v1, v2, :cond_23
 
-    .line 248
+    .line 288
     iget-object v2, p0, Lcom/transsion/camera/app/common/ModuleTransferManager$CameraStateManager;->this$0:Lcom/transsion/camera/app/common/ModuleTransferManager;
 
     invoke-virtual {v2}, Lcom/transsion/camera/app/common/ModuleTransferManager;->getModeName()Ljava/lang/String;

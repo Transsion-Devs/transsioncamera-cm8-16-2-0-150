@@ -129,7 +129,7 @@
 
     move-result-object v3
 
-    const-string v5, "status"
+    const-string/jumbo v5, "status"
 
     invoke-static {v5, v3}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
 
@@ -156,7 +156,7 @@
     .line 79
     iget v1, p0, Lcom/ss/ugc/effectplatform/task/algorithm/FetchModelInfoByNameTask;->businessId:I
 
-    if-lez v1, :cond_63
+    if-lez v1, :cond_64
 
     .line 80
     const-string v2, "busi_id"
@@ -168,7 +168,7 @@
     invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 82
-    :cond_63
+    :cond_64
     sget-object v5, Lcom/ss/ugc/effectplatform/util/EffectRequestUtil;->INSTANCE:Lcom/ss/ugc/effectplatform/util/EffectRequestUtil;
 
     iget-object v6, p0, Lcom/ss/ugc/effectplatform/task/algorithm/FetchModelInfoByNameTask;->config:Lcom/ss/ugc/effectplatform/EffectConfig;
@@ -190,25 +190,25 @@
     .line 83
     iget-object v1, p0, Lcom/ss/ugc/effectplatform/task/algorithm/FetchModelInfoByNameTask;->bigVersion:Ljava/lang/String;
 
-    if-eqz v1, :cond_84
+    if-eqz v1, :cond_85
 
     invoke-static {v1}, Lkotlin/text/StringsKt;->isBlank(Ljava/lang/CharSequence;)Z
 
     move-result v2
 
-    if-nez v2, :cond_7d
+    if-nez v2, :cond_7e
 
     move-object v4, v1
 
-    :cond_7d
-    if-eqz v4, :cond_84
+    :cond_7e
+    if-eqz v4, :cond_85
 
     const-string v1, "big_version"
 
     invoke-interface {v0, v1, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 84
-    :cond_84
+    :cond_85
     iget-object p0, p0, Lcom/ss/ugc/effectplatform/task/algorithm/FetchModelInfoByNameTask;->config:Lcom/ss/ugc/effectplatform/EffectConfig;
 
     invoke-virtual {p0}, Lcom/ss/ugc/effectplatform/EffectConfig;->getHost()Ljava/lang/String;

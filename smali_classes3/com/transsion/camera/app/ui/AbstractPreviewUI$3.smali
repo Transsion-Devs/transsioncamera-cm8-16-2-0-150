@@ -29,7 +29,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;II)V
     .registers 4
 
-    .line 986
+    .line 1003
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$3;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     iput p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$3;->val$width:I
@@ -46,7 +46,7 @@
 .method public run()V
     .registers 3
 
-    .line 989
+    .line 1006
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$3;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmPreviewController(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Lcom/transsion/camera/app/ui/preview/IPreviewController;

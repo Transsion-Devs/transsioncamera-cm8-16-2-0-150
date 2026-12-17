@@ -19,14 +19,79 @@
     return-void
 .end method
 
-
-# virtual methods
-.method public equals(Ljava/lang/Object;)Z
+.method private static objectsEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
     .registers 2
 
+    if-eq p0, p1, :cond_d
+
+    if-eqz p0, :cond_b
+
+    .line 41
+    invoke-virtual {p0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_b
+
+    goto :goto_d
+
+    :cond_b
     const/4 p0, 0x0
 
     return p0
+
+    :cond_d
+    :goto_d
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+
+# virtual methods
+.method public equals(Ljava/lang/Object;)Z
+    .registers 5
+
+    .line 33
+    instance-of v0, p1, Landroidx/core/util/Pair;
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_6
+
+    return v1
+
+    .line 36
+    :cond_6
+    check-cast p1, Landroidx/core/util/Pair;
+
+    .line 37
+    iget-object v0, p1, Landroidx/core/util/Pair;->first:Ljava/lang/Object;
+
+    iget-object v2, p0, Lcom/airbnb/lottie/model/MutablePair;->first:Ljava/lang/Object;
+
+    invoke-static {v0, v2}, Lcom/airbnb/lottie/model/MutablePair;->objectsEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1e
+
+    iget-object p1, p1, Landroidx/core/util/Pair;->second:Ljava/lang/Object;
+
+    iget-object p0, p0, Lcom/airbnb/lottie/model/MutablePair;->second:Ljava/lang/Object;
+
+    invoke-static {p1, p0}, Lcom/airbnb/lottie/model/MutablePair;->objectsEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1e
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_1e
+    return v1
 .end method
 
 .method public hashCode()I

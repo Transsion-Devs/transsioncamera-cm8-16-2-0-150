@@ -95,7 +95,15 @@
 
 
 # virtual methods
-.method public abstract synthetic create(Ljava/lang/Class;)Landroidx/lifecycle/ViewModel;
+.method public bridge synthetic create(Ljava/lang/Class;)Landroidx/lifecycle/ViewModel;
+    .registers 2
+
+    .line 0
+    invoke-super {p0, p1}, Landroidx/lifecycle/ViewModelProvider$Factory;->create(Ljava/lang/Class;)Landroidx/lifecycle/ViewModel;
+
+    move-result-object p0
+
+    return-object p0
 .end method
 
 .method public create(Ljava/lang/Class;Landroidx/lifecycle/viewmodel/CreationExtras;)Landroidx/lifecycle/ViewModel;
@@ -143,6 +151,17 @@
     move-result-object p0
 
     check-cast p0, Landroidx/lifecycle/ViewModel;
+
+    return-object p0
+.end method
+
+.method public bridge synthetic create(Lkotlin/reflect/KClass;Landroidx/lifecycle/viewmodel/CreationExtras;)Landroidx/lifecycle/ViewModel;
+    .registers 3
+
+    .line 0
+    invoke-super {p0, p1, p2}, Landroidx/lifecycle/ViewModelProvider$Factory;->create(Lkotlin/reflect/KClass;Landroidx/lifecycle/viewmodel/CreationExtras;)Landroidx/lifecycle/ViewModel;
+
+    move-result-object p0
 
     return-object p0
 .end method

@@ -357,7 +357,7 @@
     :cond_14
     sget-object v0, Lcom/transsion/camera/app/ui/ModeScrollUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startVibrator, use os vibrator"
+    const-string/jumbo v1, "startVibrator, use os vibrator"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -381,12 +381,12 @@
 
     move-result-object v0
 
-    if-eqz p0, :cond_32
+    if-eqz p0, :cond_33
 
     .line 248
     invoke-virtual {p0, v0}, Landroid/os/Vibrator;->vibrate(Landroid/os/VibrationEffect;)V
 
-    :cond_32
+    :cond_33
     return-void
 .end method
 

@@ -44,15 +44,15 @@
 
     const-string v1, "operationPrepared"
 
-    const-string v2, "startStop"
+    const-string/jumbo v2, "startStop"
 
     const-string v3, "pauseResume"
 
-    const-string v4, "stop"
+    const-string/jumbo v4, "stop"
 
-    const-string v5, "startMediaRecorder"
+    const-string/jumbo v5, "startMediaRecorder"
 
-    const-string v6, "storageUnMounted"
+    const-string/jumbo v6, "storageUnMounted"
 
     const-string v7, "snapShot"
 

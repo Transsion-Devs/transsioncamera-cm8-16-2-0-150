@@ -14,37 +14,37 @@
 
 
 # static fields
-.field public static detail_guide_loading_failed_text_color:I = 0x7f0600be
+.field public static detail_guide_loading_failed_text_color:I = 0x7f0600c8
 
-.field public static detail_item_bar_bg_color:I = 0x7f0600bf
+.field public static detail_item_bar_bg_color:I = 0x7f0600c9
 
-.field public static detail_item_bar_selected_circle_color:I = 0x7f0600c0
+.field public static detail_item_bar_selected_circle_color:I = 0x7f0600ca
 
-.field public static detail_item_bar_text_color:I = 0x7f0600c1
+.field public static detail_item_bar_text_color:I = 0x7f0600cb
 
-.field public static detail_item_bar_text_selected_color:I = 0x7f0600c2
+.field public static detail_item_bar_text_selected_color:I = 0x7f0600cc
 
-.field public static detail_item_description_text_color:I = 0x7f0600c3
+.field public static detail_item_description_text_color:I = 0x7f0600cd
 
-.field public static detail_title_text_color:I = 0x7f0600c4
+.field public static detail_title_text_color:I = 0x7f0600ce
 
-.field public static detail_vertical_img_item_text_color:I = 0x7f0600c5
+.field public static detail_vertical_img_item_text_color:I = 0x7f0600cf
 
-.field public static imagery_default_page_indicator_normal_color:I = 0x7f060108
+.field public static imagery_default_page_indicator_normal_color:I = 0x7f060112
 
-.field public static imagery_default_page_indicator_select_color:I = 0x7f060109
+.field public static imagery_default_page_indicator_select_color:I = 0x7f060113
 
-.field public static imagery_guid_page_indicator_normal_color:I = 0x7f06010a
+.field public static imagery_guid_page_indicator_normal_color:I = 0x7f060114
 
-.field public static imagery_guid_page_indicator_select_color:I = 0x7f06010b
+.field public static imagery_guid_page_indicator_select_color:I = 0x7f060115
 
-.field public static imagery_guide_black:I = 0x7f06010c
+.field public static imagery_guide_black:I = 0x7f060116
 
-.field public static imagery_guide_hint_text_color_normal:I = 0x7f06010d
+.field public static imagery_guide_hint_text_color_normal:I = 0x7f060117
 
-.field public static imagery_guide_transsion_ui_color:I = 0x7f06010e
+.field public static imagery_guide_transsion_ui_color:I = 0x7f060118
 
-.field public static imagery_guide_white:I = 0x7f06010f
+.field public static imagery_guide_white:I = 0x7f060119
 
 
 # direct methods

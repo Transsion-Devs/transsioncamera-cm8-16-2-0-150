@@ -52,13 +52,21 @@
     .line 141
     invoke-virtual {v0}, Lcom/transsion/widgetslib/view/damping/HeaderHelper;->getTextRefreshing()Landroid/widget/TextView;
 
+    move-result-object v1
+
+    if-eqz v1, :cond_19
+
+    .line 142
+    invoke-virtual {v0}, Lcom/transsion/widgetslib/view/damping/HeaderHelper;->getTextRefreshing()Landroid/widget/TextView;
+
     move-result-object v0
 
     const/16 v1, 0x8
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 142
+    .line 144
+    :cond_19
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$1;->this$0:Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->-$$Nest$fgetmImageryGuideRecyclerView(Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;)Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;
@@ -69,15 +77,15 @@
 
     move-result v0
 
-    if-nez v0, :cond_24
+    if-nez v0, :cond_2a
 
-    .line 143
+    .line 145
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$1;->this$0:Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->-$$Nest$mstartEnterAnimation(Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;)V
 
-    .line 145
-    :cond_24
+    .line 147
+    :cond_2a
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$1;->this$0:Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->-$$Nest$fgetmImageryGuideRecyclerView(Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;)Lcom/transsion/widgetslib/view/damping/OSRefreshRecyclerView;

@@ -14,9 +14,9 @@
 
 
 # static fields
-.field public static panorama_preview_max_width:I = 0x7f0c00b9
+.field public static panorama_preview_max_width:I = 0x7f0c00bc
 
-.field public static wide_selfie_ui_type:I = 0x7f0c0116
+.field public static wide_selfie_ui_type:I = 0x7f0c0119
 
 
 # direct methods

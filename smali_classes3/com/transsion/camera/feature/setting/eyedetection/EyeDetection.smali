@@ -193,7 +193,7 @@
     move-result-object p0
 
     .line 205
-    const-string p1, "super"
+    const-string/jumbo p1, "super"
 
     invoke-static {p0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 

@@ -31,7 +31,7 @@
 .method public final getEffectPlatformBaseListener(Ljava/lang/String;)Lcom/ss/ugc/effectplatform/listener/IEffectPlatformBaseListener;
     .registers 3
 
-    const-string v0, "taskId"
+    const-string/jumbo v0, "taskId"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -46,25 +46,25 @@
 
     const/4 v0, 0x0
 
-    if-nez p1, :cond_11
+    if-nez p1, :cond_12
 
     move-object p0, v0
 
-    :cond_11
+    :cond_12
     check-cast p0, Lcom/ss/ugc/effectplatform/listener/IEffectPlatformBaseListener;
 
-    if-eqz p0, :cond_16
+    if-eqz p0, :cond_17
 
     return-object p0
 
-    :cond_16
+    :cond_17
     return-object v0
 .end method
 
 .method public final putEffectPlatformBaseListener(Ljava/lang/String;Lcom/ss/ugc/effectplatform/listener/IEffectPlatformBaseListener;)V
     .registers 4
 
-    const-string v0, "taskId"
+    const-string/jumbo v0, "taskId"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -83,7 +83,7 @@
 .method public final removeEffectPlatformBaseListener(Ljava/lang/String;)V
     .registers 3
 
-    const-string v0, "taskId"
+    const-string/jumbo v0, "taskId"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 

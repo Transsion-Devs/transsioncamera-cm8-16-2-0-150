@@ -362,7 +362,7 @@
 
     const/4 v3, 0x0
 
-    if-nez v1, :cond_26
+    if-nez v1, :cond_27
 
     .line 250
     const-string v1, "ai"
@@ -371,38 +371,38 @@
 
     move-result p1
 
-    if-nez p1, :cond_26
+    if-nez p1, :cond_27
 
     .line 251
     invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-nez p1, :cond_26
+    if-nez p1, :cond_27
 
-    const-string p1, "super"
+    const-string/jumbo p1, "super"
 
     .line 252
     invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-nez p1, :cond_26
+    if-nez p1, :cond_27
 
     .line 253
     invoke-static {v1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_31
+    if-eqz p1, :cond_32
 
     .line 254
-    :cond_26
+    :cond_27
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->noFeatureForceEnableAntiVideoPlugin()Z
 
     move-result p1
 
-    if-eqz p1, :cond_31
+    if-eqz p1, :cond_32
 
     .line 255
     iput v3, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->mAntiVideoPlugInValue:I
@@ -410,17 +410,17 @@
     .line 256
     iput v3, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->mSuperAntiVideoPlugInValue:I
 
-    goto :goto_35
+    goto :goto_36
 
     .line 258
-    :cond_31
+    :cond_32
     iput v2, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->mAntiVideoPlugInValue:I
 
     .line 259
     iput v2, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->mSuperAntiVideoPlugInValue:I
 
     .line 262
-    :goto_35
+    :goto_36
     const-string p1, "key_video_enhance"
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->queryValue(Ljava/lang/String;)Ljava/lang/String;
@@ -431,19 +431,19 @@
 
     move-result p1
 
-    if-eqz p1, :cond_44
+    if-eqz p1, :cond_45
 
     .line 263
     iput v3, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->mVideoEnhancePlugInValue:I
 
-    goto :goto_46
+    goto :goto_47
 
     .line 265
-    :cond_44
+    :cond_45
     iput v2, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->mVideoEnhancePlugInValue:I
 
     .line 268
-    :goto_46
+    :goto_47
     const-string p1, "key_video_quality"
 
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->queryValue(Ljava/lang/String;)Ljava/lang/String;
@@ -455,7 +455,7 @@
 
     move-result p2
 
-    if-eqz p2, :cond_75
+    if-eqz p2, :cond_76
 
     const-string p2, "8"
 
@@ -464,7 +464,7 @@
 
     move-result p2
 
-    if-nez p2, :cond_72
+    if-nez p2, :cond_73
 
     const-string p2, "11"
 
@@ -473,7 +473,7 @@
 
     move-result p2
 
-    if-nez p2, :cond_72
+    if-nez p2, :cond_73
 
     const-string p2, "6_60"
 
@@ -482,7 +482,7 @@
 
     move-result p2
 
-    if-nez p2, :cond_72
+    if-nez p2, :cond_73
 
     const-string p2, "8_60"
 
@@ -491,16 +491,16 @@
 
     move-result p1
 
-    if-eqz p1, :cond_75
+    if-eqz p1, :cond_76
 
     .line 274
-    :cond_72
+    :cond_73
     iput v3, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->mVideoQualityPlugInValue:I
 
     return-void
 
     .line 276
-    :cond_75
+    :cond_76
     iput v2, p0, Lcom/transsion/camera/feature/setting/plugin/TranssionPlugin;->mVideoQualityPlugInValue:I
 
     return-void

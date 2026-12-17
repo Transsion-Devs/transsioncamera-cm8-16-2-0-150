@@ -594,7 +594,7 @@
     :cond_5
     sget-object v0, Lcom/transsion/camera/app/ui/ScrollConsumer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopScroll"
+    const-string/jumbo v1, "stopScroll"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

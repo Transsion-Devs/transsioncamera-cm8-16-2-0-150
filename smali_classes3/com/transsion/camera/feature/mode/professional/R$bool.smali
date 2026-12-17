@@ -14,23 +14,23 @@
 
 
 # static fields
-.field public static pro_mode_cancel_capture_reconfigurestream:I = 0x7f050167
+.field public static pro_mode_cancel_capture_reconfigurestream:I = 0x7f05016b
 
-.field public static pro_mode_mfnr_iso_limit:I = 0x7f050168
+.field public static pro_mode_mfnr_iso_limit:I = 0x7f05016c
 
-.field public static pro_mode_support_aux_preview:I = 0x7f050169
+.field public static pro_mode_support_aux_preview:I = 0x7f05016d
 
-.field public static pro_mode_support_fastlaunch:I = 0x7f05016a
+.field public static pro_mode_support_fastlaunch:I = 0x7f05016e
 
-.field public static pro_mode_support_macro_camera:I = 0x7f05016b
+.field public static pro_mode_support_macro_camera:I = 0x7f05016f
 
-.field public static pro_mode_support_main_crop:I = 0x7f05016c
+.field public static pro_mode_support_main_crop:I = 0x7f050170
 
-.field public static pro_mode_support_smile_detection:I = 0x7f05016d
+.field public static pro_mode_support_smile_detection:I = 0x7f050171
 
-.field public static pro_mode_support_tele_camera:I = 0x7f05016e
+.field public static pro_mode_support_tele_camera:I = 0x7f050172
 
-.field public static pro_mode_support_wide_camera:I = 0x7f05016f
+.field public static pro_mode_support_wide_camera:I = 0x7f050173
 
 
 # direct methods

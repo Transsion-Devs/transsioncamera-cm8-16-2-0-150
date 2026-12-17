@@ -320,11 +320,11 @@
 
     const-string v2, "prepare"
 
-    const-string v3, "start"
+    const-string/jumbo v3, "start"
 
     const-string v4, "pause"
 
-    const-string v5, "stop"
+    const-string/jumbo v5, "stop"
 
     const-string v6, "release"
 

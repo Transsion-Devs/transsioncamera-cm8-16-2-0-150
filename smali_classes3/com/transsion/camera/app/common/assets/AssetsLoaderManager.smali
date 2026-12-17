@@ -182,19 +182,19 @@
 
     move-result p0
 
-    if-eqz p0, :cond_2d
+    if-eqz p0, :cond_31
 
     const/4 v2, 0x1
 
-    if-eq p0, v2, :cond_28
+    if-eq p0, v2, :cond_2b
 
     const/4 v2, 0x2
 
-    if-eq p0, v2, :cond_23
+    if-eq p0, v2, :cond_25
 
     const/4 v2, 0x3
 
-    if-eq p0, v2, :cond_1e
+    if-eq p0, v2, :cond_1f
 
     const/4 v2, 0x5
 
@@ -204,59 +204,59 @@
 
     move-object v2, p0
 
-    goto :goto_31
+    goto :goto_36
 
     .line 55
     :cond_19
-    const-string p0, "system_ext/app/TranssionCamera/VoiceCaptureAssets/VoiceCaptureAssets.apk"
+    const-string/jumbo p0, "system_ext/app/TranssionCamera/VoiceCaptureAssets/VoiceCaptureAssets.apk"
 
     const-string v2, "sdcard/Download/VoiceCaptureAssets.apk"
 
-    goto :goto_31
+    goto :goto_36
 
     .line 63
-    :cond_1e
-    const-string p0, "system_ext/app/TranssionCamera/QRCodeAssets/QRCodeAssets.apk"
+    :cond_1f
+    const-string/jumbo p0, "system_ext/app/TranssionCamera/QRCodeAssets/QRCodeAssets.apk"
 
     const-string v2, "sdcard/Download/QRCodeAssets.apk"
 
-    goto :goto_31
+    goto :goto_36
 
     .line 59
-    :cond_23
-    const-string p0, "system_ext/app/TranssionCamera/VlogModeAassets/VlogModeAassets.apk"
+    :cond_25
+    const-string/jumbo p0, "system_ext/app/TranssionCamera/VlogModeAassets/VlogModeAassets.apk"
 
     const-string v2, "sdcard/Download/VlogModeAassets.apk"
 
-    goto :goto_31
+    goto :goto_36
 
     .line 51
-    :cond_28
-    const-string p0, "system_ext/app/TranssionCamera/MakeUpAssets3D/MakeUpAssets3D.apk"
+    :cond_2b
+    const-string/jumbo p0, "system_ext/app/TranssionCamera/MakeUpAssets3D/MakeUpAssets3D.apk"
 
     const-string v2, "sdcard/Download/MakeUpAssets3D.apk"
 
-    goto :goto_31
+    goto :goto_36
 
     .line 47
-    :cond_2d
-    const-string p0, "system_ext/app/TranssionCamera/MakeUpAssets/MakeUpAssets.apk"
+    :cond_31
+    const-string/jumbo p0, "system_ext/app/TranssionCamera/MakeUpAssets/MakeUpAssets.apk"
 
     const-string v2, "sdcard/Download/MakeUpAssets.apk"
 
     .line 68
-    :goto_31
+    :goto_36
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_54
+    if-eqz v3, :cond_59
 
     invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_54
+    if-eqz v3, :cond_59
 
     .line 69
     sget-object p0, Lcom/transsion/camera/app/common/assets/AssetsLoaderManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -280,8 +280,8 @@
     return-void
 
     .line 74
-    :cond_54
-    :try_start_54
+    :cond_59
+    :try_start_59
     new-instance p1, Ljava/io/File;
 
     invoke-direct {p1, p0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
@@ -291,36 +291,36 @@
 
     move-result p0
 
-    if-nez p0, :cond_73
+    if-nez p0, :cond_78
 
     invoke-virtual {p1}, Ljava/io/File;->exists()Z
 
     move-result p0
 
-    if-eqz p0, :cond_6e
+    if-eqz p0, :cond_73
 
     invoke-virtual {p1}, Ljava/io/File;->canRead()Z
 
     move-result p0
 
-    if-nez p0, :cond_73
+    if-nez p0, :cond_78
 
-    goto :goto_6e
+    goto :goto_73
 
-    :catch_6c
+    :catch_71
     move-exception p0
 
-    goto :goto_9d
+    goto :goto_a2
 
     .line 76
-    :cond_6e
-    :goto_6e
+    :cond_73
+    :goto_73
     new-instance p1, Ljava/io/File;
 
     invoke-direct {p1, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
     .line 78
-    :cond_73
+    :cond_78
     sget-object p0, Lcom/transsion/camera/app/common/assets/AssetsLoaderManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -359,13 +359,13 @@
     sget-object p1, Lcom/transsion/camera/app/common/assets/AssetsLoaderManager;->RESOURCES_LOADER:Landroid/content/res/loader/ResourcesLoader;
 
     invoke-virtual {p1, p0}, Landroid/content/res/loader/ResourcesLoader;->addProvider(Landroid/content/res/loader/ResourcesProvider;)V
-    :try_end_9c
-    .catch Ljava/io/IOException; {:try_start_54 .. :try_end_9c} :catch_6c
+    :try_end_a1
+    .catch Ljava/io/IOException; {:try_start_59 .. :try_end_a1} :catch_71
 
-    goto :goto_b7
+    goto :goto_bc
 
     .line 83
-    :goto_9d
+    :goto_a2
     sget-object p1, Lcom/transsion/camera/app/common/assets/AssetsLoaderManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -389,7 +389,7 @@
     invoke-static {p1, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 85
-    :goto_b7
+    :goto_bc
     sget-object p0, Lcom/transsion/camera/app/common/assets/AssetsLoaderManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p1, Ljava/lang/StringBuilder;

@@ -281,7 +281,7 @@
     .line 121
     new-instance v2, Lcom/transsion/camera/app/common/relation/Relation$Builder;
 
-    const-string v13, "super"
+    const-string/jumbo v13, "super"
 
     invoke-direct {v2, v1, v13}, Lcom/transsion/camera/app/common/relation/Relation$Builder;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 

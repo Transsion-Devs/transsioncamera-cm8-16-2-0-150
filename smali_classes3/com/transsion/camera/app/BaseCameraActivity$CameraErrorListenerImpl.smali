@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;)V
     .registers 2
 
-    .line 2003
+    .line 2211
     iput-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$CameraErrorListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,20 +47,20 @@
 .method public onCameraError(I)V
     .registers 4
 
-    .line 2006
+    .line 2214
     new-instance v0, Landroid/os/Message;
 
     invoke-direct {v0}, Landroid/os/Message;-><init>()V
 
     const/4 v1, 0x1
 
-    .line 2007
+    .line 2215
     iput v1, v0, Landroid/os/Message;->what:I
 
-    .line 2008
+    .line 2216
     iput p1, v0, Landroid/os/Message;->arg1:I
 
-    .line 2009
+    .line 2217
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$CameraErrorListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p0}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmMainHandler(Lcom/transsion/camera/app/BaseCameraActivity;)Landroid/os/Handler;

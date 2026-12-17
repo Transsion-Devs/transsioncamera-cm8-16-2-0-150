@@ -635,7 +635,7 @@
     move-result-object p0
 
     .line 387
-    const-string p1, "super"
+    const-string/jumbo p1, "super"
 
     invoke-static {p0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
@@ -1028,7 +1028,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "supportList:"
+    const-string/jumbo v2, "supportList:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/thumbnailtransition/ThumbnailTransitionManager;)V
     .registers 2
 
-    .line 269
+    .line 260
     iput-object p1, p0, Lcom/transsion/camera/feature/thumbnailtransition/ThumbnailTransitionManager$1;->this$0:Lcom/transsion/camera/feature/thumbnailtransition/ThumbnailTransitionManager;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 2
 
-    .line 272
+    .line 263
     iget-object p0, p0, Lcom/transsion/camera/feature/thumbnailtransition/ThumbnailTransitionManager$1;->this$0:Lcom/transsion/camera/feature/thumbnailtransition/ThumbnailTransitionManager;
 
     const/4 v0, 0x0

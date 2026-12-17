@@ -1320,7 +1320,7 @@
 
     const/4 v9, 0x1
 
-    sparse-switch v1, :sswitch_data_372
+    sparse-switch v1, :sswitch_data_374
 
     :goto_30
     move p1, v5
@@ -1438,13 +1438,13 @@
     move p1, v8
 
     :goto_7e
-    packed-switch p1, :pswitch_data_390
+    packed-switch p1, :pswitch_data_392
 
-    goto/16 :goto_371
+    goto/16 :goto_372
 
     .line 312
     :pswitch_83
-    const-string p1, "super"
+    const-string/jumbo p1, "super"
 
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
@@ -1455,252 +1455,343 @@
     return-void
 
     .line 152
-    :pswitch_8c
+    :pswitch_8d
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->updateZoomLayoutStyle()V
 
     return-void
 
     .line 183
-    :pswitch_90
+    :pswitch_91
     invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     invoke-virtual {p2}, Ljava/lang/String;->hashCode()I
 
     move-result p1
 
-    sparse-switch p1, :sswitch_data_3a2
+    sparse-switch p1, :sswitch_data_3a4
 
-    :goto_9a
+    :goto_9b
     move v2, v5
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_9d
+    :sswitch_9e
     const-string/jumbo p1, "value_video_portrait_spot_panel_on"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_a7
+    if-nez p1, :cond_a8
 
-    goto :goto_9a
+    goto :goto_9b
 
-    :cond_a7
+    :cond_a8
     const/16 v2, 0x14
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_ab
+    :sswitch_ac
     const-string/jumbo p1, "value_long_exposure_ui_off"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_b5
+    if-nez p1, :cond_b6
 
-    goto :goto_9a
+    goto :goto_9b
 
-    :cond_b5
+    :cond_b6
     const/16 v2, 0x13
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_b9
+    :sswitch_ba
     const-string/jumbo p1, "value_timelapse_setting_ui_on"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_c3
+    if-nez p1, :cond_c4
 
-    goto :goto_9a
+    goto :goto_9b
 
-    :cond_c3
+    :cond_c4
     const/16 v2, 0x12
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_c7
+    :sswitch_c8
     const-string/jumbo p1, "value_ai_art_museum_ui_off"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_d1
+    if-nez p1, :cond_d2
 
-    goto :goto_9a
+    goto :goto_9b
 
-    :cond_d1
+    :cond_d2
     const/16 v2, 0x11
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_d5
+    :sswitch_d6
     const-string/jumbo p1, "value_timelapse_setting_ui_off"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_df
+    if-nez p1, :cond_e0
 
-    goto :goto_9a
+    goto :goto_9b
 
-    :cond_df
+    :cond_e0
     const/16 v2, 0x10
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_e3
+    :sswitch_e4
     const-string/jumbo p1, "value_ai_art_museum_ui_on"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_ed
+    if-nez p1, :cond_ee
 
-    goto :goto_9a
+    goto :goto_9b
 
-    :cond_ed
+    :cond_ee
     const/16 v2, 0xf
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_f1
+    :sswitch_f2
     const-string/jumbo p1, "value_video_portrait_spot_panel_off"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_fb
+    if-nez p1, :cond_fc
 
-    goto :goto_9a
+    goto :goto_9b
 
-    :cond_fb
+    :cond_fc
     const/16 v2, 0xe
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_ff
+    :sswitch_100
     const-string/jumbo p1, "value_zoomwheel_view_show"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_109
+    if-nez p1, :cond_10a
 
-    goto :goto_9a
+    goto :goto_9b
 
-    :cond_109
+    :cond_10a
     const/16 v2, 0xd
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_10d
+    :sswitch_10e
     const-string/jumbo p1, "value_zoomwheel_view_hide"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_117
+    if-nez p1, :cond_118
 
-    goto :goto_9a
+    goto :goto_9b
 
-    :cond_117
+    :cond_118
     const/16 v2, 0xc
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_11b
+    :sswitch_11c
     const-string/jumbo p1, "value_facebeauty_ui_on"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_126
+    if-nez p1, :cond_127
 
-    goto/16 :goto_9a
+    goto/16 :goto_9b
 
-    :cond_126
+    :cond_127
     const/16 v2, 0xb
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_12a
+    :sswitch_12b
     const-string/jumbo p1, "value_aigc_effect_ui_off"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_135
+    if-nez p1, :cond_136
 
-    goto/16 :goto_9a
+    goto/16 :goto_9b
 
-    :cond_135
+    :cond_136
     const/16 v2, 0xa
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_139
+    :sswitch_13a
     const-string/jumbo p1, "value_facebeauty_ui_off"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_144
+    if-nez p1, :cond_145
 
-    goto/16 :goto_9a
+    goto/16 :goto_9b
 
-    :cond_144
+    :cond_145
     const/16 v2, 0x9
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_148
+    :sswitch_149
     const-string/jumbo p1, "value_long_exposure_ui_on"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_153
+    if-nez p1, :cond_154
 
-    goto/16 :goto_9a
+    goto/16 :goto_9b
 
-    :cond_153
+    :cond_154
     const/16 v2, 0x8
 
-    goto/16 :goto_1bc
+    goto/16 :goto_1bd
 
-    :sswitch_157
+    :sswitch_158
     const-string/jumbo p1, "value_videoportrait_bar_show"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_162
+    if-nez p1, :cond_163
 
-    goto/16 :goto_9a
+    goto/16 :goto_9b
 
-    :cond_162
+    :cond_163
     const/4 v2, 0x7
 
-    goto :goto_1bc
+    goto :goto_1bd
 
-    :sswitch_164
+    :sswitch_165
     const-string/jumbo p1, "value_videoportrait_bar_hide"
+
+    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_1bd
+
+    goto/16 :goto_9b
+
+    :sswitch_170
+    const-string/jumbo p1, "value_video_filter_ui_on"
+
+    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_17b
+
+    goto/16 :goto_9b
+
+    :cond_17b
+    move v2, v3
+
+    goto :goto_1bd
+
+    :sswitch_17d
+    const-string/jumbo p1, "value_video_filter_ui_off"
+
+    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_188
+
+    goto/16 :goto_9b
+
+    :cond_188
+    move v2, v6
+
+    goto :goto_1bd
+
+    :sswitch_18a
+    const-string/jumbo p1, "value_filter_ui_off_no_show"
+
+    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_195
+
+    goto/16 :goto_9b
+
+    :cond_195
+    move v2, v4
+
+    goto :goto_1bd
+
+    :sswitch_197
+    const-string/jumbo p1, "value_filter_ui_on"
+
+    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_1a2
+
+    goto/16 :goto_9b
+
+    :cond_1a2
+    move v2, v7
+
+    goto :goto_1bd
+
+    :sswitch_1a4
+    const-string/jumbo p1, "value_filter_ui_off"
+
+    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_1af
+
+    goto/16 :goto_9b
+
+    :cond_1af
+    move v2, v9
+
+    goto :goto_1bd
+
+    :sswitch_1b1
+    const-string/jumbo p1, "value_aigc_effect_ui_on"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1708,117 +1799,26 @@
 
     if-nez p1, :cond_1bc
 
-    goto/16 :goto_9a
-
-    :sswitch_16f
-    const-string/jumbo p1, "value_video_filter_ui_on"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_17a
-
-    goto/16 :goto_9a
-
-    :cond_17a
-    move v2, v3
-
-    goto :goto_1bc
-
-    :sswitch_17c
-    const-string/jumbo p1, "value_video_filter_ui_off"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_187
-
-    goto/16 :goto_9a
-
-    :cond_187
-    move v2, v6
-
-    goto :goto_1bc
-
-    :sswitch_189
-    const-string/jumbo p1, "value_filter_ui_off_no_show"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_194
-
-    goto/16 :goto_9a
-
-    :cond_194
-    move v2, v4
-
-    goto :goto_1bc
-
-    :sswitch_196
-    const-string/jumbo p1, "value_filter_ui_on"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_1a1
-
-    goto/16 :goto_9a
-
-    :cond_1a1
-    move v2, v7
-
-    goto :goto_1bc
-
-    :sswitch_1a3
-    const-string/jumbo p1, "value_filter_ui_off"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_1ae
-
-    goto/16 :goto_9a
-
-    :cond_1ae
-    move v2, v9
-
-    goto :goto_1bc
-
-    :sswitch_1b0
-    const-string/jumbo p1, "value_aigc_effect_ui_on"
-
-    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-nez p1, :cond_1bb
-
-    goto/16 :goto_9a
-
-    :cond_1bb
-    move v2, v8
+    goto/16 :goto_9b
 
     :cond_1bc
-    :goto_1bc
-    packed-switch v2, :pswitch_data_3f8
+    move v2, v8
 
-    goto/16 :goto_371
+    :cond_1bd
+    :goto_1bd
+    packed-switch v2, :pswitch_data_3fa
+
+    goto/16 :goto_372
 
     .line 247
-    :pswitch_1c1
+    :pswitch_1c2
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractWideCameraUI;->mCurrentCameraId:Ljava/lang/String;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_371
+    if-eqz p1, :cond_372
 
     .line 248
     iput-boolean v9, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIsVideoPortraitSpotPanelOn:Z
@@ -1829,7 +1829,7 @@
     return-void
 
     .line 293
-    :pswitch_1cf
+    :pswitch_1d0
     iput-boolean v8, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIsLongExposureSettingUIShow:Z
 
     .line 294
@@ -1841,7 +1841,7 @@
     return-void
 
     .line 236
-    :pswitch_1d8
+    :pswitch_1d9
     iput-boolean v9, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIsTimeLapseSettingUIShow:Z
 
     .line 237
@@ -1850,14 +1850,14 @@
     return-void
 
     .line 281
-    :pswitch_1de
+    :pswitch_1df
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractWideCameraUI;->mCurrentCameraId:Ljava/lang/String;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_371
+    if-eqz p1, :cond_372
 
     .line 282
     iput-boolean v8, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mAIArtMuseumUIOn:Z
@@ -1874,7 +1874,7 @@
     return-void
 
     .line 240
-    :pswitch_1f1
+    :pswitch_1f2
     iput-boolean v8, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIsTimeLapseSettingUIShow:Z
 
     .line 241
@@ -1883,7 +1883,7 @@
     .line 242
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mVideoRecording:Z
 
-    if-nez p1, :cond_371
+    if-nez p1, :cond_372
 
     .line 243
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->showWideCamera()V
@@ -1891,14 +1891,14 @@
     return-void
 
     .line 274
-    :pswitch_1fe
+    :pswitch_1ff
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractWideCameraUI;->mCurrentCameraId:Ljava/lang/String;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_371
+    if-eqz p1, :cond_372
 
     .line 275
     iput-boolean v9, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mAIArtMuseumUIOn:Z
@@ -1912,14 +1912,14 @@
     return-void
 
     .line 253
-    :pswitch_20e
+    :pswitch_20f
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractWideCameraUI;->mCurrentCameraId:Ljava/lang/String;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_371
+    if-eqz p1, :cond_372
 
     .line 254
     iput-boolean v8, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIsVideoPortraitSpotPanelOn:Z
@@ -1930,7 +1930,7 @@
     return-void
 
     .line 228
-    :pswitch_21c
+    :pswitch_21d
     iput-boolean v8, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIfNeedShow:Z
 
     .line 229
@@ -1939,7 +1939,7 @@
     return-void
 
     .line 232
-    :pswitch_221
+    :pswitch_222
     iput-boolean v9, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIfNeedShow:Z
 
     .line 233
@@ -1948,14 +1948,14 @@
     return-void
 
     .line 213
-    :pswitch_226
+    :pswitch_227
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractWideCameraUI;->mCurrentCameraId:Ljava/lang/String;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_371
+    if-eqz p1, :cond_372
 
     .line 214
     iput-boolean v9, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIsFaceBeautyOn:Z
@@ -1969,14 +1969,14 @@
     return-void
 
     .line 266
-    :pswitch_236
+    :pswitch_237
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractWideCameraUI;->mCurrentCameraId:Ljava/lang/String;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_371
+    if-eqz p1, :cond_372
 
     .line 267
     iput-boolean v8, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mAIGCEffectUIOn:Z
@@ -1993,14 +1993,14 @@
     return-void
 
     .line 220
-    :pswitch_249
+    :pswitch_24a
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractWideCameraUI;->mCurrentCameraId:Ljava/lang/String;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_371
+    if-eqz p1, :cond_372
 
     .line 221
     iput-boolean v8, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIsFaceBeautyOn:Z
@@ -2017,7 +2017,7 @@
     return-void
 
     .line 289
-    :pswitch_25c
+    :pswitch_25d
     iput-boolean v9, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIsLongExposureSettingUIShow:Z
 
     .line 290
@@ -2026,7 +2026,7 @@
     return-void
 
     .line 199
-    :pswitch_262
+    :pswitch_263
     iput-boolean v9, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIsVideoPortraitBarOn:Z
 
     .line 200
@@ -2039,7 +2039,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_371
+    if-eqz p1, :cond_372
 
     .line 202
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->hideWideCamera()V
@@ -2047,7 +2047,7 @@
     return-void
 
     .line 206
-    :pswitch_272
+    :pswitch_273
     iput-boolean v8, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIsVideoPortraitBarOn:Z
 
     .line 207
@@ -2060,7 +2060,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_371
+    if-eqz p1, :cond_372
 
     .line 209
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->showWideCamera()V
@@ -2068,7 +2068,7 @@
     return-void
 
     .line 186
-    :pswitch_282
+    :pswitch_283
     iput-boolean v9, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIsFilterUIOn:Z
 
     .line 187
@@ -2080,7 +2080,7 @@
     return-void
 
     .line 193
-    :pswitch_28a
+    :pswitch_28b
     iput-boolean v8, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mIsFilterUIOn:Z
 
     .line 194
@@ -2095,14 +2095,14 @@
     return-void
 
     .line 259
-    :pswitch_295
+    :pswitch_296
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractWideCameraUI;->mCurrentCameraId:Ljava/lang/String;
 
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_371
+    if-eqz p1, :cond_372
 
     .line 260
     iput-boolean v9, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mAIGCEffectUIOn:Z
@@ -2116,14 +2116,14 @@
     return-void
 
     .line 303
-    :pswitch_2a5
+    :pswitch_2a6
     const-string/jumbo p1, "value_fun_video_start_recording"
 
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_2c2
+    if-eqz p1, :cond_2c3
 
     .line 304
     iput-boolean v9, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mVideoRecording:Z
@@ -2146,7 +2146,7 @@
     return-void
 
     .line 307
-    :cond_2c2
+    :cond_2c3
     iput-boolean v8, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mVideoRecording:Z
 
     .line 308
@@ -2167,48 +2167,48 @@
     return-void
 
     .line 300
-    :pswitch_2d6
+    :pswitch_2d7
     iput-object p2, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mExposureTime:Ljava/lang/String;
 
     return-void
 
     .line 155
-    :pswitch_2d9
+    :pswitch_2da
     iget p1, p0, Lcom/transsion/camera/app/ui/AbstractWideCameraUI;->mScreenFormType:I
 
-    if-eq v9, p1, :cond_2e4
+    if-eq v9, p1, :cond_2e5
 
-    if-eq v6, p1, :cond_2e4
+    if-eq v6, p1, :cond_2e5
 
-    if-ne v3, p1, :cond_2e2
-
-    goto :goto_2e4
-
-    :cond_2e2
-    move p1, v8
+    if-ne v3, p1, :cond_2e3
 
     goto :goto_2e5
 
-    :cond_2e4
-    :goto_2e4
+    :cond_2e3
+    move p1, v8
+
+    goto :goto_2e6
+
+    :cond_2e5
+    :goto_2e5
     move p1, v9
 
     .line 158
-    :goto_2e5
+    :goto_2e6
     const-string/jumbo v0, "value_front_camera_item_midle_zoom_seleccted"
 
     invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2fc
+    if-eqz v0, :cond_2fd
 
-    if-eqz p1, :cond_2f8
+    if-eqz p1, :cond_2f9
 
     .line 159
     iget p1, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mItemsCount:I
 
-    if-ne p1, v7, :cond_2f8
+    if-ne p1, v7, :cond_2f9
 
     .line 160
     invoke-direct {p0, v9}, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->startTranslateXWithAnimation(I)V
@@ -2216,27 +2216,27 @@
     return-void
 
     .line 162
-    :cond_2f8
+    :cond_2f9
     invoke-direct {p0, v8}, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->startTranslateXWithAnimation(I)V
 
     return-void
 
     .line 164
-    :cond_2fc
+    :cond_2fd
     const-string/jumbo v0, "value_front_camera_item_right_zoom_seleccted"
 
     invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_31f
+    if-eqz v0, :cond_320
 
-    if-eqz p1, :cond_313
+    if-eqz p1, :cond_314
 
     .line 166
     iget p1, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mItemsCount:I
 
-    if-ne p1, v7, :cond_30f
+    if-ne p1, v7, :cond_310
 
     .line 167
     invoke-direct {p0, v8}, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->startTranslateXWithAnimation(I)V
@@ -2244,16 +2244,16 @@
     return-void
 
     .line 169
-    :cond_30f
+    :cond_310
     invoke-direct {p0, v5}, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->startTranslateXWithAnimation(I)V
 
     return-void
 
     .line 172
-    :cond_313
+    :cond_314
     iget p1, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mItemsCount:I
 
-    if-ne p1, v6, :cond_31b
+    if-ne p1, v6, :cond_31c
 
     .line 173
     invoke-direct {p0, v4}, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->startTranslateXWithAnimation(I)V
@@ -2261,33 +2261,33 @@
     return-void
 
     .line 175
-    :cond_31b
+    :cond_31c
     invoke-direct {p0, v9}, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->startTranslateXWithAnimation(I)V
 
     return-void
 
     .line 178
-    :cond_31f
+    :cond_320
     const-string/jumbo v0, "value_front_camera_item_left_zoom_seleccted"
 
     invoke-static {v0, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p2
 
-    if-eqz p2, :cond_371
+    if-eqz p2, :cond_372
 
-    if-eqz p1, :cond_32b
+    if-eqz p1, :cond_32c
 
     move v5, v9
 
     .line 179
-    :cond_32b
+    :cond_32c
     invoke-direct {p0, v5}, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->startTranslateXWithAnimation(I)V
 
     return-void
 
     .line 315
-    :pswitch_32f
+    :pswitch_330
     const-string p1, "com.transsion.camera.feature.mode.vlog.VlogModeEntry"
 
     iget-object v1, p0, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->mCurrentMode:Ljava/lang/String;
@@ -2296,7 +2296,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_371
+    if-eqz p1, :cond_372
 
     .line 316
     const-string p1, ","
@@ -2310,7 +2310,7 @@
 
     move-result v1
 
-    if-eq v1, v7, :cond_35a
+    if-eq v1, v7, :cond_35b
 
     .line 318
     new-instance p0, Ljava/lang/StringBuilder;
@@ -2332,7 +2332,7 @@
     return-void
 
     .line 322
-    :cond_35a
+    :cond_35b
     invoke-interface {p1, v8}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p2
@@ -2357,11 +2357,13 @@
     .line 324
     invoke-direct {p0, p2, p1}, Lcom/transsion/camera/app/ui/FrontWideCameraUI;->setOrientation(IZ)V
 
-    :cond_371
-    :goto_371
+    :cond_372
+    :goto_372
     return-void
 
-    :sswitch_data_372
+    nop
+
+    :sswitch_data_374
     .sparse-switch
         -0x76350356 -> :sswitch_74
         -0x1a48a894 -> :sswitch_69
@@ -2372,65 +2374,65 @@
         0x7ddb1282 -> :sswitch_32
     .end sparse-switch
 
-    :pswitch_data_390
+    :pswitch_data_392
     .packed-switch 0x0
-        :pswitch_32f
-        :pswitch_2d9
-        :pswitch_2d6
-        :pswitch_2a5
-        :pswitch_90
-        :pswitch_8c
+        :pswitch_330
+        :pswitch_2da
+        :pswitch_2d7
+        :pswitch_2a6
+        :pswitch_91
+        :pswitch_8d
         :pswitch_83
     .end packed-switch
 
-    :sswitch_data_3a2
+    :sswitch_data_3a4
     .sparse-switch
-        -0x7b2286b7 -> :sswitch_1b0
-        -0x71d81a63 -> :sswitch_1a3
-        -0x66c4e80f -> :sswitch_196
-        -0x593d69e7 -> :sswitch_189
-        -0x48d6b4a7 -> :sswitch_17c
-        -0x3c27f54b -> :sswitch_16f
-        -0x24caae7b -> :sswitch_164
-        -0x24c5b0c0 -> :sswitch_157
-        0x3750687 -> :sswitch_148
-        0x6a3b3dc -> :sswitch_139
-        0x16d1af45 -> :sswitch_12a
-        0x18fd05d2 -> :sswitch_11b
-        0x275812b7 -> :sswitch_10d
-        0x275d1072 -> :sswitch_ff
-        0x276804c9 -> :sswitch_f1
-        0x2baa12c2 -> :sswitch_e3
-        0x47a78cc0 -> :sswitch_d5
-        0x499844ec -> :sswitch_c7
-        0x6568806e -> :sswitch_b9
-        0x6b2bc9c7 -> :sswitch_ab
-        0x7d246345 -> :sswitch_9d
+        -0x7b2286b7 -> :sswitch_1b1
+        -0x71d81a63 -> :sswitch_1a4
+        -0x66c4e80f -> :sswitch_197
+        -0x593d69e7 -> :sswitch_18a
+        -0x48d6b4a7 -> :sswitch_17d
+        -0x3c27f54b -> :sswitch_170
+        -0x24caae7b -> :sswitch_165
+        -0x24c5b0c0 -> :sswitch_158
+        0x3750687 -> :sswitch_149
+        0x6a3b3dc -> :sswitch_13a
+        0x16d1af45 -> :sswitch_12b
+        0x18fd05d2 -> :sswitch_11c
+        0x275812b7 -> :sswitch_10e
+        0x275d1072 -> :sswitch_100
+        0x276804c9 -> :sswitch_f2
+        0x2baa12c2 -> :sswitch_e4
+        0x47a78cc0 -> :sswitch_d6
+        0x499844ec -> :sswitch_c8
+        0x6568806e -> :sswitch_ba
+        0x6b2bc9c7 -> :sswitch_ac
+        0x7d246345 -> :sswitch_9e
     .end sparse-switch
 
-    :pswitch_data_3f8
+    :pswitch_data_3fa
     .packed-switch 0x0
-        :pswitch_295
-        :pswitch_28a
-        :pswitch_282
-        :pswitch_28a
-        :pswitch_28a
-        :pswitch_282
-        :pswitch_272
-        :pswitch_262
-        :pswitch_25c
-        :pswitch_249
-        :pswitch_236
-        :pswitch_226
-        :pswitch_221
-        :pswitch_21c
-        :pswitch_20e
-        :pswitch_1fe
-        :pswitch_1f1
-        :pswitch_1de
-        :pswitch_1d8
-        :pswitch_1cf
-        :pswitch_1c1
+        :pswitch_296
+        :pswitch_28b
+        :pswitch_283
+        :pswitch_28b
+        :pswitch_28b
+        :pswitch_283
+        :pswitch_273
+        :pswitch_263
+        :pswitch_25d
+        :pswitch_24a
+        :pswitch_237
+        :pswitch_227
+        :pswitch_222
+        :pswitch_21d
+        :pswitch_20f
+        :pswitch_1ff
+        :pswitch_1f2
+        :pswitch_1df
+        :pswitch_1d9
+        :pswitch_1d0
+        :pswitch_1c2
     .end packed-switch
 .end method
 

@@ -512,17 +512,17 @@
     :cond_144
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/cammode/CamMode;->mSuperAntiVideoSupport:Z
 
-    if-eqz v0, :cond_160
+    if-eqz v0, :cond_161
 
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/cammode/CamMode;->mSuperAntiVideo:Ljava/lang/String;
 
-    const-string v1, "super"
+    const-string/jumbo v1, "super"
 
     invoke-static {v1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_15c
+    if-nez v0, :cond_15d
 
     invoke-virtual {p0, v7}, Lcom/transsion/camera/app/common/setting/SettingBase;->queryValue(Ljava/lang/String;)Ljava/lang/String;
 
@@ -532,19 +532,19 @@
 
     move-result v0
 
-    if-eqz v0, :cond_160
+    if-eqz v0, :cond_161
 
     .line 252
-    :cond_15c
+    :cond_15d
     const-string/jumbo p0, "val_super_anti_video"
 
     return-object p0
 
     .line 254
-    :cond_160
+    :cond_161
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/cammode/CamMode;->mVideoFaceBeautySupport:Z
 
-    if-eqz v0, :cond_173
+    if-eqz v0, :cond_174
 
     const-string/jumbo v0, "video_facebeauty_on"
 
@@ -554,7 +554,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_173
+    if-eqz v0, :cond_174
 
     .line 255
     const-string/jumbo p0, "val_video_facebeauty"
@@ -562,10 +562,10 @@
     return-object p0
 
     .line 258
-    :cond_173
+    :cond_174
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/cammode/CamMode;->mMoonDetectResult:Ljava/lang/String;
 
-    if-eqz v0, :cond_183
+    if-eqz v0, :cond_184
 
     invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
@@ -573,7 +573,7 @@
 
     const/16 v1, 0x34
 
-    if-ne v0, v1, :cond_183
+    if-ne v0, v1, :cond_184
 
     .line 259
     const-string/jumbo p0, "val_super_moon"
@@ -581,20 +581,20 @@
     return-object p0
 
     .line 261
-    :cond_183
+    :cond_184
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/cammode/CamMode;->mCurrentModeValue:Ljava/lang/String;
 
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_18e
+    if-eqz v0, :cond_18f
 
     const-string p0, ""
 
     return-object p0
 
-    :cond_18e
+    :cond_18f
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/cammode/CamMode;->mCurrentModeValue:Ljava/lang/String;
 
     return-object p0

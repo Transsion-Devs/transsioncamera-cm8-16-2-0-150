@@ -288,7 +288,7 @@
     .line 97
     sget-object v0, Lcom/transsion/camera/featurelibs/media/codec/track/video/VideoTextureRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stop failed"
+    const-string/jumbo v1, "stop failed"
 
     invoke-static {v0, v1, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 

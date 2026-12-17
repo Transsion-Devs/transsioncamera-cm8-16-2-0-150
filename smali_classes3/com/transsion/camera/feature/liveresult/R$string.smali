@@ -14,7 +14,7 @@
 
 
 # static fields
-.field public static live_result_title:I = 0x7f13036a
+.field public static live_result_title:I = 0x7f13037b
 
 
 # direct methods

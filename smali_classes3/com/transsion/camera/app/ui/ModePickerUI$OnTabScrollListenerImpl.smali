@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/ui/ModePickerUI;)V
     .registers 2
 
-    .line 1891
+    .line 1905
     iput-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
 .method public onScrolling()V
     .registers 3
 
-    .line 1927
+    .line 1941
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmStopScroll(Lcom/transsion/camera/app/ui/ModePickerUI;)Z
@@ -56,12 +56,12 @@
 
     if-eqz v0, :cond_26
 
-    .line 1928
+    .line 1942
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$mupdateMoreModeGuideLeftRootLocation(Lcom/transsion/camera/app/ui/ModePickerUI;)V
 
-    .line 1929
+    .line 1943
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->isSupportUI5MoreModeStyle()Z
@@ -82,7 +82,7 @@
 
     if-nez v0, :cond_26
 
-    .line 1930
+    .line 1944
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$mupdateMoreCancelRootParams(Lcom/transsion/camera/app/ui/ModePickerUI;)V
@@ -94,7 +94,7 @@
 .method public onTabScroll(F)V
     .registers 6
 
-    .line 1894
+    .line 1908
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     iget-object p1, p1, Lcom/transsion/camera/app/ui/ModePickerUI;->mModeTabLayout:Lcom/transsion/camera/app/ui/widget/TabLayout;
@@ -103,7 +103,7 @@
 
     move-result p1
 
-    .line 1895
+    .line 1909
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     iget-object v0, v0, Lcom/transsion/camera/app/ui/ModePickerUI;->mModeTabLayout:Lcom/transsion/camera/app/ui/widget/TabLayout;
@@ -112,7 +112,7 @@
 
     move-result v0
 
-    .line 1896
+    .line 1910
     iget-object v1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/ui/ModePickerUI;->isSupportUI5MoreModeStyle()Z
@@ -135,7 +135,7 @@
 
     if-nez v1, :cond_43
 
-    .line 1897
+    .line 1911
     iget-object v1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$mupdateMoreCancelRootParams(Lcom/transsion/camera/app/ui/ModePickerUI;)V
@@ -144,7 +144,7 @@
 
     if-eq p1, v1, :cond_3a
 
-    .line 1899
+    .line 1913
     iget-object v1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMoreModeCancelRoot(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/view/View;
@@ -157,7 +157,7 @@
 
     goto :goto_43
 
-    .line 1901
+    .line 1915
     :cond_3a
     iget-object v1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
@@ -167,7 +167,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1904
+    .line 1918
     :cond_43
     :goto_43
     iget-object v1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
@@ -186,7 +186,7 @@
 
     goto :goto_a4
 
-    .line 1907
+    .line 1921
     :cond_52
     iget-object v1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
@@ -203,19 +203,19 @@
 
     if-eq p1, v0, :cond_6a
 
-    .line 1911
+    .line 1925
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1, v2}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fputmLeftGuideRootMoveFollowTab(Lcom/transsion/camera/app/ui/ModePickerUI;Z)V
 
-    .line 1912
+    .line 1926
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$mexitMoreModeGuideAnimation(Lcom/transsion/camera/app/ui/ModePickerUI;)V
 
     return-void
 
-    .line 1915
+    .line 1929
     :cond_6a
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
@@ -229,10 +229,10 @@
 
     const/4 p1, 0x2
 
-    .line 1916
+    .line 1930
     new-array p1, p1, [I
 
-    .line 1917
+    .line 1931
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     iget-object v0, v0, Lcom/transsion/camera/app/ui/ModePickerUI;->mModeTabLayout:Lcom/transsion/camera/app/ui/widget/TabLayout;
@@ -243,7 +243,7 @@
 
     invoke-virtual {v0, p1}, Landroid/view/View;->getLocationInWindow([I)V
 
-    .line 1918
+    .line 1932
     aget p1, p1, v2
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
@@ -254,7 +254,7 @@
 
     sub-int/2addr p1, v0
 
-    .line 1919
+    .line 1933
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMoreModeGuideLeftRoot(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/view/View;
@@ -263,7 +263,7 @@
 
     if-eqz v0, :cond_a4
 
-    .line 1920
+    .line 1934
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$OnTabScrollListenerImpl;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMoreModeGuideLeftRoot(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/view/View;

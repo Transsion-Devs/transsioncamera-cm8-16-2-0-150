@@ -116,11 +116,11 @@
     :goto_17
     move-object v4, p0
 
-    goto :goto_26
+    goto :goto_23
 
     :cond_19
     :goto_19
-    invoke-virtual {v0}, Landroidx/activity/ComponentActivity;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
+    invoke-interface {v0}, Landroidx/lifecycle/HasDefaultViewModelProviderFactory;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
 
     move-result-object p0
 
@@ -128,14 +128,10 @@
 
     invoke-static {p0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    move-object v1, p0
-
-    check-cast v1, Landroidx/lifecycle/viewmodel/CreationExtras;
-
     goto :goto_17
 
     .line 70
-    :goto_26
+    :goto_23
     invoke-static {v0}, Lorg/koin/android/ext/android/AndroidKoinScopeExtKt;->getKoinScope(Landroid/content/ComponentCallbacks;)Lorg/koin/core/scope/Scope;
 
     move-result-object v6

@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
     .registers 2
 
-    .line 4272
+    .line 4348
     iput-object p1, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$12;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-direct {p0}, Landroid/hardware/camera2/CameraCaptureSession$StateCallback;-><init>()V
@@ -35,10 +35,10 @@
 .method public onActive(Landroid/hardware/camera2/CameraCaptureSession;)V
     .registers 4
 
-    .line 4295
+    .line 4371
     invoke-super {p0, p1}, Landroid/hardware/camera2/CameraCaptureSession$StateCallback;->onActive(Landroid/hardware/camera2/CameraCaptureSession;)V
 
-    .line 4296
+    .line 4372
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -65,10 +65,10 @@
 .method public onCaptureQueueEmpty(Landroid/hardware/camera2/CameraCaptureSession;)V
     .registers 4
 
-    .line 4301
+    .line 4377
     invoke-super {p0, p1}, Landroid/hardware/camera2/CameraCaptureSession$StateCallback;->onCaptureQueueEmpty(Landroid/hardware/camera2/CameraCaptureSession;)V
 
-    .line 4302
+    .line 4378
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -95,10 +95,10 @@
 .method public onClosed(Landroid/hardware/camera2/CameraCaptureSession;)V
     .registers 4
 
-    .line 4307
+    .line 4383
     invoke-super {p0, p1}, Landroid/hardware/camera2/CameraCaptureSession$StateCallback;->onClosed(Landroid/hardware/camera2/CameraCaptureSession;)V
 
-    .line 4308
+    .line 4384
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -125,7 +125,7 @@
 .method public onConfigureFailed(Landroid/hardware/camera2/CameraCaptureSession;)V
     .registers 5
 
-    .line 4282
+    .line 4358
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -146,7 +146,7 @@
 
     invoke-static {v0, p1}, Lcom/transsion/camera/utils/debug/Log;->w(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4283
+    .line 4359
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$12;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$mnotifySessionFail(Lcom/transsion/camera/adapter/CameraProxy2Impl;)V
@@ -157,7 +157,7 @@
 .method public onConfigured(Landroid/hardware/camera2/CameraCaptureSession;)V
     .registers 5
 
-    .line 4276
+    .line 4352
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -178,7 +178,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 4277
+    .line 4353
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$12;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {p0, p1}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$mnotifySession(Lcom/transsion/camera/adapter/CameraProxy2Impl;Landroid/hardware/camera2/CameraCaptureSession;)V
@@ -189,10 +189,10 @@
 .method public onReady(Landroid/hardware/camera2/CameraCaptureSession;)V
     .registers 4
 
-    .line 4288
+    .line 4364
     invoke-super {p0, p1}, Landroid/hardware/camera2/CameraCaptureSession$StateCallback;->onReady(Landroid/hardware/camera2/CameraCaptureSession;)V
 
-    .line 4289
+    .line 4365
     iget-object p0, p0, Lcom/transsion/camera/adapter/CameraProxy2Impl$12;->this$0:Lcom/transsion/camera/adapter/CameraProxy2Impl;
 
     invoke-static {p0}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$fgetmAbortCaptureLock(Lcom/transsion/camera/adapter/CameraProxy2Impl;)Lcom/transsion/camera/utils/StateWait;
@@ -201,7 +201,7 @@
 
     invoke-virtual {p0}, Lcom/transsion/camera/utils/StateWait;->notifyState()V
 
-    .line 4290
+    .line 4366
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -228,10 +228,10 @@
 .method public onSurfacePrepared(Landroid/hardware/camera2/CameraCaptureSession;Landroid/view/Surface;)V
     .registers 4
 
-    .line 4313
+    .line 4389
     invoke-super {p0, p1, p2}, Landroid/hardware/camera2/CameraCaptureSession$StateCallback;->onSurfacePrepared(Landroid/hardware/camera2/CameraCaptureSession;Landroid/view/Surface;)V
 
-    .line 4314
+    .line 4390
     invoke-static {}, Lcom/transsion/camera/adapter/CameraProxy2Impl;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0

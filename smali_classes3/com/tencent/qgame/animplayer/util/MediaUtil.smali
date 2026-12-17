@@ -112,7 +112,7 @@
     :catchall_44
     move-exception v0
 
-    goto :goto_6b
+    goto :goto_6c
 
     :cond_46
     new-instance v0, Lkotlin/TypeCastException;
@@ -133,7 +133,7 @@
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v2, "supportType="
+    const-string/jumbo v2, "supportType="
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -150,12 +150,12 @@
     move-result-object v1
 
     invoke-virtual {v0, p0, v1}, Lcom/tencent/qgame/animplayer/util/ALog;->i(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_6a
-    .catchall {:try_start_2 .. :try_end_6a} :catchall_44
+    :try_end_6b
+    .catchall {:try_start_2 .. :try_end_6b} :catchall_44
 
     return-void
 
-    :goto_6b
+    :goto_6c
     sget-object v1, Lcom/tencent/qgame/animplayer/util/ALog;->INSTANCE:Lcom/tencent/qgame/animplayer/util/ALog;
 
     const-string v2, "getSupportType "

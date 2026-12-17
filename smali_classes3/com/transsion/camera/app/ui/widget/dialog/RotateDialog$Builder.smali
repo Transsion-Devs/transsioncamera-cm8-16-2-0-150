@@ -149,6 +149,28 @@
     return-object p0
 .end method
 
+.method public setNegativeButton(ILandroid/content/DialogInterface$OnClickListener;)Lcom/transsion/camera/app/ui/widget/dialog/RotateDialog$Builder;
+    .registers 5
+
+    .line 334
+    iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialog$Builder;->P:Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;
+
+    iget-object v1, v0, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v1, p1}, Landroid/content/Context;->getText(I)Ljava/lang/CharSequence;
+
+    move-result-object p1
+
+    iput-object p1, v0, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;->mNegativeButtonText:Ljava/lang/CharSequence;
+
+    .line 335
+    iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialog$Builder;->P:Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;
+
+    iput-object p2, p1, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;->mNegativeButtonListener:Landroid/content/DialogInterface$OnClickListener;
+
+    return-object p0
+.end method
+
 .method public setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Lcom/transsion/camera/app/ui/widget/dialog/RotateDialog$Builder;
     .registers 4
 
@@ -217,6 +239,31 @@
     iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialog$Builder;->P:Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;
 
     iput-object p2, p1, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;->mPositiveButtonListener:Landroid/content/DialogInterface$OnClickListener;
+
+    return-object p0
+.end method
+
+.method public setPositiveButton(IZLandroid/content/DialogInterface$OnClickListener;)Lcom/transsion/camera/app/ui/widget/dialog/RotateDialog$Builder;
+    .registers 6
+
+    .line 320
+    iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialog$Builder;->P:Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;
+
+    iget-object v1, v0, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;->mContext:Landroid/content/Context;
+
+    invoke-virtual {v1, p1}, Landroid/content/Context;->getText(I)Ljava/lang/CharSequence;
+
+    move-result-object p1
+
+    iput-object p1, v0, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;->mPositiveButtonText:Ljava/lang/CharSequence;
+
+    .line 321
+    iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialog$Builder;->P:Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;
+
+    iput-object p3, p1, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;->mPositiveButtonListener:Landroid/content/DialogInterface$OnClickListener;
+
+    .line 322
+    iput-boolean p2, p1, Lcom/transsion/camera/app/ui/widget/dialog/RotateDialogParams;->mIsAlert:Z
 
     return-object p0
 .end method

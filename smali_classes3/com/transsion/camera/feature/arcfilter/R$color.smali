@@ -14,7 +14,7 @@
 
 
 # static fields
-.field public static arc_filter_selected_color:I = 0x7f06003c
+.field public static arc_filter_selected_color:I = 0x7f060046
 
 
 # direct methods

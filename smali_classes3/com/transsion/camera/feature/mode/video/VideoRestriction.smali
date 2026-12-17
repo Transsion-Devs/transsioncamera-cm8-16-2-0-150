@@ -130,7 +130,7 @@
 
     new-instance v3, Lcom/transsion/camera/app/common/relation/Relation$Builder;
 
-    const-string v4, "stop-recording"
+    const-string/jumbo v4, "stop-recording"
 
     invoke-direct {v3, v0, v4}, Lcom/transsion/camera/app/common/relation/Relation$Builder;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 

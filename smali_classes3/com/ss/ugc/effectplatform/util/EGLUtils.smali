@@ -308,7 +308,7 @@
 
     check-cast v1, Ljavax/microedition/khronos/egl/EGL10;
 
-    if-eqz v1, :cond_e0
+    if-eqz v1, :cond_e1
 
     .line 49
     sget-object v0, Ljavax/microedition/khronos/egl/EGL10;->EGL_DEFAULT_DISPLAY:Ljava/lang/Object;
@@ -448,16 +448,16 @@
 
     if-eq p1, p2, :cond_8e
 
-    if-nez p1, :cond_93
+    if-nez p1, :cond_94
 
     .line 78
     :cond_8e
-    const-string p1, "surface was null"
+    const-string/jumbo p1, "surface was null"
 
     invoke-direct {p0, p1}, Lcom/ss/ugc/effectplatform/util/EGLUtils;->logOrThrowException(Ljava/lang/String;)V
 
     .line 80
-    :cond_93
+    :cond_94
     invoke-direct {p0, v1}, Lcom/ss/ugc/effectplatform/util/EGLUtils;->checkError(Ljavax/microedition/khronos/egl/EGL10;)V
 
     const/16 p1, 0x3098
@@ -483,18 +483,18 @@
     .line 84
     sget-object p2, Ljavax/microedition/khronos/egl/EGL10;->EGL_NO_CONTEXT:Ljavax/microedition/khronos/egl/EGLContext;
 
-    if-eq p1, p2, :cond_ae
+    if-eq p1, p2, :cond_af
 
-    if-nez p1, :cond_b3
+    if-nez p1, :cond_b4
 
     .line 85
-    :cond_ae
+    :cond_af
     const-string p1, "context was null"
 
     invoke-direct {p0, p1}, Lcom/ss/ugc/effectplatform/util/EGLUtils;->logOrThrowException(Ljava/lang/String;)V
 
     .line 87
-    :cond_b3
+    :cond_b4
     invoke-direct {p0, v1}, Lcom/ss/ugc/effectplatform/util/EGLUtils;->checkError(Ljavax/microedition/khronos/egl/EGL10;)V
 
     .line 88
@@ -508,7 +508,7 @@
 
     move-result p1
 
-    if-nez p1, :cond_c7
+    if-nez p1, :cond_c8
 
     .line 89
     const-string p1, "eglMakeCurrent failed"
@@ -516,34 +516,34 @@
     invoke-direct {p0, p1}, Lcom/ss/ugc/effectplatform/util/EGLUtils;->logOrThrowException(Ljava/lang/String;)V
 
     .line 91
-    :cond_c7
+    :cond_c8
     invoke-direct {p0, v1}, Lcom/ss/ugc/effectplatform/util/EGLUtils;->checkError(Ljavax/microedition/khronos/egl/EGL10;)V
 
     .line 92
     iget-object p1, p0, Lcom/ss/ugc/effectplatform/util/EGLUtils;->eglContext:Ljavax/microedition/khronos/egl/EGLContext;
 
-    if-eqz p1, :cond_d3
+    if-eqz p1, :cond_d4
 
     invoke-virtual {p1}, Ljavax/microedition/khronos/egl/EGLContext;->getGL()Ljavax/microedition/khronos/opengles/GL;
 
     move-result-object p1
 
-    goto :goto_d4
+    goto :goto_d5
 
-    :cond_d3
+    :cond_d4
     move-object p1, v7
 
-    :goto_d4
+    :goto_d5
     instance-of p2, p1, Ljavax/microedition/khronos/opengles/GL10;
 
-    if-nez p2, :cond_d9
+    if-nez p2, :cond_da
 
-    goto :goto_da
+    goto :goto_db
 
-    :cond_d9
+    :cond_da
     move-object v7, p1
 
-    :goto_da
+    :goto_db
     check-cast v7, Ljavax/microedition/khronos/opengles/GL10;
 
     iput-object v7, p0, Lcom/ss/ugc/effectplatform/util/EGLUtils;->gl10:Ljavax/microedition/khronos/opengles/GL10;
@@ -551,10 +551,8 @@
     .line 93
     iput-object v1, p0, Lcom/ss/ugc/effectplatform/util/EGLUtils;->egl:Ljavax/microedition/khronos/egl/EGL10;
 
-    :cond_e0
+    :cond_e1
     return-void
-
-    nop
 
     :array_e2
     .array-data 4

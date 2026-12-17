@@ -22,10 +22,10 @@
 .method public constructor <init>(Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;Landroid/os/Looper;)V
     .registers 3
 
-    .line 450
+    .line 452
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$UIHandler;->this$0:Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;
 
-    .line 451
+    .line 453
     invoke-direct {p0, p2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
     return-void
@@ -36,7 +36,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 4
 
-    .line 455
+    .line 457
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$UIHandler;->this$0:Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->-$$Nest$fgetmRelease(Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;)Z
@@ -45,7 +45,7 @@
 
     if-eqz v0, :cond_28
 
-    .line 456
+    .line 458
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$UIHandler;->this$0:Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -74,7 +74,7 @@
 
     return-void
 
-    .line 459
+    .line 461
     :cond_28
     iget v0, p1, Landroid/os/Message;->what:I
 
@@ -88,7 +88,7 @@
 
     return-void
 
-    .line 464
+    .line 466
     :cond_33
     invoke-static {}, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->values()[Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
@@ -98,7 +98,7 @@
 
     aget-object v0, v0, v1
 
-    .line 465
+    .line 467
     invoke-static {}, Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;->values()[Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;
 
     move-result-object v1
@@ -107,14 +107,14 @@
 
     aget-object p1, v1, p1
 
-    .line 466
+    .line 468
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$UIHandler;->this$0:Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;
 
     invoke-static {p0, v0, p1}, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;->-$$Nest$monUIStateChanged(Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;Lcom/transsion/camera/app/common/ui/IVideoUI$VideoUIState;)V
 
     return-void
 
-    .line 461
+    .line 463
     :cond_49
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI$UIHandler;->this$0:Lcom/transsion/camera/app/ui/mode/video/CommonVideoUI;
 

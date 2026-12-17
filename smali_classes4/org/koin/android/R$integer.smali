@@ -14,15 +14,15 @@
 
 
 # static fields
-.field public static abc_config_activityDefaultDur:I = 0x7f0c000d
+.field public static abc_config_activityDefaultDur:I = 0x7f0c000e
 
-.field public static abc_config_activityShortDur:I = 0x7f0c000e
+.field public static abc_config_activityShortDur:I = 0x7f0c000f
 
-.field public static cancel_button_image_alpha:I = 0x7f0c0034
+.field public static cancel_button_image_alpha:I = 0x7f0c0036
 
-.field public static config_tooltipAnimTime:I = 0x7f0c0036
+.field public static config_tooltipAnimTime:I = 0x7f0c0038
 
-.field public static status_bar_notification_info_maxnum:I = 0x7f0c00e7
+.field public static status_bar_notification_info_maxnum:I = 0x7f0c00ea
 
 
 # direct methods

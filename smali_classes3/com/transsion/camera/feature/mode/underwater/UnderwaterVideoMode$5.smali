@@ -42,7 +42,7 @@
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode$5;->this$0:Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
-    invoke-static {v0}, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->access$300(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/utils/debug/Log$Tag;
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->access$200(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
 
@@ -50,7 +50,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "switchUnderwaterCamera after onVideoFileSaved mStopByLongPressedPower = "
+    const-string/jumbo v2, "switchUnderwaterCamera after onVideoFileSaved mStopByLongPressedPower = "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -87,7 +87,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_59
+    if-nez v0, :cond_5a
 
     .line 547
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode$5;->this$0:Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;
@@ -103,20 +103,20 @@
 
     move-result v0
 
-    if-nez v0, :cond_59
+    if-nez v0, :cond_5a
 
     .line 549
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode$5;->this$0:Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
-    invoke-static {v0}, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->access$500(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/app/common/IAppUI;
+    invoke-static {v0}, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->access$400(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/app/common/IAppUI;
 
     move-result-object v0
 
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode$5;->this$0:Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
-    invoke-static {p0}, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->access$400(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
+    invoke-static {p0}, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->access$300(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     move-result-object p0
 
@@ -128,6 +128,6 @@
 
     invoke-interface {v0, p0, v1}, Lcom/transsion/camera/app/common/IAppUI;->switchUnderwaterCamera(Ljava/lang/String;Ljava/lang/String;)V
 
-    :cond_59
+    :cond_5a
     return-void
 .end method

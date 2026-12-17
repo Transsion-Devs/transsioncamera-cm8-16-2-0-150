@@ -31,7 +31,7 @@
 .method private constructor <init>(Lcom/transsion/camera/feature/mode/video/VideoMode;)V
     .registers 2
 
-    .line 1143
+    .line 1144
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

@@ -509,7 +509,7 @@
     .line 191
     sget-object v0, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startReceivingLocation"
+    const-string/jumbo v1, "startReceivingLocation"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -573,7 +573,7 @@
     .line 199
     sget-object v0, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopReceivingLocation"
+    const-string/jumbo v1, "stopReceivingLocation"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -610,7 +610,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stopRequestCurrentLocation: stop request current location, mRequestLastLocation: "
+    const-string/jumbo v2, "stopRequestCurrentLocation: stop request current location, mRequestLastLocation: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -27,12 +27,12 @@
 .method constructor <init>(Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;)V
     .registers 3
 
-    .line 3097
+    .line 3115
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot$InterceptShutterListener;->this$1:Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 3098
+    .line 3116
     iput-object p2, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot$InterceptShutterListener;->mContinuousShot:Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;
 
     return-void
@@ -49,27 +49,27 @@
 .method public onShutterClick(II)Z
     .registers 3
 
-    .line 3103
+    .line 3121
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot$InterceptShutterListener;->mContinuousShot:Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->isShotting()Z
 
     move-result p1
 
-    if-eqz p1, :cond_1a
+    if-eqz p1, :cond_1b
 
-    .line 3104
+    .line 3122
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot$InterceptShutterListener;->this$1:Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;
 
     invoke-static {p1}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->-$$Nest$fgetTAG(Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;)Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
 
-    const-string p2, "stop continuous shot when it is shotting"
+    const-string/jumbo p2, "stop continuous shot when it is shotting"
 
     invoke-static {p1, p2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 3105
+    .line 3123
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot$InterceptShutterListener;->mContinuousShot:Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->stopContinuousShot()V
@@ -78,7 +78,7 @@
 
     return p0
 
-    :cond_1a
+    :cond_1b
     const/4 p0, 0x0
 
     return p0
@@ -93,7 +93,7 @@
 .method public onShutterLongClick(II)Z
     .registers 3
 
-    .line 3113
+    .line 3131
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot$InterceptShutterListener;->mContinuousShot:Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->isShotting()Z
@@ -102,7 +102,7 @@
 
     if-eqz p1, :cond_15
 
-    .line 3114
+    .line 3132
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot$InterceptShutterListener;->this$1:Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;->-$$Nest$fgetTAG(Lcom/transsion/camera/app/common/mode/CommonPhotoMode$ContinuousShot;)Lcom/transsion/camera/utils/debug/Log$Tag;

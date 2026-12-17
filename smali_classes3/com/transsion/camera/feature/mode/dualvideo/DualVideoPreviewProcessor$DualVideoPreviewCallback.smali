@@ -1614,7 +1614,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "surfaceChangedCallback, width:"
+    const-string/jumbo v1, "surfaceChangedCallback, width:"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1639,7 +1639,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_4d
+    if-eqz p1, :cond_4e
 
     .line 761
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor$DualVideoPreviewCallback;->this$0:Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor;
@@ -1653,7 +1653,7 @@
 
     move-result-object p1
 
-    if-eqz p1, :cond_4c
+    if-eqz p1, :cond_4d
 
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor$DualVideoPreviewCallback;->this$0:Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor;
 
@@ -1661,7 +1661,7 @@
 
     move-result-object p1
 
-    if-eqz p1, :cond_4c
+    if-eqz p1, :cond_4d
 
     .line 763
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor$DualVideoPreviewCallback;->this$0:Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor;
@@ -1678,11 +1678,11 @@
 
     invoke-interface {p1, p0, p3, p2}, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor$SurfaceTextureListener;->onSurfaceTextureSizeChanged(Landroid/graphics/SurfaceTexture;II)V
 
-    :cond_4c
+    :cond_4d
     return-void
 
     .line 766
-    :cond_4d
+    :cond_4e
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor$DualVideoPreviewCallback;->this$0:Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor;
 
     invoke-static {p1, p2, p3}, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor;->-$$Nest$mupdateRenderSurfaceSize(Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor;II)V
@@ -1713,7 +1713,7 @@
 
     move-result-object p1
 
-    const-string v0, "surfaceCreatedCallback"
+    const-string/jumbo v0, "surfaceCreatedCallback"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1733,7 +1733,7 @@
 
     move-result-object p1
 
-    const-string v0, "surfaceDestoryCallback"
+    const-string/jumbo v0, "surfaceDestoryCallback"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1744,7 +1744,7 @@
 
     move-result-object p1
 
-    if-eqz p1, :cond_1a
+    if-eqz p1, :cond_1b
 
     .line 779
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor$DualVideoPreviewCallback;->this$0:Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor;
@@ -1756,7 +1756,7 @@
     invoke-virtual {p1}, Lcom/transsion/camera/feature/mode/dualvideo/algorithm/DualVideoRender;->destroy()V
 
     .line 781
-    :cond_1a
+    :cond_1b
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor$DualVideoPreviewCallback;->this$0:Lcom/transsion/camera/feature/mode/dualvideo/DualVideoPreviewProcessor;
 
     const/4 v0, 0x0

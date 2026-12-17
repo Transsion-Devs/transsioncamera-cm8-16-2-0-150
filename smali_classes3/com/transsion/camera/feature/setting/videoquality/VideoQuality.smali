@@ -648,7 +648,7 @@
     .line 311
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/videoquality/VideoQuality;->mFaceBeautySupportVideoQuality:[Ljava/lang/String;
 
-    if-eqz v0, :cond_27
+    if-eqz v0, :cond_28
 
     invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
 
@@ -662,9 +662,9 @@
 
     move-result v0
 
-    if-eqz v0, :cond_27
+    if-eqz v0, :cond_28
 
-    if-eqz p1, :cond_27
+    if-eqz p1, :cond_28
 
     .line 312
     const-string v0, "key_super_anti_video"
@@ -673,20 +673,20 @@
 
     move-result-object p0
 
-    const-string v0, "super"
+    const-string/jumbo v0, "super"
 
     invoke-static {v0, p0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
 
-    if-nez p0, :cond_27
+    if-nez p0, :cond_28
 
     .line 313
     const-string p0, "key_video_facebeauty"
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/app/common/relation/Relation;->removeBody(Ljava/lang/String;)V
 
-    :cond_27
+    :cond_28
     return-void
 .end method
 
@@ -768,26 +768,26 @@
 
     move-result-object v1
 
-    const-string v2, "super"
+    const-string/jumbo v2, "super"
 
     invoke-static {v2, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_11
+    if-eqz v1, :cond_12
 
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/videoquality/VideoQuality;->mSupportSuperAntiVideoQuality:[Ljava/lang/String;
 
-    goto :goto_13
+    goto :goto_14
 
-    :cond_11
+    :cond_12
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/videoquality/VideoQuality;->mSupportAntiVideoQuality:[Ljava/lang/String;
 
     .line 291
-    :goto_13
+    :goto_14
     iget-boolean v2, p0, Lcom/transsion/camera/feature/setting/videoquality/VideoQuality;->mAntiVideoRestrict4K30FPS:Z
 
-    if-eqz v2, :cond_24
+    if-eqz v2, :cond_25
 
     .line 292
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
@@ -800,12 +800,12 @@
 
     move-result v2
 
-    if-eqz v2, :cond_24
+    if-eqz v2, :cond_25
 
-    goto :goto_68
+    goto :goto_69
 
-    :cond_24
-    if-eqz v1, :cond_68
+    :cond_25
+    if-eqz v1, :cond_69
 
     .line 296
     invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
@@ -820,18 +820,18 @@
 
     move-result v1
 
-    if-eqz v1, :cond_68
+    if-eqz v1, :cond_69
 
     .line 298
     iget-boolean v1, p0, Lcom/transsion/camera/feature/setting/videoquality/VideoQuality;->mSupportSuperAntiVideoV2:Z
 
     const-string v2, "null"
 
-    if-eqz v1, :cond_5f
+    if-eqz v1, :cond_60
 
     iget v1, p0, Lcom/transsion/camera/feature/setting/videoquality/VideoQuality;->mSuperAntiVideoRestrictionType:I
 
-    if-nez v1, :cond_5f
+    if-nez v1, :cond_60
 
     .line 299
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
@@ -844,7 +844,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_5f
+    if-eqz v1, :cond_60
 
     .line 300
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getCurrentCameraId()Ljava/lang/String;
@@ -855,12 +855,12 @@
 
     move-result p0
 
-    if-nez p0, :cond_55
+    if-nez p0, :cond_56
 
-    goto :goto_5f
+    goto :goto_60
 
     .line 304
-    :cond_55
+    :cond_56
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/common/relation/Relation;->removeBody(Ljava/lang/String;)V
 
     .line 305
@@ -871,8 +871,8 @@
     return-void
 
     .line 301
-    :cond_5f
-    :goto_5f
+    :cond_60
+    :goto_60
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/common/relation/Relation;->removeBody(Ljava/lang/String;)V
 
     .line 302
@@ -880,8 +880,8 @@
 
     invoke-virtual {p1, v0, p0, v2}, Lcom/transsion/camera/app/common/relation/Relation;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    :cond_68
-    :goto_68
+    :cond_69
+    :goto_69
     return-void
 .end method
 

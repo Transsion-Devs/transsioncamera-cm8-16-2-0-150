@@ -1630,7 +1630,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startPreviewCoverAnim mPreCameraId:"
+    const-string/jumbo v2, "startPreviewCoverAnim mPreCameraId:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1663,7 +1663,7 @@
 
     const/4 v2, 0x1
 
-    if-eqz v0, :cond_34
+    if-eqz v0, :cond_35
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mNextCameraId:Ljava/lang/String;
 
@@ -1671,9 +1671,9 @@
 
     move-result v0
 
-    if-nez v0, :cond_44
+    if-nez v0, :cond_45
 
-    :cond_34
+    :cond_35
     iget-object v0, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mNextCameraId:Ljava/lang/String;
 
     .line 1106
@@ -1681,7 +1681,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_46
+    if-eqz v0, :cond_47
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mPreCameraId:Ljava/lang/String;
 
@@ -1689,18 +1689,18 @@
 
     move-result v0
 
-    if-eqz v0, :cond_46
+    if-eqz v0, :cond_47
 
-    :cond_44
+    :cond_45
     move v0, v2
 
-    goto :goto_47
+    goto :goto_48
 
-    :cond_46
+    :cond_47
     move v0, v1
 
     .line 1107
-    :goto_47
+    :goto_48
     iget-object v3, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mPreCameraId:Ljava/lang/String;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mNextCameraId:Ljava/lang/String;
@@ -1709,15 +1709,15 @@
 
     move-result p0
 
-    if-nez p0, :cond_56
+    if-nez p0, :cond_57
 
-    if-eqz v0, :cond_56
+    if-eqz v0, :cond_57
 
-    if-ne p1, v2, :cond_56
+    if-ne p1, v2, :cond_57
 
     return v2
 
-    :cond_56
+    :cond_57
     return v1
 .end method
 
@@ -2763,7 +2763,7 @@
     :cond_b
     const-string v0, ", type:"
 
-    const-string v1, "startPreviewCoverAnim action:"
+    const-string/jumbo v1, "startPreviewCoverAnim action:"
 
     const/16 v2, 0xa5
 
@@ -2771,47 +2771,47 @@
 
     const/4 v4, 0x1
 
-    if-ne p2, v3, :cond_17
+    if-ne p2, v3, :cond_18
 
-    if-eq p1, v3, :cond_33
+    if-eq p1, v3, :cond_34
 
-    :cond_17
+    :cond_18
     const/16 v3, 0x100
 
-    if-ne p2, v3, :cond_1f
+    if-ne p2, v3, :cond_20
 
     const/16 v3, 0x35
 
-    if-eq p1, v3, :cond_33
+    if-eq p1, v3, :cond_34
 
-    :cond_1f
-    if-ne p2, v4, :cond_23
+    :cond_20
+    if-ne p2, v4, :cond_24
 
-    if-eqz p1, :cond_33
+    if-eqz p1, :cond_34
 
-    :cond_23
+    :cond_24
     const/16 v3, 0x8
 
-    if-ne p2, v3, :cond_2a
+    if-ne p2, v3, :cond_2b
 
     const/4 v3, 0x6
 
-    if-eq p1, v3, :cond_33
+    if-eq p1, v3, :cond_34
 
-    :cond_2a
+    :cond_2b
     const/4 v3, 0x4
 
-    if-ne p2, v3, :cond_2f
+    if-ne p2, v3, :cond_30
 
-    if-eq p1, v3, :cond_33
+    if-eq p1, v3, :cond_34
 
-    :cond_2f
-    if-ne p2, v4, :cond_5c
+    :cond_30
+    if-ne p2, v4, :cond_5d
 
-    if-ne p1, v2, :cond_5c
+    if-ne p1, v2, :cond_5d
 
     .line 605
-    :cond_33
+    :cond_34
     iget v3, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mAnimationCount:I
 
     or-int/2addr v3, p2
@@ -2848,35 +2848,35 @@
     invoke-static {v3, v5}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 608
-    :cond_5c
+    :cond_5d
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->judgePlayFadeSwitchAnim(II)V
 
     .line 609
     iget-boolean v3, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mIsAnimating:Z
 
-    if-eqz v3, :cond_b2
+    if-eqz v3, :cond_b4
 
     const/16 v0, 0x10
 
-    if-eq p2, v0, :cond_6c
+    if-eq p2, v0, :cond_6d
 
     .line 611
     iget-object v0, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {v0, v4}, Landroid/os/Handler;->removeMessages(I)V
 
-    :cond_6c
+    :cond_6d
     const/16 v0, 0x3e
 
-    if-ne p1, v0, :cond_72
+    if-ne p1, v0, :cond_73
 
     .line 614
     iput-boolean v4, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mNeedWideScaleAnim:Z
 
-    :cond_72
+    :cond_73
     const/16 v0, 0x3f
 
-    if-ne p1, v0, :cond_7a
+    if-ne p1, v0, :cond_7b
 
     const/4 v0, 0x0
 
@@ -2884,14 +2884,14 @@
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->startWideAnim(Z)V
 
     .line 619
-    :cond_7a
+    :cond_7b
     sget-object v0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startPreviewCoverAnim type:"
+    const-string/jumbo v2, "startPreviewCoverAnim type:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2932,21 +2932,21 @@
     return-void
 
     .line 623
-    :cond_b2
+    :cond_b4
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->getIsSuportFilpAnimation()Z
 
     move-result v3
 
-    if-eqz v3, :cond_ca
+    if-eqz v3, :cond_cc
 
-    if-eq p1, v2, :cond_ca
+    if-eq p1, v2, :cond_cc
 
     .line 624
     invoke-direct {p0, p2}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->isNeedFlipAnim(I)Z
 
     move-result v2
 
-    if-eqz v2, :cond_ca
+    if-eqz v2, :cond_cc
 
     .line 625
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->updateRingScreenLightState()V
@@ -2960,7 +2960,7 @@
     iput-object v2, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mPreCameraId:Ljava/lang/String;
 
     .line 630
-    :cond_ca
+    :cond_cc
     iput-boolean v4, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mIsAnimating:Z
 
     .line 631
@@ -3066,9 +3066,9 @@
     .line 531
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mIsAnimating:Z
 
-    const-string v1, "stopPreviewCoverAnim action:"
+    const-string/jumbo v1, "stopPreviewCoverAnim action:"
 
-    if-nez v0, :cond_20
+    if-nez v0, :cond_21
 
     .line 532
     sget-object p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -3093,7 +3093,7 @@
 
     return-void
 
-    :cond_20
+    :cond_21
     const/4 v0, 0x1
 
     .line 536
@@ -3108,42 +3108,42 @@
 
     const/4 v5, 0x3
 
-    if-ne p2, v2, :cond_2c
+    if-ne p2, v2, :cond_2d
 
-    if-eq p1, v5, :cond_44
+    if-eq p1, v5, :cond_45
 
-    :cond_2c
+    :cond_2d
     const/16 v2, 0x100
 
-    if-ne p2, v2, :cond_34
+    if-ne p2, v2, :cond_35
 
     const/16 v2, 0x36
 
-    if-eq p1, v2, :cond_44
+    if-eq p1, v2, :cond_45
 
-    :cond_34
-    if-ne p2, v0, :cond_38
+    :cond_35
+    if-ne p2, v0, :cond_39
 
-    if-eq p1, v0, :cond_44
+    if-eq p1, v0, :cond_45
 
-    :cond_38
+    :cond_39
     const/16 v2, 0x8
 
-    if-ne p2, v2, :cond_3f
+    if-ne p2, v2, :cond_40
 
     const/4 v2, 0x7
 
-    if-eq p1, v2, :cond_44
+    if-eq p1, v2, :cond_45
 
-    :cond_3f
+    :cond_40
     const/4 v2, 0x4
 
-    if-ne p2, v2, :cond_70
+    if-ne p2, v2, :cond_71
 
-    if-ne p1, v3, :cond_70
+    if-ne p1, v3, :cond_71
 
     .line 542
-    :cond_44
+    :cond_45
     iget v2, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mAnimationCount:I
 
     not-int v6, p2
@@ -3185,7 +3185,7 @@
     invoke-static {v2, v6}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 546
-    :cond_70
+    :cond_71
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->isNeedSwitchAnim()Z
 
     move-result v2
@@ -3194,35 +3194,35 @@
 
     const/16 v7, 0x9
 
-    if-nez v2, :cond_7c
+    if-nez v2, :cond_7d
 
-    if-eq p1, v7, :cond_86
+    if-eq p1, v7, :cond_87
 
-    :cond_7c
-    if-eq p1, v6, :cond_86
+    :cond_7d
+    if-eq p1, v6, :cond_87
 
-    if-eq p1, v3, :cond_86
+    if-eq p1, v3, :cond_87
 
     .line 549
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->isSwitchAnimTypeStart()Z
 
     move-result v2
 
-    if-eqz v2, :cond_89
+    if-eqz v2, :cond_8a
 
-    :cond_86
+    :cond_87
     const/4 v2, 0x0
 
     .line 550
     iput v2, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mAnimationCount:I
 
     .line 552
-    :cond_89
+    :cond_8a
     iget v2, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mAnimationCount:I
 
     const-string v3, ", animationCount:"
 
-    if-lez v2, :cond_b7
+    if-lez v2, :cond_b8
 
     .line 553
     sget-object p3, Lcom/transsion/camera/app/ui/anim/AnimationManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -3258,33 +3258,33 @@
     return-void
 
     .line 556
-    :cond_b7
+    :cond_b8
     iget-object v2, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mPreviewController:Lcom/transsion/camera/app/ui/preview/IPreviewController;
 
     invoke-interface {v2}, Lcom/transsion/camera/app/ui/preview/IPreviewController;->getPreviewOperator()Lcom/transsion/camera/app/common/preview/IPreviewOperator;
 
     move-result-object v2
 
-    if-eqz v2, :cond_e9
+    if-eqz v2, :cond_ea
 
-    if-ne p1, v6, :cond_c6
+    if-ne p1, v6, :cond_c7
 
     const/4 v8, 0x0
 
     .line 559
     invoke-interface {v2, v8, v8}, Lcom/transsion/camera/app/common/preview/IPreviewOperator;->startRenderRequest(Lcom/transsion/camera/app/common/preview/IPreviewRenderedCallbacker;Landroid/os/Handler;)V
 
-    goto :goto_e9
+    goto :goto_ea
 
-    :cond_c6
-    if-ne p1, v7, :cond_e2
+    :cond_c7
+    if-ne p1, v7, :cond_e3
 
     .line 561
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->isSwitchAnimTypeStart()Z
 
     move-result v8
 
-    if-eqz v8, :cond_da
+    if-eqz v8, :cond_db
 
     const-string v8, "com.transsion.camera.feature.mode.dualvideo.DualVideoModeEntry"
 
@@ -3296,20 +3296,20 @@
 
     move-result v8
 
-    if-eqz v8, :cond_e9
+    if-eqz v8, :cond_ea
 
     .line 562
-    :cond_da
+    :cond_db
     iget-object v8, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mPreviewRenderCallback:Lcom/transsion/camera/app/common/preview/IPreviewRenderedCallbacker;
 
     iget-object v9, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mHandler:Landroid/os/Handler;
 
     invoke-interface {v2, v8, v9}, Lcom/transsion/camera/app/common/preview/IPreviewOperator;->startRenderRequest(Lcom/transsion/camera/app/common/preview/IPreviewRenderedCallbacker;Landroid/os/Handler;)V
 
-    goto :goto_e9
+    goto :goto_ea
 
     .line 565
-    :cond_e2
+    :cond_e3
     iget-object v8, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mPreviewRenderCallback:Lcom/transsion/camera/app/common/preview/IPreviewRenderedCallbacker;
 
     iget-object v9, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mHandler:Landroid/os/Handler;
@@ -3317,11 +3317,11 @@
     invoke-interface {v2, v8, v9}, Lcom/transsion/camera/app/common/preview/IPreviewOperator;->startRenderRequest(Lcom/transsion/camera/app/common/preview/IPreviewRenderedCallbacker;Landroid/os/Handler;)V
 
     .line 568
-    :cond_e9
-    :goto_e9
+    :cond_ea
+    :goto_ea
     iget-object v8, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mSwitchAnimView:Lcom/transsion/camera/app/ui/view/SwitchAnimView;
 
-    if-eqz v8, :cond_111
+    if-eqz v8, :cond_114
 
     .line 569
     invoke-virtual {v8}, Landroid/view/View;->getTag()Ljava/lang/Object;
@@ -3335,7 +3335,7 @@
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v11, "stopPreviewCoverAnim: mSwitchAnimView.getTag() = "
+    const-string/jumbo v11, "stopPreviewCoverAnim: mSwitchAnimView.getTag() = "
 
     invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3350,17 +3350,17 @@
     .line 571
     instance-of v8, v8, Landroid/animation/Animator;
 
-    if-eqz v8, :cond_111
+    if-eqz v8, :cond_114
 
     .line 572
-    const-string p0, "stopPreviewCoverAnim: mFadeBlurAnimator is not finish."
+    const-string/jumbo p0, "stopPreviewCoverAnim: mFadeBlurAnimator is not finish."
 
     invoke-static {v9, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
     .line 576
-    :cond_111
+    :cond_114
     sget-object v8, Lcom/transsion/camera/app/ui/anim/AnimationManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v9, Ljava/lang/StringBuilder;
@@ -3387,9 +3387,9 @@
 
     invoke-static {v8, p2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-eqz v2, :cond_157
+    if-eqz v2, :cond_15a
 
-    if-ne p1, v6, :cond_13d
+    if-ne p1, v6, :cond_140
 
     .line 579
     iget-object p0, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mHandler:Landroid/os/Handler;
@@ -3398,21 +3398,21 @@
 
     return-void
 
-    :cond_13d
-    if-ne p1, v7, :cond_16b
+    :cond_140
+    if-ne p1, v7, :cond_16e
 
     .line 581
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->isNeedSwitchAnim()Z
 
     move-result p1
 
-    if-nez p1, :cond_16b
+    if-nez p1, :cond_16e
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->isSwitchAnimTypeStart()Z
 
     move-result p1
 
-    if-nez p1, :cond_16b
+    if-nez p1, :cond_16e
 
     .line 582
     iget-object p1, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mHandler:Landroid/os/Handler;
@@ -3429,7 +3429,7 @@
     return-void
 
     .line 587
-    :cond_157
+    :cond_15a
     iget-object p1, p0, Lcom/transsion/camera/app/ui/anim/AnimationManager;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->removeMessages(I)V
@@ -3446,12 +3446,12 @@
 
     instance-of p1, p1, Lcom/transsion/camera/app/ui/preview/SurfaceViewController;
 
-    if-eqz p1, :cond_16b
+    if-eqz p1, :cond_16e
 
     .line 590
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/anim/AnimationManager;->hidePreviewCover()V
 
-    :cond_16b
+    :cond_16e
     return-void
 .end method
 

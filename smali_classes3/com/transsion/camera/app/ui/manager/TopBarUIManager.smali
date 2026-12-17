@@ -6955,7 +6955,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "tempShow() called with: showKeys = ["
+    const-string/jumbo v2, "tempShow() called with: showKeys = ["
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -6974,12 +6974,12 @@
     .line 272
     iget-object v0, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mRootView:Landroid/view/View;
 
-    if-nez v0, :cond_20
+    if-nez v0, :cond_21
 
-    goto :goto_3e
+    goto :goto_3f
 
     .line 273
-    :cond_20
+    :cond_21
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/manager/TopBarUIManager;->cancelAnimation()V
 
     .line 274
@@ -7006,23 +7006,23 @@
     .line 279
     iget p2, p0, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->mScreenFormType:I
 
-    if-eqz p2, :cond_3f
+    if-eqz p2, :cond_40
 
-    if-nez p1, :cond_3e
+    if-nez p1, :cond_3f
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/ui/manager/TopBarUIManager;->mPopWindowShow:Z
 
-    if-nez p1, :cond_3e
+    if-nez p1, :cond_3f
 
-    goto :goto_3f
+    goto :goto_40
 
-    :cond_3e
-    :goto_3e
+    :cond_3f
+    :goto_3f
     return-void
 
     .line 280
-    :cond_3f
-    :goto_3f
+    :cond_40
+    :goto_40
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/TopBarUIManager;->mTopBarUI:Lcom/transsion/camera/app/ui/AbstractTopBarUI;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/AbstractTopBarUI;->dismissPopupWithoutAnimation()Z

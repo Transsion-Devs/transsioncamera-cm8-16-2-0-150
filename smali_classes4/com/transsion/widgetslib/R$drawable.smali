@@ -192,587 +192,587 @@
 
 .field public static design_snackbar_background:I = 0x7f0802f7
 
-.field public static ic_mtrl_checked_circle:I = 0x7f080581
+.field public static ic_mtrl_checked_circle:I = 0x7f080597
 
-.field public static ic_mtrl_chip_checked_black:I = 0x7f080582
+.field public static ic_mtrl_chip_checked_black:I = 0x7f080598
 
-.field public static ic_mtrl_chip_checked_circle:I = 0x7f080583
+.field public static ic_mtrl_chip_checked_circle:I = 0x7f080599
 
-.field public static ic_mtrl_chip_close_circle:I = 0x7f080584
+.field public static ic_mtrl_chip_close_circle:I = 0x7f08059a
 
-.field public static ic_popup_tip_close:I = 0x7f08062e
+.field public static ic_popup_tip_close:I = 0x7f080646
 
-.field public static ic_touch_bg:I = 0x7f0806f4
+.field public static ic_touch_bg:I = 0x7f08070c
 
-.field public static img_shadow:I = 0x7f0807b9
+.field public static img_shadow:I = 0x7f0807d1
 
-.field public static mtrl_dialog_background:I = 0x7f08081f
+.field public static mtrl_dialog_background:I = 0x7f080837
 
-.field public static mtrl_dropdown_arrow:I = 0x7f080820
+.field public static mtrl_dropdown_arrow:I = 0x7f080838
 
-.field public static mtrl_ic_arrow_drop_down:I = 0x7f080821
+.field public static mtrl_ic_arrow_drop_down:I = 0x7f080839
 
-.field public static mtrl_ic_arrow_drop_up:I = 0x7f080822
+.field public static mtrl_ic_arrow_drop_up:I = 0x7f08083a
 
-.field public static mtrl_ic_cancel:I = 0x7f080823
+.field public static mtrl_ic_cancel:I = 0x7f08083b
 
-.field public static mtrl_ic_error:I = 0x7f080824
+.field public static mtrl_ic_error:I = 0x7f08083c
 
-.field public static mtrl_popupmenu_background:I = 0x7f080826
+.field public static mtrl_popupmenu_background:I = 0x7f08083e
 
-.field public static mtrl_tabs_default_indicator:I = 0x7f080828
+.field public static mtrl_tabs_default_indicator:I = 0x7f080840
 
-.field public static navigation_empty_icon:I = 0x7f080851
+.field public static navigation_empty_icon:I = 0x7f080869
 
-.field public static notification_action_background:I = 0x7f080856
+.field public static notification_action_background:I = 0x7f08086e
 
-.field public static notification_bg:I = 0x7f080857
+.field public static notification_bg:I = 0x7f08086f
 
-.field public static notification_bg_low:I = 0x7f080858
+.field public static notification_bg_low:I = 0x7f080870
 
-.field public static notification_bg_low_normal:I = 0x7f080859
+.field public static notification_bg_low_normal:I = 0x7f080871
 
-.field public static notification_bg_low_pressed:I = 0x7f08085a
+.field public static notification_bg_low_pressed:I = 0x7f080872
 
-.field public static notification_bg_normal:I = 0x7f08085b
+.field public static notification_bg_normal:I = 0x7f080873
 
-.field public static notification_bg_normal_pressed:I = 0x7f08085c
+.field public static notification_bg_normal_pressed:I = 0x7f080874
 
-.field public static notification_icon_background:I = 0x7f08085d
+.field public static notification_icon_background:I = 0x7f080875
 
-.field public static notification_template_icon_bg:I = 0x7f08085e
+.field public static notification_template_icon_bg:I = 0x7f080876
 
-.field public static notification_template_icon_low_bg:I = 0x7f08085f
+.field public static notification_template_icon_low_bg:I = 0x7f080877
 
-.field public static notification_tile_bg:I = 0x7f080860
+.field public static notification_tile_bg:I = 0x7f080878
 
-.field public static notify_panel_notification_icon_bg:I = 0x7f080861
+.field public static notify_panel_notification_icon_bg:I = 0x7f080879
 
-.field public static os_actionbar_pop_bg:I = 0x7f080862
+.field public static os_actionbar_pop_bg:I = 0x7f08087a
 
-.field public static os_big_title_arrow_down:I = 0x7f080863
+.field public static os_big_title_arrow_down:I = 0x7f08087b
 
-.field public static os_btn_bg_big:I = 0x7f080864
+.field public static os_btn_bg_big:I = 0x7f08087c
 
-.field public static os_btn_bg_big_outline:I = 0x7f080865
+.field public static os_btn_bg_big_outline:I = 0x7f08087d
 
-.field public static os_btn_bg_big_outline_white:I = 0x7f080866
+.field public static os_btn_bg_big_outline_white:I = 0x7f08087e
 
-.field public static os_btn_bg_big_text:I = 0x7f080867
+.field public static os_btn_bg_big_text:I = 0x7f08087f
 
-.field public static os_btn_bg_gray:I = 0x7f080868
+.field public static os_btn_bg_gray:I = 0x7f080880
 
-.field public static os_btn_bg_no_stroke_dark:I = 0x7f080869
+.field public static os_btn_bg_no_stroke_dark:I = 0x7f080881
 
-.field public static os_btn_bg_no_stroke_light:I = 0x7f08086a
+.field public static os_btn_bg_no_stroke_light:I = 0x7f080882
 
-.field public static os_btn_bg_tiny:I = 0x7f08086b
+.field public static os_btn_bg_tiny:I = 0x7f080883
 
-.field public static os_btn_bg_tiny_gray:I = 0x7f08086c
+.field public static os_btn_bg_tiny_gray:I = 0x7f080884
 
-.field public static os_btn_big:I = 0x7f08086d
+.field public static os_btn_big:I = 0x7f080885
 
-.field public static os_btn_big_gray:I = 0x7f08086e
+.field public static os_btn_big_gray:I = 0x7f080886
 
-.field public static os_btn_big_gray_normal:I = 0x7f08086f
+.field public static os_btn_big_gray_normal:I = 0x7f080887
 
-.field public static os_btn_big_gray_press:I = 0x7f080870
+.field public static os_btn_big_gray_press:I = 0x7f080888
 
-.field public static os_btn_big_normal:I = 0x7f080871
+.field public static os_btn_big_normal:I = 0x7f080889
 
-.field public static os_btn_big_outline:I = 0x7f080872
+.field public static os_btn_big_outline:I = 0x7f08088a
 
-.field public static os_btn_big_outline_normal:I = 0x7f080873
+.field public static os_btn_big_outline_normal:I = 0x7f08088b
 
-.field public static os_btn_big_outline_press:I = 0x7f080874
+.field public static os_btn_big_outline_press:I = 0x7f08088c
 
-.field public static os_btn_big_outline_white:I = 0x7f080875
+.field public static os_btn_big_outline_white:I = 0x7f08088d
 
-.field public static os_btn_big_outline_white_normal:I = 0x7f080876
+.field public static os_btn_big_outline_white_normal:I = 0x7f08088e
 
-.field public static os_btn_big_outline_white_press:I = 0x7f080877
+.field public static os_btn_big_outline_white_press:I = 0x7f08088f
 
-.field public static os_btn_big_press:I = 0x7f080878
+.field public static os_btn_big_press:I = 0x7f080890
 
-.field public static os_btn_big_text:I = 0x7f080879
+.field public static os_btn_big_text:I = 0x7f080891
 
-.field public static os_btn_big_text_normal:I = 0x7f08087a
+.field public static os_btn_big_text_normal:I = 0x7f080892
 
-.field public static os_btn_big_text_press:I = 0x7f08087b
+.field public static os_btn_big_text_press:I = 0x7f080893
 
-.field public static os_btn_check_material_anim:I = 0x7f08087c
+.field public static os_btn_check_material_anim:I = 0x7f080894
 
-.field public static os_btn_check_material_anim_white:I = 0x7f08087d
+.field public static os_btn_check_material_anim_white:I = 0x7f080895
 
-.field public static os_btn_light_shape_white:I = 0x7f08087e
+.field public static os_btn_light_shape_white:I = 0x7f080896
 
-.field public static os_btn_material_light:I = 0x7f08087f
+.field public static os_btn_material_light:I = 0x7f080897
 
-.field public static os_btn_radio_material_anim:I = 0x7f080880
+.field public static os_btn_radio_material_anim:I = 0x7f080898
 
-.field public static os_btn_switch_thumb_disable:I = 0x7f080881
+.field public static os_btn_switch_thumb_disable:I = 0x7f080899
 
-.field public static os_btn_switch_thumb_enable:I = 0x7f080882
+.field public static os_btn_switch_thumb_enable:I = 0x7f08089a
 
-.field public static os_btn_switch_thumb_selector:I = 0x7f080883
+.field public static os_btn_switch_thumb_selector:I = 0x7f08089b
 
-.field public static os_btn_switch_thumb_unchecked_disable:I = 0x7f080884
+.field public static os_btn_switch_thumb_unchecked_disable:I = 0x7f08089c
 
-.field public static os_btn_tiny:I = 0x7f080885
+.field public static os_btn_tiny:I = 0x7f08089d
 
-.field public static os_btn_tiny_gray:I = 0x7f080886
+.field public static os_btn_tiny_gray:I = 0x7f08089e
 
-.field public static os_btn_tiny_gray_normal:I = 0x7f080887
+.field public static os_btn_tiny_gray_normal:I = 0x7f08089f
 
-.field public static os_btn_tiny_gray_press:I = 0x7f080888
+.field public static os_btn_tiny_gray_press:I = 0x7f0808a0
 
-.field public static os_btn_tiny_normal:I = 0x7f080889
+.field public static os_btn_tiny_normal:I = 0x7f0808a1
 
-.field public static os_btn_tiny_outline:I = 0x7f08088a
+.field public static os_btn_tiny_outline:I = 0x7f0808a2
 
-.field public static os_btn_tiny_outline_normal:I = 0x7f08088b
+.field public static os_btn_tiny_outline_normal:I = 0x7f0808a3
 
-.field public static os_btn_tiny_outline_press:I = 0x7f08088c
+.field public static os_btn_tiny_outline_press:I = 0x7f0808a4
 
-.field public static os_btn_tiny_outline_white:I = 0x7f08088d
+.field public static os_btn_tiny_outline_white:I = 0x7f0808a5
 
-.field public static os_btn_tiny_outline_white_normal:I = 0x7f08088e
+.field public static os_btn_tiny_outline_white_normal:I = 0x7f0808a6
 
-.field public static os_btn_tiny_outline_white_press:I = 0x7f08088f
+.field public static os_btn_tiny_outline_white_press:I = 0x7f0808a7
 
-.field public static os_btn_tiny_press:I = 0x7f080890
+.field public static os_btn_tiny_press:I = 0x7f0808a8
 
-.field public static os_btn_tiny_text:I = 0x7f080891
+.field public static os_btn_tiny_text:I = 0x7f0808a9
 
-.field public static os_btn_tiny_text_normal:I = 0x7f080892
+.field public static os_btn_tiny_text_normal:I = 0x7f0808aa
 
-.field public static os_btn_tiny_text_press:I = 0x7f080893
+.field public static os_btn_tiny_text_press:I = 0x7f0808ab
 
-.field public static os_btn_two_line:I = 0x7f080894
+.field public static os_btn_two_line:I = 0x7f0808ac
 
-.field public static os_btn_two_line_normal:I = 0x7f080895
+.field public static os_btn_two_line_normal:I = 0x7f0808ad
 
-.field public static os_btn_two_line_press:I = 0x7f080896
+.field public static os_btn_two_line_press:I = 0x7f0808ae
 
-.field public static os_button_text_light_color:I = 0x7f080897
+.field public static os_button_text_light_color:I = 0x7f0808af
 
-.field public static os_button_top_divider_background:I = 0x7f080898
+.field public static os_button_top_divider_background:I = 0x7f0808b0
 
-.field public static os_check_drawable_checked_to_unchecked:I = 0x7f080899
+.field public static os_check_drawable_checked_to_unchecked:I = 0x7f0808b1
 
-.field public static os_check_drawable_checked_to_unchecked_white:I = 0x7f08089a
+.field public static os_check_drawable_checked_to_unchecked_white:I = 0x7f0808b2
 
-.field public static os_check_drawable_end_checked:I = 0x7f08089b
+.field public static os_check_drawable_end_checked:I = 0x7f0808b3
 
-.field public static os_check_drawable_end_checked_white:I = 0x7f08089c
+.field public static os_check_drawable_end_checked_white:I = 0x7f0808b4
 
-.field public static os_check_drawable_start_unchecked:I = 0x7f08089d
+.field public static os_check_drawable_start_unchecked:I = 0x7f0808b5
 
-.field public static os_check_drawable_start_unchecked_white:I = 0x7f08089e
+.field public static os_check_drawable_start_unchecked_white:I = 0x7f0808b6
 
-.field public static os_check_drawable_unchecked_to_checked:I = 0x7f08089f
+.field public static os_check_drawable_unchecked_to_checked:I = 0x7f0808b7
 
-.field public static os_checkbox_checked:I = 0x7f0808a0
+.field public static os_checkbox_checked:I = 0x7f0808b8
 
-.field public static os_checkbox_checked_bg:I = 0x7f0808a1
+.field public static os_checkbox_checked_bg:I = 0x7f0808b9
 
-.field public static os_checkbox_checked_to_unchecked_animation:I = 0x7f0808a2
+.field public static os_checkbox_checked_to_unchecked_animation:I = 0x7f0808ba
 
-.field public static os_checkbox_unchecked:I = 0x7f0808a3
+.field public static os_checkbox_unchecked:I = 0x7f0808bb
 
-.field public static os_checkbox_unchecked_to_checked_animation:I = 0x7f0808a4
+.field public static os_checkbox_unchecked_to_checked_animation:I = 0x7f0808bc
 
-.field public static os_checked_drawable_shadow:I = 0x7f0808a5
+.field public static os_checked_drawable_shadow:I = 0x7f0808bd
 
-.field public static os_checked_drawable_unchecked:I = 0x7f0808a6
+.field public static os_checked_drawable_unchecked:I = 0x7f0808be
 
-.field public static os_control_background_32dp:I = 0x7f0808a7
+.field public static os_control_background_32dp:I = 0x7f0808bf
 
-.field public static os_control_background_32dp_material_light_blue:I = 0x7f0808a8
+.field public static os_control_background_32dp_material_light_blue:I = 0x7f0808c0
 
-.field public static os_control_background_40dp:I = 0x7f0808a9
+.field public static os_control_background_40dp:I = 0x7f0808c1
 
-.field public static os_dialog_background:I = 0x7f0808aa
+.field public static os_dialog_background:I = 0x7f0808c2
 
-.field public static os_dialog_background_land:I = 0x7f0808ab
+.field public static os_dialog_background_land:I = 0x7f0808c3
 
-.field public static os_dialog_background_nav:I = 0x7f0808ac
+.field public static os_dialog_background_nav:I = 0x7f0808c4
 
-.field public static os_dialog_background_small:I = 0x7f0808ad
+.field public static os_dialog_background_small:I = 0x7f0808c5
 
-.field public static os_dialog_divider:I = 0x7f0808ae
+.field public static os_dialog_divider:I = 0x7f0808c6
 
-.field public static os_dialog_edittext_bg:I = 0x7f0808af
+.field public static os_dialog_edittext_bg:I = 0x7f0808c7
 
-.field public static os_dialog_negative_btn_background:I = 0x7f0808b0
+.field public static os_dialog_negative_btn_background:I = 0x7f0808c8
 
-.field public static os_dialog_positive_btn_background:I = 0x7f0808b1
+.field public static os_dialog_positive_btn_background:I = 0x7f0808c9
 
-.field public static os_dialog_split_top_line:I = 0x7f0808b2
+.field public static os_dialog_split_top_line:I = 0x7f0808ca
 
-.field public static os_edit_text_background:I = 0x7f0808b3
+.field public static os_edit_text_background:I = 0x7f0808cb
 
-.field public static os_edit_text_cursor:I = 0x7f0808b4
+.field public static os_edit_text_cursor:I = 0x7f0808cc
 
-.field public static os_fab_add:I = 0x7f0808b5
+.field public static os_fab_add:I = 0x7f0808cd
 
-.field public static os_fab_normal_bg:I = 0x7f0808b6
+.field public static os_fab_normal_bg:I = 0x7f0808ce
 
-.field public static os_fab_pressed_bg:I = 0x7f0808b7
+.field public static os_fab_pressed_bg:I = 0x7f0808cf
 
-.field public static os_float_btn_bg_light:I = 0x7f0808b8
+.field public static os_float_btn_bg_light:I = 0x7f0808d0
 
-.field public static os_floating_center_button:I = 0x7f0808b9
+.field public static os_floating_center_button:I = 0x7f0808d1
 
-.field public static os_floating_ova_btn_bg:I = 0x7f0808ba
+.field public static os_floating_ova_btn_bg:I = 0x7f0808d2
 
-.field public static os_fob_item_long_press:I = 0x7f0808bb
+.field public static os_fob_item_long_press:I = 0x7f0808d3
 
-.field public static os_foot_action_bar_background:I = 0x7f0808bc
+.field public static os_foot_action_bar_background:I = 0x7f0808d4
 
-.field public static os_foot_action_bar_btn_bg:I = 0x7f0808bd
+.field public static os_foot_action_bar_btn_bg:I = 0x7f0808d5
 
-.field public static os_foot_bar_anim_selector_more:I = 0x7f0808be
+.field public static os_foot_bar_anim_selector_more:I = 0x7f0808d6
 
-.field public static os_foot_bar_anim_vector_arrow_to_point:I = 0x7f0808bf
+.field public static os_foot_bar_anim_vector_arrow_to_point:I = 0x7f0808d7
 
-.field public static os_foot_bar_anim_vector_point_to_arrow:I = 0x7f0808c0
+.field public static os_foot_bar_anim_vector_point_to_arrow:I = 0x7f0808d8
 
-.field public static os_foot_operation_bar_btn_bg:I = 0x7f0808c1
+.field public static os_foot_operation_bar_btn_bg:I = 0x7f0808d9
 
-.field public static os_foot_opt_bar_background:I = 0x7f0808c2
+.field public static os_foot_opt_bar_background:I = 0x7f0808da
 
-.field public static os_foot_opt_popup_background:I = 0x7f0808c3
+.field public static os_foot_opt_popup_background:I = 0x7f0808db
 
-.field public static os_foot_opt_popup_background_curse_0_180:I = 0x7f0808c4
+.field public static os_foot_opt_popup_background_curse_0_180:I = 0x7f0808dc
 
-.field public static os_foot_opt_popup_background_curse_270:I = 0x7f0808c5
+.field public static os_foot_opt_popup_background_curse_270:I = 0x7f0808dd
 
-.field public static os_foot_opt_popup_background_curse_90:I = 0x7f0808c6
+.field public static os_foot_opt_popup_background_curse_90:I = 0x7f0808de
 
-.field public static os_foot_option_bar_item_bg:I = 0x7f0808c7
+.field public static os_foot_option_bar_item_bg:I = 0x7f0808df
 
-.field public static os_foot_option_bar_item_bg_normal:I = 0x7f0808c8
+.field public static os_foot_option_bar_item_bg_normal:I = 0x7f0808e0
 
-.field public static os_foot_option_bar_item_bg_press:I = 0x7f0808c9
+.field public static os_foot_option_bar_item_bg_press:I = 0x7f0808e1
 
-.field public static os_ic_add_hios:I = 0x7f0808ca
+.field public static os_ic_add_hios:I = 0x7f0808e2
 
-.field public static os_ic_add_itel:I = 0x7f0808cb
+.field public static os_ic_add_itel:I = 0x7f0808e3
 
-.field public static os_ic_add_xos:I = 0x7f0808cc
+.field public static os_ic_add_xos:I = 0x7f0808e4
 
-.field public static os_ic_back_hios:I = 0x7f0808cd
+.field public static os_ic_back_hios:I = 0x7f0808e5
 
-.field public static os_ic_back_itel:I = 0x7f0808ce
+.field public static os_ic_back_itel:I = 0x7f0808e6
 
-.field public static os_ic_back_second:I = 0x7f0808cf
+.field public static os_ic_back_second:I = 0x7f0808e7
 
-.field public static os_ic_back_xos:I = 0x7f0808d0
+.field public static os_ic_back_xos:I = 0x7f0808e8
 
-.field public static os_ic_cancel:I = 0x7f0808d1
+.field public static os_ic_cancel:I = 0x7f0808e9
 
-.field public static os_ic_close_hios:I = 0x7f0808d2
+.field public static os_ic_close_hios:I = 0x7f0808ea
 
-.field public static os_ic_close_itel:I = 0x7f0808d3
+.field public static os_ic_close_itel:I = 0x7f0808eb
 
-.field public static os_ic_close_second:I = 0x7f0808d4
+.field public static os_ic_close_second:I = 0x7f0808ec
 
-.field public static os_ic_close_xos:I = 0x7f0808d5
+.field public static os_ic_close_xos:I = 0x7f0808ed
 
-.field public static os_ic_edit_hios:I = 0x7f0808d6
+.field public static os_ic_edit_hios:I = 0x7f0808ee
 
-.field public static os_ic_edit_itel:I = 0x7f0808d7
+.field public static os_ic_edit_itel:I = 0x7f0808ef
 
-.field public static os_ic_edit_xos:I = 0x7f0808d8
+.field public static os_ic_edit_xos:I = 0x7f0808f0
 
-.field public static os_ic_foot_more_hios:I = 0x7f0808d9
+.field public static os_ic_foot_more_hios:I = 0x7f0808f1
 
-.field public static os_ic_foot_more_itel:I = 0x7f0808da
+.field public static os_ic_foot_more_itel:I = 0x7f0808f2
 
-.field public static os_ic_foot_more_xos:I = 0x7f0808db
+.field public static os_ic_foot_more_xos:I = 0x7f0808f3
 
-.field public static os_ic_inputtext_eye:I = 0x7f0808dc
+.field public static os_ic_inputtext_eye:I = 0x7f0808f4
 
-.field public static os_ic_inputtext_noeye:I = 0x7f0808dd
+.field public static os_ic_inputtext_noeye:I = 0x7f0808f5
 
-.field public static os_ic_menu_moreoverflow_material:I = 0x7f0808de
+.field public static os_ic_menu_moreoverflow_material:I = 0x7f0808f6
 
-.field public static os_ic_more_hios:I = 0x7f0808df
+.field public static os_ic_more_hios:I = 0x7f0808f7
 
-.field public static os_ic_more_itel:I = 0x7f0808e0
+.field public static os_ic_more_itel:I = 0x7f0808f8
 
-.field public static os_ic_more_xos:I = 0x7f0808e1
+.field public static os_ic_more_xos:I = 0x7f0808f9
 
-.field public static os_ic_save_hios:I = 0x7f0808e2
+.field public static os_ic_save_hios:I = 0x7f0808fa
 
-.field public static os_ic_save_itel:I = 0x7f0808e3
+.field public static os_ic_save_itel:I = 0x7f0808fb
 
-.field public static os_ic_save_xos:I = 0x7f0808e4
+.field public static os_ic_save_xos:I = 0x7f0808fc
 
-.field public static os_ic_search_bar_hios:I = 0x7f0808e5
+.field public static os_ic_search_bar_hios:I = 0x7f0808fd
 
-.field public static os_ic_search_hios:I = 0x7f0808e6
+.field public static os_ic_search_hios:I = 0x7f0808fe
 
-.field public static os_ic_search_in_edit_text:I = 0x7f0808e7
+.field public static os_ic_search_in_edit_text:I = 0x7f0808ff
 
-.field public static os_ic_search_itel:I = 0x7f0808e8
+.field public static os_ic_search_itel:I = 0x7f080900
 
-.field public static os_ic_search_xos:I = 0x7f0808e9
+.field public static os_ic_search_xos:I = 0x7f080901
 
-.field public static os_ic_settings_hios:I = 0x7f0808ea
+.field public static os_ic_settings_hios:I = 0x7f080902
 
-.field public static os_ic_settings_itel:I = 0x7f0808eb
+.field public static os_ic_settings_itel:I = 0x7f080903
 
-.field public static os_ic_settings_xos:I = 0x7f0808ec
+.field public static os_ic_settings_xos:I = 0x7f080904
 
-.field public static os_ic_share:I = 0x7f0808ed
+.field public static os_ic_share:I = 0x7f080905
 
-.field public static os_ic_swipmenu_default_delete:I = 0x7f0808ee
+.field public static os_ic_swipmenu_default_delete:I = 0x7f080906
 
-.field public static os_ic_swipmenu_default_read:I = 0x7f0808ef
+.field public static os_ic_swipmenu_default_read:I = 0x7f080907
 
-.field public static os_ic_swipmenu_default_top:I = 0x7f0808f0
+.field public static os_ic_swipmenu_default_top:I = 0x7f080908
 
-.field public static os_input_dialog_background:I = 0x7f0808f1
+.field public static os_input_dialog_background:I = 0x7f080909
 
-.field public static os_input_dialog_background_curve:I = 0x7f0808f2
+.field public static os_input_dialog_background_curve:I = 0x7f08090a
 
-.field public static os_input_dialog_background_nav_gone:I = 0x7f0808f3
+.field public static os_input_dialog_background_nav_gone:I = 0x7f08090b
 
-.field public static os_input_dialog_background_nav_gone_curve:I = 0x7f0808f4
+.field public static os_input_dialog_background_nav_gone_curve:I = 0x7f08090c
 
-.field public static os_item_background:I = 0x7f0808f5
+.field public static os_item_background:I = 0x7f08090d
 
-.field public static os_letter_star:I = 0x7f0808f6
+.field public static os_letter_star:I = 0x7f08090e
 
-.field public static os_letter_star_bubble:I = 0x7f0808f7
+.field public static os_letter_star_bubble:I = 0x7f08090f
 
-.field public static os_light_blue_selector:I = 0x7f0808f8
+.field public static os_light_blue_selector:I = 0x7f080910
 
-.field public static os_list_divider:I = 0x7f0808f9
+.field public static os_list_divider:I = 0x7f080911
 
-.field public static os_list_item_arrow_down:I = 0x7f0808fa
+.field public static os_list_item_arrow_down:I = 0x7f080912
 
-.field public static os_list_item_next:I = 0x7f0808fb
+.field public static os_list_item_next:I = 0x7f080913
 
-.field public static os_list_item_view_bg_bottom_corners:I = 0x7f0808fc
+.field public static os_list_item_view_bg_bottom_corners:I = 0x7f080914
 
-.field public static os_list_item_view_bg_bottom_corners_normal:I = 0x7f0808fd
+.field public static os_list_item_view_bg_bottom_corners_normal:I = 0x7f080915
 
-.field public static os_list_item_view_bg_bottom_corners_press:I = 0x7f0808fe
+.field public static os_list_item_view_bg_bottom_corners_press:I = 0x7f080916
 
-.field public static os_list_item_view_bg_corners:I = 0x7f0808ff
+.field public static os_list_item_view_bg_corners:I = 0x7f080917
 
-.field public static os_list_item_view_bg_corners_normal:I = 0x7f080900
+.field public static os_list_item_view_bg_corners_normal:I = 0x7f080918
 
-.field public static os_list_item_view_bg_corners_press:I = 0x7f080901
+.field public static os_list_item_view_bg_corners_press:I = 0x7f080919
 
-.field public static os_list_item_view_bg_left_corners:I = 0x7f080902
+.field public static os_list_item_view_bg_left_corners:I = 0x7f08091a
 
-.field public static os_list_item_view_bg_left_corners_normal:I = 0x7f080903
+.field public static os_list_item_view_bg_left_corners_normal:I = 0x7f08091b
 
-.field public static os_list_item_view_bg_left_corners_press:I = 0x7f080904
+.field public static os_list_item_view_bg_left_corners_press:I = 0x7f08091c
 
-.field public static os_list_item_view_bg_rectangle:I = 0x7f080905
+.field public static os_list_item_view_bg_rectangle:I = 0x7f08091d
 
-.field public static os_list_item_view_bg_rectangle_normal:I = 0x7f080906
+.field public static os_list_item_view_bg_rectangle_normal:I = 0x7f08091e
 
-.field public static os_list_item_view_bg_rectangle_press:I = 0x7f080907
+.field public static os_list_item_view_bg_rectangle_press:I = 0x7f08091f
 
-.field public static os_list_item_view_bg_right_corners:I = 0x7f080908
+.field public static os_list_item_view_bg_right_corners:I = 0x7f080920
 
-.field public static os_list_item_view_bg_right_corners_normal:I = 0x7f080909
+.field public static os_list_item_view_bg_right_corners_normal:I = 0x7f080921
 
-.field public static os_list_item_view_bg_right_corners_press:I = 0x7f08090a
+.field public static os_list_item_view_bg_right_corners_press:I = 0x7f080922
 
-.field public static os_list_item_view_bg_top_corners:I = 0x7f08090b
+.field public static os_list_item_view_bg_top_corners:I = 0x7f080923
 
-.field public static os_list_item_view_bg_top_corners_normal:I = 0x7f08090c
+.field public static os_list_item_view_bg_top_corners_normal:I = 0x7f080924
 
-.field public static os_list_item_view_bg_top_corners_press:I = 0x7f08090d
+.field public static os_list_item_view_bg_top_corners_press:I = 0x7f080925
 
-.field public static os_list_item_view_guide_dialog_bg_normal:I = 0x7f08090e
+.field public static os_list_item_view_guide_dialog_bg_normal:I = 0x7f080926
 
-.field public static os_list_item_view_guide_dialog_bg_press:I = 0x7f08090f
+.field public static os_list_item_view_guide_dialog_bg_press:I = 0x7f080927
 
-.field public static os_list_item_view_guide_dialog_click_bg:I = 0x7f080910
+.field public static os_list_item_view_guide_dialog_click_bg:I = 0x7f080928
 
-.field public static os_list_popup_item_selected2:I = 0x7f080911
+.field public static os_list_popup_item_selected2:I = 0x7f080929
 
-.field public static os_list_popup_item_selected_space:I = 0x7f080912
+.field public static os_list_popup_item_selected_space:I = 0x7f08092a
 
-.field public static os_list_popup_item_sort:I = 0x7f080913
+.field public static os_list_popup_item_sort:I = 0x7f08092b
 
-.field public static os_loading_dialog_bg:I = 0x7f080914
+.field public static os_loading_dialog_bg:I = 0x7f08092c
 
-.field public static os_loading_dialog_ims_bg:I = 0x7f080915
+.field public static os_loading_dialog_ims_bg:I = 0x7f08092d
 
-.field public static os_popup_background:I = 0x7f080916
+.field public static os_popup_background:I = 0x7f08092e
 
-.field public static os_popup_background_no_insets:I = 0x7f080917
+.field public static os_popup_background_no_insets:I = 0x7f08092f
 
-.field public static os_popup_background_overflow_menu:I = 0x7f080918
+.field public static os_popup_background_overflow_menu:I = 0x7f080930
 
-.field public static os_popup_menu_background:I = 0x7f080919
+.field public static os_popup_menu_background:I = 0x7f080931
 
-.field public static os_popup_menu_background_curse_270:I = 0x7f08091a
+.field public static os_popup_menu_background_curse_270:I = 0x7f080932
 
-.field public static os_popup_menu_background_curse_90:I = 0x7f08091b
+.field public static os_popup_menu_background_curse_90:I = 0x7f080933
 
-.field public static os_popup_shadow_background:I = 0x7f08091c
+.field public static os_popup_shadow_background:I = 0x7f080934
 
-.field public static os_popup_tip_arrow:I = 0x7f08091d
+.field public static os_popup_tip_arrow:I = 0x7f080935
 
-.field public static os_popup_tip_arrow_90:I = 0x7f08091e
+.field public static os_popup_tip_arrow_90:I = 0x7f080936
 
-.field public static os_press_primary_bg:I = 0x7f08091f
+.field public static os_press_primary_bg:I = 0x7f080937
 
-.field public static os_press_primary_bg_bottom:I = 0x7f080920
+.field public static os_press_primary_bg_bottom:I = 0x7f080938
 
-.field public static os_press_primary_bg_bottom_press:I = 0x7f080921
+.field public static os_press_primary_bg_bottom_press:I = 0x7f080939
 
-.field public static os_press_primary_bg_ims_press:I = 0x7f080922
+.field public static os_press_primary_bg_ims_press:I = 0x7f08093a
 
-.field public static os_press_primary_bg_normal:I = 0x7f080924
+.field public static os_press_primary_bg_normal:I = 0x7f08093c
 
-.field public static os_press_primary_bg_press:I = 0x7f080925
+.field public static os_press_primary_bg_press:I = 0x7f08093d
 
-.field public static os_press_primary_bg_single:I = 0x7f080926
+.field public static os_press_primary_bg_single:I = 0x7f08093e
 
-.field public static os_press_primary_bg_single_press:I = 0x7f080927
+.field public static os_press_primary_bg_single_press:I = 0x7f08093f
 
-.field public static os_press_primary_bg_top:I = 0x7f080928
+.field public static os_press_primary_bg_top:I = 0x7f080940
 
-.field public static os_press_primary_bg_top_press:I = 0x7f080929
+.field public static os_press_primary_bg_top_press:I = 0x7f080941
 
-.field public static os_progress_bar_fine_horizontal:I = 0x7f08092b
+.field public static os_progress_bar_fine_horizontal:I = 0x7f080943
 
-.field public static os_progress_bar_horizontal:I = 0x7f08092c
+.field public static os_progress_bar_horizontal:I = 0x7f080944
 
-.field public static os_progress_bar_horizontal_vector:I = 0x7f08092d
+.field public static os_progress_bar_horizontal_vector:I = 0x7f080945
 
-.field public static os_progress_bar_medium_vector:I = 0x7f08092e
+.field public static os_progress_bar_medium_vector:I = 0x7f080946
 
-.field public static os_progress_indeterminate_horizontal:I = 0x7f08092f
+.field public static os_progress_indeterminate_horizontal:I = 0x7f080947
 
-.field public static os_progress_medium_material_anim:I = 0x7f080930
+.field public static os_progress_medium_material_anim:I = 0x7f080948
 
-.field public static os_radio_drawable_checked_to_unchecked:I = 0x7f080931
+.field public static os_radio_drawable_checked_to_unchecked:I = 0x7f080949
 
-.field public static os_radio_drawable_end_checked:I = 0x7f080932
+.field public static os_radio_drawable_end_checked:I = 0x7f08094a
 
-.field public static os_radio_drawable_start_unchecked:I = 0x7f080933
+.field public static os_radio_drawable_start_unchecked:I = 0x7f08094b
 
-.field public static os_radio_drawable_unchecked_to_checked:I = 0x7f080934
+.field public static os_radio_drawable_unchecked_to_checked:I = 0x7f08094c
 
-.field public static os_scrollbar_thumb_horizontal:I = 0x7f080935
+.field public static os_scrollbar_thumb_horizontal:I = 0x7f08094d
 
-.field public static os_scrollbar_thumb_vertical:I = 0x7f080936
+.field public static os_scrollbar_thumb_vertical:I = 0x7f08094e
 
-.field public static os_search_delete_vector:I = 0x7f080937
+.field public static os_search_delete_vector:I = 0x7f08094f
 
-.field public static os_search_icon_vector:I = 0x7f080938
+.field public static os_search_icon_vector:I = 0x7f080950
 
-.field public static os_search_round_background:I = 0x7f080939
+.field public static os_search_round_background:I = 0x7f080951
 
-.field public static os_seekbar_thumb_disabled:I = 0x7f08093a
+.field public static os_seekbar_thumb_disabled:I = 0x7f080952
 
-.field public static os_seekbar_thumb_enabled:I = 0x7f08093b
+.field public static os_seekbar_thumb_enabled:I = 0x7f080953
 
-.field public static os_seekbar_thumb_material_selector_light:I = 0x7f08093c
+.field public static os_seekbar_thumb_material_selector_light:I = 0x7f080954
 
-.field public static os_seekbar_thumb_pressed:I = 0x7f08093d
+.field public static os_seekbar_thumb_pressed:I = 0x7f080955
 
-.field public static os_seekbar_track:I = 0x7f08093e
+.field public static os_seekbar_track:I = 0x7f080956
 
-.field public static os_small_btn:I = 0x7f08093f
+.field public static os_small_btn:I = 0x7f080957
 
-.field public static os_small_btn_normal:I = 0x7f080940
+.field public static os_small_btn_normal:I = 0x7f080958
 
-.field public static os_small_btn_press:I = 0x7f080941
+.field public static os_small_btn_press:I = 0x7f080959
 
-.field public static os_smooth_corner12:I = 0x7f080942
+.field public static os_smooth_corner12:I = 0x7f08095a
 
-.field public static os_smooth_corner14:I = 0x7f080943
+.field public static os_smooth_corner14:I = 0x7f08095b
 
-.field public static os_smooth_corner16:I = 0x7f080944
+.field public static os_smooth_corner16:I = 0x7f08095c
 
-.field public static os_smooth_corner20:I = 0x7f080945
+.field public static os_smooth_corner20:I = 0x7f08095d
 
-.field public static os_smooth_corner22:I = 0x7f080946
+.field public static os_smooth_corner22:I = 0x7f08095e
 
-.field public static os_smooth_corner24:I = 0x7f080947
+.field public static os_smooth_corner24:I = 0x7f08095f
 
-.field public static os_smooth_corner28:I = 0x7f080948
+.field public static os_smooth_corner28:I = 0x7f080960
 
-.field public static os_smooth_corner4:I = 0x7f080949
+.field public static os_smooth_corner4:I = 0x7f080961
 
-.field public static os_smooth_corner8:I = 0x7f08094a
+.field public static os_smooth_corner8:I = 0x7f080962
 
-.field public static os_snackbar_background:I = 0x7f08094b
+.field public static os_snackbar_background:I = 0x7f080963
 
-.field public static os_special_size_btn:I = 0x7f08094c
+.field public static os_special_size_btn:I = 0x7f080964
 
-.field public static os_special_size_btn_normal:I = 0x7f08094d
+.field public static os_special_size_btn_normal:I = 0x7f080965
 
-.field public static os_special_size_btn_press:I = 0x7f08094e
+.field public static os_special_size_btn_press:I = 0x7f080966
 
-.field public static os_spinner_background:I = 0x7f08094f
+.field public static os_spinner_background:I = 0x7f080967
 
-.field public static os_spinner_background_material_blue_close:I = 0x7f080950
+.field public static os_spinner_background_material_blue_close:I = 0x7f080968
 
-.field public static os_spinner_background_material_blue_open:I = 0x7f080951
+.field public static os_spinner_background_material_blue_open:I = 0x7f080969
 
-.field public static os_spinner_down_icon:I = 0x7f080952
+.field public static os_spinner_down_icon:I = 0x7f08096a
 
-.field public static os_spinner_light_close:I = 0x7f080953
+.field public static os_spinner_light_close:I = 0x7f08096b
 
-.field public static os_spinner_light_open:I = 0x7f080954
+.field public static os_spinner_light_open:I = 0x7f08096c
 
-.field public static os_splash_transparent_icon:I = 0x7f080955
+.field public static os_splash_transparent_icon:I = 0x7f08096d
 
-.field public static os_svg_radio_off:I = 0x7f080956
+.field public static os_svg_radio_off:I = 0x7f08096e
 
-.field public static os_svg_radio_off_to_on:I = 0x7f080957
+.field public static os_svg_radio_off_to_on:I = 0x7f08096f
 
-.field public static os_svg_radio_on:I = 0x7f080958
+.field public static os_svg_radio_on:I = 0x7f080970
 
-.field public static os_svg_radio_on_to_off:I = 0x7f080959
+.field public static os_svg_radio_on_to_off:I = 0x7f080971
 
-.field public static os_switch_track_material_light_blue:I = 0x7f08095b
+.field public static os_switch_track_material_light_blue:I = 0x7f080973
 
-.field public static os_tab_layout_nav_line:I = 0x7f08095c
+.field public static os_tab_layout_nav_line:I = 0x7f080974
 
-.field public static os_tab_mask_left:I = 0x7f08095d
+.field public static os_tab_mask_left:I = 0x7f080975
 
-.field public static os_tab_mask_right:I = 0x7f08095e
+.field public static os_tab_mask_right:I = 0x7f080976
 
-.field public static os_tab_overflow_item_bg:I = 0x7f08095f
+.field public static os_tab_overflow_item_bg:I = 0x7f080977
 
-.field public static os_tab_overflow_popup_bg:I = 0x7f080960
+.field public static os_tab_overflow_popup_bg:I = 0x7f080978
 
-.field public static os_toast_background:I = 0x7f080961
+.field public static os_toast_background:I = 0x7f080979
 
-.field public static os_vector_foot_opt_bar_arrow:I = 0x7f080962
+.field public static os_vector_foot_opt_bar_arrow:I = 0x7f08097a
 
-.field public static os_vector_foot_opt_bar_points:I = 0x7f080963
+.field public static os_vector_foot_opt_bar_points:I = 0x7f08097b
 
-.field public static os_window_backgroud_custom:I = 0x7f080964
+.field public static os_window_backgroud_custom:I = 0x7f08097c
 
-.field public static os_window_background:I = 0x7f080965
+.field public static os_window_background:I = 0x7f08097d
 
-.field public static os_xos_dialog_pos_btn_bg:I = 0x7f080966
+.field public static os_xos_dialog_pos_btn_bg:I = 0x7f08097e
 
-.field public static tab_title_ripple:I = 0x7f080a6b
+.field public static tab_title_ripple:I = 0x7f080a83
 
-.field public static test_custom_background:I = 0x7f080a7e
+.field public static test_custom_background:I = 0x7f080a96
 
-.field public static tooltip_frame_dark:I = 0x7f080a87
+.field public static tooltip_frame_dark:I = 0x7f080a9f
 
-.field public static tooltip_frame_light:I = 0x7f080a88
+.field public static tooltip_frame_light:I = 0x7f080aa0
 
-.field public static wheel_bg:I = 0x7f080af5
+.field public static wheel_bg:I = 0x7f080b17
 
 
 # direct methods

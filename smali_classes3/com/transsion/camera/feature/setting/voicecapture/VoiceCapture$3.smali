@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)V
     .registers 2
 
-    .line 331
+    .line 334
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$3;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onPreviewStarted()V
     .registers 4
 
-    .line 340
+    .line 343
     invoke-static {}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -65,7 +65,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 341
+    .line 344
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$3;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
@@ -80,7 +80,7 @@
 
     if-eqz v0, :cond_8a
 
-    .line 342
+    .line 345
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$3;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fgetmIsModeSupport(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)Z
@@ -89,7 +89,7 @@
 
     if-eqz v0, :cond_8a
 
-    .line 343
+    .line 346
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$3;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
@@ -105,12 +105,12 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;->requestChangeCommand(Ljava/lang/String;)V
 
-    .line 344
+    .line 347
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$3;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$minitRecognitionPipeline(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)V
 
-    .line 345
+    .line 348
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$3;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)Landroid/os/Handler;
@@ -121,7 +121,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 346
+    .line 349
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$3;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)Landroid/os/Handler;
@@ -150,7 +150,7 @@
 
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 347
+    .line 350
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$3;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)Landroid/os/Handler;
@@ -161,7 +161,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 348
+    .line 351
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$3;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;)Landroid/os/Handler;
@@ -183,7 +183,7 @@
 .method public onPreviewStopped()V
     .registers 2
 
-    .line 335
+    .line 338
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture$3;->this$0:Lcom/transsion/camera/feature/setting/voicecapture/VoiceCapture;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;

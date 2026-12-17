@@ -1011,7 +1011,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_59
+    if-nez v1, :cond_5a
 
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/videohdr/glrender/LiveHDRDrawer;->mModelPath:Ljava/lang/String;
 
@@ -1021,7 +1021,7 @@
 
     if-eqz v1, :cond_3d
 
-    goto :goto_59
+    goto :goto_5a
 
     .line 201
     :cond_3d
@@ -1041,7 +1041,7 @@
     move-result v8
 
     .line 201
-    const-string v5, "system/etc/aiworks_livehdr_config.xml"
+    const-string/jumbo v5, "system/etc/aiworks_livehdr_config.xml"
 
     invoke-virtual/range {v3 .. v8}, Lcom/aiworks/android/livehdr/JniInterface;->init(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)I
 
@@ -1058,8 +1058,8 @@
     return-void
 
     .line 197
-    :cond_59
-    :goto_59
+    :cond_5a
+    :goto_5a
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V

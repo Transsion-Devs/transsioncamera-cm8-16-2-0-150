@@ -22,10 +22,10 @@
 .method constructor <init>(Lcom/transsion/camera/feature/mode/doc/DocumentMode;Landroid/os/Looper;)V
     .registers 3
 
-    .line 574
+    .line 584
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
-    .line 575
+    .line 585
     invoke-direct {p0, p2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
     return-void
@@ -36,10 +36,10 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 8
 
-    .line 580
+    .line 590
     invoke-super {p0, p1}, Landroid/os/Handler;->handleMessage(Landroid/os/Message;)V
 
-    .line 581
+    .line 591
     iget v0, p1, Landroid/os/Message;->what:I
 
     const/4 v1, 0x2
@@ -58,7 +58,7 @@
 
     goto :goto_2e
 
-    .line 609
+    .line 619
     :cond_10
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
@@ -79,7 +79,7 @@
 
     return-void
 
-    .line 597
+    .line 607
     :cond_22
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
@@ -96,7 +96,7 @@
     :goto_2e
     return-void
 
-    .line 600
+    .line 610
     :cond_2f
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
@@ -106,22 +106,22 @@
 
     if-nez v0, :cond_46
 
-    .line 601
+    .line 611
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {v0, v3}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fputmIsCheck(Lcom/transsion/camera/feature/mode/doc/DocumentMode;Z)V
 
-    .line 602
+    .line 612
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {v0, v2}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fputmIgnoreFrame(Lcom/transsion/camera/feature/mode/doc/DocumentMode;I)V
 
-    .line 603
+    .line 613
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$mresetTips(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)V
 
-    .line 605
+    .line 615
     :cond_46
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
@@ -138,7 +138,7 @@
     :cond_51
     invoke-virtual {v0, v2}, Lcom/transsion/camera/app/ui/mode/docmode/DocumentModeUI;->hideViewWithAnim(Z)V
 
-    .line 606
+    .line 616
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmDocHandler(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;
@@ -161,7 +161,7 @@
 
     return-void
 
-    .line 584
+    .line 594
     :cond_67
     :try_start_67
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
@@ -181,7 +181,7 @@
 
     move-result-object p1
 
-    .line 585
+    .line 595
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmDocUI(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/transsion/camera/app/ui/mode/docmode/DocumentModeUI;
@@ -190,19 +190,19 @@
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/ui/mode/docmode/DocumentModeUI;->showView(Landroid/graphics/Bitmap;)V
 
-    .line 586
+    .line 596
     sget-object p1, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "[CapturePerformance] show dialog"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 587
+    .line 597
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$mstartVibrator(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)V
 
-    .line 588
+    .line 598
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fgetmDocHandler(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;
@@ -220,22 +220,22 @@
     :catch_98
     move-exception p1
 
-    .line 590
+    .line 600
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {v0, v3}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fputmIsCheck(Lcom/transsion/camera/feature/mode/doc/DocumentMode;Z)V
 
-    .line 591
+    .line 601
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {v0, v2}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$fputmIgnoreFrame(Lcom/transsion/camera/feature/mode/doc/DocumentMode;I)V
 
-    .line 592
+    .line 602
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$DocHandler;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/doc/DocumentMode;->-$$Nest$mresetTips(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)V
 
-    .line 593
+    .line 603
     invoke-virtual {p1}, Ljava/lang/Throwable;->printStackTrace()V
 
     return-void

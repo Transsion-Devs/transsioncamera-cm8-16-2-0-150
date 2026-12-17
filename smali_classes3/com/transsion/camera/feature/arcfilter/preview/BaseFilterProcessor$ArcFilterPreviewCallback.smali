@@ -251,7 +251,7 @@
 
     move-result-object p1
 
-    const-string v0, "surfaceCreatedCallback"
+    const-string/jumbo v0, "surfaceCreatedCallback"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -285,7 +285,7 @@
 
     move-result-object p1
 
-    const-string v0, "surfaceDestoryCallback"
+    const-string/jumbo v0, "surfaceDestoryCallback"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

@@ -1197,17 +1197,17 @@
 
     move-result v0
 
-    if-nez v0, :cond_145
+    if-nez v0, :cond_146
 
     iget-object v0, p0, Lcom/transsion/camera/featurelibs/aicommon/ui/IndicatorUI;->mIndicatorRotate:Lcom/transsion/camera/app/ui/widget/RotateFrameLayout;
 
-    if-eqz v0, :cond_145
+    if-eqz v0, :cond_146
 
     iget-object v0, p0, Lcom/transsion/camera/featurelibs/aicommon/ui/IndicatorUI;->mPreviewShotContainer:Landroidx/cardview/widget/CardView;
 
     if-nez v0, :cond_15
 
-    goto/16 :goto_145
+    goto/16 :goto_146
 
     .line 660
     :cond_15
@@ -1275,7 +1275,7 @@
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v11, "startShotAnimation startX: "
+    const-string/jumbo v11, "startShotAnimation startX: "
 
     invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1379,7 +1379,7 @@
 
     new-array v8, v2, [F
 
-    fill-array-data v8, :array_172
+    fill-array-data v8, :array_174
 
     invoke-static {v5, v7, v8}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
 
@@ -1400,7 +1400,7 @@
 
     new-array v12, v2, [F
 
-    fill-array-data v12, :array_17a
+    fill-array-data v12, :array_17c
 
     invoke-static {v7, v8, v12}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
 
@@ -1465,7 +1465,7 @@
 
     new-array v12, v2, [F
 
-    fill-array-data v12, :array_182
+    fill-array-data v12, :array_184
 
     invoke-static {v10, v11, v12}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Landroid/util/Property;[F)Landroid/animation/ObjectAnimator;
 
@@ -1532,15 +1532,15 @@
     return-void
 
     .line 655
-    :cond_145
-    :goto_145
+    :cond_146
+    :goto_146
     iget-object v0, p0, Lcom/transsion/camera/featurelibs/aicommon/ui/IndicatorUI;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startShotAnimation failed! mPreviewRect: "
+    const-string/jumbo v2, "startShotAnimation failed! mPreviewRect: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1572,19 +1572,19 @@
 
     return-void
 
-    :array_172
+    :array_174
     .array-data 4
         0x3f800000    # 1.0f
         0x0
     .end array-data
 
-    :array_17a
+    :array_17c
     .array-data 4
         0x3f800000    # 1.0f
         0x0
     .end array-data
 
-    :array_182
+    :array_184
     .array-data 4
         0x3f800000    # 1.0f
         0x0
@@ -2990,86 +2990,84 @@
 
     const/4 v3, -0x1
 
-    sparse-switch v0, :sswitch_data_52
+    sparse-switch v0, :sswitch_data_54
 
-    goto :goto_45
+    goto :goto_48
 
     :sswitch_25
-    const-string v0, "status_self_timer_begin"
+    const-string/jumbo v0, "status_self_timer_begin"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_2e
+    if-nez p1, :cond_2f
 
-    goto :goto_45
+    goto :goto_48
 
-    :cond_2e
+    :cond_2f
     const/4 v3, 0x2
 
-    goto :goto_45
+    goto :goto_48
 
-    :sswitch_30
-    const-string v0, "status_self_timer_cancel"
+    :sswitch_31
+    const-string/jumbo v0, "status_self_timer_cancel"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_39
+    if-nez p1, :cond_3b
 
-    goto :goto_45
+    goto :goto_48
 
-    :cond_39
+    :cond_3b
     move v3, v1
 
-    goto :goto_45
+    goto :goto_48
 
-    :sswitch_3b
-    const-string v0, "status_self_timer_end"
+    :sswitch_3d
+    const-string/jumbo v0, "status_self_timer_end"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_44
+    if-nez p1, :cond_47
 
-    goto :goto_45
+    goto :goto_48
 
-    :cond_44
+    :cond_47
     move v3, v2
 
-    :goto_45
-    packed-switch v3, :pswitch_data_60
+    :goto_48
+    packed-switch v3, :pswitch_data_62
 
     return-void
 
     .line 599
-    :pswitch_49
+    :pswitch_4c
     invoke-direct {p0, v2}, Lcom/transsion/camera/featurelibs/aicommon/ui/IndicatorUI;->updateIndicatorRoot(Z)V
 
     return-void
 
     .line 604
-    :pswitch_4d
+    :pswitch_50
     invoke-direct {p0, v1}, Lcom/transsion/camera/featurelibs/aicommon/ui/IndicatorUI;->updateIndicatorRoot(Z)V
 
     return-void
 
-    nop
-
-    :sswitch_data_52
+    :sswitch_data_54
     .sparse-switch
-        -0xaded465 -> :sswitch_3b
-        -0x5096c46 -> :sswitch_30
+        -0xaded465 -> :sswitch_3d
+        -0x5096c46 -> :sswitch_31
         0x31566b69 -> :sswitch_25
     .end sparse-switch
 
-    :pswitch_data_60
+    :pswitch_data_62
     .packed-switch 0x0
-        :pswitch_4d
-        :pswitch_4d
-        :pswitch_49
+        :pswitch_50
+        :pswitch_50
+        :pswitch_4c
     .end packed-switch
 .end method

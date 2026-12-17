@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)V
     .registers 2
 
-    .line 539
+    .line 550
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -49,7 +49,7 @@
 
     if-eqz p1, :cond_1a5
 
-    .line 543
+    .line 554
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fgetmInit(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)Z
@@ -58,7 +58,7 @@
 
     if-nez v0, :cond_14
 
-    .line 544
+    .line 555
     invoke-static {}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -69,13 +69,13 @@
 
     return-void
 
-    .line 547
+    .line 558
     :cond_14
     invoke-virtual {p1}, Lcom/effecttaint/labcv/core/lens/ImageQualityInterface$ImageQualityResult;->isDeviceJitter()Z
 
     move-result v0
 
-    .line 548
+    .line 559
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/setting/SettingBase;->getSettingDataCallback()Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;
@@ -92,7 +92,7 @@
 
     if-nez v0, :cond_5b
 
-    .line 549
+    .line 560
     iget-object v6, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {v6}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fgetmSwitchScene(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)Z
@@ -101,7 +101,7 @@
 
     if-nez v6, :cond_5b
 
-    .line 550
+    .line 561
     invoke-virtual {p1}, Lcom/effecttaint/labcv/core/lens/ImageQualityInterface$ImageQualityResult;->getScore()F
 
     move-result v6
@@ -116,12 +116,12 @@
 
     if-lez v6, :cond_40
 
-    .line 551
+    .line 562
     invoke-interface {v1, p1, v5}, Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;->onDataCallback(Ljava/lang/Object;I)V
 
     goto :goto_8e
 
-    .line 552
+    .line 563
     :cond_40
     invoke-virtual {p1}, Lcom/effecttaint/labcv/core/lens/ImageQualityInterface$ImageQualityResult;->getScore()F
 
@@ -147,12 +147,12 @@
 
     if-gtz v6, :cond_8e
 
-    .line 553
+    .line 564
     invoke-interface {v1, p1, v4}, Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;->onDataCallback(Ljava/lang/Object;I)V
 
     goto :goto_8e
 
-    .line 556
+    .line 567
     :cond_5b
     iget-object v6, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
@@ -164,10 +164,10 @@
 
     if-eqz v1, :cond_68
 
-    .line 557
+    .line 568
     invoke-interface {v1, p1, v4}, Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;->onDataCallback(Ljava/lang/Object;I)V
 
-    .line 559
+    .line 570
     :cond_68
     iget-object v4, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
@@ -179,7 +179,7 @@
 
     if-lez v4, :cond_8e
 
-    .line 560
+    .line 571
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v6
@@ -200,7 +200,7 @@
 
     move-wide v6, v8
 
-    .line 564
+    .line 575
     :cond_84
     iget-object v4, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
@@ -212,7 +212,7 @@
 
     invoke-static {v4, v8, v9}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fputmStartTime(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;J)V
 
-    .line 567
+    .line 578
     :cond_8e
     :goto_8e
     iget-object v4, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
@@ -229,7 +229,7 @@
 
     if-eqz v4, :cond_d1
 
-    .line 568
+    .line 579
     invoke-static {}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v2
@@ -274,7 +274,7 @@
 
     return-void
 
-    .line 571
+    .line 582
     :cond_d1
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
@@ -286,7 +286,7 @@
 
     if-nez v1, :cond_ee
 
-    .line 572
+    .line 583
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -295,7 +295,7 @@
 
     invoke-static {v1, v2, v3}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fputmStartTime(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;J)V
 
-    .line 573
+    .line 584
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {v1}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fgetmStartTime(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)J
@@ -306,7 +306,7 @@
 
     goto :goto_f7
 
-    .line 575
+    .line 586
     :cond_ee
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
@@ -316,7 +316,7 @@
 
     invoke-static {v1, v2, v3}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fputmLastDetTime(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;J)V
 
-    .line 577
+    .line 588
     :goto_f7
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -336,7 +336,7 @@
 
     if-lez v3, :cond_133
 
-    .line 579
+    .line 590
     iget-object v3, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {v3}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionHandler;
@@ -345,7 +345,7 @@
 
     invoke-virtual {v3, v5}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 580
+    .line 591
     iget-object v3, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {v3}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionHandler;
@@ -354,7 +354,7 @@
 
     invoke-virtual {v3, v5}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
-    .line 581
+    .line 592
     invoke-static {}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v3
@@ -377,7 +377,7 @@
 
     goto :goto_171
 
-    .line 582
+    .line 593
     :cond_133
     invoke-virtual {p1}, Lcom/effecttaint/labcv/core/lens/ImageQualityInterface$ImageQualityResult;->getScore()F
 
@@ -395,7 +395,7 @@
 
     if-nez v0, :cond_171
 
-    .line 583
+    .line 594
     iget-object v3, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {v3}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionHandler;
@@ -404,7 +404,7 @@
 
     invoke-virtual {v3, v5}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 584
+    .line 595
     iget-object v3, p0, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionCallback;->this$0:Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;
 
     invoke-static {v3}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;)Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection$TaintDetectionHandler;
@@ -413,7 +413,7 @@
 
     invoke-virtual {v3, v5}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
-    .line 585
+    .line 596
     invoke-static {}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v3
@@ -438,7 +438,7 @@
 
     invoke-static {v3, v4}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 587
+    .line 598
     :cond_171
     :goto_171
     invoke-static {}, Lcom/transsion/camera/feature/setting/taintdetection/TaintDetection;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;

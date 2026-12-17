@@ -180,7 +180,7 @@
 
     cmp-long v0, p2, v0
 
-    if-gtz v0, :cond_1d
+    if-gtz v0, :cond_1e
 
     .line 58
     sget-object p0, Lcom/transsion/camera/feature/mode/longexposure/capture/timer/CaptureTimer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -189,7 +189,7 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "startTimer invalid totalDuration: "
+    const-string/jumbo v0, "startTimer invalid totalDuration: "
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -204,10 +204,10 @@
     return-void
 
     .line 61
-    :cond_1d
+    :cond_1e
     sget-object v0, Lcom/transsion/camera/feature/mode/longexposure/capture/data/TimerStyle;->COUNT_UP:Lcom/transsion/camera/feature/mode/longexposure/capture/data/TimerStyle;
 
-    if-ne v0, p1, :cond_29
+    if-ne v0, p1, :cond_2a
 
     .line 62
     new-instance v0, Lcom/transsion/camera/feature/mode/longexposure/capture/timer/CaptureTimer$CountUp;
@@ -216,17 +216,17 @@
 
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/timer/CaptureTimer;->mTimer:Lcom/transsion/camera/feature/mode/longexposure/capture/timer/CaptureTimer$BaseTimer;
 
-    goto :goto_30
+    goto :goto_31
 
     .line 64
-    :cond_29
+    :cond_2a
     new-instance v0, Lcom/transsion/camera/feature/mode/longexposure/capture/timer/CaptureTimer$CountDown;
 
     invoke-direct {v0, p0, p2, p3}, Lcom/transsion/camera/feature/mode/longexposure/capture/timer/CaptureTimer$CountDown;-><init>(Lcom/transsion/camera/feature/mode/longexposure/capture/timer/CaptureTimer;J)V
 
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/timer/CaptureTimer;->mTimer:Lcom/transsion/camera/feature/mode/longexposure/capture/timer/CaptureTimer$BaseTimer;
 
-    :goto_30
+    :goto_31
     const/4 v0, 0x0
 
     .line 66
@@ -260,7 +260,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "startTimer style: "
+    const-string/jumbo v1, "startTimer style: "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -287,7 +287,7 @@
     .line 74
     sget-object v0, Lcom/transsion/camera/feature/mode/longexposure/capture/timer/CaptureTimer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopTimer"
+    const-string/jumbo v1, "stopTimer"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

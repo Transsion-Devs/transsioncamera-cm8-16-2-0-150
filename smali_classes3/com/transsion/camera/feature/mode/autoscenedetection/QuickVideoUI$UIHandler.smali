@@ -30,10 +30,10 @@
 .method constructor <init>(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)V
     .registers 3
 
-    .line 152
+    .line 155
     invoke-direct {p0}, Landroid/os/Handler;-><init>()V
 
-    .line 153
+    .line 156
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -48,7 +48,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 4
 
-    .line 158
+    .line 161
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI$UIHandler;->mReference:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -59,7 +59,7 @@
 
     if-nez p0, :cond_25
 
-    .line 160
+    .line 163
     invoke-static {}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -84,7 +84,7 @@
 
     return-void
 
-    .line 163
+    .line 166
     :cond_25
     iget p1, p1, Landroid/os/Message;->what:I
 
@@ -94,7 +94,7 @@
 
     goto :goto_6b
 
-    .line 190
+    .line 193
     :pswitch_2d
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$fgetmRecordingTimeViewGroup(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -102,7 +102,7 @@
 
     if-eqz p1, :cond_6b
 
-    .line 191
+    .line 194
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$fgetmRecordingTimeViewGroup(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     move-result-object p0
@@ -111,11 +111,11 @@
 
     return-void
 
-    .line 169
+    .line 172
     :pswitch_3b
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$mupdateRecordingTimeBarLayout(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)V
 
-    .line 170
+    .line 173
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$fgetmRecordingRootView(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)Landroid/view/View;
 
     move-result-object p1
@@ -124,14 +124,14 @@
 
     if-eqz p1, :cond_4c
 
-    .line 171
+    .line 174
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$fgetmRecordingRootView(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)Landroid/view/View;
 
     move-result-object p1
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 173
+    .line 176
     :cond_4c
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$fgetmRecordingTimeViewGroup(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -139,25 +139,25 @@
 
     if-eqz p1, :cond_59
 
-    .line 174
+    .line 177
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$fgetmRecordingTimeViewGroup(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     move-result-object p1
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 176
+    .line 179
     :cond_59
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$mringScreenLightUpdateUI(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)V
 
-    .line 177
+    .line 180
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$fgetmRecordingTimeView(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)Landroid/widget/TextView;
 
     move-result-object p1
 
     if-eqz p1, :cond_6b
 
-    .line 178
+    .line 181
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$fgetmRecordingTimeView(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)Landroid/widget/TextView;
 
     move-result-object p0
@@ -170,7 +170,7 @@
     :goto_6b
     return-void
 
-    .line 183
+    .line 186
     :pswitch_6c
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$fgetmRecordingTimeViewGroup(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
@@ -178,7 +178,7 @@
 
     if-eqz p1, :cond_79
 
-    .line 184
+    .line 187
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$fgetmRecordingTimeViewGroup(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)Lcom/transsion/camera/app/ui/widget/RotateLayout;
 
     move-result-object p1
@@ -188,12 +188,12 @@
     :cond_79
     const/4 p1, -0x1
 
-    .line 186
+    .line 189
     invoke-static {p0, p1}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$fputmRecordingOrientation(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;I)V
 
     return-void
 
-    .line 165
+    .line 168
     :pswitch_7e
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;->-$$Nest$mupdateRecordingTime(Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoUI;)V
 

@@ -141,7 +141,7 @@
     aput-object v1, p2, v3
 
     .line 33
-    const-string p2, "string"
+    const-string/jumbo p2, "string"
 
     .line 34
     invoke-virtual {p1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
@@ -164,16 +164,16 @@
 
     move-result p2
 
-    if-eqz p2, :cond_5c
+    if-eqz p2, :cond_5d
 
-    goto :goto_60
+    goto :goto_61
 
-    :cond_5c
+    :cond_5d
     invoke-static {p1}, Landroid/util/Size;->parseSize(Ljava/lang/String;)Landroid/util/Size;
 
     move-result-object v2
 
-    :goto_60
+    :goto_61
     iput-object v2, p0, Lcom/transsion/camera/app/ui/widget/FaceEyeView;->mOverrideSize:Landroid/util/Size;
 
     return-void

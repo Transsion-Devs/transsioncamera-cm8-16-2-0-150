@@ -161,7 +161,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_5c
+    if-eqz v2, :cond_5d
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -176,7 +176,7 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "t  =  "
+    const-string/jumbo v5, "t  =  "
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -233,7 +233,7 @@
 
     goto :goto_12
 
-    :cond_5c
+    :cond_5d
     return v1
 .end method
 

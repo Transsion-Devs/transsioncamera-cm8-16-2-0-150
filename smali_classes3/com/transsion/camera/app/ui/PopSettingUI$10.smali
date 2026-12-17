@@ -313,14 +313,14 @@
 
     move-result-object v0
 
-    if-eq p1, v0, :cond_24
+    if-eq p1, v0, :cond_25
 
     .line 1560
     invoke-static {}, Lcom/transsion/camera/app/ui/PopSettingUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
 
-    const-string v0, "startHidePopSettingAnimation onAnimationEnd not main thread"
+    const-string/jumbo v0, "startHidePopSettingAnimation onAnimationEnd not main thread"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -342,7 +342,7 @@
     return-void
 
     .line 1572
-    :cond_24
+    :cond_25
     iget p1, p0, Lcom/transsion/camera/app/ui/PopSettingUI$10;->val$animationVersion:I
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/PopSettingUI$10;->this$0:Lcom/transsion/camera/app/ui/PopSettingUI;
@@ -351,7 +351,7 @@
 
     move-result v0
 
-    if-eq p1, v0, :cond_57
+    if-eq p1, v0, :cond_58
 
     .line 1573
     invoke-static {}, Lcom/transsion/camera/app/ui/PopSettingUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -391,7 +391,7 @@
     return-void
 
     .line 1577
-    :cond_57
+    :cond_58
     iget-object p1, p0, Lcom/transsion/camera/app/ui/PopSettingUI$10;->this$0:Lcom/transsion/camera/app/ui/PopSettingUI;
 
     const/4 v0, 0x0

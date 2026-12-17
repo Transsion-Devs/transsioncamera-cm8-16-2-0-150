@@ -22,7 +22,7 @@
 .method static constructor <clinit>()V
     .registers 3
 
-    .line 2776
+    .line 2826
     invoke-static {}, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->values()[Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
 
     move-result-object v0
@@ -66,7 +66,7 @@
     :try_start_1d
     sget-object v0, Lcom/transsion/camera/app/common/mode/ModeManager$5;->$SwitchMap$com$transsion$camera$app$common$IAppUIListener$ISurfaceStatusListener$SurfaceType:[I
 
-    sget-object v1, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->Slave:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
+    sget-object v1, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->BADGE:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
 
     invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
 
@@ -79,5 +79,21 @@
     .catch Ljava/lang/NoSuchFieldError; {:try_start_1d .. :try_end_28} :catch_28
 
     :catch_28
+    :try_start_28
+    sget-object v0, Lcom/transsion/camera/app/common/mode/ModeManager$5;->$SwitchMap$com$transsion$camera$app$common$IAppUIListener$ISurfaceStatusListener$SurfaceType:[I
+
+    sget-object v1, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->Slave:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
+
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v1
+
+    const/4 v2, 0x4
+
+    aput v2, v0, v1
+    :try_end_33
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_28 .. :try_end_33} :catch_33
+
+    :catch_33
     return-void
 .end method

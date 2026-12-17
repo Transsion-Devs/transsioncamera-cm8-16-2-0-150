@@ -3,42 +3,40 @@
 .source "SourceFile"
 
 # interfaces
-.implements Ljava/util/function/Consumer;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
-.field public final synthetic f$0:Z
+.field public final synthetic f$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
-.field public final synthetic f$1:I
+.field public final synthetic f$1:Z
 
 
 # direct methods
-.method public synthetic constructor <init>(ZI)V
+.method public synthetic constructor <init>(Lcom/transsion/camera/app/ui/BaseAppUI;Z)V
     .registers 3
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-boolean p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$$ExternalSyntheticLambda4;->f$0:Z
+    iput-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$$ExternalSyntheticLambda4;->f$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
-    iput p2, p0, Lcom/transsion/camera/app/ui/BaseAppUI$$ExternalSyntheticLambda4;->f$1:I
+    iput-boolean p2, p0, Lcom/transsion/camera/app/ui/BaseAppUI$$ExternalSyntheticLambda4;->f$1:Z
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final accept(Ljava/lang/Object;)V
-    .registers 3
+.method public final run()V
+    .registers 2
 
     .line 0
-    iget-boolean v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$$ExternalSyntheticLambda4;->f$0:Z
+    iget-object v0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$$ExternalSyntheticLambda4;->f$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
-    iget p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$$ExternalSyntheticLambda4;->f$1:I
+    iget-boolean p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$$ExternalSyntheticLambda4;->f$1:Z
 
-    check-cast p1, Lcom/transsion/camera/app/common/IAppUIControl$IZoomKeyEventCallback;
-
-    invoke-static {v0, p0, p1}, Lcom/transsion/camera/app/ui/BaseAppUI;->$r8$lambda$sQ3OsQe81LZH6_aAU-xqQtO-aXQ(ZILcom/transsion/camera/app/common/IAppUIControl$IZoomKeyEventCallback;)V
+    invoke-static {v0, p0}, Lcom/transsion/camera/app/ui/BaseAppUI;->$r8$lambda$S0Ai2EZ4aqkfhjiWYIfTXVB5e_E(Lcom/transsion/camera/app/ui/BaseAppUI;Z)V
 
     return-void
 .end method

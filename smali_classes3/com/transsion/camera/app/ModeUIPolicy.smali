@@ -60,7 +60,7 @@
 .method static constructor <clinit>()V
     .registers 7
 
-    .line 80
+    .line 81
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "ModeUIPolicy"
@@ -69,7 +69,7 @@
 
     sput-object v0, Lcom/transsion/camera/app/ModeUIPolicy;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    .line 104
+    .line 105
     new-instance v0, Ljava/util/ArrayList;
 
     const-string v5, "com.transsion.camera.feature.mode.bwportrait.BWPortraitModeEntry"
@@ -96,7 +96,7 @@
 
     sput-object v0, Lcom/transsion/camera/app/ModeUIPolicy;->BOKEH_MODE_LIST:Ljava/util/List;
 
-    .line 113
+    .line 114
     new-instance v0, Ljava/util/ArrayList;
 
     const-string v1, "com.transsion.camera.feature.burstpmk.BurstPMKModeEntry"
@@ -115,7 +115,7 @@
 
     sput-object v0, Lcom/transsion/camera/app/ModeUIPolicy;->PANO_MODE_LIST:Ljava/util/List;
 
-    .line 118
+    .line 119
     new-instance v0, Ljava/util/ArrayList;
 
     const-string v1, "com.transsion.camera.feature.mode.supernight.SuperNightModeEntry"
@@ -134,7 +134,7 @@
 
     sput-object v0, Lcom/transsion/camera/app/ModeUIPolicy;->SUPER_NIGHT_MODE_LIST:Ljava/util/List;
 
-    .line 123
+    .line 124
     new-instance v0, Ljava/util/ArrayList;
 
     const-string v1, "com.transsion.camera.feature.mode.makeup.MakeUpModeEntry"
@@ -155,14 +155,14 @@
 
     sput-object v0, Lcom/transsion/camera/app/ModeUIPolicy;->SLIMBODY_AND_BEAUTY_LIST:Ljava/util/List;
 
-    .line 129
+    .line 130
     new-instance v0, Lcom/transsion/camera/app/ModeUIPolicy$1;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/ModeUIPolicy$1;-><init>()V
 
     sput-object v0, Lcom/transsion/camera/app/ModeUIPolicy;->PRIORITY_BACK_MODE_LIST:Ljava/util/Map;
 
-    .line 137
+    .line 138
     new-instance v0, Lcom/transsion/camera/app/ModeUIPolicy$2;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/ModeUIPolicy$2;-><init>()V
@@ -175,55 +175,55 @@
 .method public constructor <init>(Landroid/content/Context;Landroid/content/Intent;Ljava/util/Set;ZLcom/transsion/camera/app/common/manager/IScreenManager;Lcom/transsion/camera/app/common/storage/DataStore;Lcom/transsion/camera/manager/FlipScreenRelay;Lcom/transsion/camera/app/common/IAppUI;)V
     .registers 10
 
-    .line 146
+    .line 147
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     const/4 v0, 0x1
 
-    .line 94
+    .line 95
     iput-boolean v0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
 
-    .line 147
+    .line 148
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    .line 148
+    .line 149
     iput-object p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mContext:Landroid/content/Context;
 
-    .line 149
+    .line 150
     iput-object p2, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
-    .line 150
+    .line 151
     iput-object p3, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mAllEntryName:Ljava/util/Set;
 
-    .line 151
+    .line 152
     iput-object p5, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mScreenManager:Lcom/transsion/camera/app/common/manager/IScreenManager;
 
-    .line 152
+    .line 153
     iput-object p7, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mFlipScreenRelay:Lcom/transsion/camera/manager/FlipScreenRelay;
 
-    .line 153
+    .line 154
     iput-object p6, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
-    .line 154
+    .line 155
     iput-object p8, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
-    .line 155
+    .line 156
     sget p1, Lcom/transsion/camera/R$array;->build_in_features_back_mode_order:I
 
     invoke-virtual {v0, p1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
 
     move-result-object p1
 
-    .line 156
+    .line 157
     sget p2, Lcom/transsion/camera/R$array;->build_in_features_front_mode_order:I
 
     invoke-virtual {v0, p2}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
 
     move-result-object p2
 
-    .line 157
+    .line 158
     sget p3, Lcom/transsion/camera/R$array;->quick_capture_support_mode:I
 
     invoke-virtual {v0, p3}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
@@ -232,7 +232,7 @@
 
     iput-object p3, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mQuickCaptureModeNames:[Ljava/lang/String;
 
-    .line 158
+    .line 159
     sget p3, Lcom/transsion/camera/R$array;->vip_selfie_support_mode:I
 
     invoke-virtual {v0, p3}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
@@ -241,7 +241,7 @@
 
     if-nez p4, :cond_40
 
-    .line 160
+    .line 161
     invoke-static {}, Lcom/transsion/camera/app/common/ai/AIArtManager;->getInstance()Lcom/transsion/camera/app/common/ai/AIArtManager;
 
     move-result-object p5
@@ -254,7 +254,7 @@
 
     if-nez p5, :cond_4a
 
-    .line 161
+    .line 162
     :cond_40
     const-string p5, "com.transsion.camera.feature.mode.aiartmuseum.AIArtMuseumModeEntry"
 
@@ -262,46 +262,52 @@
 
     move-result-object p1
 
-    .line 162
+    .line 163
     invoke-static {p2, p5}, Lcom/transsion/camera/utils/ArrayUtils;->removeString([Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p2
 
     :cond_4a
-    if-eqz p4, :cond_56
+    if-eqz p4, :cond_5c
 
-    .line 166
-    const-string p5, "com.transsion.camera.feature.mode.aigc.AIGCModeEntry"
+    .line 167
+    const-string p5, "com.transsion.camera.feature.mode.aidocument.AIDocumentEntry"
 
-    invoke-static {p1, p5}, Lcom/transsion/camera/utils/ArrayUtils;->removeString([Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+    const-string p6, "com.transsion.camera.feature.mode.aigc.AIGCModeEntry"
+
+    filled-new-array {p6, p5}, [Ljava/lang/String;
+
+    move-result-object p5
+
+    invoke-static {p1, p5}, Lcom/transsion/camera/utils/ArrayUtils;->removeString([Ljava/lang/String;[Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p1
 
-    .line 167
-    invoke-static {p2, p5}, Lcom/transsion/camera/utils/ArrayUtils;->removeString([Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+    .line 168
+    invoke-static {p2, p6}, Lcom/transsion/camera/utils/ArrayUtils;->removeString([Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p2
 
-    .line 170
-    :cond_56
+    .line 171
+    :cond_5c
     invoke-direct {p0}, Lcom/transsion/camera/app/ModeUIPolicy;->screenPocket()Z
 
     move-result p5
 
-    if-nez p5, :cond_83
+    if-nez p5, :cond_89
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ModeUIPolicy;->screenFlip()Z
 
     move-result p5
 
-    if-eqz p5, :cond_63
+    if-eqz p5, :cond_69
 
-    goto :goto_83
+    goto :goto_89
 
-    :cond_63
-    if-eqz p4, :cond_7e
+    :cond_69
+    if-eqz p4, :cond_84
 
-    .line 181
+    .line 182
     const-string p4, "com.transsion.camera.feature.mode.vlog.VlogModeEntry"
 
     invoke-static {p1, p4}, Lcom/transsion/camera/utils/ArrayUtils;->removeString([Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
@@ -316,7 +322,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mBackCameraModeNames:[Ljava/lang/String;
 
-    .line 183
+    .line 184
     invoke-static {p2, p4}, Lcom/transsion/camera/utils/ArrayUtils;->removeString([Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p1
@@ -327,36 +333,36 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mFrontCameraModeNames:[Ljava/lang/String;
 
-    goto :goto_8d
-
-    .line 185
-    :cond_7e
-    iput-object p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mBackCameraModeNames:[Ljava/lang/String;
+    goto :goto_93
 
     .line 186
+    :cond_84
+    iput-object p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mBackCameraModeNames:[Ljava/lang/String;
+
+    .line 187
     iput-object p2, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mFrontCameraModeNames:[Ljava/lang/String;
 
-    goto :goto_8d
+    goto :goto_93
 
-    .line 171
-    :cond_83
-    :goto_83
+    .line 172
+    :cond_89
+    :goto_89
     sget p1, Lcom/transsion/camera/R$array;->aod_build_in_features_mode_order:I
 
     invoke-virtual {v0, p1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
 
     move-result-object p1
 
-    .line 172
+    .line 173
     iput-object p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mFrontCameraModeNames:[Ljava/lang/String;
 
     iput-object p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mBackCameraModeNames:[Ljava/lang/String;
 
-    .line 188
-    :goto_8d
+    .line 189
+    :goto_93
     iput-object p3, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mVIPModeNames:[Ljava/lang/String;
 
-    .line 189
+    .line 190
     sget p1, Lcom/transsion/camera/R$string;->back_cam_mode_default:I
 
     invoke-virtual {v0, p1}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
@@ -365,7 +371,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mBackCameraDefaultMode:Ljava/lang/String;
 
-    .line 190
+    .line 191
     sget p1, Lcom/transsion/camera/R$string;->front_cam_mode_default:I
 
     invoke-virtual {v0, p1}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
@@ -380,17 +386,17 @@
 .method private findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 5
 
-    .line 228
+    .line 229
     new-instance v0, Ljava/util/ArrayList;
 
     const/4 v1, 0x1
 
     invoke-direct {v0, v1}, Ljava/util/ArrayList;-><init>(I)V
 
-    .line 229
+    .line 230
     invoke-interface {v0, p2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 230
+    .line 231
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
 
     move-result-object p0
@@ -405,7 +411,7 @@
 
     if-eqz p1, :cond_27
 
-    .line 234
+    .line 235
     array-length v0, p1
 
     if-nez v0, :cond_7
@@ -415,7 +421,7 @@
     :cond_7
     if-eqz p2, :cond_27
 
-    .line 237
+    .line 238
     invoke-interface {p2}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
@@ -424,7 +430,7 @@
 
     goto :goto_27
 
-    .line 240
+    .line 241
     :cond_10
     invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -443,7 +449,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 241
+    .line 242
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/ArrayUtils;->contains([Ljava/lang/Object;Ljava/lang/Object;)Z
 
     move-result v1
@@ -460,7 +466,7 @@
 .method private getNextMode(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 5
 
-    .line 519
+    .line 534
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mContext:Landroid/content/Context;
 
     invoke-static {p0}, Lcom/transsion/camera/utils/CameraUtil;->isVIPSelfieMode(Landroid/content/Context;)Z
@@ -471,7 +477,7 @@
 
     goto/16 :goto_85
 
-    .line 523
+    .line 538
     :cond_a
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingBack(Ljava/lang/String;)Z
 
@@ -487,7 +493,7 @@
 
     if-eqz p4, :cond_2f
 
-    .line 525
+    .line 540
     sget-object p0, Lcom/transsion/camera/app/ModeUIPolicy;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p1, Ljava/lang/StringBuilder;
@@ -508,7 +514,7 @@
 
     return-object p3
 
-    .line 528
+    .line 543
     :cond_2f
     sget-object p0, Lcom/transsion/camera/app/ModeUIPolicy;->PRIORITY_BACK_MODE_LIST:Ljava/util/Map;
 
@@ -533,7 +539,7 @@
 
     check-cast p1, Ljava/lang/String;
 
-    .line 529
+    .line 544
     sget-object p2, Lcom/transsion/camera/app/ModeUIPolicy;->PRIORITY_BACK_MODE_LIST:Ljava/util/Map;
 
     invoke-interface {p2, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -550,7 +556,7 @@
 
     return-object p1
 
-    .line 533
+    .line 548
     :cond_54
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
@@ -564,7 +570,7 @@
 
     if-eqz p0, :cond_85
 
-    .line 534
+    .line 549
     sget-object p0, Lcom/transsion/camera/app/ModeUIPolicy;->PRIORITY_FRONT_MODE_LIST:Ljava/util/Map;
 
     invoke-interface {p0}, Ljava/util/Map;->keySet()Ljava/util/Set;
@@ -588,7 +594,7 @@
 
     check-cast p1, Ljava/lang/String;
 
-    .line 535
+    .line 550
     sget-object p2, Lcom/transsion/camera/app/ModeUIPolicy;->PRIORITY_FRONT_MODE_LIST:Ljava/util/Map;
 
     invoke-interface {p2, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -613,7 +619,7 @@
 .method private getNextMode(Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 508
+    .line 523
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-virtual {p0, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->getModeNames(Ljava/lang/String;)[Ljava/lang/String;
@@ -626,10 +632,10 @@
 
     invoke-direct {v0, p0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 510
+    .line 525
     invoke-interface {v0, p1}, Ljava/util/List;->retainAll(Ljava/util/Collection;)Z
 
-    .line 511
+    .line 526
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result p0
@@ -640,7 +646,7 @@
 
     const/4 p0, 0x0
 
-    .line 512
+    .line 527
     invoke-interface {v0, p0}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -658,12 +664,12 @@
 .method private getNextPanoMode(Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
     .registers 5
 
-    .line 491
+    .line 506
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 492
+    .line 507
     iget-object v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mContext:Landroid/content/Context;
 
     invoke-static {v1}, Lcom/transsion/camera/utils/CameraUtil;->isVIPSelfieMode(Landroid/content/Context;)Z
@@ -672,7 +678,7 @@
 
     if-eqz v1, :cond_17
 
-    .line 493
+    .line 508
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mVIPModeNames:[Ljava/lang/String;
 
     invoke-static {p0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
@@ -683,7 +689,7 @@
 
     goto :goto_22
 
-    .line 495
+    .line 510
     :cond_17
     invoke-virtual {p0, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->getModeNames(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -695,11 +701,11 @@
 
     invoke-interface {v0, p0}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 498
+    .line 513
     :goto_22
     invoke-interface {v0, p1}, Ljava/util/List;->retainAll(Ljava/util/Collection;)Z
 
-    .line 499
+    .line 514
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result p0
@@ -710,7 +716,7 @@
 
     const/4 p0, 0x0
 
-    .line 500
+    .line 515
     invoke-interface {v0, p0}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -728,12 +734,12 @@
 .method private getSpecifyCameraMode(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 5
 
-    .line 249
+    .line 250
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ModeUIPolicy;->getModeNames(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p1
 
-    .line 250
+    .line 251
     const-string p3, "DocumentMode"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -742,7 +748,7 @@
 
     if-eqz p3, :cond_13
 
-    .line 251
+    .line 252
     const-string p2, "com.transsion.camera.feature.mode.doc.DocumentEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -751,9 +757,9 @@
 
     return-object p0
 
-    .line 252
+    .line 253
     :cond_13
-    const-string p3, "SuperNightMode"
+    const-string p3, "AIDocumentMode"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -761,7 +767,26 @@
 
     if-eqz p3, :cond_22
 
-    .line 253
+    .line 254
+    const-string p2, "com.transsion.camera.feature.mode.aidocument.AIDocumentEntry"
+
+    invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 255
+    :cond_22
+    const-string p3, "SuperNightMode"
+
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-eqz p3, :cond_31
+
+    .line 256
     sget-object p2, Lcom/transsion/camera/app/ModeUIPolicy;->SUPER_NIGHT_MODE_LIST:Ljava/util/List;
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
@@ -770,302 +795,302 @@
 
     return-object p0
 
-    .line 254
-    :cond_22
+    .line 257
+    :cond_31
     const-string p3, "PortraitMode"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_219
+    if-nez p3, :cond_228
 
     const-string p3, "BokehMode"
 
-    .line 255
+    .line 258
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_219
+    if-nez p3, :cond_228
 
     const-string p3, "BokehOffMode"
-
-    .line 256
-    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p3
-
-    if-eqz p3, :cond_3c
-
-    goto/16 :goto_219
-
-    .line 258
-    :cond_3c
-    const-string p3, "FaceBeautyMode"
-
-    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p3
-
-    if-nez p3, :cond_212
-
-    const-string p3, "FaceBeauty"
 
     .line 259
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_212
+    if-eqz p3, :cond_4b
 
-    const-string p3, "SlimBody"
-
-    .line 260
-    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p3
-
-    if-nez p3, :cond_212
-
-    const-string p3, "MultiFaceBeautyMode"
+    goto/16 :goto_228
 
     .line 261
+    :cond_4b
+    const-string p3, "FaceBeautyMode"
+
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_212
+    if-nez p3, :cond_221
 
-    const-string p3, "MultiFaceBeautyOffMode"
+    const-string p3, "FaceBeauty"
 
     .line 262
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_66
+    if-nez p3, :cond_221
 
-    goto/16 :goto_212
+    const-string p3, "SlimBody"
 
-    .line 264
-    :cond_66
-    const-string p3, "FunVideoMode"
-
+    .line 263
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_20b
+    if-nez p3, :cond_221
 
-    const-string p3, "FunVideoOffMode"
+    const-string p3, "MultiFaceBeautyMode"
+
+    .line 264
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-nez p3, :cond_221
+
+    const-string p3, "MultiFaceBeautyOffMode"
 
     .line 265
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_20b
+    if-eqz p3, :cond_75
+
+    goto/16 :goto_221
+
+    .line 267
+    :cond_75
+    const-string p3, "FunVideoMode"
+
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-nez p3, :cond_21a
+
+    const-string p3, "FunVideoOffMode"
+
+    .line 268
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-nez p3, :cond_21a
 
     const-string p3, "FrontFunVideoMode"
 
-    .line 266
+    .line 269
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_20b
+    if-nez p3, :cond_21a
 
     const-string p3, "FrontFunVideoOffMode"
-
-    .line 267
-    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p3
-
-    if-eqz p3, :cond_88
-
-    goto/16 :goto_20b
-
-    .line 269
-    :cond_88
-    const-string p3, "ASDMode"
-
-    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p3
-
-    if-nez p3, :cond_204
-
-    const-string p3, "ASDBackWideSuperDefinition"
 
     .line 270
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_204
+    if-eqz p3, :cond_97
 
-    const-string p3, "ASDFrontWideSuperDefinition"
-
-    .line 271
-    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p3
-
-    if-nez p3, :cond_204
-
-    const-string p3, "HDRMode"
+    goto/16 :goto_21a
 
     .line 272
+    :cond_97
+    const-string p3, "ASDMode"
+
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_204
+    if-nez p3, :cond_213
 
-    const-string p3, "HDROffMode"
+    const-string p3, "ASDBackWideSuperDefinition"
 
     .line 273
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_204
+    if-nez p3, :cond_213
 
-    const-string p3, "SmartFocusOn"
+    const-string p3, "ASDFrontWideSuperDefinition"
 
     .line 274
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_204
+    if-nez p3, :cond_213
 
-    const-string p3, "SuperDefinitionOffMode"
+    const-string p3, "HDRMode"
 
     .line 275
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_204
+    if-nez p3, :cond_213
 
-    const-string p3, "SuperDefinitionOnMode"
+    const-string p3, "HDROffMode"
 
     .line 276
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_204
+    if-nez p3, :cond_213
 
-    const-string p3, "MacroMode"
+    const-string p3, "SmartFocusOn"
 
     .line 277
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_204
+    if-nez p3, :cond_213
 
-    const-string p3, "WideAngleMode"
+    const-string p3, "SuperDefinitionOffMode"
 
     .line 278
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_204
+    if-nez p3, :cond_213
 
-    const-string p3, "TeleMode"
+    const-string p3, "SuperDefinitionOnMode"
 
     .line 279
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_204
+    if-nez p3, :cond_213
 
-    const-string p3, "FrontASDMode"
+    const-string p3, "MacroMode"
 
     .line 280
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_204
+    if-nez p3, :cond_213
 
-    const-string p3, "ASDLivePhoto"
+    const-string p3, "WideAngleMode"
 
     .line 281
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_f2
+    if-nez p3, :cond_213
 
-    goto/16 :goto_204
+    const-string p3, "TeleMode"
 
-    .line 283
-    :cond_f2
-    const-string p3, "VideoMode"
-
+    .line 282
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_1fd
+    if-nez p3, :cond_213
 
-    const-string p3, "VideoModeWithPortrait"
+    const-string p3, "FrontASDMode"
+
+    .line 283
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-nez p3, :cond_213
+
+    const-string p3, "ASDLivePhoto"
 
     .line 284
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_1fd
+    if-eqz p3, :cond_101
 
-    const-string p3, "VideoModeWithBack4KAnti"
-
-    .line 285
-    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p3
-
-    if-nez p3, :cond_1fd
-
-    const-string p3, "VideoModeWithBackHighFPSAnti"
+    goto/16 :goto_213
 
     .line 286
+    :cond_101
+    const-string p3, "VideoMode"
+
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-nez p3, :cond_1fd
+    if-nez p3, :cond_20c
 
-    const-string p3, "VideoEnhanceOnMode"
+    const-string p3, "VideoModeWithPortrait"
 
     .line 287
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_11c
+    if-nez p3, :cond_20c
 
-    goto/16 :goto_1fd
+    const-string p3, "VideoModeWithBack4KAnti"
+
+    .line 288
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-nez p3, :cond_20c
+
+    const-string p3, "VideoModeWithBackHighFPSAnti"
 
     .line 289
-    :cond_11c
-    const-string p3, "ProfessionalMode"
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
+    move-result p3
+
+    if-nez p3, :cond_20c
+
+    const-string p3, "VideoEnhanceOnMode"
+
+    .line 290
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
     if-eqz p3, :cond_12b
 
-    .line 290
+    goto/16 :goto_20c
+
+    .line 292
+    :cond_12b
+    const-string p3, "ProfessionalMode"
+
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-eqz p3, :cond_13a
+
+    .line 293
     const-string p2, "com.transsion.camera.feature.mode.professional.ProfessionalModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1074,17 +1099,17 @@
 
     return-object p0
 
-    .line 291
-    :cond_12b
+    .line 294
+    :cond_13a
     const-string p3, "MovieMode"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_13a
+    if-eqz p3, :cond_149
 
-    .line 292
+    .line 295
     const-string p2, "com.transsion.camera.feature.mode.movie.MovieModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1093,8 +1118,8 @@
 
     return-object p0
 
-    .line 293
-    :cond_13a
+    .line 296
+    :cond_149
     const-string p3, "HighDefinitionMode"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1103,26 +1128,26 @@
 
     const-string v0, "com.transsion.camera.feature.mode.highdefinition.HighDefinitionModeEntry"
 
-    if-eqz p3, :cond_149
+    if-eqz p3, :cond_158
 
-    .line 294
+    .line 297
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    .line 295
-    :cond_149
+    .line 298
+    :cond_158
     const-string p3, "MagicSkyMode"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_158
+    if-eqz p3, :cond_167
 
-    .line 296
+    .line 299
     const-string p2, "com.transsion.camera.feature.mode.magicsky.MagicSkyModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1131,17 +1156,17 @@
 
     return-object p0
 
-    .line 297
-    :cond_158
+    .line 300
+    :cond_167
     const-string p3, "VlogMode"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_167
+    if-eqz p3, :cond_176
 
-    .line 298
+    .line 301
     const-string p2, "com.transsion.camera.feature.mode.vlog.VlogModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1150,17 +1175,17 @@
 
     return-object p0
 
-    .line 299
-    :cond_167
+    .line 302
+    :cond_176
     const-string p3, "MotionCapture"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_176
+    if-eqz p3, :cond_185
 
-    .line 300
+    .line 303
     const-string p2, "com.transsion.camera.feature.mode.motioncapture.MotionCaptureModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1169,17 +1194,17 @@
 
     return-object p0
 
-    .line 301
-    :cond_176
+    .line 304
+    :cond_185
     const-string p3, "AigcMode"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_185
+    if-eqz p3, :cond_194
 
-    .line 302
+    .line 305
     const-string p2, "com.transsion.camera.feature.mode.aigc.AIGCModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1188,17 +1213,17 @@
 
     return-object p0
 
-    .line 303
-    :cond_185
+    .line 306
+    :cond_194
     const-string p3, "AIArtMode"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_194
+    if-eqz p3, :cond_1a3
 
-    .line 304
+    .line 307
     const-string p2, "com.transsion.camera.feature.mode.aiartmuseum.AIArtMuseumModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1207,26 +1232,9 @@
 
     return-object p0
 
-    .line 305
-    :cond_194
+    .line 308
+    :cond_1a3
     const-string p3, "SuperDefinition"
-
-    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p3
-
-    if-eqz p3, :cond_1a1
-
-    .line 306
-    invoke-direct {p0, p1, v0}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    .line 307
-    :cond_1a1
-    const-string p3, "DualVideo"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1234,7 +1242,24 @@
 
     if-eqz p3, :cond_1b0
 
-    .line 308
+    .line 309
+    invoke-direct {p0, p1, v0}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 310
+    :cond_1b0
+    const-string p3, "DualVideo"
+
+    invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-eqz p3, :cond_1bf
+
+    .line 311
     const-string p2, "com.transsion.camera.feature.mode.dualvideo.DualVideoModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1243,17 +1268,17 @@
 
     return-object p0
 
-    .line 309
-    :cond_1b0
+    .line 312
+    :cond_1bf
     const-string p3, "TimeLapse"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_1bf
+    if-eqz p3, :cond_1ce
 
-    .line 310
+    .line 313
     const-string p2, "com.transsion.camera.feature.mode.timelapsemode.TimelapsePhotoModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1262,17 +1287,17 @@
 
     return-object p0
 
-    .line 311
-    :cond_1bf
+    .line 314
+    :cond_1ce
     const-string p3, "SuperMacro"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_1ce
+    if-eqz p3, :cond_1dd
 
-    .line 312
+    .line 315
     const-string p2, "com.transsion.camera.feature.mode.macro.MacroModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1281,17 +1306,17 @@
 
     return-object p0
 
-    .line 313
-    :cond_1ce
+    .line 316
+    :cond_1dd
     const-string p3, "UnderwaterMode"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_1dd
+    if-eqz p3, :cond_1ec
 
-    .line 314
+    .line 317
     const-string p2, "com.transsion.camera.feature.mode.underwater.UnderwaterModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1300,17 +1325,17 @@
 
     return-object p0
 
-    .line 315
-    :cond_1dd
+    .line 318
+    :cond_1ec
     const-string p3, "UnderwaterVideoMode"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_1ec
+    if-eqz p3, :cond_1fb
 
-    .line 316
+    .line 319
     const-string p2, "com.transsion.camera.feature.mode.underwater.UnderwaterVideoModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1319,17 +1344,17 @@
 
     return-object p0
 
-    .line 317
-    :cond_1ec
+    .line 320
+    :cond_1fb
     const-string p3, "StreetPhotoMode"
 
     invoke-virtual {p3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p2
 
-    if-eqz p2, :cond_1fb
+    if-eqz p2, :cond_20a
 
-    .line 318
+    .line 321
     const-string p2, "com.transsion.camera.feature.mode.streetphoto.StreetPhotoModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1338,14 +1363,14 @@
 
     return-object p0
 
-    :cond_1fb
+    :cond_20a
     const/4 p0, 0x0
 
     return-object p0
 
-    .line 288
-    :cond_1fd
-    :goto_1fd
+    .line 291
+    :cond_20c
+    :goto_20c
     const-string p2, "com.transsion.camera.feature.mode.video.VideoModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1354,9 +1379,9 @@
 
     return-object p0
 
-    .line 282
-    :cond_204
-    :goto_204
+    .line 285
+    :cond_213
+    :goto_213
     const-string p2, "com.transsion.camera.feature.mode.autoscenedetection.ASDModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1365,9 +1390,9 @@
 
     return-object p0
 
-    .line 268
-    :cond_20b
-    :goto_20b
+    .line 271
+    :cond_21a
+    :goto_21a
     const-string p2, "com.transsion.camera.feature.funvideo.mode.FunVideoModeEntry"
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1376,9 +1401,9 @@
 
     return-object p0
 
-    .line 263
-    :cond_212
-    :goto_212
+    .line 266
+    :cond_221
+    :goto_221
     sget-object p2, Lcom/transsion/camera/app/ModeUIPolicy;->SLIMBODY_AND_BEAUTY_LIST:Ljava/util/List;
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
@@ -1387,9 +1412,9 @@
 
     return-object p0
 
-    .line 257
-    :cond_219
-    :goto_219
+    .line 260
+    :cond_228
+    :goto_228
     sget-object p2, Lcom/transsion/camera/app/ModeUIPolicy;->BOKEH_MODE_LIST:Ljava/util/List;
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
@@ -1402,12 +1427,12 @@
 .method private isNextCameraHasSameMode(Ljava/lang/String;Ljava/lang/String;)Z
     .registers 3
 
-    .line 545
+    .line 560
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ModeUIPolicy;->getModeNames(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p0
 
-    .line 546
+    .line 561
     const-string p1, "com.transsion.camera.feature.mode.more.MoreModeEntry"
 
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -1420,7 +1445,7 @@
 
     return p0
 
-    .line 549
+    .line 564
     :cond_e
     invoke-static {p0, p2}, Lcom/transsion/camera/utils/ArrayUtils;->contains([Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -1432,7 +1457,7 @@
 .method private screenFlip()Z
     .registers 2
 
-    .line 202
+    .line 203
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mScreenManager:Lcom/transsion/camera/app/common/manager/IScreenManager;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/common/manager/IScreenManager;->getScreenFormType()I
@@ -1456,7 +1481,7 @@
 .method private screenPocket()Z
     .registers 2
 
-    .line 198
+    .line 199
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mScreenManager:Lcom/transsion/camera/app/common/manager/IScreenManager;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/common/manager/IScreenManager;->getScreenFormType()I
@@ -1482,28 +1507,28 @@
 .method public getBackModes()[Ljava/lang/String;
     .registers 1
 
-    .line 579
+    .line 594
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mBackCameraModeNames:[Ljava/lang/String;
 
     return-object p0
 .end method
 
 .method public getDefaultMode(Ljava/lang/String;)Ljava/lang/String;
-    .registers 13
+    .registers 14
 
-    .line 325
+    .line 328
     iget-object v0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
-    if-eqz v0, :cond_21d
+    if-eqz v0, :cond_259
 
-    .line 326
+    .line 329
     const-string v1, "open_camera_mode"
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 327
+    .line 330
     iget-object v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
     const-string v2, "com.android.systemui.camera_launch_source"
@@ -1516,14 +1541,16 @@
 
     const/4 v2, 0x4
 
-    const/4 v3, 0x0
+    .line 332
+    const-string v3, "com.transsion.camera.feature.mode.autoscenedetection.ASDModeEntry"
 
-    .line 329
-    const-string v4, "SpecifyMode"
+    const/4 v4, 0x0
 
-    const-string v5, "key_one_click_efficiency"
+    const-string v5, "SpecifyMode"
 
-    const/4 v6, 0x0
+    const-string v6, "key_one_click_efficiency"
+
+    const/4 v7, 0x0
 
     if-ne v2, v1, :cond_bb
 
@@ -1531,43 +1558,43 @@
 
     if-eqz v2, :cond_bb
 
-    .line 331
+    .line 334
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v2
 
     iget-boolean v2, v2, Lcom/transsion/camera/utils/CustomConfigUtil;->mDefaultStartStreetPhoto:Z
 
-    const-string/jumbo v7, "value_start_flash_snap"
+    const-string/jumbo v8, "value_start_flash_snap"
 
-    const-string/jumbo v8, "value_start_street_photo"
+    const-string/jumbo v9, "value_start_street_photo"
 
-    if-eqz v2, :cond_41
+    if-eqz v2, :cond_43
 
-    .line 332
+    .line 335
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v2
 
     iget-boolean v2, v2, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsStreetSnapModeSupported:Z
 
-    if-eqz v2, :cond_41
+    if-eqz v2, :cond_43
 
-    .line 333
+    .line 336
     iget-object v2, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {v2}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
-    move-result-object v9
+    move-result-object v10
 
-    invoke-virtual {v2, v5, v8, v9}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v2, v6, v9, v10}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    goto :goto_63
+    goto :goto_65
 
-    .line 334
-    :cond_41
+    .line 337
+    :cond_43
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v2
@@ -1576,173 +1603,170 @@
 
     move-result v2
 
-    if-eqz v2, :cond_56
+    if-eqz v2, :cond_58
 
-    .line 335
+    .line 338
     iget-object v2, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
-
-    invoke-virtual {v2}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
-
-    move-result-object v9
-
-    invoke-virtual {v2, v5, v7, v9}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    goto :goto_63
-
-    .line 337
-    :cond_56
-    iget-object v2, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
-
-    const-string/jumbo v9, "value_start_aicam"
 
     invoke-virtual {v2}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
     move-result-object v10
 
-    invoke-virtual {v2, v5, v9, v10}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v2, v6, v8, v10}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
+    goto :goto_65
+
     .line 340
-    :goto_63
-    iput-boolean v6, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
+    :cond_58
+    iget-object v2, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
-    .line 342
-    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    const-string/jumbo v10, "value_start_aicam"
 
-    move-result v8
+    invoke-virtual {v2}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
-    if-eqz v8, :cond_af
+    move-result-object v11
 
-    .line 350
+    invoke-virtual {v2, v6, v10, v11}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 343
+    :goto_65
+    iput-boolean v7, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
+
+    .line 345
+    invoke-virtual {v9, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_b1
+
+    .line 353
     const-string v2, "StreetPhotoMode"
 
     invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
-    move-result v7
+    move-result v8
 
-    if-nez v7, :cond_bb
+    if-nez v8, :cond_bb
 
-    .line 351
+    .line 354
     iput-object v2, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSpecifyMode:Ljava/lang/String;
 
-    .line 352
-    iget-object v7, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
-
-    if-eqz v7, :cond_84
-
-    invoke-interface {v7}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->isIntentFromNegativeScreen()Z
-
-    move-result v7
-
-    if-eqz v7, :cond_84
-
-    .line 353
-    iget-object v7, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
-
-    invoke-virtual {v7, v4}, Landroid/content/Intent;->removeExtra(Ljava/lang/String;)V
-
     .line 355
-    :cond_84
-    invoke-direct {p0, p1, v2, v3}, Lcom/transsion/camera/app/ModeUIPolicy;->getSpecifyCameraMode(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    iget-object v8, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
+
+    if-eqz v8, :cond_86
+
+    invoke-interface {v8}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->isIntentFromNegativeScreen()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_86
+
+    .line 356
+    iget-object v8, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
+
+    invoke-virtual {v8, v5}, Landroid/content/Intent;->removeExtra(Ljava/lang/String;)V
+
+    .line 358
+    :cond_86
+    invoke-direct {p0, p1, v2, v4}, Lcom/transsion/camera/app/ModeUIPolicy;->getSpecifyCameraMode(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 356
-    sget-object v7, Lcom/transsion/camera/app/ModeUIPolicy;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+    .line 359
+    sget-object v8, Lcom/transsion/camera/app/ModeUIPolicy;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    new-instance v8, Ljava/lang/StringBuilder;
+    new-instance v9, Ljava/lang/StringBuilder;
 
-    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v9, "getSpecifyCameraMode: "
+    const-string v10, "getSpecifyCameraMode: "
 
-    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v8, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v9, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v8
+    move-result-object v9
 
-    invoke-static {v7, v8}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {v8, v9}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 357
+    .line 360
     invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
-    move-result v7
+    move-result v8
 
-    if-nez v7, :cond_bb
+    if-nez v8, :cond_bb
 
-    iget-object v7, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mAllEntryName:Ljava/util/Set;
+    iget-object v8, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mAllEntryName:Ljava/util/Set;
 
-    if-eqz v7, :cond_bb
+    if-eqz v8, :cond_bb
 
-    invoke-interface {v7, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    invoke-interface {v8, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
-    move-result v7
+    move-result v8
 
-    if-eqz v7, :cond_bb
+    if-eqz v8, :cond_bb
 
     return-object v2
 
-    .line 344
-    :cond_af
-    invoke-virtual {v7, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    .line 347
+    :cond_b1
+    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_b8
+    if-eqz p0, :cond_ba
 
-    .line 345
+    .line 348
     const-string p0, "com.transsion.camera.feature.mode.motioncapture.MotionCaptureModeEntry"
 
     return-object p0
 
-    .line 347
-    :cond_b8
-    const-string p0, "com.transsion.camera.feature.mode.autoscenedetection.ASDModeEntry"
-
-    return-object p0
+    :cond_ba
+    return-object v3
 
     :cond_bb
     const/4 v2, 0x5
 
+    .line 366
+    const-string v8, "KEY_ONE_CLICK_EFFICIENCY :"
+
+    const-string/jumbo v9, "value_start_underwater"
+
     if-ne v2, v1, :cond_ea
 
-    .line 363
-    iget-boolean v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
+    iget-boolean v2, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
 
-    if-eqz v1, :cond_ea
+    if-eqz v2, :cond_ea
 
-    .line 364
+    .line 367
     iget-object p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
-
-    const-string/jumbo v0, "value_start_underwater"
 
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v0
 
-    invoke-virtual {p1, v5, v0, v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p1, v6, v9, v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 365
-    iput-boolean v6, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
+    .line 368
+    iput-boolean v7, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
 
-    .line 366
+    .line 369
     sget-object p0, Lcom/transsion/camera/app/ModeUIPolicy;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "KEY_ONE_CLICK_EFFICIENCY :"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1752,38 +1776,81 @@
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 367
+    .line 370
     const-string p0, "com.transsion.camera.feature.mode.underwater.UnderwaterModeEntry"
 
     return-object p0
 
-    .line 369
     :cond_ea
+    const/4 v2, 0x6
+
+    if-ne v2, v1, :cond_112
+
+    .line 373
+    iget-boolean v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
+
+    if-eqz v1, :cond_112
+
+    .line 374
+    iget-object p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    invoke-virtual {p1}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v6, v9, v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 375
+    iput-boolean v7, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
+
+    .line 376
+    sget-object p0, Lcom/transsion/camera/app/ModeUIPolicy;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    return-object v3
+
+    .line 379
+    :cond_112
     const-string v1, "FaceBeauty"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_119
+    if-eqz v1, :cond_141
 
     iget-boolean v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
 
-    if-eqz v1, :cond_119
+    if-eqz v1, :cond_141
 
-    .line 370
+    .line 380
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ModeUIPolicy;->getModeNames(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p1
 
-    .line 371
+    .line 381
     sget-object v0, Lcom/transsion/camera/app/ModeUIPolicy;->SLIMBODY_AND_BEAUTY_LIST:Ljava/util/List;
 
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 372
+    .line 382
     sget-object v0, Lcom/transsion/camera/app/ModeUIPolicy;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1802,13 +1869,13 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 373
-    iput-boolean v6, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
+    .line 383
+    iput-boolean v7, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
 
     return-object p1
 
-    .line 375
-    :cond_119
+    .line 385
+    :cond_141
     const-string v1, "Video"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1817,119 +1884,119 @@
 
     const-string v1, "com.transsion.camera.feature.mode.video.VideoModeEntry"
 
-    if-eqz v0, :cond_12a
+    if-eqz v0, :cond_152
 
     iget-boolean v0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
 
-    if-eqz v0, :cond_12a
+    if-eqz v0, :cond_152
 
-    .line 376
-    iput-boolean v6, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
+    .line 386
+    iput-boolean v7, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
 
     return-object v1
 
-    .line 379
-    :cond_12a
-    iput-boolean v6, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
+    .line 389
+    :cond_152
+    iput-boolean v7, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
 
-    .line 380
+    .line 390
     iget-object v0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
     invoke-virtual {v0}, Landroid/content/Intent;->getAction()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 381
+    .line 391
     const-string v2, "android.media.action.IMAGE_CAPTURE"
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-nez v2, :cond_21a
+    if-nez v2, :cond_256
 
     const-string v2, "android.media.action.IMAGE_CAPTURE_SECURE"
 
-    .line 382
+    .line 392
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_144
+    if-eqz v2, :cond_16c
 
-    goto/16 :goto_21a
+    goto/16 :goto_256
 
-    .line 384
-    :cond_144
+    .line 394
+    :cond_16c
     const-string v2, "android.media.action.FANS_IMAGE_CAPTURE"
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_14f
+    if-eqz v2, :cond_177
 
-    .line 385
+    .line 395
     const-string p0, "com.transsion.camera.feature.mode.autoscenedetection.IntentASDModeEntry"
 
     return-object p0
 
-    .line 386
-    :cond_14f
+    .line 396
+    :cond_177
     const-string v2, "android.media.action.VIDEO_CAPTURE"
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_15a
+    if-eqz v2, :cond_182
 
-    .line 387
+    .line 397
     const-string p0, "com.transsion.camera.feature.mode.video.IntentVideoModeEntry"
 
     return-object p0
 
-    .line 388
-    :cond_15a
+    .line 398
+    :cond_182
     const-string v2, "android.media.action.VIDEO_CAMERA"
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-nez v2, :cond_219
+    if-nez v2, :cond_255
 
     const-string v2, "android.media.action.STILL_IMAGE_CAMERA_SECURE"
 
-    .line 389
+    .line 399
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_176
+    if-eqz v0, :cond_19e
 
     iget-object v0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
     const-string v2, "com.google.assistant.extra.OPEN_IN_VIDEO_MODE"
 
-    .line 390
-    invoke-virtual {v0, v2, v6}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+    .line 400
+    invoke-virtual {v0, v2, v7}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
 
     move-result v0
 
-    if-eqz v0, :cond_176
+    if-eqz v0, :cond_19e
 
-    goto/16 :goto_219
+    goto/16 :goto_255
 
-    .line 398
-    :cond_176
+    .line 408
+    :cond_19e
     iget-object v0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
-    invoke-virtual {v0, v4}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v0, v5}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 399
+    .line 409
     iget-object v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
     invoke-virtual {v1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
@@ -1942,75 +2009,97 @@
 
     move-result v1
 
-    if-eqz v1, :cond_190
+    if-eqz v1, :cond_1b8
 
-    .line 400
+    .line 410
     iget-object v0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
     invoke-static {v0}, Lcom/transsion/camera/app/intent/IntentParser;->getNFCSpecifyMode(Landroid/content/Intent;)Ljava/lang/String;
 
     move-result-object v0
 
-    :cond_190
-    if-nez v0, :cond_1a0
+    :cond_1b8
+    if-nez v0, :cond_1c8
 
-    .line 403
+    .line 413
     iget-object v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
     invoke-virtual {v1}, Landroid/content/Intent;->getDataString()Ljava/lang/String;
 
     move-result-object v1
 
-    if-eqz v1, :cond_1a0
+    if-eqz v1, :cond_1c8
 
-    .line 404
+    .line 414
     iget-object v0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
     invoke-static {v0}, Lcom/transsion/camera/app/intent/IntentParser;->getShortcutSpecifyMode(Landroid/content/Intent;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 407
-    :cond_1a0
+    .line 417
+    :cond_1c8
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-nez v1, :cond_1e2
+    if-eqz v1, :cond_1da
 
-    .line 408
+    iget-object v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
+
+    const-string v2, "com.transsion.camera.extra.AIDOCUMENT_ADD_PAGE"
+
+    .line 418
+    invoke-virtual {v1, v2, v7}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1da
+
+    .line 419
+    const-string v0, "AIDocumentMode"
+
+    .line 422
+    :cond_1da
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_21d
+
+    .line 423
     iput-object v0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSpecifyMode:Ljava/lang/String;
 
-    .line 409
+    .line 424
     iget-object v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
-    if-eqz v1, :cond_1b7
+    if-eqz v1, :cond_1f1
 
     invoke-interface {v1}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->isIntentFromNegativeScreen()Z
 
     move-result v1
 
-    if-eqz v1, :cond_1b7
+    if-eqz v1, :cond_1f1
 
-    .line 410
+    .line 425
     iget-object v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
-    invoke-virtual {v1, v4}, Landroid/content/Intent;->removeExtra(Ljava/lang/String;)V
+    invoke-virtual {v1, v5}, Landroid/content/Intent;->removeExtra(Ljava/lang/String;)V
 
-    .line 412
-    :cond_1b7
-    invoke-direct {p0, p1, v0, v3}, Lcom/transsion/camera/app/ModeUIPolicy;->getSpecifyCameraMode(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .line 427
+    :cond_1f1
+    invoke-direct {p0, p1, v0, v4}, Lcom/transsion/camera/app/ModeUIPolicy;->getSpecifyCameraMode(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 413
+    .line 428
     sget-object v1, Lcom/transsion/camera/app/ModeUIPolicy;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "start specify camera mode: "
+    const-string/jumbo v3, "start specify camera mode: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2022,27 +2111,27 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 414
+    .line 429
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-nez v1, :cond_1e2
+    if-nez v1, :cond_21d
 
     iget-object v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mAllEntryName:Ljava/util/Set;
 
-    if-eqz v1, :cond_1e2
+    if-eqz v1, :cond_21d
 
     invoke-interface {v1, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_1e2
+    if-eqz v1, :cond_21d
 
     return-object v0
 
-    .line 419
-    :cond_1e2
+    .line 434
+    :cond_21d
     iget-object v0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
     const-string v1, "ModeFromAod"
@@ -2051,21 +2140,21 @@
 
     move-result-object v0
 
-    .line 420
+    .line 435
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-nez v1, :cond_21d
+    if-nez v1, :cond_259
 
-    .line 421
+    .line 436
     sget-object v1, Lcom/transsion/camera/app/ModeUIPolicy;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "start camera mode from aod, cameraId: "
+    const-string/jumbo v3, "start camera mode from aod, cameraId: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2083,51 +2172,51 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 422
+    .line 437
     iget-object v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mAllEntryName:Ljava/util/Set;
 
-    if-eqz v1, :cond_21d
+    if-eqz v1, :cond_259
 
     invoke-interface {v1, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_21d
+    if-eqz v1, :cond_259
 
     return-object v0
 
-    :cond_219
-    :goto_219
+    :cond_255
+    :goto_255
     return-object v1
 
-    .line 383
-    :cond_21a
-    :goto_21a
+    .line 393
+    :cond_256
+    :goto_256
     const-string p0, "com.transsion.camera.feature.mode.photo.IntentPhotoModeEntry"
 
     return-object p0
 
-    .line 428
-    :cond_21d
+    .line 443
+    :cond_259
     iget-object v0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mFlipScreenRelay:Lcom/transsion/camera/manager/FlipScreenRelay;
 
-    if-eqz v0, :cond_267
+    if-eqz v0, :cond_2a4
 
-    .line 429
+    .line 444
     invoke-virtual {v0}, Lcom/transsion/camera/manager/FlipScreenRelay;->getLastModeName()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 430
+    .line 445
     iget-boolean v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mScreenRelayFlag:Z
 
-    if-nez v1, :cond_267
+    if-nez v1, :cond_2a4
 
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-nez v1, :cond_267
+    if-nez v1, :cond_2a4
 
     iget-object v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mFlipScreenRelay:Lcom/transsion/camera/manager/FlipScreenRelay;
 
@@ -2135,31 +2224,31 @@
 
     move-result v1
 
-    if-eqz v1, :cond_267
+    if-eqz v1, :cond_2a4
 
     const/4 v1, 0x1
 
-    .line 431
+    .line 446
     iput-boolean v1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mScreenRelayFlag:Z
 
-    .line 432
+    .line 447
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ModeUIPolicy;->getModeNames(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v1
 
-    .line 433
+    .line 448
     invoke-direct {p0, v1, v0}, Lcom/transsion/camera/app/ModeUIPolicy;->findMatchMode([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 434
+    .line 449
     sget-object v1, Lcom/transsion/camera/app/ModeUIPolicy;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "start flip screen relay, cameraId: "
+    const-string/jumbo v3, "start flip screen relay, cameraId: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2177,30 +2266,30 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 435
+    .line 450
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-nez v1, :cond_267
+    if-nez v1, :cond_2a4
 
     return-object v0
 
-    .line 442
-    :cond_267
+    .line 457
+    :cond_2a4
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_270
+    if-eqz p1, :cond_2ad
 
-    .line 443
+    .line 458
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mFrontCameraDefaultMode:Ljava/lang/String;
 
     return-object p0
 
-    .line 445
-    :cond_270
+    .line 460
+    :cond_2ad
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mBackCameraDefaultMode:Ljava/lang/String;
 
     return-object p0
@@ -2209,7 +2298,7 @@
 .method public getFrontModes()[Ljava/lang/String;
     .registers 1
 
-    .line 584
+    .line 599
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mFrontCameraModeNames:[Ljava/lang/String;
 
     return-object p0
@@ -2218,19 +2307,19 @@
 .method public getModeNames(Ljava/lang/String;)[Ljava/lang/String;
     .registers 3
 
-    .line 554
+    .line 569
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(Ljava/lang/String;)Z
 
     move-result v0
 
     if-eqz v0, :cond_9
 
-    .line 555
+    .line 570
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mFrontCameraModeNames:[Ljava/lang/String;
 
     return-object p0
 
-    .line 556
+    .line 571
     :cond_9
     const-string v0, "quick_capture_mode"
 
@@ -2240,12 +2329,12 @@
 
     if-eqz v0, :cond_14
 
-    .line 557
+    .line 572
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mQuickCaptureModeNames:[Ljava/lang/String;
 
     return-object p0
 
-    .line 558
+    .line 573
     :cond_14
     const-string/jumbo v0, "vip_mode"
 
@@ -2255,12 +2344,12 @@
 
     if-eqz p1, :cond_20
 
-    .line 559
+    .line 574
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mVIPModeNames:[Ljava/lang/String;
 
     return-object p0
 
-    .line 561
+    .line 576
     :cond_20
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mBackCameraModeNames:[Ljava/lang/String;
 
@@ -2270,19 +2359,19 @@
 .method public getRestoreModeByFacing(I)Ljava/lang/String;
     .registers 2
 
-    .line 451
+    .line 466
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(I)Z
 
     move-result p1
 
     if-eqz p1, :cond_9
 
-    .line 452
+    .line 467
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mFrontCameraDefaultMode:Ljava/lang/String;
 
     return-object p0
 
-    .line 454
+    .line 469
     :cond_9
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mBackCameraDefaultMode:Ljava/lang/String;
 
@@ -2292,7 +2381,7 @@
 .method public getSpecifyMode()Ljava/lang/String;
     .registers 1
 
-    .line 574
+    .line 589
     iget-object p0, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSpecifyMode:Ljava/lang/String;
 
     return-object p0
@@ -2305,7 +2394,7 @@
 
     return-object p5
 
-    .line 464
+    .line 479
     :cond_3
     const-string p5, "com.transsion.camera.feature.mode.pmaster.PMasterModeEntry"
 
@@ -2319,7 +2408,7 @@
 
     sget-object p5, Lcom/transsion/camera/app/ModeUIPolicy;->PRIORITY_BACK_MODE_LIST:Ljava/util/Map;
 
-    .line 465
+    .line 480
     invoke-interface {p5}, Ljava/util/Map;->keySet()Ljava/util/Set;
 
     move-result-object p5
@@ -2332,7 +2421,7 @@
 
     sget-object p5, Lcom/transsion/camera/app/ModeUIPolicy;->PRIORITY_FRONT_MODE_LIST:Ljava/util/Map;
 
-    .line 466
+    .line 481
     invoke-interface {p5}, Ljava/util/Map;->keySet()Ljava/util/Set;
 
     move-result-object p5
@@ -2343,7 +2432,7 @@
 
     if-eqz p5, :cond_2a
 
-    .line 467
+    .line 482
     :cond_25
     invoke-direct {p0, p1, p3, p2, p4}, Lcom/transsion/camera/app/ModeUIPolicy;->getNextMode(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -2351,7 +2440,7 @@
 
     goto :goto_66
 
-    .line 468
+    .line 483
     :cond_2a
     sget-object p1, Lcom/transsion/camera/app/ModeUIPolicy;->PANO_MODE_LIST:Ljava/util/List;
 
@@ -2361,14 +2450,14 @@
 
     if-eqz p4, :cond_37
 
-    .line 469
+    .line 484
     invoke-direct {p0, p1, p3}, Lcom/transsion/camera/app/ModeUIPolicy;->getNextPanoMode(Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
     goto :goto_66
 
-    .line 470
+    .line 485
     :cond_37
     invoke-direct {p0, p3, p2}, Lcom/transsion/camera/app/ModeUIPolicy;->isNextCameraHasSameMode(Ljava/lang/String;Ljava/lang/String;)Z
 
@@ -2378,7 +2467,7 @@
 
     goto :goto_66
 
-    .line 473
+    .line 488
     :cond_3e
     sget-object p1, Lcom/transsion/camera/app/ModeUIPolicy;->BOKEH_MODE_LIST:Ljava/util/List;
 
@@ -2388,14 +2477,14 @@
 
     if-eqz p4, :cond_4b
 
-    .line 474
+    .line 489
     invoke-direct {p0, p1, p3}, Lcom/transsion/camera/app/ModeUIPolicy;->getNextMode(Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
     goto :goto_66
 
-    .line 475
+    .line 490
     :cond_4b
     sget-object p1, Lcom/transsion/camera/app/ModeUIPolicy;->SLIMBODY_AND_BEAUTY_LIST:Ljava/util/List;
 
@@ -2405,14 +2494,14 @@
 
     if-eqz p4, :cond_58
 
-    .line 476
+    .line 491
     invoke-direct {p0, p1, p3}, Lcom/transsion/camera/app/ModeUIPolicy;->getNextMode(Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
     goto :goto_66
 
-    .line 477
+    .line 492
     :cond_58
     sget-object p1, Lcom/transsion/camera/app/ModeUIPolicy;->SUPER_NIGHT_MODE_LIST:Ljava/util/List;
 
@@ -2422,7 +2511,7 @@
 
     if-eqz p2, :cond_65
 
-    .line 478
+    .line 493
     invoke-direct {p0, p1, p3}, Lcom/transsion/camera/app/ModeUIPolicy;->getNextMode(Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
@@ -2435,7 +2524,7 @@
     :goto_66
     if-eqz p2, :cond_73
 
-    .line 481
+    .line 496
     iget-object p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mAllEntryName:Ljava/util/Set;
 
     if-eqz p1, :cond_73
@@ -2448,7 +2537,7 @@
 
     return-object p2
 
-    .line 485
+    .line 500
     :cond_73
     invoke-virtual {p0, p3}, Lcom/transsion/camera/app/ModeUIPolicy;->getDefaultMode(Ljava/lang/String;)Ljava/lang/String;
 
@@ -2466,15 +2555,15 @@
 .method public setSourceIntent(Landroid/content/Intent;)V
     .registers 2
 
-    .line 567
+    .line 582
     iput-object p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntent:Landroid/content/Intent;
 
     const/4 p1, 0x1
 
-    .line 568
+    .line 583
     iput-boolean p1, p0, Lcom/transsion/camera/app/ModeUIPolicy;->mSourceIntentFlag:Z
 
-    .line 569
+    .line 584
     sget-object p0, Lcom/transsion/camera/app/ModeUIPolicy;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "mSourceIntentFlag = true"

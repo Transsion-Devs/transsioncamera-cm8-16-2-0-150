@@ -225,7 +225,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 42
+    .line 41
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "ProGoldWMView"
@@ -240,10 +240,10 @@
 .method public constructor <init>(Landroid/view/LayoutInflater;)V
     .registers 3
 
-    .line 74
+    .line 73
     invoke-direct {p0, p1}, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;-><init>(Landroid/view/LayoutInflater;)V
 
-    .line 44
+    .line 43
     new-instance p1, Lcom/transsion/camera/app/common/ui/HintInfo;
 
     const/4 v0, 0x1
@@ -252,7 +252,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mToastInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
-    .line 511
+    .line 510
     new-instance p1, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark$2;
 
     invoke-direct {p1, p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark$2;-><init>(Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;)V
@@ -265,7 +265,7 @@
 .method private clickLocationButton()V
     .registers 6
 
-    .line 377
+    .line 376
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionLocation:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
@@ -276,7 +276,7 @@
 
     goto :goto_72
 
-    .line 380
+    .line 379
     :cond_9
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
 
@@ -286,7 +286,7 @@
 
     if-nez v0, :cond_14
 
-    .line 381
+    .line 380
     const-string v0, "on"
 
     goto :goto_16
@@ -294,7 +294,7 @@
     :cond_14
     const-string v0, "off"
 
-    .line 382
+    .line 381
     :goto_16
     iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -308,7 +308,7 @@
 
     invoke-virtual {v1, v4, v0, v2, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 383
+    .line 382
     sget-object v1, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -329,7 +329,7 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 384
+    .line 383
     iget-object v2, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mLocationPermission:Lcom/transsion/camera/app/common/permission/PermissionManager;
 
     invoke-virtual {v2}, Lcom/transsion/camera/app/common/permission/PermissionManager;->checkCameraLocationPermissions()Z
@@ -338,57 +338,57 @@
 
     if-nez v2, :cond_50
 
-    .line 385
+    .line 384
     const-string v0, "[clickLocationButton]: request location permission"
 
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 386
+    .line 385
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mLocationPermission:Lcom/transsion/camera/app/common/permission/PermissionManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/permission/PermissionManager;->requestCameraLocationPermissions()Z
 
     const/4 v0, 0x1
 
-    .line 387
+    .line 386
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mPermissionRequest:Z
 
     return-void
 
-    .line 390
+    .line 389
     :cond_50
     iget-boolean v2, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
 
     if-eqz v2, :cond_5f
 
-    .line 391
+    .line 390
     const-string v2, "[clickLocationButton]: update location info"
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 392
+    .line 391
     iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationReceiverHelper:Lcom/transsion/camera/app/common/location/LocationReceiveHelper;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->startRequestLocation()V
 
     goto :goto_64
 
-    .line 394
+    .line 393
     :cond_5f
     iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationReceiverHelper:Lcom/transsion/camera/app/common/location/LocationReceiveHelper;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->stopRequestLocation()V
 
-    .line 396
+    .line 395
     :goto_64
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->showOrHideLocationPreviewText()V
 
-    .line 397
+    .line 396
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz p0, :cond_72
 
-    .line 398
+    .line 397
     invoke-virtual {p0, v4}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     move-result-object p0
@@ -403,7 +403,7 @@
 .method private clickTimeButton()V
     .registers 7
 
-    .line 363
+    .line 362
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionTime:Landroid/view/View;
 
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
@@ -414,7 +414,7 @@
 
     return-void
 
-    .line 366
+    .line 365
     :cond_9
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
 
@@ -422,7 +422,7 @@
 
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
 
-    .line 367
+    .line 366
     sget-object v0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -443,7 +443,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 368
+    .line 367
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
 
     if-eqz v1, :cond_2e
@@ -455,7 +455,7 @@
     :cond_2e
     const-string v1, "off"
 
-    .line 369
+    .line 368
     :goto_30
     iget-object v2, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -469,19 +469,19 @@
 
     invoke-virtual {v2, v5, v1, v3, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 370
+    .line 369
     iget-object v2, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz v2, :cond_47
 
-    .line 371
+    .line 370
     invoke-virtual {v2, v5}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     move-result-object v2
 
     invoke-virtual {v2, v5, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 373
+    .line 372
     :cond_47
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -513,7 +513,7 @@
 .method private currentAIArtMuseumMode()Z
     .registers 2
 
-    .line 302
+    .line 301
     const-string v0, "com.transsion.camera.feature.mode.aiartmuseum.AIArtMuseumModeEntry"
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mCurrentModeName:Ljava/lang/String;
@@ -528,7 +528,7 @@
 .method private currentAIGCMode()Z
     .registers 2
 
-    .line 298
+    .line 297
     const-string v0, "com.transsion.camera.feature.mode.aigc.AIGCModeEntry"
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mCurrentModeName:Ljava/lang/String;
@@ -543,7 +543,7 @@
 .method private currentLongExposureMode()Z
     .registers 2
 
-    .line 306
+    .line 305
     const-string v0, "com.transsion.camera.feature.mode.longexposure.LongExposureModeEntry"
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mCurrentModeName:Ljava/lang/String;
@@ -558,14 +558,14 @@
 .method private recordLocation()V
     .registers 2
 
-    .line 203
+    .line 202
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mIsResumed:Z
 
     if-nez v0, :cond_5
 
     goto :goto_12
 
-    .line 207
+    .line 206
     :cond_5
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->shouldRecordLocation()Z
 
@@ -573,12 +573,12 @@
 
     if-eqz v0, :cond_12
 
-    .line 208
+    .line 207
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationReceiverHelper:Lcom/transsion/camera/app/common/location/LocationReceiveHelper;
 
     if-eqz p0, :cond_12
 
-    .line 209
+    .line 208
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->startRequestLocation()V
 
     :cond_12
@@ -591,12 +591,12 @@
 
     if-eqz p1, :cond_30
 
-    .line 466
+    .line 465
     invoke-static {p1}, Lcom/transsion/camera/utils/LocationUtil;->location2Str(Landroid/location/Location;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 467
+    .line 466
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
@@ -609,7 +609,7 @@
 
     invoke-virtual {p0, v3, v0, v1, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 468
+    .line 467
     sget-object p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -641,21 +641,21 @@
 .method private sendCityShow()V
     .registers 3
 
-    .line 495
+    .line 494
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mHandler:Landroid/os/Handler;
 
     const/16 v1, 0x67
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 496
+    .line 495
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mHandler:Landroid/os/Handler;
 
     const/16 v1, 0x65
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 497
+    .line 496
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mHandler:Landroid/os/Handler;
 
     const/16 v0, 0x66
@@ -668,21 +668,21 @@
 .method private sendLocationShowDelay(I)V
     .registers 6
 
-    .line 489
+    .line 488
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mHandler:Landroid/os/Handler;
 
     const/16 v1, 0x67
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 490
+    .line 489
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mHandler:Landroid/os/Handler;
 
     const/16 v1, 0x65
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 491
+    .line 490
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mHandler:Landroid/os/Handler;
 
     int-to-long v2, p1
@@ -695,7 +695,7 @@
 .method private sendNotShowCityInfo()V
     .registers 2
 
-    .line 508
+    .line 507
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mHandler:Landroid/os/Handler;
 
     const/16 v0, 0x68
@@ -708,21 +708,21 @@
 .method private sendNotShowLocationInfo()V
     .registers 3
 
-    .line 502
+    .line 501
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mHandler:Landroid/os/Handler;
 
     const/16 v1, 0x65
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 503
+    .line 502
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mHandler:Landroid/os/Handler;
 
     const/16 v1, 0x67
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 504
+    .line 503
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p0, v1}, Landroid/os/Handler;->sendEmptyMessage(I)Z
@@ -733,7 +733,7 @@
 .method private shouldRecordLocation()Z
     .registers 1
 
-    .line 285
+    .line 284
     iget-boolean p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
 
     return p0
@@ -742,7 +742,7 @@
 .method private shouldShowLocationOption()Z
     .registers 7
 
-    .line 268
+    .line 267
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     const/4 v1, 0x0
@@ -751,7 +751,7 @@
 
     return v1
 
-    .line 271
+    .line 270
     :cond_6
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->currentAIGCMode()Z
 
@@ -773,7 +773,7 @@
 
     goto :goto_60
 
-    .line 274
+    .line 273
     :cond_19
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationSupport:Z
 
@@ -781,7 +781,7 @@
 
     return v1
 
-    .line 277
+    .line 276
     :cond_1e
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
@@ -789,14 +789,14 @@
 
     move-result v0
 
-    .line 278
+    .line 277
     iget-object v2, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     invoke-interface {v2}, Lcom/transsion/camera/app/common/IAppUI;->isVoiceInteraction()Z
 
     move-result v2
 
-    .line 279
+    .line 278
     sget-object v3, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -833,7 +833,7 @@
 
     if-eqz v2, :cond_5e
 
-    .line 280
+    .line 279
     :cond_56
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mLocationPermission:Lcom/transsion/camera/app/common/permission/PermissionManager;
 
@@ -856,7 +856,7 @@
 .method private shouldShowLocationText()Z
     .registers 4
 
-    .line 310
+    .line 309
     sget-object v0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -893,7 +893,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 311
+    .line 310
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mLocationPermission:Lcom/transsion/camera/app/common/permission/PermissionManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/permission/PermissionManager;->checkCameraLocationPermissions()Z
@@ -923,7 +923,7 @@
 .method private shouldShowStylesTab()Z
     .registers 2
 
-    .line 260
+    .line 259
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->currentAIGCMode()Z
 
     move-result v0
@@ -957,7 +957,7 @@
 .method private shouldShowTimeAndBrandText()Z
     .registers 4
 
-    .line 337
+    .line 336
     sget-object v0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -978,7 +978,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 338
+    .line 337
     iget-boolean p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
 
     return p0
@@ -987,7 +987,7 @@
 .method private shouldShowTimeOption()Z
     .registers 2
 
-    .line 264
+    .line 263
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->currentAIGCMode()Z
 
     move-result v0
@@ -1019,7 +1019,7 @@
 .method private showOrHideLocationPreviewText()V
     .registers 4
 
-    .line 342
+    .line 341
     sget-object v0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1048,7 +1048,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 344
+    .line 343
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mCityInfoStr:Ljava/lang/String;
 
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -1057,14 +1057,14 @@
 
     if-nez v0, :cond_30
 
-    .line 345
+    .line 344
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mCityInfoStr:Ljava/lang/String;
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->showOrHideLocationPreviewText(Ljava/lang/String;)V
 
     return-void
 
-    .line 346
+    .line 345
     :cond_30
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationInfoStr:Ljava/lang/String;
 
@@ -1074,7 +1074,7 @@
 
     if-nez v0, :cond_3d
 
-    .line 347
+    .line 346
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationInfoStr:Ljava/lang/String;
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->showOrHideLocationPreviewText(Ljava/lang/String;)V
@@ -1086,12 +1086,12 @@
 .method private showOrHideLocationPreviewText(Ljava/lang/String;)V
     .registers 3
 
-    .line 352
+    .line 351
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMPreview:Lcom/transsion/camera/app/ui/widget/ProWMPreview;
 
     if-eqz v0, :cond_b
 
-    .line 353
+    .line 352
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->shouldShowLocationText()Z
 
     move-result p0
@@ -1105,12 +1105,12 @@
 .method private showOrHideTimePreviewText()V
     .registers 2
 
-    .line 331
+    .line 330
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMPreview:Lcom/transsion/camera/app/ui/widget/ProWMPreview;
 
     if-eqz v0, :cond_b
 
-    .line 332
+    .line 331
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->shouldShowTimeAndBrandText()Z
 
     move-result p0
@@ -1124,7 +1124,7 @@
 .method private updateOptions()V
     .registers 5
 
-    .line 254
+    .line 253
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mGoldWmStyleTabRoot:Landroid/view/View;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->shouldShowStylesTab()Z
@@ -1147,7 +1147,7 @@
     :goto_e
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 255
+    .line 254
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionTime:Landroid/view/View;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->shouldShowTimeOption()Z
@@ -1166,7 +1166,7 @@
     :goto_1c
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 256
+    .line 255
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionLocation:Landroid/view/View;
 
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->shouldShowLocationOption()Z
@@ -1186,10 +1186,10 @@
 .method private updatePreviewTexts()V
     .registers 1
 
-    .line 317
+    .line 316
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->showOrHideTimePreviewText()V
 
-    .line 318
+    .line 317
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->showOrHideLocationPreviewText()V
 
     return-void
@@ -1198,14 +1198,14 @@
 .method private updateSwitches()V
     .registers 3
 
-    .line 358
+    .line 357
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionTimeCheckBox:Lcom/transsion/widgetslib/view/OSCheckBox;
 
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
 
     invoke-virtual {v0, v1}, Lcom/transsion/widgetslib/view/OSCheckBox;->setChecked(Z)V
 
-    .line 359
+    .line 358
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionLocationCheckBox:Lcom/transsion/widgetslib/view/OSCheckBox;
 
     iget-boolean p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
@@ -1218,7 +1218,7 @@
 .method private updateUI()V
     .registers 6
 
-    .line 239
+    .line 238
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->currentAIGCMode()Z
 
     move-result v0
@@ -1239,7 +1239,7 @@
 
     goto :goto_3c
 
-    .line 243
+    .line 242
     :cond_13
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -1263,7 +1263,7 @@
 
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
 
-    .line 244
+    .line 243
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const-string v2, "key_gold_watermark_location"
@@ -1288,13 +1288,13 @@
     :goto_3c
     const/4 v0, 0x0
 
-    .line 240
+    .line 239
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
 
-    .line 241
+    .line 240
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
 
-    .line 247
+    .line 246
     :goto_41
     sget-object v0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1324,13 +1324,13 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 248
+    .line 247
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->updatePreviewTexts()V
 
-    .line 249
+    .line 248
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->updateSwitches()V
 
-    .line 250
+    .line 249
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->updateOptions()V
 
     return-void
@@ -1339,7 +1339,7 @@
 .method private whileGetCityInfoFromLocation(Landroid/location/Location;)V
     .registers 6
 
-    .line 474
+    .line 473
     :try_start_0
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mContext:Landroid/content/Context;
 
@@ -1351,7 +1351,7 @@
 
     move-result-object p1
 
-    .line 475
+    .line 474
     sget-object v0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1374,7 +1374,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 476
+    .line 475
     invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -1389,7 +1389,7 @@
 
     if-nez v0, :cond_44
 
-    .line 477
+    .line 476
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const-string v1, "key_plain_location_text"
@@ -1402,15 +1402,15 @@
 
     invoke-virtual {v0, v1, p1, v2, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 478
+    .line 477
     iput-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mCityInfoStr:Ljava/lang/String;
 
-    .line 479
+    .line 478
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->sendCityShow()V
 
     return-void
 
-    .line 481
+    .line 480
     :cond_44
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->sendNotShowCityInfo()V
     :try_end_47
@@ -1421,7 +1421,7 @@
     :catch_48
     move-exception p0
 
-    .line 484
+    .line 483
     sget-object p1, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -1446,7 +1446,7 @@
 .method private whileGettingLocation()V
     .registers 6
 
-    .line 410
+    .line 409
     iget-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
 
     if-eqz v0, :cond_4c
@@ -1455,17 +1455,17 @@
 
     if-nez v0, :cond_4c
 
-    .line 411
+    .line 410
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionLocationCheckBox:Lcom/transsion/widgetslib/view/OSCheckBox;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/transsion/widgetslib/view/OSCheckBox;->setChecked(Z)V
 
-    .line 412
+    .line 411
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
 
-    .line 413
+    .line 412
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
@@ -1478,23 +1478,23 @@
 
     invoke-virtual {v0, v3, v4, v2, v1}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 414
+    .line 413
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz v0, :cond_28
 
-    .line 415
+    .line 414
     invoke-virtual {v0, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     move-result-object v0
 
     invoke-virtual {v0, v3, v4}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 417
+    .line 416
     :cond_28
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->showOrHideLocationPreviewText()V
 
-    .line 418
+    .line 417
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mToastInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->getContext()Landroid/content/Context;
@@ -1513,17 +1513,17 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V
 
-    .line 419
+    .line 418
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mIAppUI:Lcom/transsion/camera/app/common/IAppUI;
 
     if-eqz v0, :cond_47
 
-    .line 420
+    .line 419
     iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mToastInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUI;->showToast(Lcom/transsion/camera/app/common/ui/HintInfo;)V
 
-    .line 422
+    .line 421
     :cond_47
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationReceiverHelper:Lcom/transsion/camera/app/common/location/LocationReceiveHelper;
 
@@ -1538,7 +1538,7 @@
 .method getLayoutId()I
     .registers 1
 
-    .line 121
+    .line 120
     sget p0, Lcom/transsion/camera/R$layout;->pro_watermark_gold_layout:I
 
     return p0
@@ -1547,59 +1547,158 @@
 .method getProWatermarkValue()Ljava/lang/String;
     .registers 1
 
-    .line 435
+    .line 434
     const-string p0, "2"
 
     return-object p0
 .end method
 
 .method public init(Landroid/content/Context;)V
-    .registers 8
+    .registers 9
 
-    .line 79
+    .line 78
     invoke-super {p0, p1}, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->init(Landroid/content/Context;)V
 
-    .line 80
-    sget-object p1, Lcom/transsion/camera/utils/SettingInfo;->AREA_GOLD_WATERMARK_SUPPORT:[Ljava/lang/String;
-
-    invoke-static {p1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
-
-    move-result-object p1
-
-    .line 81
-    invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
-
-    move-result-object v0
-
-    iget-object v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mPersistOobeName:Ljava/lang/String;
-
-    const-string v1, "NG"
-
-    invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 80
-    invoke-interface {p1, v0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    .line 79
+    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->shouldHideGoldWatermarkCity()Z
 
     move-result p1
 
-    xor-int/lit8 p1, p1, 0x1
+    const/4 v0, 0x1
+
+    xor-int/2addr p1, v0
 
     iput-boolean p1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationSupport:Z
 
-    .line 82
+    .line 80
     sget-object p1, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "[init]: mLocationSupport: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v2, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationSupport:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {p1, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 82
+    invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->currentAIGCMode()Z
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_68
+
+    invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->currentLongExposureMode()Z
+
+    move-result v1
+
+    if-nez v1, :cond_68
+
+    invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->currentAIArtMuseumMode()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_37
+
+    goto :goto_68
+
+    .line 86
+    :cond_37
+    iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    const-string v3, "key_gold_watermark_time"
+
+    invoke-virtual {v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
+
+    move-result-object v4
+
+    const-string v5, "off"
+
+    invoke-virtual {v1, v3, v5, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v3, "on"
+
+    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    iput-boolean v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
+
+    .line 87
+    iget-boolean v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationSupport:Z
+
+    if-eqz v1, :cond_64
+
+    iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
+
+    const-string v4, "key_gold_watermark_location"
+
+    .line 88
+    invoke-virtual {v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v1, v4, v5, v6}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_64
+
+    goto :goto_65
+
+    :cond_64
+    move v0, v2
+
+    :goto_65
+    iput-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
+
+    goto :goto_6c
+
+    .line 83
+    :cond_68
+    :goto_68
+    iput-boolean v2, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
+
+    .line 84
+    iput-boolean v2, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
+
+    .line 91
+    :goto_6c
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "[init]: mLocationSupport: "
+    const-string v1, "[init]:  + , mTimeButtonCheck: "
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-boolean v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationSupport:Z
+    iget-boolean v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v1, " + mLocationButtonCheck + "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-boolean v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
@@ -1609,114 +1708,10 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 84
-    invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->currentAIGCMode()Z
-
-    move-result v0
-
-    const/4 v1, 0x0
-
-    if-nez v0, :cond_72
-
-    invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->currentLongExposureMode()Z
-
-    move-result v0
-
-    if-nez v0, :cond_72
-
-    invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->currentAIArtMuseumMode()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_49
-
-    goto :goto_72
-
-    .line 88
-    :cond_49
+    .line 93
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
-    const-string v2, "key_gold_watermark_time"
-
-    invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
-
-    move-result-object v3
-
-    const-string v4, "off"
-
-    invoke-virtual {v0, v2, v4, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v2, "on"
-
-    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    iput-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
-
-    .line 89
-    iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
-
-    const-string v3, "key_gold_watermark_location"
-
-    invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {v0, v3, v4, v5}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    iput-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
-
-    goto :goto_76
-
-    .line 85
-    :cond_72
-    :goto_72
-    iput-boolean v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
-
-    .line 86
-    iput-boolean v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
-
-    .line 92
-    :goto_76
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "[init]:  + , mTimeButtonCheck: "
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-boolean v2, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mTimeButtonCheck:Z
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    const-string v2, " + mLocationButtonCheck + "
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-boolean v2, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-
-    .line 94
-    iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
-
-    const-string v2, "key_plain_location_text"
+    const-string v1, "key_plain_location_text"
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
@@ -1724,28 +1719,28 @@
 
     const/4 v4, 0x0
 
-    invoke-virtual {v0, v2, v4, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v0, v1, v4, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mCityInfoStr:Ljava/lang/String;
 
-    .line 95
+    .line 94
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "[init] saved city info: ["
+    const-string v1, "[init] saved city info: ["
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v2, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mCityInfoStr:Ljava/lang/String;
+    iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mCityInfoStr:Ljava/lang/String;
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v2, "]"
+    const-string v1, "]"
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1753,38 +1748,38 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 96
+    .line 95
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
-    const-string v2, "key_pro_watermark_location_gson"
+    const-string v1, "key_pro_watermark_location_gson"
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
 
     move-result-object v3
 
-    invoke-virtual {v0, v2, v4, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v0, v1, v4, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 97
+    .line 96
     invoke-static {v0}, Lcom/transsion/camera/utils/LocationUtil;->str2Location(Ljava/lang/String;)Landroid/location/Location;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mSavedLocationGson:Landroid/location/Location;
 
-    .line 98
+    .line 97
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "init: savedLocation: "
+    const-string v1, "init: savedLocation: "
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v2, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mSavedLocationGson:Landroid/location/Location;
+    iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mSavedLocationGson:Landroid/location/Location;
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1792,31 +1787,31 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 99
+    .line 98
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mSavedLocationGson:Landroid/location/Location;
 
-    if-eqz v0, :cond_f2
+    if-eqz v0, :cond_e8
 
-    .line 100
+    .line 99
     invoke-static {v0}, Lcom/transsion/camera/utils/LocationUtil;->getAccurateLocation(Landroid/location/Location;)Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationInfoStr:Ljava/lang/String;
 
-    .line 102
-    :cond_f2
+    .line 101
+    :cond_e8
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "[init]: mLocationInfoStr: "
+    const-string v1, "[init]: mLocationInfoStr: "
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v2, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationInfoStr:Ljava/lang/String;
+    iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationInfoStr:Ljava/lang/String;
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1824,44 +1819,44 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 104
+    .line 103
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
 
     iget v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mGoldWatermarkDefaultStyleValue:I
 
-    .line 105
-    new-instance v2, Ljava/lang/StringBuilder;
+    .line 104
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v3, "[init]: goldWatermarkDefaultStyleIndex: "
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-static {p1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {p1, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-ltz v0, :cond_128
+    if-ltz v0, :cond_11e
 
     const/4 p1, 0x2
 
-    if-gt v0, p1, :cond_128
+    if-gt v0, p1, :cond_11e
 
-    move v1, v0
+    move v2, v0
 
-    .line 107
-    :cond_128
+    .line 106
+    :cond_11e
     iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
-    .line 108
-    invoke-static {v1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    .line 107
+    invoke-static {v2}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1871,14 +1866,14 @@
 
     move-result-object v1
 
-    .line 107
+    .line 106
     const-string v2, "key_pro_watermark_type"
 
     invoke-virtual {p1, v2, v0, v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 109
+    .line 108
     new-instance v0, Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->getContext()Landroid/content/Context;
@@ -1889,33 +1884,33 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMPreviewInfo:Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;
 
-    .line 110
+    .line 109
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;->getSelectedIndexByValue(Ljava/lang/String;)I
 
     move-result p1
 
     iput p1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWatermarkSelectedIndex:I
 
-    .line 111
+    .line 110
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMPreviewInfo:Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;
 
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;->updateSelectedStyle(I)V
 
-    .line 112
+    .line 111
     iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMPreviewInfo:Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mSettingProvide:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingProvide;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;->setSettingProvide(Lcom/transsion/camera/app/common/setting/ISettingManager$SettingProvide;)V
 
-    .line 113
+    .line 112
     iget-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMPreviewInfo:Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mCurrentModeName:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;->updateCurrentMode(Ljava/lang/String;)V
 
-    .line 115
+    .line 114
     new-instance p1, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark$GoldWaterMarkHandler;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->getContext()Landroid/content/Context;
@@ -1930,7 +1925,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mHandler:Landroid/os/Handler;
 
-    .line 116
+    .line 115
     new-instance p1, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;
 
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mContext:Landroid/content/Context;
@@ -1951,7 +1946,7 @@
 .method initDefaultValue()V
     .registers 6
 
-    .line 167
+    .line 166
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const/4 v1, 0x0
@@ -1968,7 +1963,7 @@
 
     if-nez v0, :cond_26
 
-    .line 169
+    .line 168
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
@@ -1981,12 +1976,12 @@
 
     invoke-virtual {v0, v3, v4, v1, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 170
+    .line 169
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz p0, :cond_26
 
-    .line 171
+    .line 170
     invoke-virtual {p0, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     move-result-object p0
@@ -2000,31 +1995,31 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 229
+    .line 228
     invoke-virtual {p1}, Landroid/view/View;->getId()I
 
     move-result p1
 
-    .line 230
+    .line 229
     sget v0, Lcom/transsion/camera/R$id;->pro_gold_time:I
 
     if-ne p1, v0, :cond_c
 
-    .line 231
+    .line 230
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->clickTimeButton()V
 
     goto :goto_13
 
-    .line 232
+    .line 231
     :cond_c
     sget v0, Lcom/transsion/camera/R$id;->pro_gold_location:I
 
     if-ne p1, v0, :cond_13
 
-    .line 233
+    .line 232
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->clickLocationButton()V
 
-    .line 235
+    .line 234
     :cond_13
     :goto_13
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->updateUI()V
@@ -2035,22 +2030,22 @@
 .method onDestroy()V
     .registers 3
 
-    .line 221
+    .line 220
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->whileGettingLocation()V
 
-    .line 222
+    .line 221
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mHandler:Landroid/os/Handler;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 223
+    .line 222
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationReceiverHelper:Lcom/transsion/camera/app/common/location/LocationReceiveHelper;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->stopRequestLocation()V
 
-    .line 224
+    .line 223
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationReceiverHelper:Lcom/transsion/camera/app/common/location/LocationReceiveHelper;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/location/LocationReceiveHelper;->quit()V
@@ -2063,7 +2058,7 @@
 
     const/4 v0, 0x0
 
-    .line 216
+    .line 215
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mIsResumed:Z
 
     return-void
@@ -2074,25 +2069,25 @@
 
     const/4 v0, 0x1
 
-    .line 178
+    .line 177
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mIsResumed:Z
 
-    .line 179
+    .line 178
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->updateUI()V
 
-    .line 184
+    .line 183
     sget-object v0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onResume"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 186
+    .line 185
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mPermissionRequest:Z
 
     if-eqz v1, :cond_43
 
-    .line 187
+    .line 186
     iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mLocationPermission:Lcom/transsion/camera/app/common/permission/PermissionManager;
 
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/permission/PermissionManager;->checkCameraLocationPermissions()Z
@@ -2103,20 +2098,20 @@
 
     if-nez v1, :cond_41
 
-    .line 188
+    .line 187
     const-string v1, "[onResume]: no location permission"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 189
+    .line 188
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionLocationCheckBox:Lcom/transsion/widgetslib/view/OSCheckBox;
 
     invoke-virtual {v0, v2}, Lcom/transsion/widgetslib/view/OSCheckBox;->setChecked(Z)V
 
-    .line 190
+    .line 189
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mLocationButtonCheck:Z
 
-    .line 191
+    .line 190
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/storage/DataStore;->getGlobalScope()Ljava/lang/String;
@@ -2129,27 +2124,27 @@
 
     invoke-virtual {v0, v3, v4, v1, v2}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 192
+    .line 191
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz v0, :cond_3e
 
-    .line 193
+    .line 192
     invoke-virtual {v0, v3}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     move-result-object v0
 
     invoke-virtual {v0, v3, v4}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 195
+    .line 194
     :cond_3e
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->showOrHideLocationPreviewText()V
 
-    .line 197
+    .line 196
     :cond_41
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mPermissionRequest:Z
 
-    .line 199
+    .line 198
     :cond_43
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->recordLocation()V
 
@@ -2159,7 +2154,7 @@
 .method public onSelected()V
     .registers 3
 
-    .line 428
+    .line 427
     sget-object v0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "onSelected: "
@@ -2168,10 +2163,10 @@
 
     const/4 v0, 0x1
 
-    .line 429
+    .line 428
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mIsSelected:Z
 
-    .line 430
+    .line 429
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->recordLocation()V
 
     return-void
@@ -2180,15 +2175,15 @@
 .method public onUnSelected()V
     .registers 2
 
-    .line 404
+    .line 403
     invoke-super {p0}, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->onUnSelected()V
 
     const/4 v0, 0x0
 
-    .line 405
+    .line 404
     iput-boolean v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mIsSelected:Z
 
-    .line 406
+    .line 405
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->whileGettingLocation()V
 
     return-void
@@ -2197,15 +2192,15 @@
 .method public setSettingProvide(Lcom/transsion/camera/app/common/setting/ISettingManager$SettingProvide;)V
     .registers 2
 
-    .line 324
+    .line 323
     invoke-super {p0, p1}, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->setSettingProvide(Lcom/transsion/camera/app/common/setting/ISettingManager$SettingProvide;)V
 
-    .line 325
+    .line 324
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMPreviewInfo:Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;
 
     if-eqz p0, :cond_a
 
-    .line 326
+    .line 325
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;->setSettingProvide(Lcom/transsion/camera/app/common/setting/ISettingManager$SettingProvide;)V
 
     :cond_a
@@ -2215,14 +2210,14 @@
 .method setUpView()V
     .registers 4
 
-    .line 126
+    .line 125
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mWatermarkView:Landroid/view/View;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 129
+    .line 128
     :cond_5
     sget v1, Lcom/transsion/camera/R$id;->pro_gold_time:I
 
@@ -2232,7 +2227,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionTime:Landroid/view/View;
 
-    .line 130
+    .line 129
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mWatermarkView:Landroid/view/View;
 
     sget v1, Lcom/transsion/camera/R$id;->pro_gold_time_check_box:I
@@ -2245,7 +2240,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionTimeCheckBox:Lcom/transsion/widgetslib/view/OSCheckBox;
 
-    .line 131
+    .line 130
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -2260,12 +2255,12 @@
 
     move-result v0
 
-    .line 132
+    .line 131
     iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionTimeCheckBox:Lcom/transsion/widgetslib/view/OSCheckBox;
 
     invoke-virtual {v1, v0}, Lcom/transsion/widgetslib/view/OSCheckBox;->setUncheckedBorderColor(I)V
 
-    .line 133
+    .line 132
     iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mWatermarkView:Landroid/view/View;
 
     sget v2, Lcom/transsion/camera/R$id;->pro_gold_location:I
@@ -2276,7 +2271,7 @@
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionLocation:Landroid/view/View;
 
-    .line 134
+    .line 133
     iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mWatermarkView:Landroid/view/View;
 
     sget v2, Lcom/transsion/camera/R$id;->pro_gold_location_check_box:I
@@ -2289,10 +2284,10 @@
 
     iput-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionLocationCheckBox:Lcom/transsion/widgetslib/view/OSCheckBox;
 
-    .line 135
+    .line 134
     invoke-virtual {v1, v0}, Lcom/transsion/widgetslib/view/OSCheckBox;->setUncheckedBorderColor(I)V
 
-    .line 136
+    .line 135
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mWatermarkView:Landroid/view/View;
 
     sget v1, Lcom/transsion/camera/R$id;->pro_watermark_cover_view:I
@@ -2303,7 +2298,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWatermarkItemCoverView:Landroid/view/View;
 
-    .line 137
+    .line 136
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mWatermarkView:Landroid/view/View;
 
     sget v1, Lcom/transsion/camera/R$id;->gold_watermark_brand_root:I
@@ -2314,7 +2309,7 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mGoldWmStyleTabRoot:Landroid/view/View;
 
-    .line 138
+    .line 137
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mWatermarkView:Landroid/view/View;
 
     sget v1, Lcom/transsion/camera/R$id;->gold_watermark_preview:I
@@ -2327,12 +2322,12 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMPreview:Lcom/transsion/camera/app/ui/widget/ProWMPreview;
 
-    .line 139
+    .line 138
     iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMPreviewInfo:Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/ui/widget/ProWMPreview;->init(Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;)V
 
-    .line 141
+    .line 140
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mWatermarkView:Landroid/view/View;
 
     sget v1, Lcom/transsion/camera/R$id;->prowm_style_list:I
@@ -2345,12 +2340,12 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMStyles:Lcom/transsion/camera/app/ui/widget/ProWMStyleTab;
 
-    .line 142
+    .line 141
     iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMPreviewInfo:Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/ui/widget/ProWMStyleTab;->init(Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;)V
 
-    .line 143
+    .line 142
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMStyles:Lcom/transsion/camera/app/ui/widget/ProWMStyleTab;
 
     new-instance v1, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark$1;
@@ -2359,23 +2354,23 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/ui/widget/ProWMStyleTab;->setOnItemClickListener(Lcom/transsion/camera/app/ui/widget/ProWMStyleTab$OnItemClickListener;)V
 
-    .line 155
+    .line 154
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMPreview:Lcom/transsion/camera/app/ui/widget/ProWMPreview;
 
     if-eqz v0, :cond_8e
 
-    .line 156
+    .line 155
     iget v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWatermarkSelectedIndex:I
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/ui/widget/ProWMPreview;->updateSelectedStyle(I)V
 
-    .line 161
+    .line 160
     :cond_8e
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionTime:Landroid/view/View;
 
     invoke-virtual {v0, p0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 162
+    .line 161
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mOptionLocation:Landroid/view/View;
 
     invoke-virtual {v0, p0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
@@ -2386,7 +2381,7 @@
 .method updateCoverViewState(Z)V
     .registers 4
 
-    .line 440
+    .line 439
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWatermarkItemCoverView:Landroid/view/View;
 
     if-nez v0, :cond_5
@@ -2403,11 +2398,11 @@
     :cond_a
     const/4 v1, 0x0
 
-    .line 443
+    .line 442
     :goto_b
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 444
+    .line 443
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWatermarkItemCoverView:Landroid/view/View;
 
     xor-int/lit8 p1, p1, 0x1
@@ -2420,18 +2415,18 @@
 .method public updateCurrentMode(Ljava/lang/String;)V
     .registers 2
 
-    .line 290
+    .line 289
     invoke-super {p0, p1}, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->updateCurrentMode(Ljava/lang/String;)V
 
-    .line 291
+    .line 290
     iput-object p1, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mCurrentModeName:Ljava/lang/String;
 
-    .line 292
+    .line 291
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mProWMPreviewInfo:Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;
 
     if-eqz p0, :cond_c
 
-    .line 293
+    .line 292
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;->updateCurrentMode(Ljava/lang/String;)V
 
     :cond_c
@@ -2443,7 +2438,7 @@
 
     if-eqz p1, :cond_5
 
-    .line 449
+    .line 448
     const-string v0, "on"
 
     goto :goto_7
@@ -2451,7 +2446,7 @@
     :cond_5
     const-string v0, "off"
 
-    .line 450
+    .line 449
     :goto_7
     iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -2465,19 +2460,19 @@
 
     invoke-virtual {v1, v4, v0, v2, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 451
+    .line 450
     iget-object v1, p0, Lcom/transsion/camera/app/ui/widget/ProWatermarkView;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz v1, :cond_1e
 
-    .line 452
+    .line 451
     invoke-virtual {v1, v4}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     move-result-object v1
 
     invoke-virtual {v1, v4, v0}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 454
+    .line 453
     :cond_1e
     iget-boolean v1, p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->mIsSelected:Z
 
@@ -2488,10 +2483,10 @@
     :cond_23
     if-nez p1, :cond_28
 
-    .line 458
+    .line 457
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->whileGettingLocation()V
 
-    .line 460
+    .line 459
     :cond_28
     sget-object p0, Lcom/transsion/camera/app/ui/widget/ProGoldWatermark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 

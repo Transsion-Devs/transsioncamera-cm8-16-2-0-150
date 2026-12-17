@@ -30,14 +30,14 @@
 .method public constructor <init>(Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;)V
     .registers 3
 
-    .line 532
+    .line 534
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
     move-result-object v0
 
     invoke-direct {p0, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 533
+    .line 535
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -52,7 +52,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 4
 
-    .line 538
+    .line 540
     iget-object p0, p0, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI$WeakHandler;->mWeakReference:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -65,7 +65,7 @@
 
     goto :goto_16
 
-    .line 543
+    .line 545
     :cond_b
     iget v0, p1, Landroid/os/Message;->what:I
 
@@ -73,7 +73,7 @@
 
     if-ne v0, v1, :cond_16
 
-    .line 544
+    .line 546
     iget p1, p1, Landroid/os/Message;->arg1:I
 
     invoke-static {p0, p1}, Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;->-$$Nest$mhideFreshUI(Lcom/transsion/camera/feature/imageryguide/ui/ImageryGuideUI;I)V

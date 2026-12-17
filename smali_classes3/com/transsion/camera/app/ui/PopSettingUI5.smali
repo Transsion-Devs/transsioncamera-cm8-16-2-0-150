@@ -680,7 +680,7 @@
     .line 200
     sget-object v0, Lcom/transsion/camera/app/ui/PopSettingUI5;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startHidePopSettingAnimation: "
+    const-string/jumbo v1, "startHidePopSettingAnimation: "
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -689,14 +689,14 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_1c
+    if-eqz v0, :cond_1d
 
     .line 202
     invoke-direct {p0}, Lcom/transsion/camera/app/ui/PopSettingUI5;->isPopSettingVisible()Z
 
     move-result v1
 
-    if-nez v1, :cond_1c
+    if-nez v1, :cond_1d
 
     .line 203
     new-instance v1, Lcom/transsion/camera/app/ui/PopSettingUI5$$ExternalSyntheticLambda0;
@@ -708,7 +708,7 @@
     return-void
 
     .line 206
-    :cond_1c
+    :cond_1d
     invoke-super {p0}, Lcom/transsion/camera/app/ui/PopSettingUI;->startHidePopSettingAnimation()V
 
     return-void

@@ -3,34 +3,34 @@
 .source "SourceFile"
 
 # interfaces
-.implements Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
-
-
-# instance fields
-.field public final synthetic f$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
+.implements Lkotlin/jvm/functions/Function1;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/transsion/camera/feature/setting/qrcode/QRcode;)V
-    .registers 2
+.method public synthetic constructor <init>()V
+    .registers 1
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$$ExternalSyntheticLambda2;->f$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final onStatusChanged(Ljava/lang/String;Ljava/lang/Object;)V
-    .registers 3
+.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 2
 
     .line 0
-    iget-object p0, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$$ExternalSyntheticLambda2;->f$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
+    check-cast p1, Ljava/nio/ByteBuffer;
 
-    invoke-static {p0, p1, p2}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->$r8$lambda$82x1lrmzdwUVLHuOg1iq0NenDxE(Lcom/transsion/camera/feature/setting/qrcode/QRcode;Ljava/lang/String;Ljava/lang/Object;)V
+    invoke-virtual {p1}, Ljava/nio/Buffer;->capacity()I
 
-    return-void
+    move-result p0
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    return-object p0
 .end method

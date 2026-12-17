@@ -38,23 +38,56 @@
 .method public compare(Landroidx/core/util/Pair;Landroidx/core/util/Pair;)I
     .registers 3
 
+    .line 29
+    iget-object p0, p1, Landroidx/core/util/Pair;->second:Ljava/lang/Object;
+
+    check-cast p0, Ljava/lang/Float;
+
+    invoke-virtual {p0}, Ljava/lang/Float;->floatValue()F
+
+    move-result p0
+
+    .line 30
+    iget-object p1, p2, Landroidx/core/util/Pair;->second:Ljava/lang/Object;
+
+    check-cast p1, Ljava/lang/Float;
+
+    invoke-virtual {p1}, Ljava/lang/Float;->floatValue()F
+
+    move-result p1
+
+    cmpl-float p2, p1, p0
+
+    if-lez p2, :cond_16
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_16
+    cmpl-float p0, p0, p1
+
+    if-lez p0, :cond_1c
+
+    const/4 p0, -0x1
+
+    return p0
+
+    :cond_1c
     const/4 p0, 0x0
 
-    .line 29
-    throw p0
+    return p0
 .end method
 
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
     .line 27
-    invoke-static {p1}, Landroidx/appcompat/app/ToolbarActionBar$$ExternalSyntheticThrowCCEIfNotNull0;->m(Ljava/lang/Object;)V
+    check-cast p1, Landroidx/core/util/Pair;
 
-    invoke-static {p2}, Landroidx/appcompat/app/ToolbarActionBar$$ExternalSyntheticThrowCCEIfNotNull0;->m(Ljava/lang/Object;)V
+    check-cast p2, Landroidx/core/util/Pair;
 
-    const/4 p1, 0x0
-
-    invoke-virtual {p0, p1, p1}, Lcom/airbnb/lottie/PerformanceTracker$1;->compare(Landroidx/core/util/Pair;Landroidx/core/util/Pair;)I
+    invoke-virtual {p0, p1, p2}, Lcom/airbnb/lottie/PerformanceTracker$1;->compare(Landroidx/core/util/Pair;Landroidx/core/util/Pair;)I
 
     move-result p0
 

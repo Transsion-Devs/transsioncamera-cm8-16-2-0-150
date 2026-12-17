@@ -40,6 +40,8 @@
 
 .field private final mBufferCacheItemList:Ljava/util/Stack;
 
+.field private final mBufferPool:Ljava/util/Stack;
+
 .field private mContext:Landroid/content/Context;
 
 .field protected mDeferOnNextCapAfterJpeg:Z
@@ -242,7 +244,7 @@
     .line 89
     sput-object v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->sInstance:Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;
 
-    .line 641
+    .line 673
     new-instance v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController$3;
 
     invoke-direct {v0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController$3;-><init>()V
@@ -255,7 +257,7 @@
 .method private constructor <init>(Landroid/content/Context;)V
     .registers 6
 
-    .line 133
+    .line 134
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 87
@@ -337,21 +339,28 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferCacheItemList:Ljava/util/Stack;
 
-    .line 106
+    .line 102
+    new-instance v0, Ljava/util/Stack;
+
+    invoke-direct {v0}, Ljava/util/Stack;-><init>()V
+
+    iput-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferPool:Ljava/util/Stack;
+
+    .line 107
     new-instance v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController$1;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController$1;-><init>(Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;)V
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mHighQualityMediaSaverListener:Lcom/transsion/camera/app/common/taps/OnBackgroundImageStateChangeListener;
 
-    .line 529
+    .line 561
     new-instance v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController$2;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController$2;-><init>(Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;)V
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlEventCallback:Lcom/transsion/camera/app/common/isphidl/IISPHidlService$IISPHidlServiceCallback;
 
-    .line 134
+    .line 135
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -362,10 +371,10 @@
 
     move-result v0
 
-    .line 136
+    .line 137
     iput-object p1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mContext:Landroid/content/Context;
 
-    .line 137
+    .line 138
     sget-object v1, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -386,7 +395,7 @@
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 138
+    .line 139
     invoke-static {}, Lcom/transsion/camera/app_info/AppInfo;->getContext()Landroid/content/Context;
 
     move-result-object v3
@@ -415,15 +424,15 @@
 
     move-result-object v2
 
-    .line 137
+    .line 138
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-eqz v0, :cond_bb
+    if-eqz v0, :cond_c2
 
-    .line 139
+    .line 140
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mIspHidlMemLimit:Z
 
-    if-nez v0, :cond_bb
+    if-nez v0, :cond_c2
 
     invoke-static {}, Lcom/transsion/camera/app_info/AppInfo;->getContext()Landroid/content/Context;
 
@@ -441,9 +450,9 @@
 
     move-result v0
 
-    if-eqz v0, :cond_bb
+    if-eqz v0, :cond_c2
 
-    .line 140
+    .line 141
     const-string v0, "com.transsion.camera.feature.isphidl.ISPHidlImpl"
 
     filled-new-array {p1}, [Ljava/lang/Object;
@@ -458,24 +467,24 @@
 
     iput-object p1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
-    .line 142
-    :cond_bb
+    .line 143
+    :cond_c2
     invoke-direct {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->initSupportModes()V
 
-    .line 143
+    .line 144
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->hasService()Z
 
     move-result p1
 
-    if-eqz p1, :cond_c8
+    if-eqz p1, :cond_cf
 
-    .line 144
+    .line 145
     invoke-direct {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->init()V
 
     return-void
 
-    .line 146
-    :cond_c8
+    .line 147
+    :cond_cf
     const-string p0, "hasISPHidlService: false"
 
     invoke-static {v1, p0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
@@ -483,22 +492,87 @@
     return-void
 .end method
 
+.method private acquireBufferFromPool(I)Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;
+    .registers 10
+
+    .line 284
+    iget-object v1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferPool:Ljava/util/Stack;
+
+    monitor-enter v1
+
+    .line 285
+    :try_start_3
+    iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferPool:Ljava/util/Stack;
+
+    invoke-virtual {v0}, Ljava/util/AbstractCollection;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_18
+
+    .line 286
+    iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferPool:Ljava/util/Stack;
+
+    invoke-virtual {p0}, Ljava/util/Stack;->pop()Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;
+
+    monitor-exit v1
+
+    return-object p0
+
+    :catchall_15
+    move-exception v0
+
+    move-object p0, v0
+
+    goto :goto_25
+
+    .line 288
+    :cond_18
+    new-instance v2, Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;
+
+    new-array v3, p1, [B
+
+    const/4 v5, 0x0
+
+    const-wide/16 v6, 0x0
+
+    const/4 v4, 0x0
+
+    invoke-direct/range {v2 .. v7}, Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;-><init>([BIIJ)V
+
+    monitor-exit v1
+
+    return-object v2
+
+    .line 290
+    :goto_25
+    monitor-exit v1
+    :try_end_26
+    .catchall {:try_start_3 .. :try_end_26} :catchall_15
+
+    throw p0
+.end method
+
 .method public static createInstance(Landroid/content/Context;)V
     .registers 2
 
-    .line 128
+    .line 129
     sget-object v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->sInstance:Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;
 
     if-nez v0, :cond_e
 
-    .line 129
+    .line 130
     new-instance v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;-><init>(Landroid/content/Context;)V
 
     sput-object v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->sInstance:Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;
 
-    .line 130
+    .line 131
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLAlgoManager;->createInstance()V
 
     :cond_e
@@ -512,7 +586,7 @@
 
     move v1, v0
 
-    .line 619
+    .line 651
     :goto_2
     iget-object v2, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferCacheItemList:Ljava/util/Stack;
 
@@ -522,7 +596,7 @@
 
     if-ge v1, v2, :cond_6e
 
-    .line 620
+    .line 652
     iget-object v2, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferCacheItemList:Ljava/util/Stack;
 
     invoke-virtual {v2, v1}, Ljava/util/AbstractList;->get(I)Ljava/lang/Object;
@@ -531,7 +605,7 @@
 
     check-cast v2, Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;
 
-    .line 621
+    .line 653
     sget-object v3, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -566,7 +640,7 @@
 
     invoke-static {v3, v4}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 622
+    .line 654
     invoke-virtual {v2}, Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;->getTimeStamp()J
 
     move-result-wide v3
@@ -577,7 +651,7 @@
 
     goto :goto_5a
 
-    .line 625
+    .line 657
     :cond_45
     invoke-virtual {v2}, Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;->getTimeStamp()J
 
@@ -591,7 +665,7 @@
 
     if-lez v5, :cond_69
 
-    .line 627
+    .line 659
     iget-wide p1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isLastTimestampDiff:J
 
     invoke-static {p1, p2}, Ljava/lang/Math;->abs(J)J
@@ -623,7 +697,7 @@
 
     return-object p0
 
-    .line 629
+    .line 661
     :cond_69
     iput-wide v3, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isLastTimestampDiff:J
 
@@ -631,7 +705,7 @@
 
     goto :goto_2
 
-    .line 631
+    .line 663
     :cond_6e
     iget-object p1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferCacheItemList:Ljava/util/Stack;
 
@@ -641,7 +715,7 @@
 
     if-lez p1, :cond_85
 
-    .line 632
+    .line 664
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferCacheItemList:Ljava/util/Stack;
 
     invoke-virtual {p0}, Ljava/util/AbstractCollection;->size()I
@@ -667,7 +741,7 @@
 .method public static getInstance()Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;
     .registers 1
 
-    .line 159
+    .line 160
     sget-object v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->sInstance:Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;
 
     return-object v0
@@ -676,7 +750,7 @@
 .method private init()V
     .registers 4
 
-    .line 150
+    .line 151
     sget-object v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -697,14 +771,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 151
+    .line 152
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlEventCallback:Lcom/transsion/camera/app/common/isphidl/IISPHidlService$IISPHidlServiceCallback;
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/isphidl/IISPHidlService;->setIISPHidlServiceCallback(Lcom/transsion/camera/app/common/isphidl/IISPHidlService$IISPHidlServiceCallback;)V
 
-    .line 152
+    .line 153
     new-instance v0, Landroid/os/HandlerThread;
 
     const-string v1, "ISPHidlCaptureThread"
@@ -713,10 +787,10 @@
 
     iput-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlCaptureThread:Landroid/os/HandlerThread;
 
-    .line 153
+    .line 154
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 154
+    .line 155
     new-instance v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController$ISPHidlHandler;
 
     iget-object v1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlCaptureThread:Landroid/os/HandlerThread;
@@ -731,7 +805,7 @@
 
     const/4 v0, 0x1
 
-    .line 155
+    .line 156
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mInit:Z
 
     return-void
@@ -740,12 +814,12 @@
 .method private initSupportModes()V
     .registers 3
 
-    .line 716
+    .line 749
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     if-eqz v0, :cond_3f
 
-    .line 717
+    .line 750
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mSupportModes:Ljava/util/Set;
 
     const/4 v1, 0x0
@@ -756,7 +830,7 @@
 
     invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 718
+    .line 751
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mSupportModes:Ljava/util/Set;
 
     const/16 v1, 0xa
@@ -767,7 +841,7 @@
 
     invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 719
+    .line 752
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mSupportModes:Ljava/util/Set;
 
     const/16 v1, 0x1e
@@ -778,7 +852,7 @@
 
     invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 720
+    .line 753
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -787,7 +861,7 @@
 
     if-eqz v0, :cond_3f
 
-    .line 721
+    .line 754
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -796,7 +870,7 @@
 
     if-eqz v0, :cond_3f
 
-    .line 722
+    .line 755
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mSupportModes:Ljava/util/Set;
 
     const/16 v0, 0x10
@@ -812,55 +886,138 @@
 .end method
 
 .method private manageCache(Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;Ljava/util/Stack;Z)V
-    .registers 5
+    .registers 6
 
-    .line 680
+    .line 712
     monitor-enter p2
 
-    .line 681
+    .line 713
     :goto_1
     :try_start_1
     invoke-virtual {p2}, Ljava/util/AbstractCollection;->size()I
 
-    move-result p0
+    move-result v0
 
     if-eqz p3, :cond_9
 
-    const/4 v0, 0x5
+    const/4 v1, 0x5
 
     goto :goto_b
 
     :cond_9
-    const/16 v0, 0x1e
+    const/16 v1, 0x1e
 
     :goto_b
-    if-lt p0, v0, :cond_14
+    if-lt v0, v1, :cond_1a
 
-    const/4 p0, 0x0
+    const/4 v0, 0x0
 
-    .line 682
-    invoke-virtual {p2, p0}, Ljava/util/AbstractList;->remove(I)Ljava/lang/Object;
+    .line 714
+    invoke-virtual {p2, v0}, Ljava/util/AbstractList;->remove(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;
+
+    .line 715
+    invoke-direct {p0, v0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->releaseBufferToPool(Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;)V
 
     goto :goto_1
 
-    :catchall_12
+    :catchall_18
     move-exception p0
 
-    goto :goto_19
+    goto :goto_1f
 
-    .line 684
-    :cond_14
+    .line 717
+    :cond_1a
     invoke-virtual {p2, p1}, Ljava/util/Stack;->push(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 685
+    .line 718
     monitor-exit p2
 
     return-void
 
-    :goto_19
+    :goto_1f
     monitor-exit p2
-    :try_end_1a
-    .catchall {:try_start_1 .. :try_end_1a} :catchall_12
+    :try_end_20
+    .catchall {:try_start_1 .. :try_end_20} :catchall_18
+
+    throw p0
+.end method
+
+.method private releaseAllBufferToPool()V
+    .registers 2
+
+    .line 302
+    iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferPool:Ljava/util/Stack;
+
+    monitor-enter v0
+
+    .line 303
+    :try_start_3
+    iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferPool:Ljava/util/Stack;
+
+    invoke-virtual {p0}, Ljava/util/AbstractCollection;->clear()V
+
+    .line 304
+    monitor-exit v0
+
+    return-void
+
+    :catchall_a
+    move-exception p0
+
+    monitor-exit v0
+    :try_end_c
+    .catchall {:try_start_3 .. :try_end_c} :catchall_a
+
+    throw p0
+.end method
+
+.method private releaseBufferToPool(Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;)V
+    .registers 5
+
+    .line 294
+    iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferPool:Ljava/util/Stack;
+
+    monitor-enter v0
+
+    .line 295
+    :try_start_3
+    iget-object v1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferPool:Ljava/util/Stack;
+
+    invoke-virtual {v1}, Ljava/util/AbstractCollection;->size()I
+
+    move-result v1
+
+    const/4 v2, 0x5
+
+    if-ge v1, v2, :cond_14
+
+    .line 296
+    iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferPool:Ljava/util/Stack;
+
+    invoke-virtual {p0, p1}, Ljava/util/Stack;->push(Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_14
+
+    :catchall_12
+    move-exception p0
+
+    goto :goto_16
+
+    .line 298
+    :cond_14
+    :goto_14
+    monitor-exit v0
+
+    return-void
+
+    :goto_16
+    monitor-exit v0
+    :try_end_17
+    .catchall {:try_start_3 .. :try_end_17} :catchall_12
 
     throw p0
 .end method
@@ -868,12 +1025,12 @@
 .method private releaseSurfaces()V
     .registers 6
 
-    .line 521
+    .line 553
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mIspHidlCaptureSurfaceList:Ljava/util/List;
 
     monitor-enter v0
 
-    .line 522
+    .line 554
     :try_start_3
     iget-object v1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mIspHidlCaptureSurfaceList:Ljava/util/List;
 
@@ -894,7 +1051,7 @@
 
     check-cast v2, Lcom/transsion/camera/app/common/mode/CaptureSurface;
 
-    .line 523
+    .line 555
     iget-object v3, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mHandler:Landroid/os/Handler;
 
     const/4 v4, 0x1
@@ -912,13 +1069,13 @@
 
     goto :goto_29
 
-    .line 525
+    .line 557
     :cond_22
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mIspHidlCaptureSurfaceList:Ljava/util/List;
 
     invoke-interface {p0}, Ljava/util/List;->clear()V
 
-    .line 526
+    .line 558
     monitor-exit v0
 
     return-void
@@ -936,25 +1093,25 @@
 .method public activityResume(I)V
     .registers 4
 
-    .line 175
+    .line 176
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mHandler:Landroid/os/Handler;
 
     if-eqz v0, :cond_13
 
-    .line 176
+    .line 177
     new-instance v0, Landroid/os/Message;
 
     invoke-direct {v0}, Landroid/os/Message;-><init>()V
 
     const/4 v1, 0x6
 
-    .line 177
+    .line 178
     iput v1, v0, Landroid/os/Message;->what:I
 
-    .line 178
+    .line 179
     iput p1, v0, Landroid/os/Message;->arg1:I
 
-    .line 179
+    .line 180
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mHandler:Landroid/os/Handler;
 
     invoke-virtual {p0, v0}, Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z
@@ -966,41 +1123,60 @@
 .method public addCaptureSurface(Lcom/transsion/camera/app/common/mode/CaptureSurface;)V
     .registers 12
 
-    .line 326
+    .line 355
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mIspHidlCaptureSurfaceList:Ljava/util/List;
 
     monitor-enter v0
 
-    .line 327
+    .line 356
     :try_start_3
+    iget-object v1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mHandler:Landroid/os/Handler;
+
+    if-eqz v1, :cond_e
+
+    const/4 v2, 0x5
+
+    .line 357
+    invoke-virtual {v1, v2}, Landroid/os/Handler;->removeMessages(I)V
+
+    goto :goto_e
+
+    :catchall_c
+    move-exception p0
+
+    goto :goto_5f
+
+    .line 359
+    :cond_e
+    :goto_e
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v1
 
-    .line 328
+    .line 360
     iget-object v3, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mIspHidlCaptureSurfaceList:Ljava/util/List;
 
     invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
 
-    .line 329
-    :cond_d
-    :goto_d
+    .line 361
+    :cond_18
+    :goto_18
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
-    if-eqz v4, :cond_4f
+    if-eqz v4, :cond_58
 
-    .line 330
+    .line 362
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v4
 
     check-cast v4, Lcom/transsion/camera/app/common/mode/CaptureSurface;
 
-    .line 331
+    .line 363
     invoke-virtual {v4}, Lcom/transsion/camera/app/common/mode/CaptureSurface;->getPreReleaseTime()J
 
     move-result-wide v4
@@ -1009,7 +1185,7 @@
 
     cmp-long v6, v4, v6
 
-    if-eqz v6, :cond_d
+    if-eqz v6, :cond_18
 
     sub-long v6, v1, v4
 
@@ -1017,9 +1193,9 @@
 
     cmp-long v6, v6, v8
 
-    if-lez v6, :cond_d
+    if-lez v6, :cond_18
 
-    .line 333
+    .line 365
     sget-object v6, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v7, Ljava/lang/StringBuilder;
@@ -1044,57 +1220,66 @@
 
     invoke-static {v6, v4}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 334
+    .line 366
     invoke-interface {v3}, Ljava/util/Iterator;->remove()V
 
-    goto :goto_d
+    goto :goto_18
 
-    :catchall_4d
-    move-exception p0
-
-    goto :goto_56
-
-    .line 337
-    :cond_4f
+    .line 369
+    :cond_58
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mIspHidlCaptureSurfaceList:Ljava/util/List;
 
     invoke-interface {p0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 338
+    .line 370
     monitor-exit v0
 
     return-void
 
-    :goto_56
+    :goto_5f
     monitor-exit v0
-    :try_end_57
-    .catchall {:try_start_3 .. :try_end_57} :catchall_4d
+    :try_end_60
+    .catchall {:try_start_3 .. :try_end_60} :catchall_c
 
     throw p0
 .end method
 
 .method public cacheBuffer([BIIJZ)V
-    .registers 13
+    .registers 14
 
-    .line 274
-    new-instance v0, Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;
-
-    move-object v1, p1
-
-    move v2, p2
-
-    move v3, p3
-
-    move-wide v4, p4
-
-    invoke-direct/range {v0 .. v5}, Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;-><init>([BIIJ)V
-
-    .line 275
-    iget-object p1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferCacheItemList:Ljava/util/Stack;
-
-    invoke-direct {p0, v0, p1, p6}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->manageCache(Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;Ljava/util/Stack;Z)V
+    if-eqz p1, :cond_4
 
     .line 276
+    array-length v0, p1
+
+    goto :goto_5
+
+    :cond_4
+    const/4 v0, 0x0
+
+    .line 277
+    :goto_5
+    invoke-direct {p0, v0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->acquireBufferFromPool(I)Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;
+
+    move-result-object v1
+
+    move-object v2, p1
+
+    move v3, p2
+
+    move v4, p3
+
+    move-wide v5, p4
+
+    .line 278
+    invoke-virtual/range {v1 .. v6}, Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;->update([BIIJ)V
+
+    .line 279
+    iget-object p1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferCacheItemList:Ljava/util/Stack;
+
+    invoke-direct {p0, v1, p1, p6}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->manageCache(Lcom/transsion/camera/app/common/isphidl/BufferCacheItem;Ljava/util/Stack;Z)V
+
+    .line 280
     sget-object p1, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p2, Ljava/lang/StringBuilder;
@@ -1105,7 +1290,7 @@
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {p2, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {p2, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     const-string p3, " size = "
 
@@ -1131,20 +1316,20 @@
 .method public configPostAlgo(Lcom/transsion/camera/adapter/CameraParameters;[[I[ILandroid/hardware/camera2/CaptureResult;I)V
     .registers 14
 
-    .line 210
+    .line 211
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mPostAlgoDied:Z
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_12
 
-    .line 211
+    .line 212
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setPostAlgoOn(Z)V
 
-    .line 212
+    .line 213
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mDeferSupport:Z
 
-    .line 213
+    .line 214
     sget-object p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "configPostAlgo: mPostAlgoDied return"
@@ -1153,7 +1338,7 @@
 
     return-void
 
-    .line 216
+    .line 217
     :cond_12
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLAlgoManager;->getInstance()Lcom/transsion/camera/app/common/isphidl/ISPHIDLAlgoManager;
 
@@ -1171,7 +1356,7 @@
 
     invoke-virtual/range {v2 .. v7}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLAlgoManager;->configAlgo(Lcom/transsion/camera/adapter/CameraParameters;[[I[ILandroid/hardware/camera2/CaptureResult;I)V
 
-    .line 217
+    .line 218
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CameraParameters;->getPostAlgoType()I
 
     move-result p1
@@ -1200,7 +1385,7 @@
     :goto_2f
     iput-boolean p1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mDeferSupport:Z
 
-    .line 218
+    .line 219
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CameraParameters;->postAlgoOn()Z
 
     move-result p1
@@ -1218,17 +1403,17 @@
     :cond_3e
     sput-boolean v1, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isPostALgoShot2Shoting:Z
 
-    .line 219
+    .line 220
     sput-boolean v1, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isPostALgoBSSing:Z
 
-    .line 220
+    .line 221
     invoke-virtual {v3}, Lcom/transsion/camera/adapter/CameraParameters;->getPostAlgoType()I
 
     move-result p1
 
     if-nez p1, :cond_50
 
-    .line 221
+    .line 222
     sget-object p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "configPostAlgo: post algo type is none"
@@ -1237,7 +1422,7 @@
 
     return-void
 
-    .line 224
+    .line 225
     :cond_50
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isServiceSupport()Z
 
@@ -1245,7 +1430,7 @@
 
     if-eqz p1, :cond_5b
 
-    .line 225
+    .line 226
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/common/isphidl/IISPHidlService;->configCaptureParam()V
@@ -1257,7 +1442,7 @@
 .method public getBackgroundServiceType(I)Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
     .registers 2
 
-    .line 381
+    .line 413
     sget-object p0, Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;->BG_SERVICE:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager$BackgroundServiceType;
 
     return-object p0
@@ -1266,7 +1451,7 @@
 .method public getHandler()Landroid/os/Handler;
     .registers 1
 
-    .line 307
+    .line 336
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mHandler:Landroid/os/Handler;
 
     return-object p0
@@ -1275,7 +1460,7 @@
 .method public hasService()Z
     .registers 2
 
-    .line 163
+    .line 164
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isServiceSupport()Z
 
     move-result v0
@@ -1303,7 +1488,7 @@
 .method public isNeedASDShot2ShotSkipPolicy()Z
     .registers 2
 
-    .line 312
+    .line 341
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -1355,7 +1540,7 @@
 .method public isPostAlgoShot2Shoting()Z
     .registers 2
 
-    .line 298
+    .line 327
     sget-boolean v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isPostALgoShot2Shoting:Z
 
     if-eqz v0, :cond_a
@@ -1377,7 +1562,7 @@
 .method public isPostAlgoShot2ShotingOriginal()Z
     .registers 1
 
-    .line 302
+    .line 331
     sget-boolean p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isPostALgoShot2Shoting:Z
 
     return p0
@@ -1386,7 +1571,7 @@
 .method public isPostAlgoSurfaceEmpty()Z
     .registers 1
 
-    .line 171
+    .line 172
     iget-boolean p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mIsPostAlgoSurfaceEmpty:Z
 
     return p0
@@ -1395,7 +1580,7 @@
 .method public isReady()Z
     .registers 1
 
-    .line 376
+    .line 408
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->hasService()Z
 
     move-result p0
@@ -1406,7 +1591,7 @@
 .method public isServiceSupport()Z
     .registers 1
 
-    .line 167
+    .line 168
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     if-eqz p0, :cond_6
@@ -1432,7 +1617,7 @@
 .method public isSupport()Z
     .registers 1
 
-    .line 371
+    .line 403
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isServiceSupport()Z
 
     move-result p0
@@ -1443,7 +1628,7 @@
 .method public isSupportDefer(I)Z
     .registers 3
 
-    .line 386
+    .line 418
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mSupportModes:Ljava/util/Set;
 
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1479,10 +1664,10 @@
 .method public onBackgroundStorageCreate(Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager;)V
     .registers 2
 
-    .line 353
+    .line 385
     invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager;->setBackgroundService(Lcom/transsion/camera/app/common/taps/IBackgroundController;)V
 
-    .line 354
+    .line 386
     iput-object p1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mOnHighQualityJpegAvailableListener:Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager;
 
     return-void
@@ -1497,14 +1682,14 @@
 .method public onBackgroundStorageReady(Lcom/transsion/camera/app/common/storage/IBackgroundStorageManager;)V
     .registers 2
 
-    .line 364
+    .line 396
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isServiceSupport()Z
 
     move-result p1
 
     if-eqz p1, :cond_b
 
-    .line 365
+    .line 397
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     invoke-interface {p0}, Lcom/transsion/camera/app/common/isphidl/IISPHidlService;->onStorageReady()V
@@ -1518,26 +1703,26 @@
 
     const/4 v0, 0x0
 
-    .line 280
+    .line 309
     sput-boolean v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isPostALgoShot2Shoting:Z
 
-    .line 281
+    .line 310
     sput-boolean v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isPostALgoBSSing:Z
 
-    .line 282
+    .line 311
     sput-boolean v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isDelaySetTZConfig:Z
 
-    .line 283
+    .line 312
     sput-boolean v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isThumbnailClicked:Z
 
-    .line 284
+    .line 313
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isServiceSupport()Z
 
     move-result v0
 
     if-eqz v0, :cond_14
 
-    .line 285
+    .line 314
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/isphidl/IISPHidlService;->flush([J)V
@@ -1553,7 +1738,7 @@
 
     const/4 v1, 0x0
 
-    .line 436
+    .line 468
     invoke-virtual {p0, p1, p2, v0, v1}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->setTapCapConfig(JII)V
 
     return-void
@@ -1562,14 +1747,14 @@
 .method public onLowQualityJpegSaved(JLjava/lang/String;)V
     .registers 5
 
-    .line 429
+    .line 461
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isServiceSupport()Z
 
     move-result v0
 
     if-eqz v0, :cond_d
 
-    .line 430
+    .line 462
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     const-string v0, ""
@@ -1585,10 +1770,10 @@
 
     const/4 v0, 0x1
 
-    .line 401
+    .line 433
     sput-boolean v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isThumbnailClicked:Z
 
-    .line 402
+    .line 434
     sget-boolean v1, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isPostALgoBSSing:Z
 
     if-nez v1, :cond_e
@@ -1597,12 +1782,12 @@
 
     const/4 v3, 0x0
 
-    .line 403
+    .line 435
     invoke-virtual {p0, v1, v2, v0, v3}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->setTZCapConfig(JII)V
 
     return-void
 
-    .line 406
+    .line 438
     :cond_e
     sput-boolean v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isDelaySetTZConfig:Z
 
@@ -1614,7 +1799,7 @@
 
     const/4 v0, 0x2
 
-    .line 251
+    .line 252
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->pause(I)V
 
     return-void
@@ -1625,71 +1810,74 @@
 
     const/4 v0, 0x0
 
-    .line 255
+    .line 256
     sput-boolean v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isPostALgoShot2Shoting:Z
 
-    .line 256
+    .line 257
     sput-boolean v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isPostALgoBSSing:Z
 
-    .line 257
+    .line 258
     sput-boolean v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isDelaySetTZConfig:Z
 
-    .line 258
+    .line 259
     iget-object v1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mBufferCacheItemList:Ljava/util/Stack;
 
     invoke-virtual {v1}, Ljava/util/AbstractCollection;->clear()V
 
-    .line 259
+    .line 260
+    invoke-direct {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->releaseAllBufferToPool()V
+
+    .line 261
     sget-object v1, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->sShot2ShotCallbacks:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->clear()V
 
-    .line 260
+    .line 262
     sget-boolean v1, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isThumbnailClicked:Z
 
-    if-eqz v1, :cond_18
+    if-eqz v1, :cond_1b
 
-    if-nez p1, :cond_18
+    if-nez p1, :cond_1b
 
     const/4 p1, 0x1
 
-    .line 263
-    :cond_18
+    .line 265
+    :cond_1b
     sput-boolean v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isThumbnailClicked:Z
 
-    .line 264
+    .line 266
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isServiceSupport()Z
 
     move-result v0
 
-    if-eqz v0, :cond_25
+    if-eqz v0, :cond_28
 
-    .line 265
+    .line 267
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     invoke-interface {v0, p1}, Lcom/transsion/camera/app/common/isphidl/IISPHidlService;->pause(I)V
 
-    .line 267
-    :cond_25
+    .line 269
+    :cond_28
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mHandler:Landroid/os/Handler;
 
-    if-eqz p0, :cond_2f
+    if-eqz p0, :cond_32
 
     const/4 p1, 0x5
 
     const-wide/16 v0, 0x7530
 
-    .line 268
+    .line 270
     invoke-virtual {p0, p1, v0, v1}, Landroid/os/Handler;->sendEmptyMessageDelayed(IJ)Z
 
-    :cond_2f
+    :cond_32
     return-void
 .end method
 
 .method public registerShot2ShotCallback(Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;)V
     .registers 2
 
-    .line 241
+    .line 242
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isServiceSupport()Z
 
     move-result p0
@@ -1704,7 +1892,7 @@
 
     if-nez p0, :cond_13
 
-    .line 242
+    .line 243
     sget-object p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->sShot2ShotCallbacks:Ljava/util/List;
 
     invoke-interface {p0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -1716,18 +1904,18 @@
 .method public removeCaptureSurface(Lcom/transsion/camera/app/common/mode/CaptureSurface;)V
     .registers 3
 
-    .line 346
+    .line 378
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mIspHidlCaptureSurfaceList:Ljava/util/List;
 
     monitor-enter v0
 
-    .line 347
+    .line 379
     :try_start_3
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mIspHidlCaptureSurfaceList:Ljava/util/List;
 
     invoke-interface {p0, p1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
 
-    .line 348
+    .line 380
     monitor-exit v0
 
     return-void
@@ -1745,19 +1933,19 @@
 .method public resume()V
     .registers 2
 
-    .line 184
+    .line 185
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isServiceSupport()Z
 
     move-result v0
 
     if-eqz v0, :cond_b
 
-    .line 185
+    .line 186
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/common/isphidl/IISPHidlService;->resume()V
 
-    .line 187
+    .line 188
     :cond_b
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mHandler:Landroid/os/Handler;
 
@@ -1765,7 +1953,7 @@
 
     const/4 v0, 0x0
 
-    .line 188
+    .line 189
     invoke-virtual {p0, v0}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
     :cond_13
@@ -1775,7 +1963,7 @@
 .method public set2XRemosaicAvailable(Z)V
     .registers 2
 
-    .line 230
+    .line 231
     invoke-static {}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLAlgoManager;->getInstance()Lcom/transsion/camera/app/common/isphidl/ISPHIDLAlgoManager;
 
     move-result-object p0
@@ -1800,21 +1988,21 @@
 .method public setShot2ShotCallback(Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;)V
     .registers 3
 
-    .line 234
+    .line 235
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isServiceSupport()Z
 
     move-result v0
 
     if-eqz v0, :cond_18
 
-    .line 235
+    .line 236
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mShot2ShotCallback:Ljava/lang/ref/WeakReference;
 
-    .line 236
+    .line 237
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     if-nez p1, :cond_13
@@ -1836,21 +2024,21 @@
 .method public setTZCapConfig(JII)V
     .registers 6
 
-    .line 290
+    .line 319
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->hasService()Z
 
     move-result v0
 
     if-eqz v0, :cond_c
 
-    .line 291
+    .line 320
     iget-object p0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     invoke-interface {p0, p1, p2, p3, p4}, Lcom/transsion/camera/app/common/isphidl/IISPHidlService;->setTZCapConfig(JII)I
 
     return-void
 
-    .line 293
+    .line 322
     :cond_c
     sget-object p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1868,7 +2056,7 @@
 
     if-eq p4, v0, :cond_6
 
-    .line 413
+    .line 445
     invoke-virtual {p0, p1, p2, p3, p4}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->setTZCapConfig(JII)V
 
     :cond_6
@@ -1878,7 +2066,7 @@
 .method public startPostAlgo(Landroid/view/Surface;Landroid/util/Size;Landroid/util/Size;Ljava/util/List;Landroid/util/Size;III)[Lcom/transsion/camera/app/common/mode/SurfaceInfo;
     .registers 20
 
-    .line 194
+    .line 195
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->isServiceSupport()Z
 
     move-result v0
@@ -1887,7 +2075,7 @@
 
     if-eqz v0, :cond_32
 
-    .line 195
+    .line 196
     iget-object v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     invoke-interface {v0}, Lcom/transsion/camera/app/common/isphidl/IISPHidlService;->hasISPHidlService()Z
@@ -1900,16 +2088,16 @@
 
     if-nez v0, :cond_16
 
-    .line 196
+    .line 197
     invoke-direct {p0}, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->init()V
 
     :cond_16
     const/4 v0, 0x0
 
-    .line 198
+    .line 199
     iput-boolean v0, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mPostAlgoDied:Z
 
-    .line 199
+    .line 200
     iget-object v2, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mISPHidlService:Lcom/transsion/camera/app/common/isphidl/IISPHidlService;
 
     move-object v3, p1
@@ -1939,13 +2127,13 @@
     :cond_2e
     move v1, v0
 
-    .line 201
+    .line 202
     :goto_2f
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mIsPostAlgoSurfaceEmpty:Z
 
     return-object p1
 
-    .line 204
+    .line 205
     :cond_32
     iput-boolean v1, p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->mIsPostAlgoSurfaceEmpty:Z
 
@@ -1957,7 +2145,7 @@
 .method public unRegisterShot2ShotCallback(Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;)V
     .registers 2
 
-    .line 247
+    .line 248
     sget-object p0, Lcom/transsion/camera/app/common/isphidl/ISPHIDLController;->sShot2ShotCallbacks:Ljava/util/List;
 
     invoke-interface {p0, p1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z

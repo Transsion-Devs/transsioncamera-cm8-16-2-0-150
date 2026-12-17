@@ -34,7 +34,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
     .registers 2
 
-    .line 1653
+    .line 1686
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
 .method private synthetic lambda$onStatusChanged$0()V
     .registers 7
 
-    .line 1683
+    .line 1716
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmScreenFormType(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)I
@@ -68,7 +68,7 @@
 .method public bridge synthetic onStatusChanged(Ljava/lang/String;Ljava/lang/Object;)V
     .registers 3
 
-    .line 1653
+    .line 1686
     check-cast p2, Ljava/lang/String;
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
@@ -79,7 +79,7 @@
 .method public onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
     .registers 6
 
-    .line 1657
+    .line 1690
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
@@ -143,7 +143,7 @@
     :goto_2d
     packed-switch v2, :pswitch_data_e6
 
-    .line 1692
+    .line 1725
     invoke-static {}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -154,7 +154,7 @@
 
     return-void
 
-    .line 1689
+    .line 1722
     :pswitch_3a
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
@@ -162,7 +162,7 @@
 
     return-void
 
-    .line 1677
+    .line 1710
     :pswitch_40
     invoke-static {}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -196,12 +196,12 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1678
+    .line 1711
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1, p2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fputmSwitchPreviewValue(Lcom/transsion/camera/app/ui/AbstractPreviewUI;Ljava/lang/String;)V
 
-    .line 1679
+    .line 1712
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmScreenFormType(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)I
@@ -232,7 +232,7 @@
 
     if-ne p1, p2, :cond_d6
 
-    .line 1682
+    .line 1715
     :cond_86
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
@@ -246,7 +246,7 @@
 
     return-void
 
-    .line 1659
+    .line 1692
     :pswitch_93
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
@@ -256,7 +256,7 @@
 
     if-nez p1, :cond_c1
 
-    .line 1660
+    .line 1693
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmAuxSurfaceShow(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Z
@@ -265,7 +265,7 @@
 
     if-eqz p1, :cond_d6
 
-    .line 1661
+    .line 1694
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmSurfaceStatusListener(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;
@@ -274,7 +274,7 @@
 
     if-eqz p1, :cond_b6
 
-    .line 1662
+    .line 1695
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmSurfaceStatusListener(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;
@@ -285,20 +285,20 @@
 
     invoke-interface {p1, p2, v1}, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener;->surfaceShow(Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;Z)V
 
-    .line 1664
+    .line 1697
     :cond_b6
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1, v1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fputmAuxSurfaceShow(Lcom/transsion/camera/app/ui/AbstractPreviewUI;Z)V
 
-    .line 1665
+    .line 1698
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mupdateAuxPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     return-void
 
-    .line 1669
+    .line 1702
     :cond_c1
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
@@ -306,7 +306,7 @@
 
     if-eqz p2, :cond_d6
 
-    .line 1671
+    .line 1704
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -315,7 +315,7 @@
 
     invoke-static {p1, p2}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fputmZoomValue(Lcom/transsion/camera/app/ui/AbstractPreviewUI;I)V
 
-    .line 1672
+    .line 1705
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$10;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mupdateAuxPreviewByZoom(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V

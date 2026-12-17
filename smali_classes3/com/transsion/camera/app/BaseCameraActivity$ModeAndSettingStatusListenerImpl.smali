@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/BaseCameraActivity;)V
     .registers 2
 
-    .line 2139
+    .line 2350
     iput-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
 .method public onStatusChanged(Lcom/transsion/camera/app/common/IApp$State;)V
     .registers 8
 
-    .line 2142
+    .line 2353
     iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {v0}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmState(Lcom/transsion/camera/app/BaseCameraActivity;)Lcom/transsion/camera/app/common/IApp$State;
@@ -78,18 +78,18 @@
 
     if-eqz v0, :cond_22
 
-    .line 2143
+    .line 2354
     iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {v0, v1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fputmAvoidReduceBrightness(Lcom/transsion/camera/app/BaseCameraActivity;Z)V
 
-    .line 2146
+    .line 2357
     :cond_22
     iget-object v0, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {v0, p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fputmState(Lcom/transsion/camera/app/BaseCameraActivity;Lcom/transsion/camera/app/common/IApp$State;)V
 
-    .line 2147
+    .line 2358
     invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -126,8 +126,8 @@
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2148
-    sget-object v0, Lcom/transsion/camera/app/BaseCameraActivity$9;->$SwitchMap$com$transsion$camera$app$common$IApp$State:[I
+    .line 2359
+    sget-object v0, Lcom/transsion/camera/app/BaseCameraActivity$10;->$SwitchMap$com$transsion$camera$app$common$IApp$State:[I
 
     invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
 
@@ -151,7 +151,7 @@
 
     if-eq p1, v0, :cond_84
 
-    .line 2192
+    .line 2403
     invoke-static {}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -180,7 +180,7 @@
 
     return-void
 
-    .line 2189
+    .line 2400
     :cond_84
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
@@ -188,7 +188,7 @@
 
     return-void
 
-    .line 2168
+    .line 2379
     :cond_8a
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
@@ -196,10 +196,10 @@
 
     if-eqz v4, :cond_e9
 
-    .line 2169
+    .line 2380
     invoke-static {p1, v1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$mdoEnableWaitPage(Lcom/transsion/camera/app/BaseCameraActivity;Z)V
 
-    .line 2170
+    .line 2381
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmScreenBrightnessManager(Lcom/transsion/camera/app/BaseCameraActivity;)Lcom/transsion/camera/manager/ScreenBrightnessManager;
@@ -212,7 +212,7 @@
 
     int-to-float p1, p1
 
-    .line 2171
+    .line 2382
     iget-object v1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {v1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmScreenBrightnessManager(Lcom/transsion/camera/app/BaseCameraActivity;)Lcom/transsion/camera/manager/ScreenBrightnessManager;
@@ -225,7 +225,7 @@
 
     int-to-float v1, v1
 
-    .line 2172
+    .line 2383
     invoke-static {v1, p1}, Ljava/lang/Float;->compare(FF)I
 
     move-result p1
@@ -242,14 +242,14 @@
 
     iget-object p1, p1, Lcom/transsion/camera/app/BaseCameraActivity;->mModeManager:Lcom/transsion/camera/app/common/mode/ModeManager;
 
-    .line 2174
+    .line 2385
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/ModeManager;->modeSupportPowerSavingMode()Z
 
     move-result p1
 
     if-eqz p1, :cond_c7
 
-    .line 2175
+    .line 2386
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmScreenBrightnessManager(Lcom/transsion/camera/app/BaseCameraActivity;)Lcom/transsion/camera/manager/ScreenBrightnessManager;
@@ -258,7 +258,7 @@
 
     invoke-virtual {p1}, Lcom/transsion/camera/manager/ScreenBrightnessManager;->exitVideoSavePowerMode()V
 
-    .line 2177
+    .line 2388
     :cond_c7
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
@@ -268,7 +268,7 @@
 
     invoke-virtual {p1, v2}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 2178
+    .line 2389
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmMainHandler(Lcom/transsion/camera/app/BaseCameraActivity;)Landroid/os/Handler;
@@ -279,7 +279,7 @@
 
     invoke-virtual {p1, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 2179
+    .line 2390
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmMainHandler(Lcom/transsion/camera/app/BaseCameraActivity;)Landroid/os/Handler;
@@ -290,18 +290,18 @@
 
     invoke-virtual {p1, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 2180
+    .line 2391
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1, v3}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fputmIsBrightnessReduced(Lcom/transsion/camera/app/BaseCameraActivity;Z)V
 
-    .line 2182
+    .line 2393
     :cond_e9
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1, v3}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$msetNotLoadLatestThumbnail(Lcom/transsion/camera/app/BaseCameraActivity;Z)V
 
-    .line 2183
+    .line 2394
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmMainHandler(Lcom/transsion/camera/app/BaseCameraActivity;)Landroid/os/Handler;
@@ -310,14 +310,14 @@
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 2184
+    .line 2395
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/BaseCameraActivity;->mIsVideoPowerSavingUIShowing:Z
 
     if-eqz p1, :cond_14d
 
-    .line 2185
+    .line 2396
     invoke-static {p0}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmMainHandler(Lcom/transsion/camera/app/BaseCameraActivity;)Landroid/os/Handler;
 
     move-result-object p0
@@ -328,7 +328,7 @@
 
     return-void
 
-    .line 2150
+    .line 2361
     :cond_107
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
@@ -336,10 +336,10 @@
 
     if-eqz v1, :cond_14d
 
-    .line 2151
+    .line 2362
     invoke-static {p1, v3}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$mdoEnableWaitPage(Lcom/transsion/camera/app/BaseCameraActivity;Z)V
 
-    .line 2152
+    .line 2363
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iget-object p1, p1, Lcom/transsion/camera/app/BaseCameraActivity;->mModeManager:Lcom/transsion/camera/app/common/mode/ModeManager;
@@ -356,14 +356,14 @@
 
     if-eqz v1, :cond_14d
 
-    .line 2154
+    .line 2365
     invoke-static {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmAvoidReduceBrightness(Lcom/transsion/camera/app/BaseCameraActivity;)Z
 
     move-result p1
 
     if-nez p1, :cond_136
 
-    .line 2155
+    .line 2366
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmMainHandler(Lcom/transsion/camera/app/BaseCameraActivity;)Landroid/os/Handler;
@@ -380,20 +380,20 @@
 
     invoke-virtual {p1, v2, v4, v5}, Landroid/os/Handler;->sendEmptyMessageDelayed(IJ)Z
 
-    .line 2158
+    .line 2369
     :cond_136
     iget-object p1, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     invoke-static {p1, v3}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fputmAvoidReduceBrightness(Lcom/transsion/camera/app/BaseCameraActivity;Z)V
 
-    .line 2159
+    .line 2370
     iget-object p0, p0, Lcom/transsion/camera/app/BaseCameraActivity$ModeAndSettingStatusListenerImpl;->this$0:Lcom/transsion/camera/app/BaseCameraActivity;
 
     iget-boolean p1, p0, Lcom/transsion/camera/app/BaseCameraActivity;->mIsVideoPowerSavingUISupport:Z
 
     if-eqz p1, :cond_14d
 
-    .line 2160
+    .line 2371
     invoke-static {p0}, Lcom/transsion/camera/app/BaseCameraActivity;->-$$Nest$fgetmMainHandler(Lcom/transsion/camera/app/BaseCameraActivity;)Landroid/os/Handler;
 
     move-result-object p0

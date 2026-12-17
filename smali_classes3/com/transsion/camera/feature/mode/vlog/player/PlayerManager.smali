@@ -379,7 +379,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startPlayVideo, mPlayerState "
+    const-string/jumbo v2, "startPlayVideo, mPlayerState "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -459,7 +459,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startPlayVideo, mPlayerState "
+    const-string/jumbo v2, "startPlayVideo, mPlayerState "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -535,7 +535,7 @@
     .line 191
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/player/PlayerManager;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startPlayback with descriptor"
+    const-string/jumbo v1, "startPlayback with descriptor"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -554,7 +554,7 @@
 
     invoke-direct/range {v2 .. v7}, Lcom/transsion/camera/feature/mode/vlog/player/PlayerManager$2;-><init>(Lcom/transsion/camera/feature/mode/vlog/player/PlayerManager;Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;ZLandroid/content/res/AssetFileDescriptor;I)V
 
-    if-eqz p3, :cond_1c
+    if-eqz p3, :cond_1d
 
     .line 205
     new-instance p0, Lcom/transsion/camera/feature/mode/vlog/player/command/SetVolume;
@@ -566,7 +566,7 @@
     invoke-interface {v2, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 208
-    :cond_1c
+    :cond_1d
     iget-object p0, v3, Lcom/transsion/camera/feature/mode/vlog/player/PlayerManager;->mExecutor:Lcom/transsion/camera/feature/mode/vlog/player/util/ThreadExecutor;
 
     invoke-virtual {p0, v2}, Lcom/transsion/camera/feature/mode/vlog/player/util/ThreadExecutor;->execute(Ljava/util/List;)V
@@ -580,7 +580,7 @@
     .line 155
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/player/PlayerManager;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startPlayback with path"
+    const-string/jumbo v1, "startPlayback with path"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -599,7 +599,7 @@
 
     invoke-direct/range {v2 .. v7}, Lcom/transsion/camera/feature/mode/vlog/player/PlayerManager$1;-><init>(Lcom/transsion/camera/feature/mode/vlog/player/PlayerManager;Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;ZLjava/lang/String;I)V
 
-    if-eqz p3, :cond_1c
+    if-eqz p3, :cond_1d
 
     .line 169
     new-instance p0, Lcom/transsion/camera/feature/mode/vlog/player/command/SetVolume;
@@ -611,7 +611,7 @@
     invoke-interface {v2, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     .line 172
-    :cond_1c
+    :cond_1d
     iget-object p0, v3, Lcom/transsion/camera/feature/mode/vlog/player/PlayerManager;->mExecutor:Lcom/transsion/camera/feature/mode/vlog/player/util/ThreadExecutor;
 
     invoke-virtual {p0, v2}, Lcom/transsion/camera/feature/mode/vlog/player/util/ThreadExecutor;->execute(Ljava/util/List;)V
@@ -629,7 +629,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stopResetReleaseClearCurrentPlayer, mVideoView "
+    const-string/jumbo v2, "stopResetReleaseClearCurrentPlayer, mVideoView "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -676,11 +676,11 @@
 
     packed-switch v0, :pswitch_data_92
 
-    :pswitch_39
+    :pswitch_3a
     return-void
 
     .line 368
-    :pswitch_3a
+    :pswitch_3b
     new-instance v0, Ljava/lang/RuntimeException;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -716,7 +716,7 @@
     throw v0
 
     .line 344
-    :pswitch_60
+    :pswitch_61
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/player/PlayerManager;->mExecutor:Lcom/transsion/camera/feature/mode/vlog/player/util/ThreadExecutor;
 
     new-instance v1, Lcom/transsion/camera/feature/mode/vlog/player/command/Stop;
@@ -728,7 +728,7 @@
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/vlog/player/util/ThreadExecutor;->execute(Lcom/transsion/camera/feature/mode/vlog/player/command/ICommand;)V
 
     .line 356
-    :pswitch_6c
+    :pswitch_6d
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/player/PlayerManager;->mExecutor:Lcom/transsion/camera/feature/mode/vlog/player/util/ThreadExecutor;
 
     new-instance v1, Lcom/transsion/camera/feature/mode/vlog/player/command/Reset;
@@ -740,7 +740,7 @@
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/vlog/player/util/ThreadExecutor;->execute(Lcom/transsion/camera/feature/mode/vlog/player/command/ICommand;)V
 
     .line 361
-    :pswitch_78
+    :pswitch_79
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/player/PlayerManager;->mExecutor:Lcom/transsion/camera/feature/mode/vlog/player/util/ThreadExecutor;
 
     new-instance v1, Lcom/transsion/camera/feature/mode/vlog/player/command/Release;
@@ -752,7 +752,7 @@
     invoke-virtual {v0, v1}, Lcom/transsion/camera/feature/mode/vlog/player/util/ThreadExecutor;->execute(Lcom/transsion/camera/feature/mode/vlog/player/command/ICommand;)V
 
     .line 365
-    :pswitch_84
+    :pswitch_85
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/player/PlayerManager;->mExecutor:Lcom/transsion/camera/feature/mode/vlog/player/util/ThreadExecutor;
 
     new-instance v1, Lcom/transsion/camera/feature/mode/vlog/player/command/ClearPlayer;
@@ -765,34 +765,32 @@
 
     return-void
 
-    nop
-
     :pswitch_data_92
     .packed-switch 0x1
-        :pswitch_6c
-        :pswitch_60
-        :pswitch_60
-        :pswitch_60
-        :pswitch_60
-        :pswitch_6c
-        :pswitch_39
-        :pswitch_39
-        :pswitch_39
-        :pswitch_39
-        :pswitch_6c
-        :pswitch_6c
-        :pswitch_6c
-        :pswitch_6c
-        :pswitch_6c
-        :pswitch_6c
-        :pswitch_6c
-        :pswitch_6c
-        :pswitch_78
-        :pswitch_78
-        :pswitch_78
-        :pswitch_84
-        :pswitch_84
+        :pswitch_6d
+        :pswitch_61
+        :pswitch_61
+        :pswitch_61
+        :pswitch_61
+        :pswitch_6d
         :pswitch_3a
+        :pswitch_3a
+        :pswitch_3a
+        :pswitch_3a
+        :pswitch_6d
+        :pswitch_6d
+        :pswitch_6d
+        :pswitch_6d
+        :pswitch_6d
+        :pswitch_6d
+        :pswitch_6d
+        :pswitch_6d
+        :pswitch_79
+        :pswitch_79
+        :pswitch_79
+        :pswitch_85
+        :pswitch_85
+        :pswitch_3b
     .end packed-switch
 .end method
 

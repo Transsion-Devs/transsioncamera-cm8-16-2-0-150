@@ -750,7 +750,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "tabSelectChanged value: "
+    const-string/jumbo v2, "tabSelectChanged value: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -779,12 +779,12 @@
     .line 262
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/AbstractVideoItemUI;->mVideoFaceBeautyMakeup:Lcom/transsion/camera/app/common/setting/ISetting;
 
-    if-nez v0, :cond_d
+    if-nez v0, :cond_e
 
     .line 263
     sget-object p0, Lcom/transsion/camera/feature/mode/makeup/ui/AbstractVideoItemUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "tabSelected mVideoFaceBeautyMakeup is null"
+    const-string/jumbo v0, "tabSelected mVideoFaceBeautyMakeup is null"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -793,7 +793,7 @@
     return p0
 
     .line 266
-    :cond_d
+    :cond_e
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/makeup/ui/AbstractVideoItemUI;->mSettingUISpec:Lcom/transsion/camera/app/common/ui/setting/SettingUISpec;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/ui/setting/SettingUISpec;->getKey()Ljava/lang/String;

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;)V
     .registers 2
 
-    .line 402
+    .line 411
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark$2;->this$0:Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onLocationReceived(Landroid/location/Location;)V
     .registers 8
 
-    .line 405
+    .line 414
     sget-object v0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -65,7 +65,7 @@
 
     return-void
 
-    .line 409
+    .line 418
     :cond_1e
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark$2;->this$0:Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;
 
@@ -83,7 +83,7 @@
 
     invoke-static {v1, p1}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->-$$Nest$fputmLocationPlainText(Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;Ljava/lang/String;)V
 
-    .line 410
+    .line 419
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark$2;->this$0:Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
@@ -99,7 +99,7 @@
 
     iget-object v3, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark$2;->this$0:Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;
 
-    .line 411
+    .line 420
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
     invoke-static {v3}, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;->access$300(Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;)Lcom/transsion/camera/app/common/storage/DataStore;
 
@@ -111,12 +111,12 @@
 
     const/4 v4, 0x0
 
-    .line 410
+    .line 419
     const-string v5, "key_plain_location_text"
 
     invoke-virtual {p1, v5, v1, v3, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 412
+    .line 421
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark$2;->this$0:Lcom/transsion/camera/feature/setting/goldwatermark/GoldWaterMark;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
@@ -132,7 +132,7 @@
 
     invoke-interface {p1, v1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;->requestChangeSettingValueJustSelf([Ljava/lang/String;)V
 
-    .line 413
+    .line 422
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V

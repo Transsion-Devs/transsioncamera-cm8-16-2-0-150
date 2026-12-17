@@ -22,7 +22,7 @@
 .method private constructor <init>(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;)V
     .registers 2
 
-    .line 520
+    .line 531
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     invoke-direct {p0}, Landroid/os/Handler;-><init>()V
@@ -44,7 +44,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 5
 
-    .line 524
+    .line 535
     iget v0, p1, Landroid/os/Message;->what:I
 
     const/4 v1, 0x1
@@ -69,7 +69,7 @@
 
     goto :goto_3d
 
-    .line 544
+    .line 555
     :cond_12
     iget-object p1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
@@ -81,7 +81,7 @@
 
     invoke-static {p1}, Lcom/transsion/camera/utils/CameraUtil;->stopTranLightScene(I)V
 
-    .line 545
+    .line 556
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     const/4 p1, 0x0
@@ -90,7 +90,7 @@
 
     return-void
 
-    .line 538
+    .line 549
     :cond_24
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
@@ -100,7 +100,7 @@
 
     if-eqz v0, :cond_3d
 
-    .line 539
+    .line 550
     iget-object p1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
     check-cast p1, Ljava/lang/Integer;
@@ -109,7 +109,7 @@
 
     move-result p1
 
-    .line 540
+    .line 551
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     invoke-static {p0}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->-$$Nest$fgetmShutterControl(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;)Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;
@@ -122,7 +122,7 @@
     :goto_3d
     return-void
 
-    .line 533
+    .line 544
     :cond_3e
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
@@ -130,13 +130,13 @@
 
     return-void
 
-    .line 529
+    .line 540
     :cond_44
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     invoke-static {p1, v1, v1}, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;->-$$Nest$mhideSelfTimerView(Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;ZZ)V
 
-    .line 530
+    .line 541
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 
     const-string p1, "self_timer_idle"
@@ -145,7 +145,7 @@
 
     return-void
 
-    .line 526
+    .line 537
     :cond_51
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI$UIHandler;->this$0:Lcom/transsion/camera/ui/setting/selftimer/SelfTimerUI;
 

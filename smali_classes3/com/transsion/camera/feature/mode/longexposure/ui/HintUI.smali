@@ -589,21 +589,21 @@
     .line 90
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    const-string v0, "stellartrack"
+    const-string/jumbo v0, "stellartrack"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_1f
+    if-nez v0, :cond_21
 
-    const-string v0, "star"
+    const-string/jumbo v0, "star"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_19
+    if-nez p1, :cond_1b
 
     .line 100
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI;->mPicTraceHint:Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;
@@ -613,7 +613,7 @@
     return-void
 
     .line 92
-    :cond_19
+    :cond_1b
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI;->mStarHint:Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;->entry()V
@@ -621,7 +621,7 @@
     return-void
 
     .line 96
-    :cond_1f
+    :cond_21
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI;->mStellarTrackHint:Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/longexposure/ui/HintUI$BaseHint;->entry()V

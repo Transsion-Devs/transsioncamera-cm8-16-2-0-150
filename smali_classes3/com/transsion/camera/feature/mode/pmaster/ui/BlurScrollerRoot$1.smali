@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)V
     .registers 2
 
-    .line 176
+    .line 177
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$1;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 7
 
-    .line 179
+    .line 180
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$1;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmBlurIcon(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Landroid/widget/ImageView;
@@ -53,7 +53,7 @@
 
     goto :goto_19
 
-    .line 182
+    .line 183
     :cond_d
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$1;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -73,14 +73,14 @@
     :cond_1a
     const-wide/16 v0, 0xfa
 
-    .line 186
+    .line 187
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/CameraUtil;->isFastDoubleClick(J)Z
 
     move-result p1
 
     if-eqz p1, :cond_2c
 
-    .line 187
+    .line 188
     invoke-static {}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -91,7 +91,7 @@
 
     return-void
 
-    .line 190
+    .line 191
     :cond_2c
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$1;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
@@ -101,7 +101,7 @@
 
     xor-int/lit8 v0, p1, 0x1
 
-    .line 191
+    .line 192
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$1;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-static {v1}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$fgetmDataStore(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Lcom/transsion/camera/app/common/storage/DataStore;
@@ -120,24 +120,24 @@
 
     goto :goto_46
 
-    .line 192
+    .line 193
     :cond_44
     const-string p1, "closed_reason_user"
 
     :goto_46
     iget-object v3, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$1;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
-    .line 193
+    .line 194
     invoke-static {v3}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->-$$Nest$mgetCameraFacingScope(Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;)Ljava/lang/String;
 
     move-result-object v3
 
     const/4 v4, 0x0
 
-    .line 191
+    .line 192
     invoke-virtual {v1, v2, p1, v3, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 194
+    .line 195
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot$1;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/BlurScrollerRoot;->onBlurButtonSwitch(Z)V

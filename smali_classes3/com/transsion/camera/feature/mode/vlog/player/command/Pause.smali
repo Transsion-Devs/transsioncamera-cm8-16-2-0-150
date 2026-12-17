@@ -177,7 +177,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stateBefore, playerState "
+    const-string/jumbo v2, "stateBefore, playerState "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -198,32 +198,32 @@
 
     aget v1, v1, v2
 
-    packed-switch v1, :pswitch_data_42
+    packed-switch v1, :pswitch_data_44
 
-    :pswitch_25
+    :pswitch_26
     const/4 p0, 0x0
 
     return-object p0
 
     .line 88
-    :pswitch_27
+    :pswitch_28
     sget-object p0, Lcom/transsion/camera/feature/mode/vlog/player/PlayerState;->PAUSING:Lcom/transsion/camera/feature/mode/vlog/player/PlayerState;
 
     return-object p0
 
     .line 92
-    :pswitch_2a
+    :pswitch_2b
     sget-object p0, Lcom/transsion/camera/feature/mode/vlog/player/PlayerState;->ERROR:Lcom/transsion/camera/feature/mode/vlog/player/PlayerState;
 
     return-object p0
 
     .line 118
-    :pswitch_2d
+    :pswitch_2e
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "stateBefore, unhandled current state "
+    const-string/jumbo v2, "stateBefore, unhandled current state "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -237,31 +237,31 @@
 
     return-object p0
 
-    :pswitch_data_42
+    :pswitch_data_44
     .packed-switch 0x1
-        :pswitch_2d
-        :pswitch_2a
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_25
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_27
-        :pswitch_2d
-        :pswitch_2d
-        :pswitch_27
-        :pswitch_27
-        :pswitch_2d
-        :pswitch_2d
+        :pswitch_2e
+        :pswitch_2b
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_26
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_28
+        :pswitch_2e
+        :pswitch_2e
+        :pswitch_28
+        :pswitch_28
+        :pswitch_2e
+        :pswitch_2e
     .end packed-switch
 .end method

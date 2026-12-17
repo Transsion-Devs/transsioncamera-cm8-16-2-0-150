@@ -26,7 +26,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 1560
+    .line 1590
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "PreviewUIHandler"
@@ -41,10 +41,10 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
     .registers 3
 
-    .line 1563
+    .line 1593
     invoke-direct {p0}, Landroid/os/Handler;-><init>()V
 
-    .line 1564
+    .line 1594
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -59,7 +59,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 7
 
-    .line 1569
+    .line 1599
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;->mPreviewUIReference:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -70,7 +70,7 @@
 
     if-nez p0, :cond_23
 
-    .line 1571
+    .line 1601
     sget-object p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;->TAG_UI:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -93,7 +93,7 @@
 
     return-void
 
-    .line 1574
+    .line 1604
     :cond_23
     sget-object v0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;->TAG_UI:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -115,35 +115,45 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1575
+    .line 1605
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mgetExpandView(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Landroid/view/View;
 
     move-result-object v0
 
-    .line 1576
+    .line 1606
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mgetAuxPreviewSurface(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Landroid/view/View;
 
     move-result-object v1
 
-    .line 1577
+    .line 1607
     invoke-virtual {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->getAuxSurfaceShow()Z
 
     move-result v2
 
-    .line 1578
+    .line 1608
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mgetExpandViewShow(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Z
 
     move-result v3
 
-    .line 1579
+    .line 1609
     iget v4, p1, Landroid/os/Message;->what:I
 
-    packed-switch v4, :pswitch_data_fc
+    packed-switch v4, :pswitch_data_104
 
-    goto/16 :goto_f3
+    goto/16 :goto_fb
 
-    .line 1640
+    .line 1673
     :pswitch_52
+    iget v0, p1, Landroid/os/Message;->arg1:I
+
+    iget p1, p1, Landroid/os/Message;->arg2:I
+
+    invoke-static {p0, v0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mdoSetBadgePreviewSize(Lcom/transsion/camera/app/ui/AbstractPreviewUI;II)V
+
+    return-void
+
+    .line 1670
+    :pswitch_5a
     iget v0, p1, Landroid/os/Message;->arg1:I
 
     iget p1, p1, Landroid/os/Message;->arg2:I
@@ -152,62 +162,62 @@
 
     return-void
 
-    :pswitch_5a
-    if-nez v3, :cond_6f
+    :pswitch_62
+    if-nez v3, :cond_77
 
     const/4 p1, 0x1
 
-    .line 1626
+    .line 1656
     invoke-static {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$msetExpandViewShow(Lcom/transsion/camera/app/ui/AbstractPreviewUI;Z)V
 
-    if-eqz v1, :cond_f3
+    if-eqz v1, :cond_fb
 
-    .line 1627
+    .line 1657
     invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
 
     move-result p1
 
-    if-nez p1, :cond_f3
+    if-nez p1, :cond_fb
 
-    .line 1628
+    .line 1658
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mfadeOutAuxPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
-    .line 1629
+    .line 1659
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mfadeInExpandPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     return-void
 
-    :cond_6f
+    :cond_77
     const/4 p1, 0x0
 
-    .line 1632
+    .line 1662
     invoke-static {p0, p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$msetExpandViewShow(Lcom/transsion/camera/app/ui/AbstractPreviewUI;Z)V
 
-    if-eqz v0, :cond_f3
+    if-eqz v0, :cond_fb
 
-    .line 1633
+    .line 1663
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
 
     move-result p1
 
-    if-nez p1, :cond_f3
+    if-nez p1, :cond_fb
 
-    .line 1634
+    .line 1664
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mfadeOutExpandPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
-    .line 1635
+    .line 1665
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mfadeInAuxPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     return-void
 
-    .line 1622
-    :pswitch_82
+    .line 1652
+    :pswitch_8a
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mupdateLocateViewSize(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     return-void
 
-    .line 1619
-    :pswitch_86
+    .line 1649
+    :pswitch_8e
     iget v0, p1, Landroid/os/Message;->arg1:I
 
     iget p1, p1, Landroid/os/Message;->arg2:I
@@ -216,133 +226,133 @@
 
     return-void
 
-    .line 1584
-    :pswitch_8e
+    .line 1614
+    :pswitch_96
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mgetAuxPreviewModeSupport(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Z
 
     move-result p1
 
-    if-nez p1, :cond_ab
+    if-nez p1, :cond_b3
 
-    if-eqz v1, :cond_9f
+    if-eqz v1, :cond_a7
 
-    .line 1585
+    .line 1615
     invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
 
     move-result p1
 
-    if-nez p1, :cond_9f
+    if-nez p1, :cond_a7
 
-    .line 1586
+    .line 1616
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mfadeOutAuxPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
-    :cond_9f
-    if-eqz v0, :cond_f3
+    :cond_a7
+    if-eqz v0, :cond_fb
 
-    .line 1588
+    .line 1618
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
 
     move-result p1
 
-    if-nez p1, :cond_f3
+    if-nez p1, :cond_fb
 
-    .line 1589
+    .line 1619
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mfadeOutExpandPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     return-void
 
-    :cond_ab
-    if-nez v2, :cond_c4
+    :cond_b3
+    if-nez v2, :cond_cc
 
-    if-eqz v1, :cond_b8
+    if-eqz v1, :cond_c0
 
-    .line 1594
+    .line 1624
     invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
 
     move-result p1
 
-    if-nez p1, :cond_b8
+    if-nez p1, :cond_c0
 
-    .line 1595
+    .line 1625
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mfadeOutAuxPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
-    :cond_b8
-    if-eqz v0, :cond_f3
+    :cond_c0
+    if-eqz v0, :cond_fb
 
-    .line 1597
+    .line 1627
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
 
     move-result p1
 
-    if-nez p1, :cond_f3
+    if-nez p1, :cond_fb
 
-    .line 1598
+    .line 1628
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mfadeOutExpandPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     return-void
 
-    :cond_c4
-    if-eqz v3, :cond_dd
+    :cond_cc
+    if-eqz v3, :cond_e5
 
-    if-eqz v1, :cond_d1
+    if-eqz v1, :cond_d9
 
-    .line 1602
+    .line 1632
     invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
 
     move-result p1
 
-    if-nez p1, :cond_d1
+    if-nez p1, :cond_d9
 
-    .line 1603
+    .line 1633
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mfadeOutAuxPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
-    :cond_d1
-    if-eqz v0, :cond_f3
+    :cond_d9
+    if-eqz v0, :cond_fb
 
-    .line 1605
+    .line 1635
     invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
 
     move-result p1
 
-    if-eqz p1, :cond_f3
+    if-eqz p1, :cond_fb
 
-    .line 1606
+    .line 1636
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mfadeInExpandPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
     return-void
 
-    :cond_dd
-    if-eqz v0, :cond_e8
+    :cond_e5
+    if-eqz v0, :cond_f0
 
-    .line 1609
+    .line 1639
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
 
     move-result p1
 
-    if-nez p1, :cond_e8
+    if-nez p1, :cond_f0
 
-    .line 1610
+    .line 1640
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mfadeOutExpandPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
-    :cond_e8
-    if-eqz v1, :cond_f3
+    :cond_f0
+    if-eqz v1, :cond_fb
 
-    .line 1612
+    .line 1642
     invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
 
     move-result p1
 
-    if-eqz p1, :cond_f3
+    if-eqz p1, :cond_fb
 
-    .line 1613
+    .line 1643
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$mfadeInAuxPreview(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
 
-    :cond_f3
-    :goto_f3
+    :cond_fb
+    :goto_fb
     return-void
 
-    .line 1581
-    :pswitch_f4
+    .line 1611
+    :pswitch_fc
     iget v0, p1, Landroid/os/Message;->arg1:I
 
     iget p1, p1, Landroid/os/Message;->arg2:I
@@ -351,12 +361,13 @@
 
     return-void
 
-    :pswitch_data_fc
+    :pswitch_data_104
     .packed-switch 0x64
-        :pswitch_f4
+        :pswitch_fc
+        :pswitch_96
         :pswitch_8e
-        :pswitch_86
-        :pswitch_82
+        :pswitch_8a
+        :pswitch_62
         :pswitch_5a
         :pswitch_52
     .end packed-switch

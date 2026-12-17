@@ -173,23 +173,23 @@
 
     move-result p1
 
-    const-string v0, "style_monet"
+    const-string/jumbo v0, "style_monet"
 
-    if-eqz p1, :cond_2f
+    if-eqz p1, :cond_30
 
     .line 41
     invoke-static {}, Lcom/transsion/camera/feature/mode/aiartmuseum/setting/repo/StyleRepo;->valueList()Ljava/util/List;
 
     move-result-object p1
 
-    if-eqz p1, :cond_27
+    if-eqz p1, :cond_28
 
     .line 42
     invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_27
+    if-nez v1, :cond_28
 
     const/4 v0, 0x0
 
@@ -205,7 +205,7 @@
     return-void
 
     .line 45
-    :cond_27
+    :cond_28
     invoke-static {v0}, Ljava/util/List;->of(Ljava/lang/Object;)Ljava/util/List;
 
     move-result-object p1
@@ -215,7 +215,7 @@
     return-void
 
     .line 48
-    :cond_2f
+    :cond_30
     invoke-static {v0}, Ljava/util/List;->of(Ljava/lang/Object;)Ljava/util/List;
 
     move-result-object p1

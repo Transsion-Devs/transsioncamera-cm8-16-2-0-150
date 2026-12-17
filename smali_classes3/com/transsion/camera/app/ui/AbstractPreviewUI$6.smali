@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)V
     .registers 2
 
-    .line 1483
+    .line 1513
     iput-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$6;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onAnimationEnd(Landroid/view/animation/Animation;)V
     .registers 3
 
-    .line 1492
+    .line 1522
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$6;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmAuxPreviewView(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Landroid/view/View;
@@ -49,7 +49,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setBackgroundResource(I)V
 
-    .line 1493
+    .line 1523
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$6;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->mUIHandler:Lcom/transsion/camera/app/ui/AbstractPreviewUI$UIHandler;
@@ -74,7 +74,7 @@
 .method public onAnimationStart(Landroid/view/animation/Animation;)V
     .registers 3
 
-    .line 1486
+    .line 1516
     iget-object p1, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$6;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmAuxPreviewView(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Landroid/view/View;
@@ -85,7 +85,7 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 1487
+    .line 1517
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$6;->this$0:Lcom/transsion/camera/app/ui/AbstractPreviewUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$fgetmAuxPreviewView(Lcom/transsion/camera/app/ui/AbstractPreviewUI;)Landroid/view/View;

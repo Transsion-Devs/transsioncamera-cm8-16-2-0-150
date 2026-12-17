@@ -40,7 +40,7 @@
 
     move-result-object v0
 
-    const-string v1, "syncToStorage start"
+    const-string/jumbo v1, "syncToStorage start"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -79,7 +79,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "syncToStorage end, cost: "
+    const-string/jumbo v3, "syncToStorage end, cost: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

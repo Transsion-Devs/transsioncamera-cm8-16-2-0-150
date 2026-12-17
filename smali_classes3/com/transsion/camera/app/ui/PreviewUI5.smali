@@ -3622,7 +3622,7 @@
 .method private startPreviewMoveAnimation(Landroid/animation/Animator;)V
     .registers 5
 
-    if-eqz p1, :cond_2c
+    if-eqz p1, :cond_2d
 
     .line 160
     invoke-virtual {p1}, Landroid/animation/Animator;->isRunning()Z
@@ -3631,7 +3631,7 @@
 
     if-eqz v0, :cond_9
 
-    goto :goto_2c
+    goto :goto_2d
 
     .line 163
     :cond_9
@@ -3641,7 +3641,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startPreviewMoveAnimation:  animator = "
+    const-string/jumbo v2, "startPreviewMoveAnimation:  animator = "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3666,8 +3666,8 @@
     .line 166
     invoke-virtual {p1}, Landroid/animation/Animator;->start()V
 
-    :cond_2c
-    :goto_2c
+    :cond_2d
+    :goto_2d
     return-void
 .end method
 

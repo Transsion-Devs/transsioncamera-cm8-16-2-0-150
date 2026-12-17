@@ -169,7 +169,7 @@
 
     .line 60
     :cond_15
-    const-string v1, "stellartrack"
+    const-string/jumbo v1, "stellartrack"
 
     invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -177,7 +177,7 @@
 
     const-string v1, "infinity"
 
-    if-eqz p1, :cond_28
+    if-eqz p1, :cond_29
 
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/longexposure/capture/duration/CaptureDuration;->mTwilightMonitor:Lcom/transsion/camera/feature/mode/longexposure/monitor/TwilightMonitor;
 
@@ -185,12 +185,12 @@
 
     move-result p1
 
-    if-eqz p1, :cond_28
+    if-eqz p1, :cond_29
 
     move-object v0, v1
 
     .line 65
-    :cond_28
+    :cond_29
     sget-object p1, Lcom/transsion/camera/feature/mode/longexposure/capture/data/TimerStyle;->COUNT_DOWN:Lcom/transsion/camera/feature/mode/longexposure/capture/data/TimerStyle;
 
     .line 66
@@ -200,7 +200,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_3d
+    if-eqz v2, :cond_3e
 
     .line 67
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/longexposure/capture/duration/CaptureDuration;->calculateAutoDuration()J
@@ -213,36 +213,36 @@
 
     move-result-wide v0
 
-    goto :goto_67
+    goto :goto_68
 
     .line 68
-    :cond_3d
+    :cond_3e
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_49
+    if-eqz p0, :cond_4a
 
     .line 70
     sget-object p1, Lcom/transsion/camera/feature/mode/longexposure/capture/data/TimerStyle;->COUNT_UP:Lcom/transsion/camera/feature/mode/longexposure/capture/data/TimerStyle;
 
     const-wide/32 v0, 0x927c0
 
-    goto :goto_67
+    goto :goto_68
 
     .line 73
-    :cond_49
-    :try_start_49
+    :cond_4a
+    :try_start_4a
     invoke-static {v0}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
 
     move-result-wide v0
-    :try_end_4d
-    .catch Ljava/lang/NumberFormatException; {:try_start_49 .. :try_end_4d} :catch_4e
+    :try_end_4e
+    .catch Ljava/lang/NumberFormatException; {:try_start_4a .. :try_end_4e} :catch_4f
 
-    goto :goto_67
+    goto :goto_68
 
     .line 75
-    :catch_4e
+    :catch_4f
     sget-object p0, Lcom/transsion/camera/feature/mode/longexposure/capture/duration/CaptureDuration;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -266,7 +266,7 @@
     move-wide v0, v1
 
     .line 79
-    :goto_67
+    :goto_68
     new-instance p0, Lcom/transsion/camera/feature/mode/longexposure/capture/data/Duration;
 
     invoke-direct {p0, v0, v1, p1}, Lcom/transsion/camera/feature/mode/longexposure/capture/data/Duration;-><init>(JLcom/transsion/camera/feature/mode/longexposure/capture/data/TimerStyle;)V

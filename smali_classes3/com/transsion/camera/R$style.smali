@@ -9,4 +9,4 @@
 
 .field public static prowm_default:I = 0x7f14053c
 
-.field public static qrcode_pop_window_anim_style:I = 0x7f140545
+.field public static qrcode_pop_window_anim_style:I = 0x7f140546

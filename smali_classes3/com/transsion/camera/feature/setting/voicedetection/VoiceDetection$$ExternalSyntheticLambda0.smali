@@ -3,7 +3,7 @@
 .source "SourceFile"
 
 # interfaces
-.implements Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;
+.implements Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final onPreviewFrame(Landroid/media/Image;III)V
-    .registers 5
+.method public final onPreviewFrame(Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
+    .registers 2
 
     .line 0
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection$$ExternalSyntheticLambda0;->f$0:Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;
 
-    invoke-static {p0, p1, p2, p3, p4}, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;->$r8$lambda$dLpKeOFAGU4FCDLmWqd1D66T08E(Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;Landroid/media/Image;III)V
+    invoke-static {p0, p1}, Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;->$r8$lambda$Gy5hklPhKvnoz4noDhJaDfB4ooQ(Lcom/transsion/camera/feature/setting/voicedetection/VoiceDetection;Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;)V
 
     return-void
 .end method

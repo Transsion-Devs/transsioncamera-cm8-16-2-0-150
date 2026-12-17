@@ -40,7 +40,7 @@
 
     move-result-object v0
 
-    const-string v1, "syncFromStorage start"
+    const-string/jumbo v1, "syncFromStorage start"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -94,13 +94,13 @@
 
     move v4, v3
 
-    :cond_35
-    :goto_35
+    :cond_36
+    :goto_36
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v5
 
-    if-eqz v5, :cond_8a
+    if-eqz v5, :cond_8b
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -122,19 +122,19 @@
 
     check-cast v5, Ljava/lang/Integer;
 
-    if-nez v5, :cond_51
+    if-nez v5, :cond_52
 
     move v5, v3
 
-    goto :goto_55
+    goto :goto_56
 
     .line 103
-    :cond_51
+    :cond_52
     invoke-virtual {v5}, Ljava/lang/Integer;->intValue()I
 
     move-result v5
 
-    :goto_55
+    :goto_56
     invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v7
@@ -152,19 +152,19 @@
 
     check-cast v8, Ljava/lang/Integer;
 
-    if-nez v8, :cond_69
+    if-nez v8, :cond_6a
 
     move v8, v3
 
-    goto :goto_6d
+    goto :goto_6e
 
     .line 106
-    :cond_69
+    :cond_6a
     invoke-virtual {v8}, Ljava/lang/Integer;->intValue()I
 
     move-result v8
 
-    :goto_6d
+    :goto_6e
     invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v9
@@ -174,7 +174,7 @@
 
     move-result v7
 
-    if-nez v7, :cond_35
+    if-nez v7, :cond_36
 
     .line 110
     iget-object v4, p0, Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote$1;->this$0:Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote;
@@ -195,10 +195,10 @@
 
     const/4 v4, 0x1
 
-    goto :goto_35
+    goto :goto_36
 
-    :cond_8a
-    if-eqz v4, :cond_91
+    :cond_8b
+    if-eqz v4, :cond_92
 
     .line 115
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote$1;->this$0:Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote;
@@ -206,7 +206,7 @@
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote;->-$$Nest$msyncToStorage(Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote;)V
 
     .line 118
-    :cond_91
+    :cond_92
     invoke-static {}, Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -215,7 +215,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "syncFromStorage end, cost: "
+    const-string/jumbo v3, "syncFromStorage end, cost: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -24,7 +24,7 @@
 
 .field private mLastAlgorithm:I
 
-.field private mLastEffect:I
+.field private mLastHuman:I
 
 .field private final mResources:Landroid/content/res/Resources;
 
@@ -62,7 +62,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 38
+    .line 37
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "VideoAsdTopBarItemUI"
@@ -77,10 +77,10 @@
 .method constructor <init>(Landroid/content/res/Resources;Lcom/transsion/camera/app/common/ui/setting/SettingUISpec;)V
     .registers 5
 
-    .line 52
+    .line 51
     invoke-direct {p0, p2}, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;-><init>(Lcom/transsion/camera/app/common/ui/setting/SettingUISpec;)V
 
-    .line 42
+    .line 41
     new-instance p2, Lcom/transsion/camera/app/common/ui/HintInfo;
 
     const/4 v0, 0x1
@@ -93,16 +93,16 @@
 
     const/4 p2, -0x1
 
-    .line 45
+    .line 44
     iput p2, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mLastAlgorithm:I
 
-    .line 46
-    iput p2, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mLastEffect:I
+    .line 45
+    iput p2, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mLastHuman:I
 
-    .line 53
+    .line 52
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mResources:Landroid/content/res/Resources;
 
-    .line 54
+    .line 53
     new-instance p1, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI$UIHandler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -119,12 +119,12 @@
 .method private showVideoAsdHint()V
     .registers 4
 
-    .line 111
+    .line 110
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
     if-eqz v0, :cond_23
 
-    .line 112
+    .line 111
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mResources:Landroid/content/res/Resources;
@@ -137,19 +137,19 @@
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/ui/HintInfo;->setMessage(Ljava/lang/String;)V
 
-    .line 113
+    .line 112
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/ui/HintInfo;->enableBackground(Z)V
 
-    .line 114
+    .line 113
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/ui/HintInfo;->setHighlight(Z)V
 
-    .line 115
+    .line 114
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
@@ -165,26 +165,26 @@
 
     const/4 v0, 0x0
 
-    .line 163
+    .line 162
     aget v1, p1, v0
 
     iput v1, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mLastAlgorithm:I
 
     const/4 v1, 0x1
 
-    .line 164
+    .line 163
     aget v2, p1, v1
 
-    iput v2, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mLastEffect:I
+    iput v2, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mLastHuman:I
 
-    .line 165
+    .line 164
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
 
     iput-wide v2, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mFlagTime:J
 
-    .line 166
+    .line 165
     aget v0, p1, v0
 
     if-eq v0, v1, :cond_3f
@@ -193,12 +193,12 @@
 
     if-eq v0, v2, :cond_2b
 
-    .line 178
+    .line 177
     aget p1, p1, v1
 
-    if-ne p1, v1, :cond_23
+    if-lez p1, :cond_23
 
-    .line 179
+    .line 178
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mVideoAsdView:Landroid/widget/ImageView;
 
     sget p1, Lcom/transsion/camera/R$drawable;->ic_video_asd_portrait_scene:I
@@ -207,7 +207,7 @@
 
     return-void
 
-    .line 181
+    .line 180
     :cond_23
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mVideoAsdView:Landroid/widget/ImageView;
 
@@ -217,13 +217,13 @@
 
     return-void
 
-    .line 171
+    .line 170
     :cond_2b
     aget p1, p1, v1
 
-    if-ne p1, v1, :cond_37
+    if-lez p1, :cond_37
 
-    .line 172
+    .line 171
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mVideoAsdView:Landroid/widget/ImageView;
 
     sget p1, Lcom/transsion/camera/R$drawable;->ic_video_asd_hdr_portrait_scene:I
@@ -232,7 +232,7 @@
 
     return-void
 
-    .line 174
+    .line 173
     :cond_37
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mVideoAsdView:Landroid/widget/ImageView;
 
@@ -242,7 +242,7 @@
 
     return-void
 
-    .line 168
+    .line 167
     :cond_3f
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mVideoAsdView:Landroid/widget/ImageView;
 
@@ -258,10 +258,10 @@
 .method public doOnStatusChanged(Ljava/lang/String;)V
     .registers 3
 
-    .line 121
+    .line 120
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->doOnStatusChanged(Ljava/lang/String;)V
 
-    .line 122
+    .line 121
     iget-object p1, p0, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->mPreEntryValue:Ljava/lang/String;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->getValue()Ljava/lang/String;
@@ -274,7 +274,7 @@
 
     if-eqz p1, :cond_28
 
-    .line 123
+    .line 122
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->getValue()Ljava/lang/String;
 
     move-result-object p1
@@ -287,23 +287,23 @@
 
     if-eqz p1, :cond_1f
 
-    .line 124
+    .line 123
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->showVideoAsdHint()V
 
     goto :goto_28
 
-    .line 126
+    .line 125
     :cond_1f
     iget-object p1, p0, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
     if-eqz p1, :cond_28
 
-    .line 127
+    .line 126
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;->hideHint(Lcom/transsion/camera/app/common/ui/HintInfo;)V
 
-    .line 131
+    .line 130
     :cond_28
     :goto_28
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mUIHandler:Landroid/os/Handler;
@@ -312,7 +312,7 @@
 
     const/4 p1, 0x0
 
-    .line 132
+    .line 131
     invoke-virtual {p0, p1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
     :cond_30
@@ -322,17 +322,17 @@
 .method protected doOnValueChanged()V
     .registers 3
 
-    .line 99
+    .line 98
     invoke-super {p0}, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->doOnValueChanged()V
 
-    .line 100
+    .line 99
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
     if-nez v0, :cond_8
 
     return-void
 
-    .line 103
+    .line 102
     :cond_8
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->getValue()Ljava/lang/String;
 
@@ -346,12 +346,12 @@
 
     if-eqz v0, :cond_18
 
-    .line 104
+    .line 103
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->showVideoAsdHint()V
 
     return-void
 
-    .line 106
+    .line 105
     :cond_18
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
@@ -365,7 +365,7 @@
 .method public doUpdateSettingEntryView()V
     .registers 7
 
-    .line 138
+    .line 137
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->getValue()Ljava/lang/String;
 
     move-result-object v0
@@ -378,7 +378,7 @@
 
     if-eqz v0, :cond_14
 
-    .line 139
+    .line 138
     sget-object p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "value is off, no need to update view"
@@ -387,7 +387,7 @@
 
     return-void
 
-    .line 142
+    .line 141
     :cond_14
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->stateValue:[I
 
@@ -399,7 +399,7 @@
 
     goto/16 :goto_9b
 
-    .line 146
+    .line 145
     :cond_1d
     sget-object v0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -419,7 +419,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v2, ", effect: "
+    const-string v2, ", human: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -437,7 +437,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 147
+    .line 146
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->getEntryView()Landroid/view/View;
 
     move-result-object v1
@@ -454,14 +454,14 @@
 
     if-nez v1, :cond_5b
 
-    .line 149
+    .line 148
     const-string p0, "videoAsdView is null, return"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return-void
 
-    .line 152
+    .line 151
     :cond_5b
     iget-object v1, p0, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->stateValue:[I
 
@@ -475,7 +475,7 @@
 
     aget v1, v1, v4
 
-    iget v2, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mLastEffect:I
+    iget v2, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mLastHuman:I
 
     if-eq v1, v2, :cond_90
 
@@ -494,17 +494,17 @@
 
     if-gez v1, :cond_90
 
-    .line 153
+    .line 152
     const-string v1, "algorithm or effect is changed"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 154
+    .line 153
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mUIHandler:Landroid/os/Handler;
 
     invoke-virtual {v0, v5}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 155
+    .line 154
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mUIHandler:Landroid/os/Handler;
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->stateValue:[I
@@ -519,20 +519,20 @@
 
     return-void
 
-    .line 158
+    .line 157
     :cond_90
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mUIHandler:Landroid/os/Handler;
 
     invoke-virtual {v0, v5}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 159
+    .line 158
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->stateValue:[I
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->switchImageDrawable([I)V
 
     return-void
 
-    .line 143
+    .line 142
     :cond_9b
     :goto_9b
     sget-object p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -558,12 +558,12 @@
 .method public overrideClickListener(Landroid/view/View$OnClickListener;)V
     .registers 2
 
-    .line 80
+    .line 79
     new-instance p1, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI$$ExternalSyntheticLambda0;
 
     invoke-direct {p1}, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI$$ExternalSyntheticLambda0;-><init>()V
 
-    .line 83
+    .line 82
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->overrideClickListener(Landroid/view/View$OnClickListener;)V
 
     return-void
@@ -590,17 +590,17 @@
 .method public unInit()V
     .registers 3
 
-    .line 88
+    .line 87
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->mHintControl:Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;
 
     if-eqz v0, :cond_9
 
-    .line 89
+    .line 88
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mHintInfo:Lcom/transsion/camera/app/common/ui/HintInfo;
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IAppUIControl$IHintControl;->hideHint(Lcom/transsion/camera/app/common/ui/HintInfo;)V
 
-    .line 91
+    .line 90
     :cond_9
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->mUIHandler:Landroid/os/Handler;
 
@@ -608,10 +608,10 @@
 
     const/4 v1, 0x0
 
-    .line 92
+    .line 91
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 94
+    .line 93
     :cond_11
     invoke-super {p0}, Lcom/transsion/camera/app/common/ui/setting/TopBarItemUI;->unInit()V
 

@@ -71,7 +71,7 @@
 .method static constructor <clinit>()V
     .registers 6
 
-    .line 30
+    .line 31
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "FeatureSupport"
@@ -80,12 +80,12 @@
 
     sput-object v0, Lcom/transsion/camera/utils/FeatureSupport;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    .line 32
+    .line 33
     const-string v0, "debug.camera.prev.color"
 
     const-string v1, "-1"
 
-    .line 33
+    .line 34
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -96,7 +96,7 @@
 
     sput v0, Lcom/transsion/camera/utils/FeatureSupport;->sDbgPrevColor:F
 
-    .line 35
+    .line 36
     const-string v0, "debug.camera.prev.size"
 
     const-string v1, ""
@@ -107,7 +107,7 @@
 
     sput-object v0, Lcom/transsion/camera/utils/FeatureSupport;->sDbgPrevSizeStr:Ljava/lang/String;
 
-    .line 37
+    .line 38
     const-string v0, "debug.camera.prev.fpsmax"
 
     const/4 v2, -0x1
@@ -118,10 +118,10 @@
 
     sput v0, Lcom/transsion/camera/utils/FeatureSupport;->sDbgPrevFpsMax:I
 
-    .line 39
+    .line 40
     const-string v0, "debug.camera.video_power_saving_ui"
 
-    .line 40
+    .line 41
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v0
@@ -141,41 +141,41 @@
     :cond_38
     move v0, v3
 
-    .line 41
+    .line 42
     :goto_39
     sput-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->sDbgVideoPowerSavingUI:Z
 
-    .line 42
+    .line 43
     const-string v0, "debug.camera.video_dim_time"
 
-    .line 43
+    .line 44
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v0
 
     sput v0, Lcom/transsion/camera/utils/FeatureSupport;->sDbgVideoDimTime:I
 
-    .line 44
+    .line 45
     const-string v0, "debug.camera.video_dim_time2"
 
-    .line 45
+    .line 46
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v0
 
     sput v0, Lcom/transsion/camera/utils/FeatureSupport;->sDbgVideoDimTime2:I
 
-    .line 46
+    .line 47
     const-string v0, "debug.camera.fhd60.prev30.tempthresh"
 
-    .line 47
+    .line 48
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v0
 
     sput v0, Lcom/transsion/camera/utils/FeatureSupport;->sReduceRecorderPreviewTempThresh:I
 
-    .line 48
+    .line 49
     const-string v5, "debug.self_kill_home"
 
     invoke-static {v5, v2}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -184,7 +184,7 @@
 
     sput v5, Lcom/transsion/camera/utils/FeatureSupport;->SDBG_SELF_KILL_HOME:I
 
-    .line 49
+    .line 50
     const-string v5, "debug.self_kill_back"
 
     invoke-static {v5, v2}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -202,11 +202,11 @@
     :cond_67
     move v0, v3
 
-    .line 50
+    .line 51
     :goto_68
     sput-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->sDbgReduceRecorderPreviewTempThresh:Z
 
-    .line 51
+    .line 52
     const-string v0, "debug.sel_finish_portrait_review_activity_home"
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -215,10 +215,10 @@
 
     sput v0, Lcom/transsion/camera/utils/FeatureSupport;->SDBG_SELE_FINISH_PORTRAIT_REVIEW_ACTIVITY_HOME:I
 
-    .line 56
+    .line 57
     const-string v0, "debug.camera.render_face_info_to_image"
 
-    .line 57
+    .line 58
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v0
@@ -235,10 +235,10 @@
     :goto_7d
     sput-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->sRenderFaceInfoToImage:Z
 
-    .line 58
+    .line 59
     const-string v0, "debug.camera.enable_face_info_detect"
 
-    .line 59
+    .line 60
     invoke-static {v0, v4}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v0
@@ -255,10 +255,10 @@
     :goto_8a
     sput-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->sEnableFaceInfoDetect:Z
 
-    .line 60
+    .line 61
     const-string v0, "debug.camera.show_face_info_forever"
 
-    .line 61
+    .line 62
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v0
@@ -275,10 +275,10 @@
     :goto_97
     sput-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->sShowFaceInfoForever:Z
 
-    .line 62
+    .line 63
     const-string v0, "debug.camera.enable_tran_video_yuv_super_night"
 
-    .line 63
+    .line 64
     invoke-static {v0, v4}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v0
@@ -299,7 +299,7 @@
 
     sput-object v0, Lcom/transsion/camera/utils/FeatureSupport;->sTranVideoYUVSuperNightEnable:Ljava/lang/Boolean;
 
-    .line 65
+    .line 66
     const-string v0, "debug.camera.debug_dv_mode_fling"
 
     invoke-static {v0, v3}, Lcom/transsion/hubsdk/api/os/TranSystemProperties;->getInt(Ljava/lang/String;I)I
@@ -322,7 +322,7 @@
 
     sput-object v0, Lcom/transsion/camera/utils/FeatureSupport;->DEBUG_DV_MODE_FLING:Ljava/lang/Boolean;
 
-    .line 67
+    .line 68
     const-string v0, "debug.camera.show_enhance_face_info"
 
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -341,7 +341,7 @@
     :goto_c6
     sput-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->SHOW_ENHANCE_FACE_INFO:Z
 
-    .line 68
+    .line 69
     const-string v0, "debug.camera.video_preview_size_to_1440x1080"
 
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -360,7 +360,7 @@
     :goto_d3
     sput-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->DEBUG_VIDEO_PREVIEW_SIZE_TO_1440_X_1080:Z
 
-    .line 69
+    .line 70
     const-string v0, "debug.camera.dvmode_add_no_algo_template"
 
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -379,7 +379,7 @@
     :goto_e0
     sput-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->DEBUG_DV_MODE_ADD_NO_ALGO_TEMPLATE:Z
 
-    .line 70
+    .line 71
     const-string v0, "debug.camera.enable_dv_sdk"
 
     invoke-static {v0, v4}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -398,7 +398,7 @@
     :goto_ed
     sput-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->DEBUG_ENABLE_DV_SDK:Z
 
-    .line 71
+    .line 72
     const-string v0, "debug.camera.enable_dv_gl_recording"
 
     invoke-static {v0, v4}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -417,7 +417,7 @@
     :goto_fa
     sput-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->DEBUG_ENABLE_DVGL_RECORDING:Z
 
-    .line 72
+    .line 73
     const-string v0, "debug.camera.enable_vss_sdk"
 
     invoke-static {v0, v4}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -436,7 +436,7 @@
     :goto_107
     sput-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->DEBUG_ENABLE_VSS_SDK:Z
 
-    .line 73
+    .line 74
     const-string v0, "debug.camera.enable_vss_gl_recording"
 
     invoke-static {v0, v4}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -455,7 +455,7 @@
     :goto_114
     sput-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->DEBUG_ENABLE_VSSGL_RECORDING:Z
 
-    .line 74
+    .line 75
     const-string v0, "debug.camera.quick_sleep_activity"
 
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -472,7 +472,7 @@
     :goto_120
     sput-boolean v4, Lcom/transsion/camera/utils/FeatureSupport;->DEBUG_QUICK_SLEEP_ACTIVITY:Z
 
-    .line 127
+    .line 128
     const-string v0, "ro.board.platform"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -481,7 +481,7 @@
 
     sput-object v0, Lcom/transsion/camera/utils/FeatureSupport;->PLATFORM:Ljava/lang/String;
 
-    .line 177
+    .line 178
     const-string v0, "ro.build.characteristics"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -490,13 +490,13 @@
 
     sput-object v0, Lcom/transsion/camera/utils/FeatureSupport;->SYSTEM_CHARACTERISTICS:Ljava/lang/String;
 
-    .line 394
+    .line 395
     sput-boolean v3, Lcom/transsion/camera/utils/FeatureSupport;->sIsDeveloperMode:Z
 
-    .line 758
+    .line 776
     sput v2, Lcom/transsion/camera/utils/FeatureSupport;->sLongPressAiKeyAwakeAssistant:I
 
-    .line 796
+    .line 814
     sput-boolean v3, Lcom/transsion/camera/utils/FeatureSupport;->sIsDeveloperModeAtLaunch:Z
 
     return-void
@@ -505,7 +505,7 @@
 .method public static aiArtMuseumAIStylePreviewSkip()I
     .registers 2
 
-    .line 721
+    .line 739
     const-string v0, "debug.camera.ai_art_museum_preview_skip"
 
     const/4 v1, 0x2
@@ -520,7 +520,7 @@
 .method public static aiArtMuseumDumpPreviewShot()Z
     .registers 3
 
-    .line 725
+    .line 743
     const-string v0, "debug.camera.ai_art_museum_dump_preview_shot"
 
     const-string v1, "0"
@@ -529,7 +529,7 @@
 
     move-result-object v0
 
-    .line 726
+    .line 744
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v2
@@ -555,7 +555,7 @@
 .method public static aiArtMuseumPreviewDisable()Z
     .registers 3
 
-    .line 711
+    .line 729
     const-string v0, "debug.camera.ai_art_museum_preview_disable"
 
     const-string v1, "0"
@@ -564,7 +564,7 @@
 
     move-result-object v0
 
-    .line 712
+    .line 730
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v2
@@ -590,8 +590,43 @@
 .method public static aiArtMuseumStubPreview()Z
     .registers 3
 
-    .line 716
+    .line 734
     const-string v0, "debug.camera.ai_art_museum_stub_preview"
+
+    const-string v1, "0"
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 735
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_16
+
+    invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_16
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_16
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public static aiForceSaveRequest()Z
+    .registers 3
+
+    .line 716
+    const-string v0, "debug.camera.ai_force_save_request"
 
     const-string v1, "0"
 
@@ -622,45 +657,10 @@
     return v0
 .end method
 
-.method public static aiForceSaveRequest()Z
-    .registers 3
-
-    .line 698
-    const-string v0, "debug.camera.ai_force_save_request"
-
-    const-string v1, "0"
-
-    invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 699
-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_16
-
-    invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_16
-
-    const/4 v0, 0x1
-
-    return v0
-
-    :cond_16
-    const/4 v0, 0x0
-
-    return v0
-.end method
-
 .method public static aigcLimitEnable()Z
     .registers 2
 
-    .line 703
+    .line 721
     const-string v0, "debug.camera.aigc_limit_enable"
 
     const/4 v1, 0x1
@@ -675,7 +675,7 @@
 .method public static aigcStubService()Z
     .registers 2
 
-    .line 707
+    .line 725
     const-string v0, "debug.camera.aigc_stub_service"
 
     const/4 v1, 0x0
@@ -690,7 +690,7 @@
 .method public static checkDeveloperModeAtLaunch()V
     .registers 1
 
-    .line 802
+    .line 820
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isDeveloperMode()Z
 
     move-result v0
@@ -703,7 +703,7 @@
 .method public static deviceIsOnSale()Z
     .registers 4
 
-    .line 227
+    .line 228
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -722,7 +722,7 @@
 
     move-result v0
 
-    .line 228
+    .line 229
     sget-object v1, Lcom/transsion/camera/utils/FeatureSupport;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -747,7 +747,7 @@
 .method public static getAiRAwLiteBvDebug(I)I
     .registers 2
 
-    .line 251
+    .line 252
     const-string v0, "debug.camera.airaw_lite_bv_debug"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -760,7 +760,7 @@
 .method public static getAwbLockDebug(I)I
     .registers 2
 
-    .line 694
+    .line 712
     const-string v0, "debug.camera.awb_lock"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -773,7 +773,7 @@
 .method public static getBestMomentDetectResult()I
     .registers 4
 
-    .line 826
+    .line 844
     const-string v0, "debug.camera.bestMomentDetectResult"
 
     const/4 v1, -0x1
@@ -782,7 +782,7 @@
 
     move-result v0
 
-    .line 827
+    .line 845
     sget-object v1, Lcom/transsion/camera/utils/FeatureSupport;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -807,7 +807,7 @@
 .method public static getDbgSize(Ljava/lang/String;)Landroid/util/Size;
     .registers 5
 
-    .line 667
+    .line 685
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -818,7 +818,7 @@
 
     return-object v1
 
-    .line 671
+    .line 689
     :cond_8
     const-string v0, "x"
 
@@ -826,7 +826,7 @@
 
     move-result-object p0
 
-    .line 672
+    .line 690
     array-length v0, p0
 
     const/4 v2, 0x2
@@ -835,7 +835,7 @@
 
     const/4 v0, 0x0
 
-    .line 673
+    .line 691
     aget-object v0, p0, v0
 
     invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -844,14 +844,14 @@
 
     const/4 v1, 0x1
 
-    .line 674
+    .line 692
     aget-object p0, p0, v1
 
     invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result p0
 
-    .line 675
+    .line 693
     sget-object v1, Lcom/transsion/camera/utils/FeatureSupport;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -876,14 +876,14 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 676
+    .line 694
     new-instance v1, Landroid/util/Size;
 
     invoke-direct {v1, v0, p0}, Landroid/util/Size;-><init>(II)V
 
     return-object v1
 
-    .line 678
+    .line 696
     :cond_44
     sget-object p0, Lcom/transsion/camera/utils/FeatureSupport;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -897,7 +897,7 @@
 .method public static getDebugTurboFusionMode()I
     .registers 2
 
-    .line 243
+    .line 244
     const-string v0, "debug.camera.turbo_fusion_mode"
 
     const/4 v1, -0x1
@@ -912,7 +912,7 @@
 .method private static getDefaultDataName(Landroid/content/Context;)Ljava/lang/String;
     .registers 2
 
-    .line 419
+    .line 420
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -937,7 +937,7 @@
 .method public static getDeferOnNextCapAfterJpeg(I)I
     .registers 2
 
-    .line 769
+    .line 787
     const-string v0, "debug.camera.deferOnNextcapAfterJpeg"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -950,7 +950,7 @@
 .method public static getDocModeDebugIntensity()Ljava/lang/String;
     .registers 2
 
-    .line 255
+    .line 256
     const-string v0, "debug.camera.doc_mode_intensity"
 
     const/4 v1, 0x0
@@ -965,7 +965,7 @@
 .method public static getEnableDumpFirstFrame(I)I
     .registers 2
 
-    .line 773
+    .line 791
     const-string v0, "debug.camera.enableDumpFirstFrame"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -978,7 +978,7 @@
 .method public static getFlashLimitDebug(I)I
     .registers 2
 
-    .line 267
+    .line 268
     const-string v0, "debug.camera.flash_limit_debug_value"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -991,7 +991,7 @@
 .method public static getFlashSnapBandingDebugValue()I
     .registers 2
 
-    .line 822
+    .line 840
     const-string v0, "debug.camera.flash_snap_banidng_value"
 
     const/4 v1, -0x1
@@ -1006,14 +1006,14 @@
 .method public static getFusionModeBVLimit()I
     .registers 2
 
-    .line 305
+    .line 306
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
 
     iget v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mFusionModeBvLimitValue:I
 
-    .line 306
+    .line 307
     const-string v1, "debug.camera.fusion_mode_bv_limit"
 
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -1026,14 +1026,14 @@
 .method public static getGroupCaptureFaceRatioThreshold(Ljava/lang/String;)F
     .registers 2
 
-    .line 744
+    .line 762
     const-string v0, "debug.camera.group_capture_face_ratio_threshold"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 745
+    .line 763
     invoke-static {p0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
 
     move-result p0
@@ -1044,14 +1044,14 @@
 .method public static getGroupCaptureFaceYawThreshold(Ljava/lang/String;)F
     .registers 2
 
-    .line 749
+    .line 767
     const-string v0, "debug.camera.group_capture_face_yaw_threshold"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 750
+    .line 768
     invoke-static {p0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
 
     move-result p0
@@ -1062,14 +1062,14 @@
 .method public static getGroupCaptureLargeFaceRatioThreshold(Ljava/lang/String;)F
     .registers 2
 
-    .line 734
+    .line 752
     const-string v0, "debug.camera.group_capture_large_face_ratio_threshold"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 735
+    .line 753
     invoke-static {p0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
 
     move-result p0
@@ -1080,14 +1080,14 @@
 .method public static getGroupCaptureLargeFaceYawThreshold(Ljava/lang/String;)F
     .registers 2
 
-    .line 739
+    .line 757
     const-string v0, "debug.camera.group_capture_large_face_yaw_threshold"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 740
+    .line 758
     invoke-static {p0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
 
     move-result p0
@@ -1098,7 +1098,7 @@
 .method public static getGroupCaptureSteadyFaceResultThreshold(I)I
     .registers 2
 
-    .line 754
+    .line 772
     const-string v0, "debug.camera.group_capture_steady_face_result_threshold"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -1111,7 +1111,7 @@
 .method public static getMarket()Ljava/lang/String;
     .registers 3
 
-    .line 516
+    .line 517
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x24
@@ -1120,7 +1120,7 @@
 
     if-lt v0, v1, :cond_f
 
-    .line 517
+    .line 518
     const-string v0, "ro.tr_build.sw_market"
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1129,7 +1129,7 @@
 
     return-object v0
 
-    .line 519
+    .line 520
     :cond_f
     const-string v0, "ro.tran.sw.market"
 
@@ -1143,7 +1143,7 @@
 .method public static getMaxGroupCaptureCount(I)I
     .registers 2
 
-    .line 730
+    .line 748
     const-string v0, "debug.camera.max_group_capture_count"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -1156,7 +1156,7 @@
 .method public static getMotionCaptureBVThreshold()I
     .registers 2
 
-    .line 789
+    .line 807
     const-string v0, "debug.camera.motion_capture_bv"
 
     const/16 v1, -0x64
@@ -1171,7 +1171,7 @@
 .method public static getOfflineBurstCaptureNumber()I
     .registers 2
 
-    .line 793
+    .line 811
     const-string v0, "debug.camera.burst_capture_number"
 
     const/4 v1, 0x1
@@ -1183,10 +1183,29 @@
     return v0
 .end method
 
+.method private static getOobeCountry()Ljava/lang/String;
+    .registers 2
+
+    .line 533
+    invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
+
+    move-result-object v0
+
+    iget-object v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mPersistOobeName:Ljava/lang/String;
+
+    const-string v1, "NG"
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
 .method public static getPostALgoBvDebug(I)I
     .registers 2
 
-    .line 247
+    .line 248
     const-string v0, "debug.camera.post_algo_bv"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -1199,14 +1218,14 @@
 .method public static getScreenShotThumbCropSize(Landroid/content/Context;)I
     .registers 2
 
-    .line 300
+    .line 301
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p0
 
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mScreenShotThumbnailCropSize:I
 
-    .line 301
+    .line 302
     const-string v0, "debug.camera.screen_shot_thumb_crop"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -1219,7 +1238,7 @@
 .method public static getShot2ShotPolicyPlatform()I
     .registers 2
 
-    .line 652
+    .line 670
     const-string v0, "ro.camera.photoscape.disable"
 
     const/4 v1, 0x0
@@ -1230,7 +1249,7 @@
 
     if-eqz v0, :cond_12
 
-    .line 653
+    .line 671
     sget-object v0, Lcom/transsion/camera/utils/FeatureSupport;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "getShot2ShotPolicyPlatform: disable skip policy by ro.camera.photoscape.disable=1"
@@ -1241,7 +1260,7 @@
 
     return v0
 
-    .line 657
+    .line 675
     :cond_12
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -1251,7 +1270,7 @@
 
     move-result v0
 
-    .line 656
+    .line 674
     const-string v1, "debug.camera.Shot2Shot_Policy_Platform"
 
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -1264,7 +1283,7 @@
 .method public static getSuperResolutionDebug(I)I
     .registers 2
 
-    .line 263
+    .line 264
     const-string v0, "debug.camera.super_resolution_value"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -1277,7 +1296,7 @@
 .method public static getSupportFoldUIType()I
     .registers 1
 
-    .line 504
+    .line 505
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -1290,7 +1309,7 @@
 .method public static getSupportFoldUIType(Landroid/content/Context;)I
     .registers 1
 
-    .line 500
+    .line 501
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p0
@@ -1303,7 +1322,7 @@
 .method public static getTaps2Mode()I
     .registers 5
 
-    .line 855
+    .line 873
     const-string v0, "debug.camera.tzservice.mode"
 
     const/4 v1, -0x1
@@ -1312,14 +1331,14 @@
 
     move-result v0
 
-    .line 856
+    .line 874
     const-string v2, "ro.tr_camera.tzservice.mode"
 
     invoke-static {v2, v1}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v1
 
-    .line 857
+    .line 875
     sget-object v2, Lcom/transsion/camera/utils/FeatureSupport;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1359,7 +1378,7 @@
 .method public static getVideoSuperNightBvDebug(I)I
     .registers 2
 
-    .line 259
+    .line 260
     const-string v0, "debug.camera.video_super_night_bv"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -1372,7 +1391,7 @@
 .method public static initDeveloperMode(Landroid/content/Context;)V
     .registers 3
 
-    .line 396
+    .line 397
     invoke-static {p0}, Lcom/transsion/camera/utils/FeatureSupport;->getDefaultDataName(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object p0
@@ -1381,7 +1400,7 @@
 
     move-result-object p0
 
-    .line 397
+    .line 398
     const-string v0, "key_developer_mode"
 
     const-string v1, "off"
@@ -1390,7 +1409,7 @@
 
     move-result-object p0
 
-    .line 398
+    .line 399
     const-string v0, "on"
 
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -1405,7 +1424,7 @@
 .method public static isAiKeySupportBurst()Z
     .registers 3
 
-    .line 760
+    .line 778
     sget v0, Lcom/transsion/camera/utils/FeatureSupport;->sLongPressAiKeyAwakeAssistant:I
 
     const/4 v1, -0x1
@@ -1414,17 +1433,17 @@
 
     if-ne v0, v1, :cond_e
 
-    .line 762
+    .line 780
     const-string v0, "ro.product.smart_button_awake_assistant_in_camera.support"
 
-    .line 763
+    .line 781
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v0
 
     sput v0, Lcom/transsion/camera/utils/FeatureSupport;->sLongPressAiKeyAwakeAssistant:I
 
-    .line 765
+    .line 783
     :cond_e
     sget v0, Lcom/transsion/camera/utils/FeatureSupport;->sLongPressAiKeyAwakeAssistant:I
 
@@ -1441,7 +1460,7 @@
 .method public static isAsdHitShow()Z
     .registers 2
 
-    .line 320
+    .line 321
     const-string v0, "debug.asd.hint.show"
 
     const-string v1, "0"
@@ -1450,7 +1469,7 @@
 
     move-result-object v0
 
-    .line 321
+    .line 322
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -1463,7 +1482,7 @@
 .method public static isAutoMacroSwitchLogSupport()Z
     .registers 2
 
-    .line 568
+    .line 586
     const-string v0, "debug.camera.auto_macro_switch_log"
 
     const-string v1, "0"
@@ -1472,7 +1491,7 @@
 
     move-result-object v0
 
-    .line 569
+    .line 587
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -1485,7 +1504,7 @@
 .method public static isContinuousShotSupport(Landroid/content/Context;)Z
     .registers 9
 
-    .line 188
+    .line 189
     const-string p0, "ro.tran_cam_cs_support"
 
     const/4 v0, 0x0
@@ -1494,19 +1513,19 @@
 
     move-result p0
 
-    .line 189
+    .line 190
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v1
 
     iget-boolean v1, v1, Lcom/transsion/camera/utils/CustomConfigUtil;->mContinuousShotSupport:Z
 
-    .line 191
+    .line 192
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 192
+    .line 193
     const-string v3, "prop: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1525,7 +1544,7 @@
 
     if-ne p0, v3, :cond_53
 
-    .line 194
+    .line 195
     :cond_27
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
@@ -1533,7 +1552,7 @@
 
     iget p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mContinuousShotSupportDependRam:I
 
-    .line 195
+    .line 196
     const-string v1, ", configDependRam: "
 
     invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1551,13 +1570,13 @@
 
     goto :goto_53
 
-    .line 199
+    .line 200
     :cond_3e
     invoke-static {}, Lcom/transsion/camera/utils/MemoryUtils;->getTotalMemory()J
 
     move-result-wide v4
 
-    .line 200
+    .line 201
     const-string v6, ", maxMemory: "
 
     invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1574,7 +1593,7 @@
 
     goto :goto_3c
 
-    .line 204
+    .line 205
     :cond_53
     :goto_53
     sget-object p0, Lcom/transsion/camera/utils/FeatureSupport;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1607,7 +1626,7 @@
 .method public static isDeveloperMode()Z
     .registers 1
 
-    .line 415
+    .line 416
     sget-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->sIsDeveloperMode:Z
 
     return v0
@@ -1616,7 +1635,7 @@
 .method public static isDocModeDebugSupport()Z
     .registers 2
 
-    .line 238
+    .line 239
     const-string v0, "debug.camera.doc_mode"
 
     const-string v1, "0"
@@ -1625,7 +1644,7 @@
 
     move-result-object v0
 
-    .line 239
+    .line 240
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -1638,7 +1657,7 @@
 .method public static isDoodle()Z
     .registers 2
 
-    .line 512
+    .line 513
     const-string v0, "sys.transsion.nvcolor"
 
     const-string v1, ""
@@ -1659,7 +1678,7 @@
 .method public static isDumpToleranceSupport()Z
     .registers 3
 
-    .line 343
+    .line 344
     const-string v0, "cam.icap_dump_raw"
 
     const/4 v1, 0x0
@@ -1681,7 +1700,7 @@
 .method public static isDumpVoiceSupport()Z
     .registers 2
 
-    .line 310
+    .line 311
     const-string v0, "debug.camera.dump_voice"
 
     const-string v1, "0"
@@ -1690,7 +1709,7 @@
 
     move-result-object v0
 
-    .line 311
+    .line 312
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -1703,7 +1722,7 @@
 .method public static isEnhanceScreenBrightnessSupport()Z
     .registers 2
 
-    .line 233
+    .line 234
     const-string v0, "debug.camera.enhance_screen_brightness"
 
     const-string v1, "1"
@@ -1712,7 +1731,7 @@
 
     move-result-object v0
 
-    .line 234
+    .line 235
     const-string v1, "0"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1727,7 +1746,7 @@
 .method public static isExposureTouchLineSupport()Z
     .registers 2
 
-    .line 647
+    .line 665
     const-string v0, "debug.camera.exposure_touch_line_support"
 
     const-string v1, "0"
@@ -1736,7 +1755,7 @@
 
     move-result-object v0
 
-    .line 648
+    .line 666
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -1749,7 +1768,7 @@
 .method public static isFansSupport()Z
     .registers 4
 
-    .line 214
+    .line 215
     const-string v0, "persist.sys.fans.support"
 
     const-string v1, "0"
@@ -1764,7 +1783,7 @@
 
     move-result v0
 
-    .line 215
+    .line 216
     sget-object v1, Lcom/transsion/camera/utils/FeatureSupport;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1789,7 +1808,7 @@
 .method public static isFlashCalibrationOn()Z
     .registers 3
 
-    .line 866
+    .line 884
     const-string v0, "vendor.flash_calibration"
 
     const/4 v1, 0x0
@@ -1811,7 +1830,7 @@
 .method public static isFlashSnapBirdCaptureTimeLimited()Z
     .registers 2
 
-    .line 850
+    .line 868
     const-string v0, "persist.camera.debug_flash_snap_bird_time_limit_enable"
 
     const-string v1, "false"
@@ -1820,7 +1839,7 @@
 
     move-result-object v0
 
-    .line 851
+    .line 869
     const-string v1, "true"
 
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -1833,7 +1852,7 @@
 .method public static isForceCloseAIMoonDetectSupport()Z
     .registers 2
 
-    .line 684
+    .line 702
     const-string v0, "debug.camera.close_ai_moon_detect"
 
     const-string v1, "0"
@@ -1842,7 +1861,7 @@
 
     move-result-object v0
 
-    .line 685
+    .line 703
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -1855,7 +1874,7 @@
 .method public static isForceCloseAIRawLiteZSL()Z
     .registers 2
 
-    .line 689
+    .line 707
     const-string v0, "debug.camera.close_ai_raw_lite_zsl"
 
     const-string v1, "0"
@@ -1864,7 +1883,7 @@
 
     move-result-object v0
 
-    .line 690
+    .line 708
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -1877,74 +1896,8 @@
 .method public static isForceCloseASDDetectSupport()Z
     .registers 2
 
-    .line 603
-    const-string v0, "debug.camera.close_asd_detect"
-
-    const-string v1, "0"
-
-    invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 604
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    xor-int/lit8 v0, v0, 0x1
-
-    return v0
-.end method
-
-.method public static isForceCloseOfflineJNISupport()Z
-    .registers 2
-
-    .line 627
-    const-string v0, "debug.camera.force_close_offlinejni"
-
-    const-string v1, "0"
-
-    invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 628
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    xor-int/lit8 v0, v0, 0x1
-
-    return v0
-.end method
-
-.method public static isForceCloseP3Support()Z
-    .registers 2
-
-    .line 637
-    const-string v0, "debug.camera.force_close_display_p3"
-
-    const-string v1, "0"
-
-    invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 638
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    xor-int/lit8 v0, v0, 0x1
-
-    return v0
-.end method
-
-.method public static isForceCloseSATSupport()Z
-    .registers 2
-
     .line 621
-    const-string v0, "debug.camera.force_close_sat"
+    const-string v0, "debug.camera.close_asd_detect"
 
     const-string v1, "0"
 
@@ -1962,10 +1915,76 @@
     return v0
 .end method
 
+.method public static isForceCloseOfflineJNISupport()Z
+    .registers 2
+
+    .line 645
+    const-string v0, "debug.camera.force_close_offlinejni"
+
+    const-string v1, "0"
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 646
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    xor-int/lit8 v0, v0, 0x1
+
+    return v0
+.end method
+
+.method public static isForceCloseP3Support()Z
+    .registers 2
+
+    .line 655
+    const-string v0, "debug.camera.force_close_display_p3"
+
+    const-string v1, "0"
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 656
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    xor-int/lit8 v0, v0, 0x1
+
+    return v0
+.end method
+
+.method public static isForceCloseSATSupport()Z
+    .registers 2
+
+    .line 639
+    const-string v0, "debug.camera.force_close_sat"
+
+    const-string v1, "0"
+
+    invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 640
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    xor-int/lit8 v0, v0, 0x1
+
+    return v0
+.end method
+
 .method public static isForceCloseSkinOptimizationSupport()Z
     .registers 2
 
-    .line 608
+    .line 626
     const-string v0, "debug.camera.skin_optimization_debug_value"
 
     const-string v1, "0"
@@ -1974,7 +1993,7 @@
 
     move-result-object v0
 
-    .line 609
+    .line 627
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -1987,7 +2006,7 @@
 .method public static isForceTaintDetectRemove()Z
     .registers 2
 
-    .line 563
+    .line 581
     const-string v0, "debug.camera.taint_detection_remove_surface"
 
     const-string v1, "0"
@@ -1996,7 +2015,7 @@
 
     move-result-object v0
 
-    .line 564
+    .line 582
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -2009,7 +2028,7 @@
 .method public static isForceTaintDetectSupport()Z
     .registers 2
 
-    .line 553
+    .line 571
     const-string v0, "debug.camera.taint_detection"
 
     const-string v1, "0"
@@ -2018,7 +2037,7 @@
 
     move-result-object v0
 
-    .line 554
+    .line 572
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -2031,12 +2050,12 @@
 .method public static isForceZoom10XForVideo()Z
     .registers 2
 
-    .line 382
+    .line 383
     sget-object v0, Landroid/os/Build;->DEVICE:Ljava/lang/String;
 
     if-eqz v0, :cond_b
 
-    .line 384
+    .line 385
     const-string v1, "TECNO-CN"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -2054,10 +2073,10 @@
 .method public static isFovCropSupport()Z
     .registers 5
 
-    .line 352
+    .line 353
     sget-object v0, Landroid/os/Build;->DEVICE:Ljava/lang/String;
 
-    .line 353
+    .line 354
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
@@ -2292,7 +2311,7 @@
 .method public static isGestureDetectDebugSupport()Z
     .registers 2
 
-    .line 548
+    .line 566
     const-string v0, "debug.camera.gesture_detect"
 
     const-string v1, "0"
@@ -2301,7 +2320,7 @@
 
     move-result-object v0
 
-    .line 549
+    .line 567
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -2314,7 +2333,7 @@
 .method public static isIcapDumpSupport()Z
     .registers 3
 
-    .line 347
+    .line 348
     const-string v0, "persist.sys.cam.icap.shot2sho2.disable"
 
     const/4 v1, 0x0
@@ -2336,7 +2355,7 @@
 .method public static isInRuMarket()Z
     .registers 2
 
-    .line 528
+    .line 529
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getMarket()Ljava/lang/String;
 
     move-result-object v0
@@ -2353,7 +2372,7 @@
 .method public static isInTrOrRuMarket()Z
     .registers 2
 
-    .line 523
+    .line 524
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getMarket()Ljava/lang/String;
 
     move-result-object v0
@@ -2366,7 +2385,7 @@
 
     if-nez v0, :cond_1b
 
-    .line 524
+    .line 525
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getMarket()Ljava/lang/String;
 
     move-result-object v0
@@ -2396,7 +2415,7 @@
 .method public static isLaunchWithDeveloperMode()Z
     .registers 1
 
-    .line 806
+    .line 824
     sget-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->sIsDeveloperModeAtLaunch:Z
 
     return v0
@@ -2405,7 +2424,7 @@
 .method public static isLinearMotorVibrate()Z
     .registers 2
 
-    .line 593
+    .line 611
     const-string v0, "ro.tr_vibrate.vibrate10.feature.support"
 
     const/4 v1, 0x0
@@ -2420,10 +2439,10 @@
 .method public static isLowPlatform()Z
     .registers 2
 
-    .line 372
+    .line 373
     sget-object v0, Landroid/os/Build;->DEVICE:Ljava/lang/String;
 
-    .line 373
+    .line 374
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     const-string v1, "itel-A632WM"
@@ -2447,7 +2466,7 @@
 .method public static isMtkPlatform()Z
     .registers 2
 
-    .line 536
+    .line 554
     sget-object v0, Lcom/transsion/camera/utils/FeatureSupport;->PLATFORM:Ljava/lang/String;
 
     const-string v1, "mt"
@@ -2462,7 +2481,7 @@
 .method public static isNeedSendBroadcastToNfc()Z
     .registers 2
 
-    .line 544
+    .line 562
     sget-object v0, Landroid/os/Build;->MODEL:Ljava/lang/String;
 
     const-string v1, "TECNO CN6c"
@@ -2498,7 +2517,7 @@
 .method public static isOnlySupportTBHoverUI()Z
     .registers 2
 
-    .line 490
+    .line 491
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getSupportFoldUIType()I
 
     move-result v0
@@ -2520,7 +2539,7 @@
 .method public static isOnlySupportTBHoverUI(Landroid/content/Context;)Z
     .registers 1
 
-    .line 486
+    .line 487
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isOnlySupportTBHoverUI()Z
 
     move-result p0
@@ -2531,7 +2550,7 @@
 .method public static isOpenTaintDumpSupport()Z
     .registers 2
 
-    .line 573
+    .line 591
     const-string v0, "debug.camera.taint_dump"
 
     const-string v1, "0"
@@ -2540,7 +2559,7 @@
 
     move-result-object v0
 
-    .line 574
+    .line 592
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -2553,7 +2572,7 @@
 .method public static isQrCodeDebugSupport()Z
     .registers 2
 
-    .line 642
+    .line 660
     const-string v0, "debug.camera.qrcode_recognize"
 
     const-string v1, "0"
@@ -2562,7 +2581,7 @@
 
     move-result-object v0
 
-    .line 643
+    .line 661
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -2575,7 +2594,7 @@
 .method public static isQuickCaptureSupport()Z
     .registers 2
 
-    .line 295
+    .line 296
     const-string v0, "debug.camera.quick_capture_support"
 
     const-string v1, "1"
@@ -2584,7 +2603,7 @@
 
     move-result-object v0
 
-    .line 296
+    .line 297
     const-string v1, "0"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2599,7 +2618,7 @@
 .method public static isRaw10OfflineJNISupport()Z
     .registers 2
 
-    .line 632
+    .line 650
     const-string v0, "debug.camera.raw10_offlinejni"
 
     const-string v1, "1"
@@ -2608,7 +2627,7 @@
 
     move-result-object v0
 
-    .line 633
+    .line 651
     const-string v1, "0"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2623,7 +2642,7 @@
 .method public static isScreenShotThumbSupport()Z
     .registers 2
 
-    .line 285
+    .line 286
     const-string v0, "debug.camera.screen_shot_thumb_support"
 
     const-string v1, "1"
@@ -2632,7 +2651,7 @@
 
     move-result-object v0
 
-    .line 286
+    .line 287
     const-string v1, "0"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2647,7 +2666,7 @@
 .method public static isSellingPointSupport()Z
     .registers 2
 
-    .line 275
+    .line 276
     const-string v0, "debug.camera.selling_point_support"
 
     const-string v1, "1"
@@ -2656,7 +2675,7 @@
 
     move-result-object v0
 
-    .line 276
+    .line 277
     const-string v1, "0"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2671,7 +2690,7 @@
 .method public static isSleepActivitySupport()Z
     .registers 2
 
-    .line 271
+    .line 272
     const-string v0, "debug.camera.sleep_activity_support"
 
     const-string v1, "1"
@@ -2680,7 +2699,7 @@
 
     move-result-object v0
 
-    .line 272
+    .line 273
     const-string v1, "0"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2695,7 +2714,7 @@
 .method public static isSmartFocusDebugSupport()Z
     .registers 2
 
-    .line 598
+    .line 616
     const-string v0, "debug.camera.smart_focus_detection"
 
     const-string v1, "0"
@@ -2704,7 +2723,7 @@
 
     move-result-object v0
 
-    .line 599
+    .line 617
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -2717,7 +2736,7 @@
 .method public static isSprdDumpRawSupport()Z
     .registers 3
 
-    .line 339
+    .line 340
     const-string v0, "sprd_dump_raw_support"
 
     const/4 v1, 0x0
@@ -2739,7 +2758,7 @@
 .method public static isSprdPlatform()Z
     .registers 2
 
-    .line 532
+    .line 550
     sget-object v0, Lcom/transsion/camera/utils/FeatureSupport;->PLATFORM:Ljava/lang/String;
 
     const-string v1, "ums"
@@ -2775,7 +2794,7 @@
 .method public static isSupportColumnOrBoth()Z
     .registers 3
 
-    .line 494
+    .line 495
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getSupportFoldUIType()I
 
     move-result v0
@@ -2784,7 +2803,7 @@
 
     if-eq v0, v1, :cond_11
 
-    .line 495
+    .line 496
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getSupportFoldUIType()I
 
     move-result v0
@@ -2808,7 +2827,7 @@
 .method public static isSupportFoldUI()Z
     .registers 1
 
-    .line 472
+    .line 473
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getSupportFoldUIType()I
 
     move-result v0
@@ -2828,7 +2847,7 @@
 .method public static isSupportFoldUI(Landroid/content/Context;)Z
     .registers 1
 
-    .line 468
+    .line 469
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isSupportFoldUI()Z
 
     move-result p0
@@ -2839,7 +2858,7 @@
 .method public static isSupportGenderDetection()Z
     .registers 2
 
-    .line 558
+    .line 576
     const-string v0, "debug.camera.force_show_gender_faceinfo"
 
     const-string v1, "0"
@@ -2848,7 +2867,7 @@
 
     move-result-object v0
 
-    .line 559
+    .line 577
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -2861,7 +2880,7 @@
 .method public static isSupportImageryGuideDebugEnable()Z
     .registers 3
 
-    .line 832
+    .line 850
     const-string v0, "debug.camera.imagery_guide_debug_url_enable"
 
     const-string v1, "0"
@@ -2870,7 +2889,7 @@
 
     move-result-object v0
 
-    .line 833
+    .line 851
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v2
@@ -2896,7 +2915,7 @@
 .method public static isSupportPortraitArchitecture(Landroid/content/Context;)Z
     .registers 1
 
-    .line 431
+    .line 432
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object p0
@@ -2909,14 +2928,14 @@
 .method public static isSupportProcessRaw()Z
     .registers 4
 
-    .line 815
+    .line 833
     new-instance v0, Ljava/io/File;
 
     const-string v1, "/sdcard/cameradebug/motioncapture_support_process_raw"
 
     invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 816
+    .line 834
     invoke-virtual {v0}, Ljava/io/File;->exists()Z
 
     move-result v1
@@ -2936,7 +2955,7 @@
     :cond_15
     const/4 v0, 0x0
 
-    .line 817
+    .line 835
     :goto_16
     sget-object v1, Lcom/transsion/camera/utils/FeatureSupport;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -2962,7 +2981,7 @@
 .method public static isSupportRecordingEffect()Z
     .registers 1
 
-    .line 435
+    .line 436
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -2975,7 +2994,7 @@
 .method public static isSupportSysKOMEnable()Z
     .registers 2
 
-    .line 837
+    .line 855
     const-string v0, "sys.telephony.kom.enable"
 
     const-string v1, "0"
@@ -2984,7 +3003,7 @@
 
     move-result-object v0
 
-    .line 838
+    .line 856
     const-string v1, "1"
 
     invoke-static {v0, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -2997,7 +3016,7 @@
 .method public static isSupportTranVibrate()Z
     .registers 2
 
-    .line 588
+    .line 606
     const-string v0, "ro.tr_vibrate.vibrate20.feature.support"
 
     const/4 v1, 0x0
@@ -3012,7 +3031,7 @@
 .method public static isSupportVibrate(Landroid/content/Context;)Z
     .registers 3
 
-    .line 578
+    .line 596
     const-string v0, "is_open_vib3"
 
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
@@ -3023,7 +3042,7 @@
 
     move-result p0
 
-    .line 579
+    .line 597
     const-string v0, "ro.tr_vibrate.vibrate30.feature.support"
 
     const/4 v1, 0x0
@@ -3047,7 +3066,7 @@
 .method public static isSystemBacklightV2()Z
     .registers 3
 
-    .line 615
+    .line 633
     const-string v0, "ro.transsion.backlight.opt.v2.override.support"
 
     const/4 v1, 0x0
@@ -3060,7 +3079,7 @@
 
     if-eq v0, v2, :cond_14
 
-    .line 616
+    .line 634
     const-string v0, "ro.tr_light.multi.scene.backlight.feature.support"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
@@ -3082,7 +3101,7 @@
 .method public static isTabletDevice()Z
     .registers 2
 
-    .line 846
+    .line 864
     sget-object v0, Lcom/transsion/camera/utils/FeatureSupport;->SYSTEM_CHARACTERISTICS:Ljava/lang/String;
 
     const-string v1, "tablet"
@@ -3097,7 +3116,7 @@
 .method public static isUserVersion()Z
     .registers 3
 
-    .line 334
+    .line 335
     sget-object v0, Landroid/os/Build;->TYPE:Ljava/lang/String;
 
     const-string v1, "user"
@@ -3112,7 +3131,7 @@
 
     const-string v0, "ro.vendor.tran.userroot"
 
-    .line 335
+    .line 336
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/SystemProperties;->getInt(Ljava/lang/String;I)I
 
     move-result v0
@@ -3138,7 +3157,7 @@
 .method public static isVibrateWhenCloseTouch(Landroid/content/Context;)Z
     .registers 3
 
-    .line 584
+    .line 602
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object p0
@@ -3164,7 +3183,7 @@
 .method public static isVideoHDRDebugSupport()Z
     .registers 3
 
-    .line 330
+    .line 331
     const-string v0, "camera.livehdr.debug"
 
     const/4 v1, 0x0
@@ -3186,7 +3205,7 @@
 .method public static isVlogSupportHardwareDecode()Z
     .registers 2
 
-    .line 662
+    .line 680
     const-string v0, "debug.vlog_support_hardware_decode"
 
     const-string v1, "1"
@@ -3195,7 +3214,7 @@
 
     move-result-object v0
 
-    .line 663
+    .line 681
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -3206,7 +3225,7 @@
 .method public static setDumpFirstFrame(Ljava/lang/String;)V
     .registers 2
 
-    .line 782
+    .line 800
     :try_start_0
     const-string v0, "vendor.debug.camera.dumpFirstFrame"
 
@@ -3223,7 +3242,7 @@
 
     if-eqz p0, :cond_5
 
-    .line 842
+    .line 860
     const-string p0, "1"
 
     goto :goto_7
@@ -3242,7 +3261,7 @@
 .method public static shot2ShotMaxCountForHDR()I
     .registers 2
 
-    .line 443
+    .line 444
     const-string v0, "debug.camera.shot2ShotMaxCountForHDR"
 
     const/4 v1, -0x1
@@ -3257,7 +3276,7 @@
 .method public static shot2ShotMaxCountForLLHDR()I
     .registers 2
 
-    .line 447
+    .line 448
     const-string v0, "debug.camera.shot2ShotMaxCountForLLHDR"
 
     const/4 v1, -0x1
@@ -3272,7 +3291,7 @@
 .method public static shot2ShotMaxCountForMiddleNight()I
     .registers 2
 
-    .line 459
+    .line 460
     const-string v0, "debug.camera.shot2ShotMaxCountForMiddleNight"
 
     const/4 v1, -0x1
@@ -3287,7 +3306,7 @@
 .method public static shot2ShotMaxCountForNightLight()I
     .registers 2
 
-    .line 451
+    .line 452
     const-string v0, "debug.camera.shot2ShotMaxCountForNightLight"
 
     const/4 v1, -0x1
@@ -3302,7 +3321,7 @@
 .method public static shot2ShotMaxCountForSuperResolution()I
     .registers 2
 
-    .line 463
+    .line 464
     const-string v0, "debug.camera.shot2ShotMaxCountForSuperResolution"
 
     const/4 v1, -0x1
@@ -3317,7 +3336,7 @@
 .method public static shot2ShotMaxCountForTranNight()I
     .registers 2
 
-    .line 455
+    .line 456
     const-string v0, "debug.camera.shot2ShotMaxCountForTranNight"
 
     const/4 v1, -0x1
@@ -3332,7 +3351,7 @@
 .method public static shot2ShotPolicy()I
     .registers 2
 
-    .line 439
+    .line 440
     const-string v0, "debug.camera.shot2ShotPolicy"
 
     const/4 v1, -0x1
@@ -3347,7 +3366,7 @@
 .method public static shouldForceConvertNV21()Z
     .registers 3
 
-    .line 390
+    .line 391
     sget-object v0, Lcom/transsion/camera/utils/FeatureSupport;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3368,7 +3387,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 391
+    .line 392
     const-string v0, "mt6580"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -3381,7 +3400,7 @@
 .method public static shouldHideDeviceInfo()Z
     .registers 2
 
-    .line 220
+    .line 221
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -3396,7 +3415,7 @@
 
     return v1
 
-    .line 223
+    .line 224
     :cond_c
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isFansSupport()Z
 
@@ -3418,21 +3437,103 @@
     return v0
 .end method
 
+.method public static shouldHideEditWatermarkCity()Z
+    .registers 2
+
+    .line 545
+    sget-object v0, Lcom/transsion/camera/utils/SettingInfo;->AREA_EDIT_WATERMARK_CITY_UNSUPPORTED:[Ljava/lang/String;
+
+    invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getOobeCountry()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_19
+
+    .line 546
+    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isInRuMarket()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_17
+
+    goto :goto_19
+
+    :cond_17
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_19
+    :goto_19
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method public static shouldHideGoldWatermarkCity()Z
+    .registers 2
+
+    .line 539
+    sget-object v0, Lcom/transsion/camera/utils/SettingInfo;->AREA_GOLD_WATERMARK_CITY_UNSUPPORTED:[Ljava/lang/String;
+
+    invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->getOobeCountry()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-interface {v0, v1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_19
+
+    .line 540
+    invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isInRuMarket()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_17
+
+    goto :goto_19
+
+    :cond_17
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_19
+    :goto_19
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
 .method public static updateDeveloperMode(Landroid/content/Context;Z)V
     .registers 3
 
-    .line 402
+    .line 403
     sget-boolean v0, Lcom/transsion/camera/utils/FeatureSupport;->sIsDeveloperMode:Z
 
     if-ne v0, p1, :cond_5
 
     return-void
 
-    .line 405
+    .line 406
     :cond_5
     sput-boolean p1, Lcom/transsion/camera/utils/FeatureSupport;->sIsDeveloperMode:Z
 
-    .line 406
+    .line 407
     invoke-static {p0}, Lcom/transsion/camera/utils/FeatureSupport;->getDefaultDataName(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object p0
@@ -3441,19 +3542,19 @@
 
     move-result-object p0
 
-    .line 407
+    .line 408
     const-string v0, "key_developer_mode"
 
     if-eqz p1, :cond_19
 
-    .line 408
+    .line 409
     const-string p1, "on"
 
     invoke-virtual {p0, v0, p1}, Lcom/tencent/mmkv/MMKV;->encode(Ljava/lang/String;Ljava/lang/String;)Z
 
     return-void
 
-    .line 410
+    .line 411
     :cond_19
     invoke-virtual {p0, v0}, Lcom/tencent/mmkv/MMKV;->removeValueForKey(Ljava/lang/String;)V
 
@@ -3463,7 +3564,7 @@
 .method public static useHorizontalPopupStyle()Z
     .registers 1
 
-    .line 423
+    .line 424
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0

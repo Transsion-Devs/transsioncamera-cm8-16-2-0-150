@@ -319,7 +319,7 @@
 
     iget-boolean v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mProWatermarkBrandCustomize:Z
 
-    if-eqz v0, :cond_3f
+    if-eqz v0, :cond_40
 
     .line 285
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
@@ -356,7 +356,7 @@
 
     move-result-object v1
 
-    const-string v2, "string"
+    const-string/jumbo v2, "string"
 
     invoke-virtual {v1, p0, v0, v2}, Lcom/transsion/camera/utils/CustomConfigUtil;->getWatermarkCustomizedResId(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)I
 
@@ -370,7 +370,7 @@
     return-object p0
 
     .line 293
-    :cond_3f
+    :cond_40
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;->mCurStyle:Lcom/transsion/camera/app/ui/widget/ProWMPreviewStyle;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWMPreviewStyle;->mBrandRes:Ljava/lang/String;
@@ -629,7 +629,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_75
+    if-eqz v0, :cond_77
 
     .line 336
     iget-object v0, p0, Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;->mSettingProvide:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingProvide;
@@ -649,9 +649,9 @@
 
     move-result v1
 
-    sparse-switch v1, :sswitch_data_7a
+    sparse-switch v1, :sswitch_data_7c
 
-    goto :goto_6c
+    goto :goto_6e
 
     :sswitch_38
     const-string v1, "lightpainting"
@@ -660,74 +660,74 @@
 
     move-result v0
 
-    if-eqz v0, :cond_6c
+    if-eqz v0, :cond_6e
 
     .line 348
     sget v0, Lcom/transsion/camera/R$string;->gold_watermark_setting_preview_light_painting:I
 
-    goto :goto_6e
+    goto :goto_70
 
     .line 337
     :sswitch_43
-    const-string v1, "star"
+    const-string/jumbo v1, "star"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    goto :goto_6c
+    goto :goto_6e
 
-    :sswitch_4a
+    :sswitch_4b
     const-string v1, "flowingwater"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_6c
+    if-eqz v0, :cond_6e
 
     .line 345
     sget v0, Lcom/transsion/camera/R$string;->gold_watermark_setting_preview_flowing_water:I
 
-    goto :goto_6e
+    goto :goto_70
 
     .line 337
-    :sswitch_55
+    :sswitch_56
     const-string/jumbo v1, "traffic"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_6c
+    if-eqz v0, :cond_6e
 
     .line 342
     sget v0, Lcom/transsion/camera/R$string;->gold_watermark_setting_preview_traffic:I
 
-    goto :goto_6e
+    goto :goto_70
 
     .line 337
-    :sswitch_61
-    const-string v1, "stellartrack"
+    :sswitch_62
+    const-string/jumbo v1, "stellartrack"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_6c
+    if-eqz v0, :cond_6e
 
     .line 339
     sget v0, Lcom/transsion/camera/R$string;->gold_watermark_setting_preview_stellar_track:I
 
-    goto :goto_6e
+    goto :goto_70
 
     .line 352
-    :cond_6c
-    :goto_6c
+    :cond_6e
+    :goto_6e
     sget v0, Lcom/transsion/camera/R$string;->gold_watermark_setting_preview_star:I
 
     .line 355
-    :goto_6e
+    :goto_70
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;->mResources:Landroid/content/res/Resources;
 
     invoke-virtual {p0, v0}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
@@ -737,18 +737,18 @@
     return-object p0
 
     .line 357
-    :cond_75
+    :cond_77
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWMPreviewInfo;->mCurStyle:Lcom/transsion/camera/app/ui/widget/ProWMPreviewStyle;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/widget/ProWMPreviewStyle;->mExifRes:Ljava/lang/String;
 
     return-object p0
 
-    :sswitch_data_7a
+    :sswitch_data_7c
     .sparse-switch
-        -0x7e5d776a -> :sswitch_61
-        -0x3f9dde03 -> :sswitch_55
-        -0x3a4e425d -> :sswitch_4a
+        -0x7e5d776a -> :sswitch_62
+        -0x3f9dde03 -> :sswitch_56
+        -0x3a4e425d -> :sswitch_4b
         0x360652 -> :sswitch_43
         0x533119da -> :sswitch_38
     .end sparse-switch

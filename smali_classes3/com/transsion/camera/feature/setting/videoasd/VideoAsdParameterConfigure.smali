@@ -31,6 +31,8 @@
 
 .field private mEffect:I
 
+.field private mHuman:I
+
 .field private mIs360HDRSupport:Z
 
 .field private mIsDolHdrSupport:Z
@@ -118,7 +120,7 @@
 .method public constructor <init>(Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;)V
     .registers 5
 
-    .line 74
+    .line 75
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 58
@@ -139,23 +141,26 @@
     .line 67
     iput v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mEffect:I
 
-    .line 281
+    .line 68
+    iput v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mHuman:I
+
+    .line 282
     new-instance v0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure$$ExternalSyntheticLambda0;
 
     invoke-direct {v0, p0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;)V
 
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mCameraAsdCallback:Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;
 
-    .line 75
+    .line 76
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
 
-    .line 76
+    .line 77
     iput-object p2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
-    .line 77
+    .line 78
     iput-object p3, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
-    .line 78
+    .line 79
     invoke-interface {p3}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->getStatusMonitor()Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     move-result-object p1
@@ -168,7 +173,7 @@
 .method private is4kVideoQuality()Z
     .registers 2
 
-    .line 263
+    .line 264
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v0, "key_video_quality"
@@ -177,7 +182,7 @@
 
     move-result-object p0
 
-    .line 264
+    .line 265
     const-string v0, "8"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -190,7 +195,7 @@
 .method private isSupportCamera()Z
     .registers 3
 
-    .line 113
+    .line 114
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object v0
@@ -207,7 +212,7 @@
 
     if-nez v0, :cond_23
 
-    .line 114
+    .line 115
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
     move-result-object v0
@@ -241,19 +246,19 @@
 .method private isSupportDolHdr(Lcom/transsion/camera/adapter/ICameraCapabilities;)Z
     .registers 3
 
-    .line 103
+    .line 104
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getCurrentCameraId()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 104
+    .line 105
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->getSupportedDolHdrModes()Ljava/util/List;
 
     move-result-object p1
 
-    .line 105
+    .line 106
     invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result p1
@@ -264,7 +269,7 @@
 
     return v0
 
-    .line 108
+    .line 109
     :cond_12
     invoke-static {}, Lcom/transsion/camera/app/common/CameraRepository;->getInstance()Lcom/transsion/camera/app/common/CameraRepository;
 
@@ -280,30 +285,33 @@
 .method private synthetic lambda$new$0(Landroid/hardware/camera2/CaptureResult;Landroid/util/Size;Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;)V
     .registers 4
 
-    .line 282
+    .line 283
     invoke-interface {p3, p1}, Lcom/transsion/camera/adapter/platformcamera/IPlatformCamera2;->checkAsdResult(Landroid/hardware/camera2/CaptureResult;)[I
 
     move-result-object p1
 
     if-eqz p1, :cond_9
 
-    .line 284
+    .line 285
     invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->onAsdDataCallback([I)V
 
     :cond_9
     return-void
 .end method
 
-.method private refreshTypeValue(II)V
-    .registers 3
+.method private refreshTypeValue(III)V
+    .registers 4
 
-    .line 303
+    .line 306
     iput p1, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mAlgorithm:I
 
-    .line 304
+    .line 307
     iput p2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mEffect:I
 
-    .line 305
+    .line 308
+    iput p3, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mHuman:I
+
+    .line 309
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->refreshToUI()V
 
     return-void
@@ -312,14 +320,14 @@
 .method private setASDCallback(Lcom/transsion/camera/adapter/CameraProxy;)V
     .registers 4
 
-    .line 273
+    .line 274
     sget-object v0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "setASDCallback"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 274
+    .line 275
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mSupportedValues:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -338,14 +346,14 @@
 
     if-eqz v0, :cond_1e
 
-    .line 275
+    .line 276
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mCameraAsdCallback:Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy;->registerFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
 
     return-void
 
-    .line 277
+    .line 278
     :cond_1e
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mCameraAsdCallback:Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;
 
@@ -357,7 +365,7 @@
 .method private setState(Lcom/transsion/camera/adapter/CameraParameters;Ljava/lang/String;)V
     .registers 8
 
-    .line 169
+    .line 170
     const-string v0, "off"
 
     invoke-static {p2, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -370,12 +378,12 @@
 
     if-eqz p2, :cond_29
 
-    .line 170
+    .line 171
     iget-boolean p2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIsVideoSuperNightSupport:Z
 
     if-eqz p2, :cond_18
 
-    .line 171
+    .line 172
     invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result p2
@@ -384,7 +392,7 @@
 
     goto :goto_1f
 
-    .line 173
+    .line 174
     :cond_18
     invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
@@ -392,19 +400,19 @@
 
     invoke-direct {p0, p1, p2, v0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setVideoSuperNightYUVMode(Lcom/transsion/camera/adapter/CameraParameters;ILjava/lang/String;)V
 
-    .line 175
+    .line 176
     :goto_1f
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setVideoHDRMode(Lcom/transsion/camera/adapter/CameraParameters;Ljava/lang/String;)V
 
-    .line 176
+    .line 177
     invoke-virtual {p1, v0}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceBeautyMode(Ljava/lang/String;)V
 
-    .line 177
+    .line 178
     invoke-virtual {p1, v0}, Lcom/transsion/camera/adapter/CameraParameters;->setMultiFaceBeautyMode(Ljava/lang/String;)V
 
     return-void
 
-    .line 180
+    .line 181
     :cond_29
     sget-object p2, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -420,11 +428,11 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    const-string v4, " mEffect:"
+    const-string v4, " mHuman:"
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget v4, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mEffect:I
+    iget v4, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mHuman:I
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -434,7 +442,7 @@
 
     invoke-static {p2, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 181
+    .line 182
     iget p2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mAlgorithm:I
 
     const/4 v3, 0x1
@@ -447,20 +455,20 @@
 
     if-eq p2, v3, :cond_71
 
-    .line 203
-    iget p2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mEffect:I
+    .line 204
+    iget p2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mHuman:I
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setVideoFaceBeautyMode(Lcom/transsion/camera/adapter/CameraParameters;I)V
 
-    .line 204
+    .line 205
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setVideoHDRMode(Lcom/transsion/camera/adapter/CameraParameters;Ljava/lang/String;)V
 
-    .line 205
+    .line 206
     iget-boolean p2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIsVideoSuperNightSupport:Z
 
     if-eqz p2, :cond_69
 
-    .line 206
+    .line 207
     invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result p2
@@ -469,7 +477,7 @@
 
     return-void
 
-    .line 208
+    .line 209
     :cond_69
     invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
@@ -479,21 +487,21 @@
 
     return-void
 
-    .line 194
+    .line 195
     :cond_71
     invoke-direct {p0, p1, v4}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setVideoHDRMode(Lcom/transsion/camera/adapter/CameraParameters;Ljava/lang/String;)V
 
-    .line 195
-    iget p2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mEffect:I
+    .line 196
+    iget p2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mHuman:I
 
     invoke-direct {p0, p1, p2}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setVideoFaceBeautyMode(Lcom/transsion/camera/adapter/CameraParameters;I)V
 
-    .line 196
+    .line 197
     iget-boolean p2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIsVideoSuperNightSupport:Z
 
     if-eqz p2, :cond_85
 
-    .line 197
+    .line 198
     invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result p2
@@ -502,7 +510,7 @@
 
     return-void
 
-    .line 199
+    .line 200
     :cond_85
     invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
@@ -512,7 +520,7 @@
 
     return-void
 
-    .line 183
+    .line 184
     :cond_8d
     iget-boolean p2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIsVideoSuperNightSupport:Z
 
@@ -520,12 +528,12 @@
 
     if-eqz p2, :cond_b0
 
-    .line 184
+    .line 185
     invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result p2
 
-    .line 185
+    .line 186
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v2, "key_video_quality"
@@ -542,7 +550,7 @@
 
     if-eqz v1, :cond_aa
 
-    .line 186
+    .line 187
     const-string v1, "key_video_super_night_scene_4k"
 
     goto :goto_ac
@@ -550,13 +558,13 @@
     :cond_aa
     const-string v1, "key_video_super_night_scene"
 
-    .line 184
+    .line 185
     :goto_ac
     invoke-direct {p0, p1, p2, v1}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setVideoSuperNightMode(Lcom/transsion/camera/adapter/CameraParameters;ILjava/lang/String;)V
 
     goto :goto_b7
 
-    .line 188
+    .line 189
     :cond_b0
     invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
@@ -564,11 +572,11 @@
 
     invoke-direct {p0, p1, p2, v4}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setVideoSuperNightYUVMode(Lcom/transsion/camera/adapter/CameraParameters;ILjava/lang/String;)V
 
-    .line 190
+    .line 191
     :goto_b7
     invoke-virtual {p1, v0}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceBeautyMode(Ljava/lang/String;)V
 
-    .line 191
+    .line 192
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setVideoHDRMode(Lcom/transsion/camera/adapter/CameraParameters;Ljava/lang/String;)V
 
     return-void
@@ -577,7 +585,7 @@
 .method private setVideoFaceBeautyMode(Lcom/transsion/camera/adapter/CameraParameters;I)V
     .registers 4
 
-    .line 250
+    .line 251
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->is4kVideoQuality()Z
 
     move-result v0
@@ -587,38 +595,36 @@
     return-void
 
     :cond_7
-    const/4 v0, 0x1
+    if-lez p2, :cond_1d
 
-    if-ne p2, v0, :cond_1e
-
-    .line 253
+    .line 254
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;->isFrontCamera()Z
 
     move-result p0
 
-    if-eqz p0, :cond_1e
+    if-eqz p0, :cond_1d
 
-    .line 254
+    .line 255
     const-string/jumbo p0, "value_facebeauty_video_asd"
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraParameters;->setMultiFaceBeautyMode(Ljava/lang/String;)V
 
-    .line 255
+    .line 256
     const-string p0, "mild"
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceBeautyMode(Ljava/lang/String;)V
 
     return-void
 
-    .line 257
-    :cond_1e
+    .line 258
+    :cond_1d
     const-string p0, "off"
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceBeautyMode(Ljava/lang/String;)V
 
-    .line 258
+    .line 259
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraParameters;->setMultiFaceBeautyMode(Ljava/lang/String;)V
 
     return-void
@@ -627,7 +633,7 @@
 .method private setVideoHDRMode(Lcom/transsion/camera/adapter/CameraParameters;Ljava/lang/String;)V
     .registers 6
 
-    .line 234
+    .line 235
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->is4kVideoQuality()Z
 
     move-result v0
@@ -636,7 +642,7 @@
 
     goto :goto_50
 
-    .line 237
+    .line 238
     :cond_7
     const-string v0, "on"
 
@@ -644,7 +650,7 @@
 
     move-result v1
 
-    .line 238
+    .line 239
     iget-object v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
 
     invoke-virtual {v2}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;->isDolHdrSupport()Z
@@ -661,7 +667,7 @@
 
     goto :goto_1e
 
-    .line 239
+    .line 240
     :cond_1c
     const-string v0, "off"
 
@@ -670,7 +676,7 @@
 
     return-void
 
-    .line 240
+    .line 241
     :cond_22
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mCurrentHdrValue:Ljava/lang/String;
 
@@ -692,16 +698,16 @@
 
     if-eqz v0, :cond_50
 
-    .line 241
+    .line 242
     iput-object p2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mCurrentHdrValue:Ljava/lang/String;
 
-    .line 242
+    .line 243
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CameraParameters;->set360VideoHDRScene(I)V
 
-    .line 243
+    .line 244
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CameraParameters;->set360VideoHDRMode(I)V
 
-    .line 244
+    .line 245
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p1, "key_360_video_hdr"
@@ -712,7 +718,7 @@
 
     if-eqz v1, :cond_4b
 
-    .line 245
+    .line 246
     const-string p2, "key_video_hdr_scene"
 
     goto :goto_4d
@@ -720,7 +726,7 @@
     :cond_4b
     const-string p2, "key_video_hdr_normal"
 
-    .line 244
+    .line 245
     :goto_4d
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
@@ -732,7 +738,7 @@
 .method private setVideoSuperNightMode(Lcom/transsion/camera/adapter/CameraParameters;ILjava/lang/String;)V
     .registers 5
 
-    .line 215
+    .line 216
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mCurrentSuperNightValue:Ljava/lang/String;
 
     invoke-static {p3, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -749,13 +755,13 @@
 
     if-eqz v0, :cond_20
 
-    .line 216
+    .line 217
     iput-object p3, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mCurrentSuperNightValue:Ljava/lang/String;
 
-    .line 217
+    .line 218
     invoke-virtual {p1, p2}, Lcom/transsion/camera/adapter/CameraParameters;->setVideoSuperNightScene(I)V
 
-    .line 218
+    .line 219
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p1, "key_video_super_night"
@@ -773,7 +779,7 @@
 .method private setVideoSuperNightYUVMode(Lcom/transsion/camera/adapter/CameraParameters;ILjava/lang/String;)V
     .registers 5
 
-    .line 223
+    .line 224
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->is4kVideoQuality()Z
 
     move-result v0
@@ -782,7 +788,7 @@
 
     goto :goto_20
 
-    .line 226
+    .line 227
     :cond_7
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mCurrentSuperNightValue:Ljava/lang/String;
 
@@ -794,7 +800,7 @@
 
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
 
-    .line 227
+    .line 228
     invoke-virtual {v0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;->isVideoSuperNightYUVSupported()Z
 
     move-result v0
@@ -805,10 +811,10 @@
 
     if-eqz v0, :cond_20
 
-    .line 228
+    .line 229
     iput-object p3, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mCurrentSuperNightValue:Ljava/lang/String;
 
-    .line 229
+    .line 230
     invoke-virtual {p1, p2}, Lcom/transsion/camera/adapter/CameraParameters;->setVideoSuperNightYUVMode(I)V
 
     :cond_20
@@ -821,7 +827,7 @@
 .method public configCommand(Lcom/transsion/camera/adapter/CameraProxy;)V
     .registers 2
 
-    .line 269
+    .line 270
     invoke-direct {p0, p1}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setASDCallback(Lcom/transsion/camera/adapter/CameraProxy;)V
 
     return-void
@@ -830,14 +836,14 @@
 .method public configParameters(Lcom/transsion/camera/adapter/CameraParameters;)I
     .registers 12
 
-    .line 127
+    .line 128
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsdSupport:Z
 
     const/4 v1, -0x1
 
     if-nez v0, :cond_e
 
-    .line 128
+    .line 129
     sget-object p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string/jumbo p1, "video asd is not support!!!"
@@ -846,7 +852,7 @@
 
     return v1
 
-    .line 131
+    .line 132
     :cond_e
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
 
@@ -856,14 +862,14 @@
 
     if-nez v0, :cond_1c
 
-    .line 132
+    .line 133
     sget p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->OFF:I
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraParameters;->setTranssionAsdMode(I)V
 
     return v1
 
-    .line 135
+    .line 136
     :cond_1c
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
 
@@ -873,14 +879,14 @@
 
     const/4 v2, 0x0
 
-    .line 136
+    .line 137
     const-string v3, "on"
 
     const-string v4, "off"
 
     if-eqz v0, :cond_74
 
-    .line 137
+    .line 138
     invoke-virtual {p1}, Lcom/transsion/camera/adapter/CameraParameters;->getTranssionAsdMode()I
 
     move-result v5
@@ -894,7 +900,7 @@
     :cond_31
     move-object v6, v3
 
-    .line 144
+    .line 145
     :goto_32
     sget-object v7, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -920,58 +926,58 @@
 
     invoke-static {v7, v5}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 145
+    .line 146
     invoke-virtual {v6, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
     if-nez v5, :cond_7c
 
-    .line 147
+    .line 148
     invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
     if-eqz v5, :cond_65
 
-    .line 148
+    .line 149
     invoke-virtual {p1, v2}, Lcom/transsion/camera/adapter/CameraParameters;->setTranssionHDR(I)V
 
-    .line 149
+    .line 150
     sget v4, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->ON_LIGHT:I
 
     invoke-virtual {p1, v4}, Lcom/transsion/camera/adapter/CameraParameters;->setTranssionAsdMode(I)V
 
     goto :goto_70
 
-    .line 151
+    .line 152
     :cond_65
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setTranssionHDR(I)V
 
-    .line 152
+    .line 153
     sget v5, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->OFF:I
 
     invoke-virtual {p1, v5}, Lcom/transsion/camera/adapter/CameraParameters;->setTranssionAsdMode(I)V
 
-    .line 153
+    .line 154
     invoke-direct {p0, p1, v4}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setState(Lcom/transsion/camera/adapter/CameraParameters;Ljava/lang/String;)V
 
-    .line 155
+    .line 156
     :goto_70
-    invoke-direct {p0, v1, v1}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->refreshTypeValue(II)V
+    invoke-direct {p0, v1, v1, v1}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->refreshTypeValue(III)V
 
     goto :goto_7c
 
-    .line 158
+    .line 159
     :cond_74
     sget v5, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->OFF:I
 
     invoke-virtual {p1, v5}, Lcom/transsion/camera/adapter/CameraParameters;->setTranssionAsdMode(I)V
 
-    .line 159
+    .line 160
     invoke-direct {p0, p1, v4}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setState(Lcom/transsion/camera/adapter/CameraParameters;Ljava/lang/String;)V
 
-    .line 161
+    .line 162
     :cond_7c
     :goto_7c
     invoke-static {v3, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -980,10 +986,10 @@
 
     if-eqz v3, :cond_85
 
-    .line 162
+    .line 163
     invoke-direct {p0, p1, v0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->setState(Lcom/transsion/camera/adapter/CameraParameters;Ljava/lang/String;)V
 
-    .line 164
+    .line 165
     :cond_85
     sget-object p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -1009,81 +1015,81 @@
 .method public isVideoSuperNightSupport()Z
     .registers 1
 
-    .line 333
+    .line 339
     iget-boolean p0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIsVideoSuperNightSupport:Z
 
     return p0
 .end method
 
 .method public onAsdDataCallback([I)V
-    .registers 6
+    .registers 5
 
-    .line 289
+    if-eqz p1, :cond_27
+
+    .line 290
     array-length v0, p1
 
     const/4 v1, 0x2
 
-    if-eq v0, v1, :cond_5
+    if-ge v0, v1, :cond_7
 
-    goto :goto_22
+    goto :goto_27
 
-    :cond_5
-    const/4 v0, 0x0
+    .line 294
+    :cond_7
+    array-length v0, p1
 
-    .line 292
-    aget v1, p1, v0
+    if-le v0, v1, :cond_d
 
+    aget v0, p1, v1
+
+    goto :goto_e
+
+    :cond_d
+    const/4 v0, -0x1
+
+    :goto_e
+    const/4 v1, 0x0
+
+    .line 295
+    aget v1, p1, v1
+
+    const/4 v2, 0x1
+
+    .line 296
+    aget p1, p1, v2
+
+    .line 297
     iget v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mAlgorithm:I
 
-    const/4 v3, 0x1
-
-    if-ne v1, v2, :cond_14
-
-    aget v1, p1, v3
+    if-ne v1, v2, :cond_21
 
     iget v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mEffect:I
 
-    if-ne v1, v2, :cond_14
+    if-ne p1, v2, :cond_21
 
-    goto :goto_22
+    iget v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mHuman:I
 
-    .line 295
-    :cond_14
-    iget-object v1, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
+    if-ne v0, v2, :cond_21
 
-    invoke-virtual {v1}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
+    goto :goto_27
 
-    move-result-object v1
+    .line 301
+    :cond_21
+    invoke-direct {p0, v1, p1, v0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->refreshTypeValue(III)V
 
-    const-string v2, "off"
-
-    invoke-static {v1, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_23
-
-    :goto_22
-    return-void
-
-    .line 298
-    :cond_23
-    aget v0, p1, v0
-
-    aget p1, p1, v3
-
-    invoke-direct {p0, v0, p1}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->refreshTypeValue(II)V
-
-    .line 299
+    .line 302
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->sendSettingChangeRequest()V
 
+    :cond_27
+    :goto_27
     return-void
 .end method
 
 .method public refreshAsdStateImmediately(I)V
     .registers 5
 
-    .line 118
+    .line 119
     sget-object v0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1108,8 +1114,8 @@
 
     const/4 p1, -0x1
 
-    .line 120
-    invoke-direct {p0, p1, p1}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->refreshTypeValue(II)V
+    .line 121
+    invoke-direct {p0, p1, p1, p1}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->refreshTypeValue(III)V
 
     :cond_1d
     return-void
@@ -1118,105 +1124,108 @@
 .method protected refreshToUI()V
     .registers 7
 
-    .line 309
+    .line 313
     iget v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mAlgorithm:I
 
-    .line 310
+    .line 314
     iget v1, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mEffect:I
 
-    .line 311
-    iget-object v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
+    .line 315
+    iget v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mHuman:I
 
-    invoke-virtual {v2}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;->isModeSupport()Z
+    .line 316
+    iget-object v3, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
 
-    move-result v2
+    invoke-virtual {v3}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;->isModeSupport()Z
 
-    if-nez v2, :cond_d
+    move-result v3
+
+    if-nez v3, :cond_f
 
     return-void
 
-    .line 315
-    :cond_d
-    iget-object v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
+    .line 320
+    :cond_f
+    iget-object v3, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
 
-    invoke-virtual {v2}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;->isFrontCamera()Z
+    invoke-virtual {v3}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;->isFrontCamera()Z
 
-    move-result v2
-
-    const/4 v3, 0x1
+    move-result v3
 
     const/4 v4, 0x0
 
-    if-nez v2, :cond_1c
+    if-nez v3, :cond_1b
 
-    iget v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mEffect:I
+    if-lez v2, :cond_1b
 
-    if-ne v2, v3, :cond_1c
+    move v2, v4
 
-    move v1, v4
-
-    .line 318
-    :cond_1c
-    iget-object v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
+    .line 323
+    :cond_1b
+    iget-object v3, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     const-string v5, "key_video_quality"
 
-    invoke-interface {v2, v5}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->queryValue(Ljava/lang/String;)Ljava/lang/String;
+    invoke-interface {v3, v5}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->queryValue(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v3
 
-    .line 319
+    .line 324
     const-string v5, "8"
 
-    invoke-virtual {v5, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v5, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v2
+    move-result v3
 
-    if-eqz v2, :cond_32
+    const/4 v5, 0x1
 
-    iget v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mAlgorithm:I
+    if-eqz v3, :cond_33
 
-    if-eq v2, v3, :cond_32
+    iget v3, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mAlgorithm:I
+
+    if-eq v3, v5, :cond_33
 
     move v0, v4
 
     move v1, v0
 
-    .line 323
-    :cond_32
-    iget-boolean v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIsVideoSuperNightSupport:Z
+    move v2, v1
 
-    if-nez v2, :cond_3f
+    .line 329
+    :cond_33
+    iget-boolean v3, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIsVideoSuperNightSupport:Z
 
-    iget-boolean v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIsVideoSuperNightYUVSupport:Z
+    if-nez v3, :cond_40
 
-    if-nez v2, :cond_3f
+    iget-boolean v3, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIsVideoSuperNightYUVSupport:Z
 
-    iget v2, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mAlgorithm:I
+    if-nez v3, :cond_40
 
-    if-ne v2, v3, :cond_3f
+    iget v3, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mAlgorithm:I
 
-    goto :goto_40
+    if-ne v3, v5, :cond_40
 
-    :cond_3f
+    goto :goto_41
+
+    :cond_40
     move v4, v0
 
-    .line 326
-    :goto_40
+    .line 332
+    :goto_41
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object v0
 
     invoke-virtual {v0, v4}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setVideoAsdAlgorithmResult(I)V
 
-    .line 327
+    .line 333
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object v0
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setVideoAsdEffect(I)V
 
-    .line 328
+    .line 334
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_video_asd_recognize_result"
@@ -1225,11 +1234,11 @@
 
     move-result-object p0
 
-    filled-new-array {v4, v1}, [I
+    filled-new-array {v4, v2}, [I
 
     move-result-object v1
 
-    .line 329
+    .line 335
     invoke-virtual {p0, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     return-void
@@ -1238,7 +1247,7 @@
 .method public sendSettingChangeRequest()V
     .registers 2
 
-    .line 338
+    .line 344
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
@@ -1255,7 +1264,7 @@
 .method public setCameraCapabilities(Lcom/transsion/camera/adapter/ICameraCapabilities;)V
     .registers 7
 
-    .line 83
+    .line 84
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->getSupportedAsdModes()Ljava/util/List;
 
     move-result-object v0
@@ -1288,31 +1297,31 @@
     :goto_17
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsdSupport:Z
 
-    .line 84
+    .line 85
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mSupportedValues:Ljava/util/List;
 
-    .line 85
+    .line 86
     const-string v3, "off"
 
     invoke-interface {v0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 86
+    .line 87
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsdSupport:Z
 
     if-eqz v0, :cond_30
 
-    .line 87
+    .line 88
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mSupportedValues:Ljava/util/List;
 
     const-string v4, "on"
 
     invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 89
+    .line 90
     :cond_30
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoAsd:Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;
 
@@ -1320,7 +1329,7 @@
 
     invoke-virtual {v0, v4, v3}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsd;->initValueAndSupport(Ljava/util/List;Ljava/lang/String;)V
 
-    .line 90
+    .line 91
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->isVideoSuperNightSupport()Z
 
     move-result v0
@@ -1338,35 +1347,35 @@
     :cond_44
     iput-boolean v1, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIsVideoSuperNightSupport:Z
 
-    .line 91
+    .line 92
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->isVideoSuperNightYUVSupport()Z
 
     move-result v0
 
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIsVideoSuperNightYUVSupport:Z
 
-    .line 92
+    .line 93
     invoke-direct {p0, p1}, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->isSupportDolHdr(Lcom/transsion/camera/adapter/ICameraCapabilities;)Z
 
     move-result v0
 
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIsDolHdrSupport:Z
 
-    .line 93
+    .line 94
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->is360HDRModeSupport()Z
 
     move-result v0
 
     iput-boolean v0, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mIs360HDRSupport:Z
 
-    .line 94
+    .line 95
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->getSupportedFaceBeautyModes()Ljava/util/List;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->mVideoBeautySupportModes:Ljava/util/List;
 
-    .line 95
+    .line 96
     sget-object p1, Lcom/transsion/camera/feature/setting/videoasd/VideoAsdParameterConfigure;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;

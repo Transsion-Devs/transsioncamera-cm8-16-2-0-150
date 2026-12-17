@@ -204,7 +204,7 @@
 .end method
 
 .method private isLockScreenStart()Z
-    .registers 22
+    .registers 23
 
     move-object/from16 v0, p0
 
@@ -246,39 +246,43 @@
 
     const-string/jumbo v12, "underwater_volume_double_tap"
 
-    const-string/jumbo v13, "volume_double_tap"
+    const-string v13, "badge_camera_launch"
+
+    const-string/jumbo v14, "volume_double_tap"
 
     const-string v15, "com.android.systemui.camera_launch_source"
 
-    const-string v14, "android.media.action.STILL_IMAGE_CAMERA_SECURE"
-
     move/from16 v16, v4
 
-    const/4 v4, 0x1
+    const-string v4, "android.media.action.STILL_IMAGE_CAMERA_SECURE"
 
-    if-le v5, v6, :cond_3a
+    move-object/from16 v17, v13
 
-    if-nez v16, :cond_40
+    const/4 v13, 0x1
+
+    if-le v5, v6, :cond_3e
+
+    if-nez v16, :cond_44
 
     .line 674
-    invoke-static {v1, v14}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    invoke-static {v1, v4}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_3a
+    if-eqz v5, :cond_3e
 
-    goto :goto_40
+    goto :goto_44
 
-    :cond_3a
-    move-object/from16 v19, v10
+    :cond_3e
+    move-object/from16 v20, v10
 
-    move-object/from16 v18, v13
+    move-object/from16 v19, v14
 
-    goto/16 :goto_142
+    goto/16 :goto_184
 
     .line 675
-    :cond_40
-    :goto_40
+    :cond_44
+    :goto_44
     invoke-virtual {v0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object v5
@@ -291,36 +295,36 @@
 
     const/4 v6, 0x4
 
-    if-ne v6, v5, :cond_55
+    if-ne v6, v5, :cond_59
 
     .line 677
-    iput-boolean v4, v0, Lcom/transsion/camera/app/QuickActivity;->mNeedWakeUpScreen:Z
+    iput-boolean v13, v0, Lcom/transsion/camera/app/QuickActivity;->mNeedWakeUpScreen:Z
 
-    move-object/from16 v19, v10
+    move-object/from16 v20, v10
 
-    move-object v2, v13
+    move-object v2, v14
 
-    move-object/from16 v18, v2
+    move-object/from16 v19, v2
 
-    goto/16 :goto_11f
+    goto/16 :goto_161
 
-    :cond_55
-    const/4 v6, 0x5
+    :cond_59
+    const/4 v6, 0x6
 
     .line 679
     const-string v15, " action: "
 
-    const-string v4, " isKeyguardSecure: "
+    const-string v13, " isKeyguardSecure: "
 
-    move-object/from16 v18, v13
+    move-object/from16 v19, v14
 
-    const-string v13, "isLockScreenStart !isInteractive: "
+    const-string v14, "isLockScreenStart !isInteractive: "
 
-    move-object/from16 v19, v10
+    move-object/from16 v20, v10
 
     const-string v10, "power"
 
-    if-ne v6, v5, :cond_9e
+    if-ne v6, v5, :cond_a3
 
     .line 681
     invoke-virtual {v0, v10}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -337,19 +341,19 @@
     .line 683
     sget-object v10, Lcom/transsion/camera/app/QuickActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    move/from16 v20, v6
+    move/from16 v21, v6
 
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    xor-int/lit8 v14, v21, 0x1
+
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
     invoke-virtual {v6, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    xor-int/lit8 v13, v20, 0x1
-
-    invoke-virtual {v6, v13}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
@@ -359,31 +363,31 @@
 
     invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v6
 
-    invoke-static {v10, v4}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {v10, v6}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-nez v20, :cond_9b
+    if-nez v21, :cond_9f
 
-    if-eqz v16, :cond_98
+    if-eqz v16, :cond_9c
 
-    if-nez v2, :cond_9b
+    if-nez v2, :cond_9f
 
-    :cond_98
+    :cond_9c
     const/4 v2, 0x1
 
     .line 685
     iput-boolean v2, v0, Lcom/transsion/camera/app/QuickActivity;->mNeedWakeUpScreen:Z
 
-    :cond_9b
-    move-object v2, v12
+    :cond_9f
+    move-object/from16 v2, v17
 
-    goto/16 :goto_11f
+    goto/16 :goto_161
 
-    :cond_9e
-    const/16 v6, 0x64
+    :cond_a3
+    const/4 v6, 0x5
 
-    if-ne v6, v5, :cond_db
+    if-ne v6, v5, :cond_e0
 
     .line 689
     invoke-virtual {v0, v10}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -400,19 +404,19 @@
     .line 691
     sget-object v10, Lcom/transsion/camera/app/QuickActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    move/from16 v20, v6
+    move/from16 v21, v6
 
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    xor-int/lit8 v14, v21, 0x1
+
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
     invoke-virtual {v6, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    xor-int/lit8 v13, v20, 0x1
-
-    invoke-virtual {v6, v13}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
@@ -422,69 +426,60 @@
 
     invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v6
 
-    invoke-static {v10, v4}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {v10, v6}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-nez v20, :cond_d9
+    if-nez v21, :cond_dd
 
-    if-eqz v16, :cond_d6
+    if-eqz v16, :cond_da
 
-    if-nez v2, :cond_d9
+    if-nez v2, :cond_dd
 
-    :cond_d6
+    :cond_da
     const/4 v2, 0x1
 
     .line 693
     iput-boolean v2, v0, Lcom/transsion/camera/app/QuickActivity;->mNeedWakeUpScreen:Z
 
-    :cond_d9
-    move-object v2, v11
+    :cond_dd
+    move-object v2, v12
 
-    goto :goto_11f
+    goto/16 :goto_161
 
-    :cond_db
-    const/4 v6, 0x3
+    :cond_e0
+    const/16 v6, 0x64
 
-    if-ne v6, v5, :cond_e1
+    if-ne v6, v5, :cond_11d
 
-    move-object/from16 v2, v19
-
-    goto :goto_11f
-
-    :cond_e1
-    const/16 v6, 0x65
-
-    if-ne v6, v5, :cond_11e
-
-    .line 699
+    .line 697
     invoke-virtual {v0, v10}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v6
 
     check-cast v6, Landroid/os/PowerManager;
 
-    .line 700
+    .line 698
     invoke-virtual {v6}, Landroid/os/PowerManager;->isInteractive()Z
 
     move-result v6
 
-    .line 701
+    .line 699
     sget-object v10, Lcom/transsion/camera/app/QuickActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    move/from16 v20, v6
+    move/from16 v21, v6
 
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    xor-int/lit8 v14, v21, 0x1
+
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
     invoke-virtual {v6, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    xor-int/lit8 v13, v20, 0x1
-
-    invoke-virtual {v6, v13}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
 
@@ -494,33 +489,144 @@
 
     invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v6
 
-    invoke-static {v10, v4}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {v10, v6}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-nez v20, :cond_11c
+    if-nez v21, :cond_11b
 
-    if-eqz v16, :cond_119
+    if-eqz v16, :cond_118
 
-    if-nez v2, :cond_11c
+    if-nez v2, :cond_11b
 
-    :cond_119
+    :cond_118
     const/4 v2, 0x1
 
-    .line 703
+    .line 701
     iput-boolean v2, v0, Lcom/transsion/camera/app/QuickActivity;->mNeedWakeUpScreen:Z
 
-    :cond_11c
+    :cond_11b
+    move-object v2, v11
+
+    goto :goto_161
+
+    :cond_11d
+    const/4 v6, 0x3
+
+    if-ne v6, v5, :cond_123
+
+    move-object/from16 v2, v20
+
+    goto :goto_161
+
+    :cond_123
+    const/16 v6, 0x65
+
+    if-ne v6, v5, :cond_160
+
+    .line 707
+    invoke-virtual {v0, v10}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, Landroid/os/PowerManager;
+
+    .line 708
+    invoke-virtual {v6}, Landroid/os/PowerManager;->isInteractive()Z
+
+    move-result v6
+
+    .line 709
+    sget-object v10, Lcom/transsion/camera/app/QuickActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    move/from16 v21, v6
+
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    xor-int/lit8 v14, v21, 0x1
+
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-static {v10, v6}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    if-nez v21, :cond_15e
+
+    if-eqz v16, :cond_15b
+
+    if-nez v2, :cond_15e
+
+    :cond_15b
+    const/4 v2, 0x1
+
+    .line 711
+    iput-boolean v2, v0, Lcom/transsion/camera/app/QuickActivity;->mNeedWakeUpScreen:Z
+
+    :cond_15e
     move-object v2, v9
 
-    goto :goto_11f
+    goto :goto_161
 
-    :cond_11e
+    :cond_160
     const/4 v2, 0x0
 
-    .line 706
-    :goto_11f
-    sget-object v4, Lcom/transsion/camera/app/QuickActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+    .line 714
+    :goto_161
+    sget-object v6, Lcom/transsion/camera/app/QuickActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v10, Ljava/lang/StringBuilder;
+
+    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v10, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v10, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v10, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v10, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v7, ", sourceInt: "
+
+    invoke-virtual {v10, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v10, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {v6, v5}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    goto :goto_1a6
+
+    .line 716
+    :goto_184
+    invoke-virtual {v0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v15}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 717
+    sget-object v5, Lcom/transsion/camera/app/QuickActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v6, Ljava/lang/StringBuilder;
 
@@ -534,158 +640,128 @@
 
     invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v7, ", sourceInt: "
-
-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
     invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v6
 
-    invoke-static {v4, v5}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {v5, v6}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    goto :goto_164
-
-    .line 708
-    :goto_142
-    invoke-virtual {v0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v15}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    .line 709
-    sget-object v4, Lcom/transsion/camera/app/QuickActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
-
-    new-instance v5, Ljava/lang/StringBuilder;
-
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v5, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-static {v4, v5}, Lcom/transsion/camera/utils/debug/Log;->v(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-
-    .line 712
-    :goto_164
+    .line 720
+    :goto_1a6
     invoke-static {v2, v11}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
-    move-result v4
+    move-result v5
 
-    if-nez v4, :cond_176
+    if-nez v5, :cond_1b8
 
-    .line 713
+    .line 721
     invoke-static {v2, v12}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
-    move-result v4
+    move-result v5
 
-    if-nez v4, :cond_176
+    if-nez v5, :cond_1b8
 
-    .line 714
+    .line 722
     invoke-static {v2, v9}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
-    move-result v4
+    move-result v5
 
-    if-eqz v4, :cond_19c
+    if-eqz v5, :cond_1de
 
-    .line 715
-    :cond_176
+    .line 723
+    :cond_1b8
     invoke-virtual {v0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object v0
 
-    const-string v4, "lock_screen_type"
+    const-string v5, "lock_screen_type"
 
     const/4 v6, -0x1
 
-    invoke-virtual {v0, v4, v6}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
+    invoke-virtual {v0, v5, v6}, Landroid/content/Intent;->getIntExtra(Ljava/lang/String;I)I
 
     move-result v0
 
-    .line 716
-    sget-object v4, Lcom/transsion/camera/app/QuickActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+    .line 724
+    sget-object v5, Lcom/transsion/camera/app/QuickActivity;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    new-instance v5, Ljava/lang/StringBuilder;
+    new-instance v6, Ljava/lang/StringBuilder;
 
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "isLockScreenStart lock_screen_type: "
+    const-string v7, "isLockScreenStart lock_screen_type: "
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v6
 
-    invoke-static {v4, v5}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+    invoke-static {v5, v6}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-nez v0, :cond_19c
+    if-nez v0, :cond_1de
 
-    const/16 v17, 0x1
+    const/16 v18, 0x1
 
-    return v17
+    return v18
 
-    .line 722
-    :cond_19c
+    .line 730
+    :cond_1de
     invoke-static {v1, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_1a8
+    if-nez v0, :cond_1ea
 
-    .line 723
-    invoke-static {v1, v14}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    .line 731
+    invoke-static {v1, v4}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1bb
+    if-eqz v0, :cond_205
 
-    :cond_1a8
+    :cond_1ea
+    move-object/from16 v0, v20
+
+    .line 732
+    invoke-static {v2, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_202
+
     move-object/from16 v0, v19
 
-    .line 724
+    .line 733
     invoke-static {v2, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_1b8
+    if-nez v0, :cond_202
 
-    move-object/from16 v0, v18
+    move-object/from16 v0, v17
 
-    .line 725
+    .line 734
     invoke-static {v2, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_1bb
+    if-eqz v0, :cond_205
 
-    :cond_1b8
-    const/16 v17, 0x1
+    :cond_202
+    const/16 v18, 0x1
 
-    goto :goto_1bd
+    goto :goto_207
 
-    :cond_1bb
+    :cond_205
     const/4 v0, 0x0
 
     return v0
 
-    :goto_1bd
-    return v17
+    :goto_207
+    return v18
 .end method
 
 .method private isShortcut()Z
@@ -1355,7 +1431,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "super onConfigurationChanged, densityDpi:"
+    const-string/jumbo v2, "super onConfigurationChanged, densityDpi:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

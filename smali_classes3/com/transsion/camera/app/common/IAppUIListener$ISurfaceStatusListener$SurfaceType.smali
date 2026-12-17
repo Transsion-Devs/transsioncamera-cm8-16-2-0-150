@@ -19,6 +19,8 @@
 
 .field public static final enum AUX:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
 
+.field public static final enum BADGE:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
+
 .field public static final enum Background:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
 
 .field public static final enum DEFAULT:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
@@ -28,7 +30,7 @@
 
 # direct methods
 .method private static synthetic $values()[Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
-    .registers 4
+    .registers 5
 
     .line 25
     sget-object v0, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->DEFAULT:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
@@ -37,9 +39,11 @@
 
     sget-object v2, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->Background:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
 
-    sget-object v3, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->Slave:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
+    sget-object v3, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->BADGE:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
 
-    filled-new-array {v0, v1, v2, v3}, [Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
+    sget-object v4, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->Slave:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
+
+    filled-new-array {v0, v1, v2, v3, v4}, [Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
 
     move-result-object v0
 
@@ -85,9 +89,20 @@
     .line 29
     new-instance v0, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
 
-    const-string v1, "Slave"
+    const-string v1, "BADGE"
 
     const/4 v2, 0x3
+
+    invoke-direct {v0, v1, v2}, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;->BADGE:Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
+
+    .line 30
+    new-instance v0, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;
+
+    const-string v1, "Slave"
+
+    const/4 v2, 0x4
 
     invoke-direct {v0, v1, v2}, Lcom/transsion/camera/app/common/IAppUIListener$ISurfaceStatusListener$SurfaceType;-><init>(Ljava/lang/String;I)V
 

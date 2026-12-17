@@ -22,10 +22,10 @@
 .method public constructor <init>(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;Landroid/view/View;)V
     .registers 3
 
-    .line 1209
+    .line 1212
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
-    .line 1210
+    .line 1213
     invoke-direct {p0, p2}, Landroidx/customview/widget/ExploreByTouchHelper;-><init>(Landroid/view/View;)V
 
     return-void
@@ -38,7 +38,7 @@
 
     const/4 v0, 0x0
 
-    .line 1215
+    .line 1218
     :goto_1
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
@@ -52,7 +52,7 @@
 
     if-ge v0, v1, :cond_25
 
-    .line 1216
+    .line 1219
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
     invoke-static {v1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->-$$Nest$fgetmZoomItems(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)Ljava/util/List;
@@ -91,7 +91,7 @@
 
     const/4 v0, 0x0
 
-    .line 1226
+    .line 1229
     :goto_1
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
@@ -105,7 +105,7 @@
 
     if-ge v0, v1, :cond_17
 
-    .line 1227
+    .line 1230
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1
@@ -123,7 +123,7 @@
 .method protected onPerformActionForVirtualView(IILandroid/os/Bundle;)Z
     .registers 6
 
-    .line 1252
+    .line 1255
     invoke-static {}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p3
@@ -158,7 +158,7 @@
 
     if-eq p1, p2, :cond_2f
 
-    .line 1255
+    .line 1258
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
     invoke-static {p0, p1}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->-$$Nest$mhandleItemSelected(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;I)V
@@ -176,7 +176,7 @@
 .method protected onPopulateNodeForVirtualView(ILandroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)V
     .registers 5
 
-    .line 1234
+    .line 1237
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
     invoke-static {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->-$$Nest$fgetmZoomItems(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)Ljava/util/List;
@@ -189,7 +189,7 @@
 
     if-le v0, p1, :cond_2b
 
-    .line 1235
+    .line 1238
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
 
     invoke-static {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;->-$$Nest$fgetmZoomItems(Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;)Ljava/util/List;
@@ -202,27 +202,27 @@
 
     check-cast p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;
 
-    .line 1236
+    .line 1239
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mText:Ljava/lang/String;
 
     invoke-virtual {p2, p1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1238
+    .line 1241
     new-instance p1, Landroid/graphics/Rect;
 
     invoke-direct {p1}, Landroid/graphics/Rect;-><init>()V
 
-    .line 1239
+    .line 1242
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$ZoomItem;->mBounds:Landroid/graphics/RectF;
 
     invoke-virtual {p0, p1}, Landroid/graphics/RectF;->round(Landroid/graphics/Rect;)V
 
-    .line 1240
+    .line 1243
     invoke-virtual {p2, p1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setBoundsInParent(Landroid/graphics/Rect;)V
 
     goto :goto_4b
 
-    .line 1242
+    .line 1245
     :cond_2b
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -234,7 +234,7 @@
 
     invoke-virtual {p2, p1}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1243
+    .line 1246
     new-instance p1, Landroid/graphics/Rect;
 
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar$AccessHelper;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomPointBar;
@@ -258,12 +258,12 @@
     :goto_4b
     const/16 p0, 0x10
 
-    .line 1245
+    .line 1248
     invoke-virtual {p2, p0}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->addAction(I)V
 
     const/4 p0, 0x1
 
-    .line 1246
+    .line 1249
     invoke-virtual {p2, p0}, Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;->setClickable(Z)V
 
     return-void

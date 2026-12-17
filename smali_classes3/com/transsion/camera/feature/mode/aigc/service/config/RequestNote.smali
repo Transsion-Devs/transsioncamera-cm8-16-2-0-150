@@ -216,7 +216,7 @@
     :try_end_d
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_d} :catch_5f
 
-    if-eqz v1, :cond_67
+    if-eqz v1, :cond_68
 
     .line 143
     :try_start_f
@@ -332,7 +332,7 @@
     :try_end_5e
     .catch Ljava/lang/Exception; {:try_start_57 .. :try_end_5e} :catch_5f
 
-    goto :goto_67
+    goto :goto_68
 
     :catch_5f
     move-exception p0
@@ -340,13 +340,13 @@
     .line 162
     sget-object v0, Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "syncFromSdcard failed!"
+    const-string/jumbo v1, "syncFromSdcard failed!"
 
     invoke-static {v0, v1, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     .line 165
-    :cond_67
-    :goto_67
+    :cond_68
+    :goto_68
     new-instance p0, Ljava/util/LinkedHashMap;
 
     invoke-direct {p0}, Ljava/util/LinkedHashMap;-><init>()V
@@ -436,7 +436,7 @@
     .line 133
     sget-object v1, Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v2, "syncFromSp failed!"
+    const-string/jumbo v2, "syncFromSp failed!"
 
     invoke-static {v1, v2, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
@@ -453,7 +453,7 @@
 
     new-instance v1, Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote$1;
 
-    const-string v2, "syncFromStorage"
+    const-string/jumbo v2, "syncFromStorage"
 
     invoke-direct {v1, p0, v2}, Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote$1;-><init>(Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote;Ljava/lang/String;)V
 
@@ -529,7 +529,7 @@
     :try_end_32
     .catch Ljava/lang/Exception; {:try_start_2f .. :try_end_32} :catch_3d
 
-    goto :goto_4f
+    goto :goto_50
 
     :catchall_33
     move-exception p0
@@ -566,7 +566,7 @@
     :try_end_46
     .catch Ljava/lang/Exception; {:try_start_3e .. :try_end_46} :catch_47
 
-    goto :goto_4f
+    goto :goto_50
 
     :catch_47
     move-exception p0
@@ -574,11 +574,11 @@
     .line 222
     sget-object v0, Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "syncToSdcard failed!"
+    const-string/jumbo v1, "syncToSdcard failed!"
 
     invoke-static {v0, v1, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    :goto_4f
+    :goto_50
     return-void
 .end method
 
@@ -639,7 +639,7 @@
     .line 203
     sget-object v0, Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "syncToSp failed!"
+    const-string/jumbo v1, "syncToSp failed!"
 
     invoke-static {v0, v1, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
 
@@ -656,7 +656,7 @@
 
     new-instance v1, Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote$2;
 
-    const-string v2, "syncToStorage"
+    const-string/jumbo v2, "syncToStorage"
 
     invoke-direct {v1, p0, v2}, Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote$2;-><init>(Lcom/transsion/camera/feature/mode/aigc/service/config/RequestNote;Ljava/lang/String;)V
 

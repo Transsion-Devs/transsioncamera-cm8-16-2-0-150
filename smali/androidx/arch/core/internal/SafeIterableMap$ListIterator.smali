@@ -1,10 +1,9 @@
 .class abstract Landroidx/arch/core/internal/SafeIterableMap$ListIterator;
-.super Ljava/lang/Object;
+.super Landroidx/arch/core/internal/SafeIterableMap$SupportRemove;
 .source "SourceFile"
 
 # interfaces
 .implements Ljava/util/Iterator;
-.implements Landroidx/arch/core/internal/SafeIterableMap$SupportRemove;
 
 
 # annotations
@@ -28,13 +27,13 @@
 .method constructor <init>(Landroidx/arch/core/internal/SafeIterableMap$Entry;Landroidx/arch/core/internal/SafeIterableMap$Entry;)V
     .registers 3
 
-    .line 234
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    .line 240
+    invoke-direct {p0}, Landroidx/arch/core/internal/SafeIterableMap$SupportRemove;-><init>()V
 
-    .line 235
+    .line 241
     iput-object p2, p0, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->mExpectedEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    .line 236
+    .line 242
     iput-object p1, p0, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     return-void
@@ -43,7 +42,7 @@
 .method private nextNode()Landroidx/arch/core/internal/SafeIterableMap$Entry;
     .registers 3
 
-    .line 263
+    .line 269
     iget-object v0, p0, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     iget-object v1, p0, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->mExpectedEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
@@ -54,7 +53,7 @@
 
     goto :goto_e
 
-    .line 266
+    .line 272
     :cond_9
     invoke-virtual {p0, v0}, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->forward(Landroidx/arch/core/internal/SafeIterableMap$Entry;)Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
@@ -80,7 +79,7 @@
 .method public hasNext()Z
     .registers 1
 
-    .line 241
+    .line 247
     iget-object p0, p0, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     if-eqz p0, :cond_6
@@ -98,7 +97,7 @@
 .method public bridge synthetic next()Ljava/lang/Object;
     .registers 1
 
-    .line 229
+    .line 235
     invoke-virtual {p0}, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->next()Ljava/util/Map$Entry;
 
     move-result-object p0
@@ -109,10 +108,10 @@
 .method public next()Ljava/util/Map$Entry;
     .registers 3
 
-    .line 271
+    .line 277
     iget-object v0, p0, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    .line 272
+    .line 278
     invoke-direct {p0}, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->nextNode()Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     move-result-object v1
@@ -125,7 +124,7 @@
 .method public supportRemove(Landroidx/arch/core/internal/SafeIterableMap$Entry;)V
     .registers 3
 
-    .line 247
+    .line 253
     iget-object v0, p0, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->mExpectedEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     if-ne v0, p1, :cond_d
@@ -136,32 +135,32 @@
 
     const/4 v0, 0x0
 
-    .line 248
+    .line 254
     iput-object v0, p0, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    .line 249
+    .line 255
     iput-object v0, p0, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->mExpectedEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    .line 252
+    .line 258
     :cond_d
     iget-object v0, p0, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->mExpectedEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     if-ne v0, p1, :cond_17
 
-    .line 253
+    .line 259
     invoke-virtual {p0, v0}, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->backward(Landroidx/arch/core/internal/SafeIterableMap$Entry;)Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     move-result-object v0
 
     iput-object v0, p0, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->mExpectedEnd:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
-    .line 256
+    .line 262
     :cond_17
     iget-object v0, p0, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->mNext:Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     if-ne v0, p1, :cond_21
 
-    .line 257
+    .line 263
     invoke-direct {p0}, Landroidx/arch/core/internal/SafeIterableMap$ListIterator;->nextNode()Landroidx/arch/core/internal/SafeIterableMap$Entry;
 
     move-result-object p1

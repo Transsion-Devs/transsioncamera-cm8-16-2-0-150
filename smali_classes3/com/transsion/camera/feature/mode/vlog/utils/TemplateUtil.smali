@@ -315,7 +315,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "template"
+    const-string/jumbo v3, "template"
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -358,19 +358,19 @@
 
     check-cast v2, Ljava/util/List;
 
-    if-eqz v2, :cond_278
+    if-eqz v2, :cond_279
 
     .line 84
     invoke-interface {v2}, Ljava/util/List;->size()I
 
     move-result v3
 
-    if-nez v3, :cond_46
+    if-nez v3, :cond_47
 
-    goto/16 :goto_278
+    goto/16 :goto_279
 
     .line 89
-    :cond_46
+    :cond_47
     sget-object v3, Lcom/transsion/camera/feature/mode/vlog/utils/TemplateUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -409,12 +409,12 @@
 
     move-result-object v2
 
-    :goto_70
+    :goto_71
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_261
+    if-eqz v3, :cond_262
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -451,12 +451,12 @@
 
     move-result v3
 
-    if-nez v3, :cond_9d
+    if-nez v3, :cond_9e
 
-    goto :goto_70
+    goto :goto_71
 
     .line 99
-    :cond_9d
+    :cond_9e
     new-instance v3, Lcom/google/gson/Gson;
 
     invoke-direct {v3}, Lcom/google/gson/Gson;-><init>()V
@@ -497,12 +497,12 @@
 
     move-result-object v3
 
-    :goto_c5
+    :goto_c6
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v7
 
-    if-eqz v7, :cond_111
+    if-eqz v7, :cond_112
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -574,9 +574,9 @@
 
     invoke-interface {v9, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_c5
+    goto :goto_c6
 
-    :cond_111
+    :cond_112
     const/4 v3, 0x0
 
     .line 111
@@ -643,17 +643,17 @@
 
     move-result v10
 
-    if-le v8, v10, :cond_15d
+    if-le v8, v10, :cond_15e
 
     .line 115
     const-string/jumbo v8, "trailer_portrait.mp4"
 
-    goto :goto_160
+    goto :goto_161
 
-    :cond_15d
+    :cond_15e
     const-string/jumbo v8, "trailer_landscape.mp4"
 
-    :goto_160
+    :goto_161
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -745,14 +745,14 @@
 
     move-result v6
 
-    if-le v7, v6, :cond_1c6
+    if-le v7, v6, :cond_1c7
 
-    goto :goto_1c7
+    goto :goto_1c8
 
-    :cond_1c6
+    :cond_1c7
     const/4 v3, 0x1
 
-    :goto_1c7
+    :goto_1c8
     invoke-virtual {v4, v3}, Lcom/transsion/camera/feature/mode/vlog/bean/TemplateWrapItemData;->setOrientation(I)V
 
     .line 121
@@ -899,10 +899,10 @@
 
     invoke-interface {v3, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto/16 :goto_70
+    goto/16 :goto_71
 
     .line 136
-    :cond_261
+    :cond_262
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/utils/TemplateUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -924,8 +924,8 @@
     return-object v1
 
     .line 85
-    :cond_278
-    :goto_278
+    :cond_279
+    :goto_279
     sget-object v0, Lcom/transsion/camera/feature/mode/vlog/utils/TemplateUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v2, "loadTemplateItemList, no template from json"

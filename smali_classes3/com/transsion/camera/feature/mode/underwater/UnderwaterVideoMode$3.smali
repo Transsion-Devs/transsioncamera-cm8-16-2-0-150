@@ -50,8 +50,7 @@
     .line 477
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode$3;->this$0:Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;
 
-    # invokes: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->pauseResumeRecording()V
-    invoke-static {p0}, Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;->access$100(Lcom/transsion/camera/feature/mode/underwater/UnderwaterVideoMode;)V
+    invoke-virtual {p0}, Lcom/transsion/camera/app/common/mode/CommonVideoMode;->pauseResumeRecording()V
 
     return-void
 .end method

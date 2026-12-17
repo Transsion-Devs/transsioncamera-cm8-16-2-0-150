@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;)V
     .registers 2
 
-    .line 978
+    .line 982
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$3;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onLongPressed()V
     .registers 3
 
-    .line 992
+    .line 996
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$3;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
     invoke-static {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;->-$$Nest$fgetmIsModeSwitching(Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;)Z
@@ -47,7 +47,7 @@
 
     if-eqz v0, :cond_12
 
-    .line 993
+    .line 997
     invoke-static {}, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -58,7 +58,7 @@
 
     return-void
 
-    .line 996
+    .line 1000
     :cond_12
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$3;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
@@ -68,7 +68,7 @@
 
     if-eqz v0, :cond_24
 
-    .line 997
+    .line 1001
     invoke-static {}, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -79,7 +79,7 @@
 
     return-void
 
-    .line 1000
+    .line 1004
     :cond_24
     invoke-static {}, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -89,7 +89,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1001
+    .line 1005
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$3;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
     const/4 v0, 0x2
@@ -102,7 +102,7 @@
 .method public onZoomPointBarTouchDown(I)V
     .registers 5
 
-    .line 1006
+    .line 1010
     invoke-static {}, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -123,7 +123,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1007
+    .line 1011
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$3;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
     invoke-static {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;->-$$Nest$fgetmStatusMonitor(Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;)Lcom/transsion/camera/app/common/setting/StatusMonitor;
@@ -132,7 +132,7 @@
 
     if-eqz v0, :cond_4c
 
-    .line 1008
+    .line 1012
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$3;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
     invoke-static {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;->-$$Nest$fgetmStatusMonitor(Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;)Lcom/transsion/camera/app/common/setting/StatusMonitor;
@@ -147,14 +147,14 @@
 
     const/4 v2, 0x2
 
-    .line 1009
+    .line 1013
     invoke-static {v2}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 1010
+    .line 1014
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$3;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
     invoke-static {p0}, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;->-$$Nest$fgetmStatusMonitor(Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;)Lcom/transsion/camera/app/common/setting/StatusMonitor;
@@ -169,7 +169,7 @@
 
     const/4 v1, 0x0
 
-    .line 1011
+    .line 1015
     invoke-static {p1, v1}, Ljava/lang/Math;->max(II)I
 
     move-result p1
@@ -187,7 +187,7 @@
 .method public onZoomRatioChanged(I)V
     .registers 5
 
-    .line 981
+    .line 985
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$3;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
     invoke-static {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;->-$$Nest$fgetmStatusMonitor(Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;)Lcom/transsion/camera/app/common/setting/StatusMonitor;
@@ -202,7 +202,7 @@
 
     move-result-object v0
 
-    .line 982
+    .line 986
     const-string v1, "key_smooth_zoom_ui5"
 
     invoke-virtual {v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
@@ -217,7 +217,7 @@
 
     move-result-object v0
 
-    .line 983
+    .line 987
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/ZoomConfig;->isSATSupported()Z
 
     move-result v0
@@ -232,7 +232,7 @@
 
     if-eq p1, v0, :cond_3c
 
-    .line 985
+    .line 989
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$3;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 
     invoke-static {v0}, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;->-$$Nest$fgetmStatusMonitor(Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;)Lcom/transsion/camera/app/common/setting/StatusMonitor;
@@ -251,7 +251,7 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 987
+    .line 991
     :cond_3c
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/zoom/ZoomUI5$3;->this$0:Lcom/transsion/camera/ui/setting/zoom/ZoomUI5;
 

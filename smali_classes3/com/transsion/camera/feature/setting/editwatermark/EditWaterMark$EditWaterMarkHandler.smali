@@ -22,10 +22,10 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;Landroid/os/Looper;)V
     .registers 3
 
-    .line 684
+    .line 700
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
-    .line 685
+    .line 701
     invoke-direct {p0, p2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
     return-void
@@ -34,7 +34,7 @@
 .method private processMessage(Landroid/os/Message;)V
     .registers 10
 
-    .line 698
+    .line 714
     iget v0, p1, Landroid/os/Message;->what:I
 
     const/16 v1, 0x65
@@ -43,7 +43,7 @@
 
     return-void
 
-    .line 700
+    .line 716
     :cond_7
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
@@ -55,7 +55,7 @@
 
     if-ne v0, v2, :cond_1b
 
-    .line 701
+    .line 717
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;)Landroid/os/Handler;
@@ -66,7 +66,7 @@
 
     return-void
 
-    .line 704
+    .line 720
     :cond_1b
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
@@ -78,14 +78,14 @@
 
     if-nez v0, :cond_2c
 
-    .line 705
+    .line 721
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
     invoke-virtual {p0, v1}, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;->onValueChanged(Ljava/lang/String;)V
 
-    goto/16 :goto_f4
+    goto/16 :goto_f5
 
-    .line 707
+    .line 723
     :cond_2c
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
@@ -95,14 +95,14 @@
 
     if-eqz v0, :cond_3a
 
-    .line 708
+    .line 724
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
     invoke-virtual {p0, v1}, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;->onValueChanged(Ljava/lang/String;)V
 
     return-void
 
-    .line 711
+    .line 727
     :cond_3a
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
@@ -123,10 +123,10 @@
 
     const-string v2, "VALUE_edit_watermark_state_writing"
 
-    .line 712
+    .line 728
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 713
+    .line 729
     iget p1, p1, Landroid/os/Message;->arg1:I
 
     if-lez p1, :cond_54
@@ -161,7 +161,7 @@
 
     move-result p1
 
-    .line 714
+    .line 730
     :goto_6d
     sget-object v0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -203,12 +203,12 @@
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 715
+    .line 731
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "targetSize height = "
+    const-string/jumbo v3, "targetSize height = "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -220,17 +220,17 @@
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-eqz p1, :cond_f4
+    if-eqz p1, :cond_f5
 
-    .line 718
+    .line 734
     div-int/lit8 v0, p1, 0x4
 
     mul-int/lit8 v2, p1, 0x69
 
-    .line 719
+    .line 735
     div-int/lit16 v2, v2, 0xd80
 
-    .line 720
+    .line 736
     iget-object v3, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
@@ -259,19 +259,19 @@
 
     invoke-static {v3, v4}, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;->-$$Nest$fputmCityInfo(Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;Ljava/lang/String;)V
 
-    .line 721
+    .line 737
     iget-object v3, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
     invoke-static {v3, p1, v0, v2}, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;->-$$Nest$mwriteWaterMarkGuard(Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;III)V
 
-    .line 722
+    .line 738
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
     const-string/jumbo v0, "value_edit_watermark_on"
 
     invoke-virtual {p1, v0}, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;->onValueChanged(Ljava/lang/String;)V
 
-    .line 723
+    .line 739
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -289,15 +289,15 @@
 
     const-string v0, "VALUE_edit_watermark_state_done"
 
-    .line 724
+    .line 740
     invoke-virtual {p1, v1, v0}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 725
+    .line 741
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->sendMessageIfNeed()V
 
-    .line 728
-    :cond_f4
-    :goto_f4
+    .line 744
+    :cond_f5
+    :goto_f5
     sget-object p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string p1, "MSG_EDIT_WATERMARK_HANDLE"
@@ -310,7 +310,7 @@
 .method private sendMessageIfNeed()V
     .registers 5
 
-    .line 737
+    .line 753
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
@@ -337,7 +337,7 @@
 
     move-result-object v0
 
-    .line 738
+    .line 754
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
     invoke-static {v1}, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;->-$$Nest$fgetmPause(Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;)Z
@@ -354,14 +354,14 @@
 
     if-eqz v0, :cond_4c
 
-    .line 739
+    .line 755
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
     invoke-virtual {v0}, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;->getTimeInSecond()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 740
+    .line 756
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -376,7 +376,7 @@
 
     move-result v0
 
-    .line 741
+    .line 757
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->this$0:Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;)Landroid/os/Handler;
@@ -402,12 +402,12 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 9
 
-    .line 690
+    .line 706
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 691
+    .line 707
     sget-object v2, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -432,17 +432,17 @@
 
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 692
+    .line 708
     invoke-direct {p0, p1}, Lcom/transsion/camera/feature/setting/editwatermark/EditWaterMark$EditWaterMarkHandler;->processMessage(Landroid/os/Message;)V
 
-    .line 693
+    .line 709
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v5
 
     sub-long/2addr v5, v0
 
-    .line 694
+    .line 710
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V

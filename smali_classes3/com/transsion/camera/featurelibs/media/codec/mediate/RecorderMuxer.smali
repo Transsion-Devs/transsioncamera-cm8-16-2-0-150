@@ -180,12 +180,12 @@
 
     move-result v0
 
-    if-eqz v0, :cond_11
+    if-eqz v0, :cond_12
 
     .line 180
     sget-object p0, Lcom/transsion/camera/featurelibs/media/codec/mediate/RecorderMuxer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "start muxer already"
+    const-string/jumbo v0, "start muxer already"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -194,7 +194,7 @@
     return p0
 
     .line 183
-    :cond_11
+    :cond_12
     iget-object p0, p0, Lcom/transsion/camera/featurelibs/media/codec/mediate/RecorderMuxer;->mTrackRecorders:Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-virtual {p0}, Ljava/util/concurrent/ConcurrentHashMap;->entrySet()Ljava/util/Set;
@@ -321,14 +321,14 @@
 
     move-result-object p2
     :try_end_3b
-    .catch Ljava/lang/Exception; {:try_start_33 .. :try_end_3b} :catch_9f
-    .catchall {:try_start_33 .. :try_end_3b} :catchall_9d
+    .catch Ljava/lang/Exception; {:try_start_33 .. :try_end_3b} :catch_a0
+    .catchall {:try_start_33 .. :try_end_3b} :catchall_9e
 
     .line 154
     :try_start_3b
     monitor-exit p0
     :try_end_3c
-    .catchall {:try_start_3b .. :try_end_3c} :catchall_9d
+    .catchall {:try_start_3b .. :try_end_3c} :catchall_9e
 
     .line 156
     sget-object v1, Lcom/transsion/camera/featurelibs/media/codec/mediate/RecorderMuxer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -365,7 +365,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_9c
+    if-eqz p1, :cond_9d
 
     const/4 p1, 0x1
 
@@ -418,76 +418,76 @@
     .line 167
     sget-object p1, Lcom/transsion/camera/featurelibs/media/codec/mediate/RecorderMuxer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "start muxer error"
+    const-string/jumbo v0, "start muxer error"
 
     invoke-static {p1, v0, p2}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;Ljava/lang/Throwable;)V
-    :try_end_89
-    .catchall {:try_start_7d .. :try_end_89} :catchall_92
+    :try_end_8a
+    .catchall {:try_start_7d .. :try_end_8a} :catchall_93
 
     .line 169
     monitor-enter p0
 
     .line 170
-    :try_start_8a
+    :try_start_8b
     invoke-virtual {p0}, Ljava/lang/Object;->notify()V
 
     .line 171
     monitor-exit p0
 
-    goto :goto_9c
+    goto :goto_9d
 
-    :catchall_8f
+    :catchall_90
     move-exception p1
 
     monitor-exit p0
-    :try_end_91
-    .catchall {:try_start_8a .. :try_end_91} :catchall_8f
+    :try_end_92
+    .catchall {:try_start_8b .. :try_end_92} :catchall_90
 
     throw p1
 
-    :catchall_92
+    :catchall_93
     move-exception p1
 
     .line 169
     monitor-enter p0
 
     .line 170
-    :try_start_94
+    :try_start_95
     invoke-virtual {p0}, Ljava/lang/Object;->notify()V
 
     .line 171
     monitor-exit p0
-    :try_end_98
-    .catchall {:try_start_94 .. :try_end_98} :catchall_99
+    :try_end_99
+    .catchall {:try_start_95 .. :try_end_99} :catchall_9a
 
     .line 172
     throw p1
 
-    :catchall_99
+    :catchall_9a
     move-exception p1
 
     .line 171
-    :try_start_9a
+    :try_start_9b
     monitor-exit p0
-    :try_end_9b
-    .catchall {:try_start_9a .. :try_end_9b} :catchall_99
+    :try_end_9c
+    .catchall {:try_start_9b .. :try_end_9c} :catchall_9a
 
     throw p1
 
-    :cond_9c
-    :goto_9c
+    :cond_9d
+    :goto_9d
     return v2
 
-    :catchall_9d
+    :catchall_9e
     move-exception p1
 
-    goto :goto_b8
+    goto :goto_b9
 
-    :catch_9f
+    :catch_a0
     move-exception p1
 
     .line 151
-    :try_start_a0
+    :try_start_a1
     sget-object v0, Lcom/transsion/camera/featurelibs/media/codec/mediate/RecorderMuxer;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -512,10 +512,10 @@
     return v1
 
     .line 154
-    :goto_b8
+    :goto_b9
     monitor-exit p0
-    :try_end_b9
-    .catchall {:try_start_a0 .. :try_end_b9} :catchall_9d
+    :try_end_ba
+    .catchall {:try_start_a1 .. :try_end_ba} :catchall_9e
 
     throw p1
 .end method
@@ -813,7 +813,7 @@
     :catchall_16
     move-exception v0
 
-    goto :goto_52
+    goto :goto_53
 
     .line 90
     :cond_18
@@ -825,7 +825,7 @@
     .line 92
     iget-object v0, p0, Lcom/transsion/camera/featurelibs/media/codec/mediate/RecorderMuxer;->mMediaMuxer:Landroid/media/MediaMuxer;
 
-    if-eqz v0, :cond_51
+    if-eqz v0, :cond_52
 
     iget-object v0, p0, Lcom/transsion/camera/featurelibs/media/codec/mediate/RecorderMuxer;->mMuxerStartedReally:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -833,7 +833,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_51
+    if-eqz v0, :cond_52
 
     .line 94
     :try_start_25
@@ -848,7 +848,7 @@
     :try_end_2f
     .catch Ljava/lang/Exception; {:try_start_25 .. :try_end_2f} :catch_30
 
-    goto :goto_4b
+    goto :goto_4c
 
     :catch_30
     move-exception v0
@@ -860,7 +860,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "stop: "
+    const-string/jumbo v3, "stop: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -877,22 +877,22 @@
     invoke-static {v1, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 99
-    :goto_4b
+    :goto_4c
     iget-object p0, p0, Lcom/transsion/camera/featurelibs/media/codec/mediate/RecorderMuxer;->mMuxerStartedReally:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
-    :cond_51
+    :cond_52
     return-void
 
     .line 90
-    :goto_52
-    :try_start_52
+    :goto_53
+    :try_start_53
     monitor-exit p0
-    :try_end_53
-    .catchall {:try_start_52 .. :try_end_53} :catchall_16
+    :try_end_54
+    .catchall {:try_start_53 .. :try_end_54} :catchall_16
 
     throw v0
 .end method

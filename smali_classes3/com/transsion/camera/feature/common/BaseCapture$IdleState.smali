@@ -152,14 +152,14 @@
     :try_start_1
     iget-boolean v0, p0, Lcom/transsion/camera/feature/common/BaseCapture$IdleState;->mStreamCreated:Z
 
-    if-nez v0, :cond_12
+    if-nez v0, :cond_13
 
     .line 477
     invoke-static {}, Lcom/transsion/camera/feature/common/BaseCapture;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
 
-    const-string v1, "stream has already destroyed!!!"
+    const-string/jumbo v1, "stream has already destroyed!!!"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -168,13 +168,13 @@
 
     return-void
 
-    :catchall_10
+    :catchall_11
     move-exception v0
 
-    goto :goto_1d
+    goto :goto_1e
 
     .line 480
-    :cond_12
+    :cond_13
     iget-object v0, p0, Lcom/transsion/camera/feature/common/BaseCapture$IdleState;->this$0:Lcom/transsion/camera/feature/common/BaseCapture;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/common/BaseCapture;->-$$Nest$fgetmCaptureEnableState(Lcom/transsion/camera/feature/common/BaseCapture;)Lcom/transsion/camera/feature/common/BaseCapture$AbstractState;
@@ -188,10 +188,10 @@
 
     return-void
 
-    :goto_1d
+    :goto_1e
     monitor-exit p0
-    :try_end_1e
-    .catchall {:try_start_1 .. :try_end_1e} :catchall_10
+    :try_end_1f
+    .catchall {:try_start_1 .. :try_end_1f} :catchall_11
 
     throw v0
 .end method

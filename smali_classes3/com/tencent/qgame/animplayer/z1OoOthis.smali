@@ -81,7 +81,7 @@
 .method public constructor <init>(Landroid/graphics/SurfaceTexture;)V
     .registers 5
 
-    const-string v0, "surfaceTexture"
+    const-string/jumbo v0, "surfaceTexture"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -140,8 +140,6 @@
     invoke-direct {p0}, Lcom/tencent/qgame/animplayer/z1OoOthis;->z1OoObyte()V
 
     return-void
-
-    nop
 
     :array_44
     .array-data 4

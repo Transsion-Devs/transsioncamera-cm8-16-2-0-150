@@ -40,6 +40,22 @@
     throw p0
 .end method
 
+.method public static checkArgumentNonnegative(ILjava/lang/String;)I
+    .registers 2
+
+    if-ltz p0, :cond_3
+
+    return p0
+
+    .line 209
+    :cond_3
+    new-instance p0, Ljava/lang/IllegalArgumentException;
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
 .method public static checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
     .registers 1
 

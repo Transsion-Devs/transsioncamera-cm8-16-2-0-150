@@ -92,22 +92,22 @@
 
     move-result v1
 
-    if-nez v1, :cond_5a
+    if-nez v1, :cond_5b
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/longexposure/setting/LongExposure;->isModeSupport()Z
 
     move-result v1
 
-    if-eqz v1, :cond_5a
+    if-eqz v1, :cond_5b
 
     .line 132
-    const-string v1, "stellartrack"
+    const-string/jumbo v1, "stellartrack"
 
     invoke-static {v1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_4c
+    if-eqz v1, :cond_4d
 
     .line 133
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/longexposure/setting/LongExposure;->mCameraCapabilities:Lcom/transsion/camera/adapter/ICameraCapabilities;
@@ -118,7 +118,7 @@
 
     const/16 v2, 0x2be
 
-    if-eq v2, v1, :cond_46
+    if-eq v2, v1, :cond_47
 
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/longexposure/setting/LongExposure;->mCameraCapabilities:Lcom/transsion/camera/adapter/ICameraCapabilities;
 
@@ -129,34 +129,34 @@
 
     const/16 v1, 0x321
 
-    if-ne v1, p0, :cond_43
+    if-ne v1, p0, :cond_44
 
-    goto :goto_46
+    goto :goto_47
 
     .line 136
-    :cond_43
+    :cond_44
     const-string p0, "38"
 
-    goto :goto_48
+    goto :goto_49
 
-    :cond_46
-    :goto_46
+    :cond_47
+    :goto_47
     const-string p0, "22"
 
     .line 135
-    :goto_48
+    :goto_49
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraParameters;->setCaptureCustomTuning(Ljava/lang/String;)V
 
-    goto :goto_50
+    goto :goto_51
 
-    :cond_4c
+    :cond_4d
     const/4 p0, 0x0
 
     .line 138
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraParameters;->setCaptureCustomTuning(Ljava/lang/String;)V
 
     .line 140
-    :goto_50
+    :goto_51
     invoke-virtual {p1, v0}, Lcom/transsion/camera/adapter/CameraParameters;->setLongExposureScene(Ljava/lang/String;)V
 
     .line 141
@@ -166,7 +166,7 @@
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->setLongExposureSceneValue(Ljava/lang/String;)V
 
-    :cond_5a
+    :cond_5b
     const/4 p0, 0x0
 
     return p0
@@ -566,7 +566,7 @@
     move-result-object p1
 
     .line 124
-    const-string v0, "star"
+    const-string/jumbo v0, "star"
 
     invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/feature/mode/longexposure/setting/LongExposure;->initValueAndSupport(Ljava/util/List;Ljava/lang/String;)V
 

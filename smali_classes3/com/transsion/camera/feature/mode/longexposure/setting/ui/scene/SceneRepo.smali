@@ -36,7 +36,7 @@
 
     sget v3, Lcom/transsion/camera/feature/longexposure/R$drawable;->long_exposure_scene_star:I
 
-    const-string v4, "star"
+    const-string/jumbo v4, "star"
 
     invoke-direct {v1, v2, v3, v4}, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/scene/CaptureScene;-><init>(IILjava/lang/String;)V
 
@@ -49,7 +49,7 @@
 
     sget v3, Lcom/transsion/camera/feature/longexposure/R$drawable;->long_exposure_scene_stellar_track:I
 
-    const-string v4, "stellartrack"
+    const-string/jumbo v4, "stellartrack"
 
     invoke-direct {v1, v2, v3, v4}, Lcom/transsion/camera/feature/mode/longexposure/setting/ui/scene/CaptureScene;-><init>(IILjava/lang/String;)V
 

@@ -21,6 +21,7 @@
 .implements Lcom/transsion/camera/app/common/IAppUIControl$IPopSettingViewControl;
 .implements Lcom/transsion/camera/app/common/IAppUIControl$IPrivacyControl;
 .implements Lcom/transsion/camera/app/common/IAppUIControl$IMasterGuideControl;
+.implements Lcom/transsion/camera/app/common/IAppUIControl$IRecorderControl;
 .implements Lcom/transsion/camera/app/common/IAppUIListener$IModeChangedListener;
 
 
@@ -34,6 +35,9 @@
 
 
 # virtual methods
+.method public abstract abortShowOrHideModePickerRootUI()V
+.end method
+
 .method public abstract changeOrientation(I)I
 .end method
 
@@ -67,6 +71,9 @@
 .method public abstract enterShutterSoundOptionalFragment()V
 .end method
 
+.method public abstract exitCamera()V
+.end method
+
 .method public abstract exitModeOnMoreTab()V
 .end method
 
@@ -83,6 +90,9 @@
 .end method
 
 .method public abstract getAsyncInflater()Landroidx/asynclayoutinflater/view/AsyncLayoutInflater;
+.end method
+
+.method public abstract getBadgeManager()Lcom/transsion/camera/app/common/badge/BadgeManager;
 .end method
 
 .method public abstract getCurrentMode()Ljava/lang/String;
@@ -187,6 +197,9 @@
 .method public abstract gotoGallery(Landroid/view/View;)V
 .end method
 
+.method public abstract gotoSmartScanGalleryCover(Ljava/util/ArrayList;Ljava/util/ArrayList;ZLandroid/graphics/Bitmap;Landroid/graphics/Rect;Z)Z
+.end method
+
 .method public abstract hideCustomPreviewCover()V
 .end method
 
@@ -218,6 +231,12 @@
 .end method
 
 .method public abstract isLivePhotoOn()Z
+.end method
+
+.method public abstract isModePickerAndThumbnailForceHidden()Z
+.end method
+
+.method public abstract isModePickerEnable()Z
 .end method
 
 .method public abstract isModeTabScrolling()Z
@@ -316,6 +335,12 @@
 .method public abstract setBackgroundPreviewSize(II)V
 .end method
 
+.method public abstract setBadgePreviewModeSupport(Z)V
+.end method
+
+.method public abstract setBadgePreviewSize(II)V
+.end method
+
 .method public abstract setCameraReConnectListener(Lcom/transsion/camera/app/common/IAppUIListener$ICameraReConnectListener;)V
 .end method
 
@@ -344,6 +369,9 @@
 .end method
 
 .method public abstract setModeNotifyCameraOperateActionCallBack(Lcom/transsion/camera/app/common/mode/IModeNotifyCameraOperateActionCallback;)V
+.end method
+
+.method public abstract setModePickerAndThumbnailForceHidden(Z)V
 .end method
 
 .method public abstract setModePickerSink(Z)V
@@ -420,7 +448,7 @@
 
     const/4 v0, 0x1
 
-    .line 156
+    .line 163
     invoke-interface {p0, p1, p2, v0}, Lcom/transsion/camera/app/common/IAppUI;->showOrHideModePickerRootUI(ZZZ)V
 
     return-void
@@ -432,7 +460,13 @@
 .method public abstract showOrHideShutterPanel(ZZIZ)V
 .end method
 
+.method public abstract showOrHideShutterUI(Z)V
+.end method
+
 .method public abstract showOrHideSwitcher(Z)V
+.end method
+
+.method public abstract showOrHideThumbnailUI(Z)V
 .end method
 
 .method public abstract showOrHideTopAndBottomView(Z)V

@@ -6,6 +6,14 @@
 .implements Landroid/text/TextWatcher;
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/emoji2/viewsintegration/EmojiTextWatcher$InitCallbackImpl;
+    }
+.end annotation
+
+
 # instance fields
 .field private final mEditText:Landroid/widget/EditText;
 
@@ -48,6 +56,75 @@
     .line 52
     iput-boolean p1, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mEnabled:Z
 
+    return-void
+.end method
+
+.method private getInitCallback()Landroidx/emoji2/text/EmojiCompat$InitCallback;
+    .registers 3
+
+    .line 112
+    iget-object v0, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mInitCallback:Landroidx/emoji2/text/EmojiCompat$InitCallback;
+
+    if-nez v0, :cond_d
+
+    .line 113
+    new-instance v0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher$InitCallbackImpl;
+
+    iget-object v1, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mEditText:Landroid/widget/EditText;
+
+    invoke-direct {v0, v1}, Landroidx/emoji2/viewsintegration/EmojiTextWatcher$InitCallbackImpl;-><init>(Landroid/widget/EditText;)V
+
+    iput-object v0, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mInitCallback:Landroidx/emoji2/text/EmojiCompat$InitCallback;
+
+    .line 115
+    :cond_d
+    iget-object p0, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mInitCallback:Landroidx/emoji2/text/EmojiCompat$InitCallback;
+
+    return-object p0
+.end method
+
+.method static processTextOnEnablingEvent(Landroid/widget/EditText;I)V
+    .registers 4
+
+    const/4 v0, 0x1
+
+    if-ne p1, v0, :cond_21
+
+    if-eqz p0, :cond_21
+
+    .line 152
+    invoke-virtual {p0}, Landroid/view/View;->isAttachedToWindow()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_21
+
+    .line 153
+    invoke-virtual {p0}, Landroid/widget/TextView;->getEditableText()Landroid/text/Editable;
+
+    move-result-object p0
+
+    .line 155
+    invoke-static {p0}, Landroid/text/Selection;->getSelectionStart(Ljava/lang/CharSequence;)I
+
+    move-result p1
+
+    .line 156
+    invoke-static {p0}, Landroid/text/Selection;->getSelectionEnd(Ljava/lang/CharSequence;)I
+
+    move-result v0
+
+    .line 158
+    invoke-static {}, Landroidx/emoji2/text/EmojiCompat;->get()Landroidx/emoji2/text/EmojiCompat;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p0}, Landroidx/emoji2/text/EmojiCompat;->process(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+
+    .line 160
+    invoke-static {p0, p1, v0}, Landroidx/emoji2/viewsintegration/EmojiInputFilter;->updateSelection(Landroid/text/Spannable;II)V
+
+    :cond_21
     return-void
 .end method
 
@@ -98,72 +175,135 @@
 .end method
 
 .method public onTextChanged(Ljava/lang/CharSequence;III)V
-    .registers 5
+    .registers 11
 
     .line 74
-    iget-object p2, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mEditText:Landroid/widget/EditText;
+    iget-object v0, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mEditText:Landroid/widget/EditText;
 
-    invoke-virtual {p2}, Landroid/view/View;->isInEditMode()Z
+    invoke-virtual {v0}, Landroid/view/View;->isInEditMode()Z
 
-    move-result p2
+    move-result v0
 
-    if-nez p2, :cond_1b
+    if-nez v0, :cond_43
 
     invoke-direct {p0}, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->shouldSkipForDisabledOrNotConfigured()Z
 
-    move-result p0
+    move-result v0
 
-    if-eqz p0, :cond_f
+    if-eqz v0, :cond_f
 
-    goto :goto_1b
+    goto :goto_43
 
     :cond_f
-    if-gt p3, p4, :cond_1b
+    if-gt p3, p4, :cond_43
 
     .line 79
-    instance-of p0, p1, Landroid/text/Spannable;
+    instance-of p3, p1, Landroid/text/Spannable;
 
-    if-nez p0, :cond_16
-
-    goto :goto_1b
+    if-eqz p3, :cond_43
 
     .line 80
-    :cond_16
     invoke-static {}, Landroidx/emoji2/text/EmojiCompat;->get()Landroidx/emoji2/text/EmojiCompat;
 
-    const/4 p0, 0x0
+    move-result-object p3
 
-    throw p0
+    invoke-virtual {p3}, Landroidx/emoji2/text/EmojiCompat;->getLoadState()I
 
-    :cond_1b
-    :goto_1b
+    move-result p3
+
+    if-eqz p3, :cond_38
+
+    const/4 v0, 0x1
+
+    if-eq p3, v0, :cond_26
+
+    const/4 p1, 0x3
+
+    if-eq p3, p1, :cond_38
+
+    goto :goto_43
+
+    .line 82
+    :cond_26
+    move-object v1, p1
+
+    check-cast v1, Landroid/text/Spannable;
+
+    .line 83
+    invoke-static {}, Landroidx/emoji2/text/EmojiCompat;->get()Landroidx/emoji2/text/EmojiCompat;
+
+    move-result-object v0
+
+    add-int v3, p2, p4
+
+    iget v4, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mMaxEmojiCount:I
+
+    iget v5, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mEmojiReplaceStrategy:I
+
+    move v2, p2
+
+    invoke-virtual/range {v0 .. v5}, Landroidx/emoji2/text/EmojiCompat;->process(Ljava/lang/CharSequence;IIII)Ljava/lang/CharSequence;
+
+    return-void
+
+    .line 88
+    :cond_38
+    invoke-static {}, Landroidx/emoji2/text/EmojiCompat;->get()Landroidx/emoji2/text/EmojiCompat;
+
+    move-result-object p1
+
+    invoke-direct {p0}, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->getInitCallback()Landroidx/emoji2/text/EmojiCompat$InitCallback;
+
+    move-result-object p0
+
+    invoke-virtual {p1, p0}, Landroidx/emoji2/text/EmojiCompat;->registerInitCallback(Landroidx/emoji2/text/EmojiCompat$InitCallback;)V
+
+    :cond_43
+    :goto_43
     return-void
 .end method
 
 .method public setEnabled(Z)V
-    .registers 3
+    .registers 4
 
     .line 123
     iget-boolean v0, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mEnabled:Z
 
-    if-eq v0, p1, :cond_e
+    if-eq v0, p1, :cond_22
 
-    const/4 v0, 0x0
+    .line 124
+    iget-object v0, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mInitCallback:Landroidx/emoji2/text/EmojiCompat$InitCallback;
 
-    .line 127
-    iput-boolean p1, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mEnabled:Z
+    if-eqz v0, :cond_11
 
-    if-nez p1, :cond_a
-
-    goto :goto_e
-
-    .line 129
-    :cond_a
+    .line 125
     invoke-static {}, Landroidx/emoji2/text/EmojiCompat;->get()Landroidx/emoji2/text/EmojiCompat;
 
-    throw v0
+    move-result-object v0
 
-    :cond_e
-    :goto_e
+    iget-object v1, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mInitCallback:Landroidx/emoji2/text/EmojiCompat$InitCallback;
+
+    invoke-virtual {v0, v1}, Landroidx/emoji2/text/EmojiCompat;->unregisterInitCallback(Landroidx/emoji2/text/EmojiCompat$InitCallback;)V
+
+    .line 127
+    :cond_11
+    iput-boolean p1, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mEnabled:Z
+
+    if-eqz p1, :cond_22
+
+    .line 129
+    iget-object p0, p0, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->mEditText:Landroid/widget/EditText;
+
+    invoke-static {}, Landroidx/emoji2/text/EmojiCompat;->get()Landroidx/emoji2/text/EmojiCompat;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroidx/emoji2/text/EmojiCompat;->getLoadState()I
+
+    move-result p1
+
+    invoke-static {p0, p1}, Landroidx/emoji2/viewsintegration/EmojiTextWatcher;->processTextOnEnablingEvent(Landroid/widget/EditText;I)V
+
+    :cond_22
     return-void
 .end method

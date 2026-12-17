@@ -194,7 +194,7 @@
     .line 204
     invoke-virtual {p1, v1, v0, v3}, Lcom/transsion/camera/app/common/relation/Relation;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_b2
+    goto :goto_b3
 
     .line 205
     :cond_4b
@@ -208,7 +208,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_aa
+    if-nez v0, :cond_ab
 
     const-string v0, "8_60"
 
@@ -221,7 +221,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_aa
+    if-nez v0, :cond_ab
 
     const-string v0, "8"
 
@@ -234,7 +234,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_aa
+    if-nez v0, :cond_ab
 
     const-string v0, "11"
 
@@ -249,7 +249,7 @@
 
     if-eqz v0, :cond_7c
 
-    goto :goto_aa
+    goto :goto_ab
 
     .line 211
     :cond_7c
@@ -259,13 +259,13 @@
 
     move-result-object v0
 
-    const-string v4, "super"
+    const-string/jumbo v4, "super"
 
     invoke-static {v0, v4}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_a3
+    if-eqz v0, :cond_a4
 
     .line 212
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/videoframe/VideoFrame;->getValue()Ljava/lang/String;
@@ -276,7 +276,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_a3
+    if-eqz v0, :cond_a4
 
     .line 215
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
@@ -285,27 +285,27 @@
 
     iget-boolean v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSupportAiAntiVideo:Z
 
-    if-eqz v0, :cond_9e
+    if-eqz v0, :cond_9f
 
     const-string v2, "ai"
 
     .line 216
-    :cond_9e
+    :cond_9f
     const-string v0, "on,ai,super,off"
 
     .line 214
     invoke-virtual {p1, v1, v2, v0}, Lcom/transsion/camera/app/common/relation/Relation;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 220
-    :cond_a3
+    :cond_a4
     const-string/jumbo v0, "value_change_on"
 
     invoke-virtual {p1, v5, v0, v3}, Lcom/transsion/camera/app/common/relation/Relation;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_b2
+    goto :goto_b3
 
-    :cond_aa
-    :goto_aa
+    :cond_ab
+    :goto_ab
     const/4 v0, 0x6
 
     .line 209
@@ -316,7 +316,7 @@
     invoke-virtual {p1, v5, v0, v3}, Lcom/transsion/camera/app/common/relation/Relation;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 223
-    :goto_b2
+    :goto_b3
     iget-object p0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->postRestriction(Lcom/transsion/camera/app/common/relation/Relation;)V

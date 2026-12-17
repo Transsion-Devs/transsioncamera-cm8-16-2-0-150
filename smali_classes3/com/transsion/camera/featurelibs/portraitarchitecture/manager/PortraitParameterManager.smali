@@ -261,7 +261,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_6d
+    if-nez v0, :cond_6e
 
     invoke-static {p5}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
@@ -269,7 +269,7 @@
 
     if-eqz v0, :cond_1c
 
-    goto :goto_6d
+    goto :goto_6e
 
     .line 129
     :cond_1c
@@ -279,27 +279,27 @@
 
     move-result v0
 
-    if-nez v0, :cond_62
+    if-nez v0, :cond_63
 
-    const-string v0, "stereo_pmaster"
+    const-string/jumbo v0, "stereo_pmaster"
 
     invoke-virtual {p5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2d
+    if-eqz v0, :cond_2e
 
-    goto :goto_62
+    goto :goto_63
 
     .line 134
-    :cond_2d
+    :cond_2e
     iget-object p0, p0, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitParameterManager;->mParameterData:Lcom/transsion/camera/featurelibs/portraitarchitecture/bean/parameter/DefaultParameterDataBean;
 
     invoke-static {p5, p0}, Lcom/transsion/camera/featurelibs/portraitarchitecture/utils/PortraitArchRegulation;->getFunctionData(Ljava/lang/String;Lcom/transsion/camera/featurelibs/portraitarchitecture/bean/parameter/DefaultParameterDataBean;)Lcom/transsion/camera/featurelibs/portraitarchitecture/bean/parameter/ParameterFunctionBean;
 
     move-result-object p0
 
-    if-nez p0, :cond_3d
+    if-nez p0, :cond_3e
 
     .line 137
     sget-object p0, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitParameterManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -311,12 +311,12 @@
     return-object p6
 
     .line 141
-    :cond_3d
+    :cond_3e
     invoke-static {p1, p0}, Lcom/transsion/camera/featurelibs/portraitarchitecture/utils/PortraitArchRegulation;->getCameraDataByDirection(Ljava/lang/String;Lcom/transsion/camera/featurelibs/portraitarchitecture/bean/parameter/ParameterFunctionBean;)Lcom/transsion/camera/featurelibs/portraitarchitecture/bean/parameter/ParameterCameraBean;
 
     move-result-object p0
 
-    if-nez p0, :cond_4b
+    if-nez p0, :cond_4c
 
     .line 143
     sget-object p0, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitParameterManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -328,12 +328,12 @@
     return-object p6
 
     .line 147
-    :cond_4b
+    :cond_4c
     invoke-static {p4, p0}, Lcom/transsion/camera/featurelibs/portraitarchitecture/utils/PortraitArchRegulation;->getSexDataByDirection(Ljava/lang/String;Lcom/transsion/camera/featurelibs/portraitarchitecture/bean/parameter/ParameterCameraBean;)Lcom/transsion/camera/featurelibs/portraitarchitecture/bean/parameter/ParameterSexBean;
 
     move-result-object p0
 
-    if-nez p0, :cond_59
+    if-nez p0, :cond_5a
 
     .line 149
     sget-object p0, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitParameterManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -345,7 +345,7 @@
     return-object p6
 
     .line 153
-    :cond_59
+    :cond_5a
     invoke-static {p2, p0}, Lcom/transsion/camera/featurelibs/portraitarchitecture/utils/PortraitArchRegulation;->getRaceData(Ljava/lang/String;Lcom/transsion/camera/featurelibs/portraitarchitecture/bean/parameter/ParameterSexBean;)Ljava/util/List;
 
     move-result-object p0
@@ -358,8 +358,8 @@
     return-object p0
 
     .line 130
-    :cond_62
-    :goto_62
+    :cond_63
+    :goto_63
     iget-object p0, p0, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitParameterManager;->mParameterData:Lcom/transsion/camera/featurelibs/portraitarchitecture/bean/parameter/DefaultParameterDataBean;
 
     invoke-virtual {p0}, Lcom/transsion/camera/featurelibs/portraitarchitecture/bean/parameter/DefaultParameterDataBean;->getBlur_pmaster()Lcom/transsion/camera/featurelibs/portraitarchitecture/bean/parameter/ParameterBlueBean;
@@ -374,8 +374,8 @@
     return-object p0
 
     .line 118
-    :cond_6d
-    :goto_6d
+    :cond_6e
+    :goto_6e
     sget-object p0, Lcom/transsion/camera/featurelibs/portraitarchitecture/manager/PortraitParameterManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance p2, Ljava/lang/StringBuilder;

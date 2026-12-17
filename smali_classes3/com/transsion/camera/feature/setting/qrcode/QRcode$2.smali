@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/qrcode/QRcode;)V
     .registers 2
 
-    .line 418
+    .line 412
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$2;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
         }
     .end annotation
 
-    .line 421
+    .line 415
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$2;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getSettingDataCallback()Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;
@@ -55,7 +55,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fputmDataCallback(Lcom/transsion/camera/feature/setting/qrcode/QRcode;Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;)V
 
-    .line 422
+    .line 416
     invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
@@ -76,7 +76,7 @@
 
     if-eqz v0, :cond_67
 
-    .line 423
+    .line 417
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$2;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fgetmStartTime(Lcom/transsion/camera/feature/setting/qrcode/QRcode;)J
@@ -87,7 +87,7 @@
 
     if-nez v0, :cond_2f
 
-    .line 424
+    .line 418
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$2;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -98,7 +98,7 @@
 
     goto :goto_71
 
-    .line 426
+    .line 420
     :cond_2f
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$2;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
@@ -130,7 +130,7 @@
     :goto_45
     invoke-static {v0, v1}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fputmIsNeedSkippingFrames(Lcom/transsion/camera/feature/setting/qrcode/QRcode;Z)V
 
-    .line 427
+    .line 421
     invoke-static {}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -159,18 +159,18 @@
 
     goto :goto_71
 
-    .line 430
+    .line 424
     :cond_67
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$2;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
     invoke-static {v0, v3}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fputmIsNeedSkippingFrames(Lcom/transsion/camera/feature/setting/qrcode/QRcode;Z)V
 
-    .line 431
+    .line 425
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$2;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
     invoke-static {v0, v1, v2}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fputmStartTime(Lcom/transsion/camera/feature/setting/qrcode/QRcode;J)V
 
-    .line 435
+    .line 429
     :goto_71
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$2;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
@@ -187,7 +187,7 @@
 
     if-eqz v0, :cond_91
 
-    .line 436
+    .line 430
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$2;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -210,7 +210,7 @@
     :cond_91
     move v0, v4
 
-    .line 439
+    .line 433
     :goto_92
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$2;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
@@ -220,7 +220,7 @@
 
     if-eqz v1, :cond_b5
 
-    .line 440
+    .line 434
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$2;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
     invoke-static {v1}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$fgetmDataCallback(Lcom/transsion/camera/feature/setting/qrcode/QRcode;)Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;

@@ -28,8 +28,8 @@
         Lcom/transsion/camera/adapter/CameraProxy$IFaceDetectionListener;,
         Lcom/transsion/camera/adapter/CameraProxy$FaceDetectionCallback;,
         Lcom/transsion/camera/adapter/CameraProxy$CameraAutoFocusCallback;,
-        Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;,
-        Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;,
+        Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;,
+        Lcom/transsion/camera/adapter/CameraProxy$Nv21Holder;,
         Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewFrameCallback;,
         Lcom/transsion/camera/adapter/CameraProxy$CameraStartPreviewCallback;,
         Lcom/transsion/camera/adapter/CameraProxy$DeferredData;
@@ -45,7 +45,7 @@
 .method public constructor <init>()V
     .registers 1
 
-    .line 18
+    .line 19
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -53,7 +53,7 @@
 
 
 # virtual methods
-.method public abstract addDevicePreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraPreviewDataCallback;)V
+.method public abstract addDeviceNV21PreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 .end method
 
 .method public abstract addGenderAttributeCallback(Lcom/transsion/camera/adapter/CameraProxy$GenderAttributeCallback;)V
@@ -155,7 +155,7 @@
 .method public abstract registerFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
 .end method
 
-.method public abstract registerSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+.method public abstract registerSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 .end method
 
 .method public abstract registerShot2ShotCallback(Lcom/transsion/camera/adapter/CameraProxy$Shot2ShotCallback;)V
@@ -236,7 +236,7 @@
 .method public startContinuousShot(Lcom/transsion/camera/adapter/CameraProxy$CameraShutterCallback;Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;IIZ)V
     .registers 15
 
-    .line 132
+    .line 140
     new-instance v0, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
     const/4 v2, 0x0
@@ -311,7 +311,7 @@
 .method public takePicture(Lcom/transsion/camera/adapter/CameraProxy$CameraShutterCallback;Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;ZIZ)V
     .registers 16
 
-    .line 108
+    .line 116
     new-instance v0, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
     move-object v1, p1
@@ -344,7 +344,7 @@
 .method public abstract unRegisterFrameResultCallback(Lcom/transsion/camera/adapter/CameraProxy$FrameResultCallback;)V
 .end method
 
-.method public abstract unRegisterSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraSettingPreviewDataCallback;)V
+.method public abstract unRegisterSettingPreviewDataCallback(Lcom/transsion/camera/adapter/CameraProxy$CameraNV21PreviewDataCallback;)V
 .end method
 
 .method public abstract unRegisterStreamIdCallback(Lcom/transsion/camera/adapter/CameraProxy$StreamIdCallback;)V
@@ -365,6 +365,9 @@
 .method public abstract updateBackgroundSurfaceStatus(Z)V
 .end method
 
+.method public abstract updateBadgeSurfaceModeSupport(Z)V
+.end method
+
 .method public abstract updateFocusMode(Ljava/lang/String;)V
 .end method
 
@@ -380,7 +383,7 @@
 .method public videoSnapShot(Lcom/transsion/camera/adapter/CameraProxy$CameraShutterCallback;Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;IZ)V
     .registers 15
 
-    .line 123
+    .line 131
     new-instance v0, Lcom/transsion/camera/adapter/CameraProxy$CaptureCallbackGroup;
 
     const/4 v5, 0x0

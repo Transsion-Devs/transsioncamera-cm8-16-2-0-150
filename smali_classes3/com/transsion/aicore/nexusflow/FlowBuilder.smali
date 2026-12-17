@@ -600,7 +600,7 @@
     invoke-direct {v2}, Landroid/os/Bundle;-><init>()V
 
     .line 2
-    const-string v1, "success"
+    const-string/jumbo v1, "success"
 
     const/4 v3, 0x0
 

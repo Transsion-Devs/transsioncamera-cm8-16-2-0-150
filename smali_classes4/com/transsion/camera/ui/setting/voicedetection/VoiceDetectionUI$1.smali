@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;)V
     .registers 2
 
-    .line 201
+    .line 209
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$1;->this$0:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 3
 
-    .line 204
+    .line 212
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$1;->this$0:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;
 
     invoke-static {v0}, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->-$$Nest$fgetmIsTackPicture(Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;)Z
@@ -47,7 +47,7 @@
 
     if-eqz v0, :cond_12
 
-    .line 205
+    .line 213
     invoke-static {}, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -58,7 +58,7 @@
 
     return-void
 
-    .line 208
+    .line 216
     :cond_12
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$1;->this$0:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;
 
@@ -68,7 +68,7 @@
 
     if-eqz v0, :cond_25
 
-    .line 209
+    .line 217
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$1;->this$0:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;
 
     invoke-static {v0}, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->-$$Nest$fgetmSettingStatusListener(Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;)Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;
@@ -79,7 +79,7 @@
 
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;->onStatusChanged(Lcom/transsion/camera/app/common/IApp$State;)V
 
-    .line 211
+    .line 219
     :cond_25
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$1;->this$0:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;
 

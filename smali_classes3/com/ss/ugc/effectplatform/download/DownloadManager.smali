@@ -190,7 +190,7 @@
 
     const-wide/16 v15, -0x1
 
-    if-eqz v2, :cond_1d0
+    if-eqz v2, :cond_1d1
 
     if-eqz v11, :cond_40
 
@@ -548,7 +548,7 @@
 
     invoke-virtual {v12, v4, v5}, Lcom/ss/ugc/effectplatform/download/DownloadResult;->setDownloadTimeMillsCost(J)V
 
-    if-eqz v0, :cond_1b2
+    if-eqz v0, :cond_1b3
 
     .line 84
     new-instance v2, Lcom/ss/ugc/effectplatform/exception/NetException;
@@ -563,7 +563,7 @@
 
     if-eqz v5, :cond_197
 
-    goto :goto_1ac
+    goto :goto_1ad
 
     .line 85
     :cond_197
@@ -571,7 +571,7 @@
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v6, "status code is "
+    const-string/jumbo v6, "status code is "
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -586,13 +586,13 @@
     move-result-object v5
 
     .line 84
-    :goto_1ac
+    :goto_1ad
     invoke-direct {v2, v4, v5}, Lcom/ss/ugc/effectplatform/exception/NetException;-><init>(ILjava/lang/String;)V
 
     invoke-virtual {v12, v2}, Lcom/ss/ugc/effectplatform/download/DownloadResult;->setDownloadException(Ljava/lang/Exception;)V
 
     .line 87
-    :cond_1b2
+    :cond_1b3
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -613,16 +613,16 @@
 
     invoke-direct {v1, v0, v2, v3}, Lcom/ss/ugc/effectplatform/download/DownloadManager;->printLog(Ljava/lang/String;J)V
 
-    if-eqz v11, :cond_1cf
+    if-eqz v11, :cond_1d0
 
     .line 88
     invoke-interface {v11, v12}, Lcom/ss/ugc/effectplatform/download/DownloadListener;->onFinish(Lcom/ss/ugc/effectplatform/download/DownloadResult;)V
 
-    :cond_1cf
+    :cond_1d0
     return-wide v15
 
     .line 171
-    :cond_1d0
+    :cond_1d1
     invoke-virtual {v0}, Lbytekn/foundation/concurrent/clock/DefaultClock;->getCurrentTimeMillis()J
 
     move-result-wide v4
@@ -661,11 +661,11 @@
 
     invoke-direct {v1, v0, v2, v3}, Lcom/ss/ugc/effectplatform/download/DownloadManager;->printLog(Ljava/lang/String;J)V
 
-    if-eqz v11, :cond_1ff
+    if-eqz v11, :cond_200
 
     .line 174
     invoke-interface {v11, v12}, Lcom/ss/ugc/effectplatform/download/DownloadListener;->onFinish(Lcom/ss/ugc/effectplatform/download/DownloadResult;)V
 
-    :cond_1ff
+    :cond_200
     return-wide v15
 .end method

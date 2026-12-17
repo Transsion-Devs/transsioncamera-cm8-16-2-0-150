@@ -291,7 +291,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "start isPause:"
+    const-string/jumbo v2, "start isPause:"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -324,7 +324,7 @@
     .line 81
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/ui/view/ThumbnailTransitionView;->mIsPause:Z
 
-    if-eqz v0, :cond_3a
+    if-eqz v0, :cond_3b
 
     const/4 v0, 0x0
 
@@ -342,7 +342,7 @@
 
     return-void
 
-    :cond_3a
+    :cond_3b
     const/4 v0, 0x1
 
     .line 85
@@ -661,7 +661,7 @@
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string p4, "startAnima bitmap = "
+    const-string/jumbo p4, "startAnima bitmap = "
 
     invoke-virtual {p3, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

@@ -28,7 +28,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/qrcode/QRcode;Ljava/lang/String;Ljava/lang/Object;[Z[Z)V
     .registers 6
 
-    .line 510
+    .line 504
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$3;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
 
     iput-object p3, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$3;->val$lock:Ljava/lang/Object;
@@ -51,7 +51,7 @@
 
     const/4 v1, 0x0
 
-    .line 514
+    .line 508
     :try_start_2
     iget-object v2, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$3;->val$lock:Ljava/lang/Object;
 
@@ -59,13 +59,13 @@
     :try_end_5
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_5} :catch_53
 
-    .line 515
+    .line 509
     :try_start_5
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v3
 
-    .line 516
+    .line 510
     iget-object v5, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$3;->val$initResult:[Z
 
     iget-object v6, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$3;->this$0:Lcom/transsion/camera/feature/setting/qrcode/QRcode;
@@ -80,24 +80,24 @@
 
     aput-boolean v6, v5, v1
 
-    .line 517
+    .line 511
     iget-object v5, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$3;->val$completed:[Z
 
     aput-boolean v0, v5, v1
 
-    .line 518
+    .line 512
     iget-object v5, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$3;->val$lock:Ljava/lang/Object;
 
     invoke-virtual {v5}, Ljava/lang/Object;->notifyAll()V
 
-    .line 519
+    .line 513
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v5
 
     sub-long/2addr v5, v3
 
-    .line 520
+    .line 514
     invoke-static {}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v3
@@ -132,7 +132,7 @@
 
     invoke-static {v3, v4}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 521
+    .line 515
     monitor-exit v2
 
     return-void
@@ -152,7 +152,7 @@
     :catch_53
     move-exception v2
 
-    .line 523
+    .line 517
     invoke-static {}, Lcom/transsion/camera/feature/setting/qrcode/QRcode;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v3
@@ -177,23 +177,23 @@
 
     invoke-static {v3, v2}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 524
+    .line 518
     iget-object v2, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$3;->val$lock:Ljava/lang/Object;
 
     monitor-enter v2
 
-    .line 525
+    .line 519
     :try_start_73
     iget-object v3, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$3;->val$completed:[Z
 
     aput-boolean v0, v3, v1
 
-    .line 526
+    .line 520
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/qrcode/QRcode$3;->val$lock:Ljava/lang/Object;
 
     invoke-virtual {p0}, Ljava/lang/Object;->notifyAll()V
 
-    .line 527
+    .line 521
     monitor-exit v2
 
     return-void

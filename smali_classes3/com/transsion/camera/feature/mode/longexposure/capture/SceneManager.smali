@@ -123,7 +123,7 @@
     .registers 4
 
     .line 53
-    const-string v0, "star"
+    const-string/jumbo v0, "star"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -131,31 +131,31 @@
 
     const/4 v1, -0x1
 
-    if-eqz v0, :cond_d
+    if-eqz v0, :cond_e
 
     const/4 p0, 0x3
 
-    if-ge p1, p0, :cond_1a
+    if-ge p1, p0, :cond_1c
 
     return v1
 
     .line 57
-    :cond_d
-    const-string v0, "stellartrack"
+    :cond_e
+    const-string/jumbo v0, "stellartrack"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_1a
+    if-eqz p0, :cond_1c
 
     const/16 p0, 0xa
 
-    if-ge p1, p0, :cond_1a
+    if-ge p1, p0, :cond_1c
 
     return v1
 
-    :cond_1a
+    :cond_1c
     const/4 p0, 0x0
 
     return p0

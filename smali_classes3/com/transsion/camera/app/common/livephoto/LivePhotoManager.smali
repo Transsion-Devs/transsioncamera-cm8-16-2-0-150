@@ -416,7 +416,7 @@
     .line 149
     sget-object v0, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startLiveShot"
+    const-string/jumbo v1, "startLiveShot"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -426,7 +426,7 @@
     monitor-enter v0
 
     .line 152
-    :try_start_a
+    :try_start_b
     iget v1, p0, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->mPreviewWidth:I
 
     iget v2, p0, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->mPreviewHeight:I
@@ -434,31 +434,31 @@
     invoke-direct {p0, v1, v2}, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->isValidPreviewSize(II)Z
 
     move-result v1
-    :try_end_12
-    .catch Ljava/lang/Exception; {:try_start_a .. :try_end_12} :catch_3c
-    .catchall {:try_start_a .. :try_end_12} :catchall_16
+    :try_end_13
+    .catch Ljava/lang/Exception; {:try_start_b .. :try_end_13} :catch_3d
+    .catchall {:try_start_b .. :try_end_13} :catchall_17
 
-    if-nez v1, :cond_18
+    if-nez v1, :cond_19
 
     .line 153
-    :try_start_14
+    :try_start_15
     monitor-exit v0
-    :try_end_15
-    .catchall {:try_start_14 .. :try_end_15} :catchall_16
+    :try_end_16
+    .catchall {:try_start_15 .. :try_end_16} :catchall_17
 
     return-void
 
-    :catchall_16
+    :catchall_17
     move-exception p0
 
-    goto :goto_76
+    goto :goto_78
 
     .line 155
-    :cond_18
-    :try_start_18
+    :cond_19
+    :try_start_19
     iget-object v1, p0, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->mLiveMediaRecorder:Lcom/transsion/camera/app/common/livephoto/AbstractLiveMediaRecorder;
 
-    if-nez v1, :cond_3e
+    if-nez v1, :cond_3f
 
     .line 156
     const-string v1, "com.transsion.camera.feature.setting.livephoto.LiveMediaRecorder"
@@ -493,24 +493,24 @@
 
     iput-object v1, p0, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->mLiveMediaRecorder:Lcom/transsion/camera/app/common/livephoto/AbstractLiveMediaRecorder;
 
-    goto :goto_3e
+    goto :goto_3f
 
-    :catch_3c
+    :catch_3d
     move-exception p0
 
-    goto :goto_5e
+    goto :goto_5f
 
     .line 159
-    :cond_3e
-    :goto_3e
+    :cond_3f
+    :goto_3f
     iget-object v1, p0, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->mLiveMediaRecorder:Lcom/transsion/camera/app/common/livephoto/AbstractLiveMediaRecorder;
 
-    if-eqz v1, :cond_45
+    if-eqz v1, :cond_46
 
     .line 160
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/livephoto/AbstractLiveMediaRecorder;->start()V
 
-    :cond_45
+    :cond_46
     const/4 v1, 0x1
 
     .line 162
@@ -523,7 +523,7 @@
 
     iget-boolean v1, v1, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsLivePhotoMovementLocusSupport:Z
 
-    if-nez v1, :cond_58
+    if-nez v1, :cond_59
 
     .line 164
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
@@ -532,29 +532,29 @@
 
     iget-boolean v1, v1, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsLivePhotoAIFrameSelectionSupport:Z
 
-    if-eqz v1, :cond_74
+    if-eqz v1, :cond_76
 
     .line 165
-    :cond_58
+    :cond_59
     iget-object p0, p0, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->mFrameInfoLogger:Lcom/transsion/camera/app/common/livephoto/LivePhotoFrameInfoLogger;
 
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/livephoto/LivePhotoFrameInfoLogger;->start()V
-    :try_end_5d
-    .catch Ljava/lang/Exception; {:try_start_18 .. :try_end_5d} :catch_3c
-    .catchall {:try_start_18 .. :try_end_5d} :catchall_16
+    :try_end_5e
+    .catch Ljava/lang/Exception; {:try_start_19 .. :try_end_5e} :catch_3d
+    .catchall {:try_start_19 .. :try_end_5e} :catchall_17
 
-    goto :goto_74
+    goto :goto_76
 
     .line 168
-    :goto_5e
-    :try_start_5e
+    :goto_5f
+    :try_start_5f
     sget-object v1, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "startLiveShot: "
+    const-string/jumbo v3, "startLiveShot: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -567,16 +567,16 @@
     invoke-static {v1, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 170
-    :cond_74
-    :goto_74
+    :cond_76
+    :goto_76
     monitor-exit v0
 
     return-void
 
-    :goto_76
+    :goto_78
     monitor-exit v0
-    :try_end_77
-    .catchall {:try_start_5e .. :try_end_77} :catchall_16
+    :try_end_79
+    .catchall {:try_start_5f .. :try_end_79} :catchall_17
 
     throw p0
 .end method
@@ -611,7 +611,7 @@
     .line 191
     sget-object v0, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopLiveShot"
+    const-string/jumbo v1, "stopLiveShot"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -621,10 +621,10 @@
     monitor-enter v0
 
     .line 193
-    :try_start_a
+    :try_start_b
     iget-object v1, p0, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->mLiveMediaRecorder:Lcom/transsion/camera/app/common/livephoto/AbstractLiveMediaRecorder;
 
-    if-eqz v1, :cond_1c
+    if-eqz v1, :cond_1d
 
     .line 194
     invoke-virtual {v1}, Lcom/transsion/camera/app/common/livephoto/AbstractLiveMediaRecorder;->stop()V
@@ -639,15 +639,15 @@
     .line 196
     iput-object v1, p0, Lcom/transsion/camera/app/common/livephoto/LivePhotoManager;->mLiveMediaRecorder:Lcom/transsion/camera/app/common/livephoto/AbstractLiveMediaRecorder;
 
-    goto :goto_1c
+    goto :goto_1d
 
-    :catchall_1a
+    :catchall_1b
     move-exception p0
 
-    goto :goto_26
+    goto :goto_27
 
-    :cond_1c
-    :goto_1c
+    :cond_1d
+    :goto_1d
     const/4 v1, 0x0
 
     .line 198
@@ -663,10 +663,10 @@
 
     return-void
 
-    :goto_26
+    :goto_27
     monitor-exit v0
-    :try_end_27
-    .catchall {:try_start_a .. :try_end_27} :catchall_1a
+    :try_end_28
+    .catchall {:try_start_b .. :try_end_28} :catchall_1b
 
     throw p0
 .end method

@@ -200,15 +200,15 @@
 
 .field public static ai_art_museum_travel_volcano:I = 0x7f0801f1
 
-.field public static ic_ai_art_museum_mode:I = 0x7f080383
+.field public static ic_ai_art_museum_mode:I = 0x7f080398
 
-.field public static ic_ai_art_museum_partial_guide_content:I = 0x7f080384
+.field public static ic_ai_art_museum_partial_guide_content:I = 0x7f080399
 
-.field public static ic_ai_art_museum_style_guide_content:I = 0x7f080385
+.field public static ic_ai_art_museum_style_guide_content:I = 0x7f08039a
 
-.field public static ic_ai_art_museum_travel_guide_content:I = 0x7f080386
+.field public static ic_ai_art_museum_travel_guide_content:I = 0x7f08039b
 
-.field public static ic_ic_ai_art_museum_progressbar_drawable:I = 0x7f0804fa
+.field public static ic_ic_ai_art_museum_progressbar_drawable:I = 0x7f080510
 
 
 # direct methods

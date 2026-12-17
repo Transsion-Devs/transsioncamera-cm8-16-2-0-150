@@ -123,7 +123,7 @@
     move-result-object v4
 
     .line 114
-    const-string v5, "status"
+    const-string/jumbo v5, "status"
 
     invoke-static {v5, v4}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
 
@@ -136,11 +136,11 @@
 
     move-result-object v5
 
-    if-eqz v5, :cond_44
+    if-eqz v5, :cond_45
 
     move-object v1, v5
 
-    :cond_44
+    :cond_45
     invoke-static {v2, v1}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
 
     move-result-object v1
@@ -157,7 +157,7 @@
     .line 118
     iget p0, p0, Lcom/ss/ugc/effectplatform/task/DefaultModelsMappingConfig$1;->$businessId:I
 
-    if-lez p0, :cond_5d
+    if-lez p0, :cond_5e
 
     .line 119
     const-string v1, "busi_id"
@@ -168,6 +168,6 @@
 
     invoke-interface {v0, v1, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    :cond_5d
+    :cond_5e
     return-object v0
 .end method

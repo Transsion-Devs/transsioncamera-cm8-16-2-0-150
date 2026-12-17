@@ -154,7 +154,7 @@
 .method private checkSupportBillionSize()Z
     .registers 3
 
-    .line 441
+    .line 444
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->mPictureSize:Lcom/transsion/camera/feature/setting/picturesize/PictureSize;
 
     const-string v1, "key_super_definition"
@@ -167,7 +167,7 @@
 
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->mPictureSize:Lcom/transsion/camera/feature/setting/picturesize/PictureSize;
 
-    .line 442
+    .line 445
     invoke-virtual {p0, v1}, Lcom/transsion/camera/feature/setting/picturesize/PictureSize;->queryEntryValues(Ljava/lang/String;)Ljava/util/List;
 
     move-result-object p0
@@ -944,7 +944,7 @@
 .method private setStreamIdCallback(Lcom/transsion/camera/adapter/CameraProxy;)V
     .registers 3
 
-    .line 429
+    .line 432
     iget-boolean v0, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->mSatSupport:Z
 
     if-eqz v0, :cond_e
@@ -953,14 +953,14 @@
 
     if-nez v0, :cond_e
 
-    .line 430
+    .line 433
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->mStreamIdCallback:Lcom/transsion/camera/adapter/CameraProxy$StreamIdCallback;
 
     invoke-virtual {p1, p0}, Lcom/transsion/camera/adapter/CameraProxy;->registerStreamIdCallback(Lcom/transsion/camera/adapter/CameraProxy$StreamIdCallback;)V
 
     return-void
 
-    .line 432
+    .line 435
     :cond_e
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->mStreamIdCallback:Lcom/transsion/camera/adapter/CameraProxy$StreamIdCallback;
 
@@ -2068,7 +2068,7 @@
 .method public updatePreviewState(Z)V
     .registers 2
 
-    .line 437
+    .line 440
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->mPreviewStopped:Z
 
     return-void
@@ -2084,7 +2084,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    if-eqz p1, :cond_4a
+    if-eqz p1, :cond_52
 
     .line 416
     invoke-static {p1}, Landroid/util/Size;->parseSize(Ljava/lang/String;)Landroid/util/Size;
@@ -2118,10 +2118,20 @@
     .line 419
     iget-boolean p1, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->hasBillionPixelSize:Z
 
-    if-eqz p1, :cond_42
+    if-eqz p1, :cond_4a
 
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->mPictureSize:Lcom/transsion/camera/feature/setting/picturesize/PictureSize;
 
+    .line 420
+    invoke-virtual {p1}, Lcom/transsion/camera/feature/setting/picturesize/PictureSize;->isSupportSuperDefinition()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_4a
+
+    iget-object p1, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->mPictureSize:Lcom/transsion/camera/feature/setting/picturesize/PictureSize;
+
+    .line 421
     invoke-virtual {p1}, Lcom/transsion/camera/feature/setting/picturesize/PictureSize;->getSuperDefinitionValueInDataStore()Ljava/lang/String;
 
     move-result-object p1
@@ -2132,15 +2142,16 @@
 
     move-result p1
 
-    if-nez p1, :cond_42
+    if-nez p1, :cond_4a
 
+    .line 422
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/PictureSizeHelper;->isFullRatio(D)Z
 
     move-result p1
 
-    if-nez p1, :cond_42
+    if-nez p1, :cond_4a
 
-    .line 420
+    .line 423
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->mSupportedHDThumbnailSizes:Ljava/util/List;
 
     invoke-direct {p0, p1, v1, v2}, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->getMaxThumbnailSizeForSupport(Ljava/util/List;D)Landroid/util/Size;
@@ -2149,10 +2160,10 @@
 
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->mThumbnailSize:Landroid/util/Size;
 
-    goto :goto_4a
+    goto :goto_52
 
-    .line 422
-    :cond_42
+    .line 425
+    :cond_4a
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->mSupportedThumbnailSizes:Ljava/util/List;
 
     invoke-direct {p0, p1, v1, v2}, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->getMaxThumbnailSizeForSupport(Ljava/util/List;D)Landroid/util/Size;
@@ -2161,9 +2172,9 @@
 
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/picturesize/PictureSizeParametersConfig;->mThumbnailSize:Landroid/util/Size;
 
-    .line 425
-    :cond_4a
-    :goto_4a
+    .line 428
+    :cond_52
+    :goto_52
     const-string/jumbo p0, "updateThumbnailSize-"
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V

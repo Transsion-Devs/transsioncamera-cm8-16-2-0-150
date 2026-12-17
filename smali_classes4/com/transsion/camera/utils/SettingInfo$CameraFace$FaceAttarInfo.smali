@@ -61,10 +61,10 @@
 .method public constructor <init>(I)V
     .registers 2
 
-    .line 3228
+    .line 3248
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 3229
+    .line 3249
     iput p1, p0, Lcom/transsion/camera/utils/SettingInfo$CameraFace$FaceAttarInfo;->mId:I
 
     return-void
@@ -85,7 +85,7 @@
 
     move v3, p3
 
-    .line 3241
+    .line 3261
     invoke-direct/range {v0 .. v5}, Lcom/transsion/camera/utils/SettingInfo$CameraFace$FaceAttarInfo;-><init>(IIIII)V
 
     return-void
@@ -94,26 +94,26 @@
 .method public constructor <init>(IIIII)V
     .registers 6
 
-    .line 3232
+    .line 3252
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 3233
+    .line 3253
     iput p1, p0, Lcom/transsion/camera/utils/SettingInfo$CameraFace$FaceAttarInfo;->mId:I
 
-    .line 3234
+    .line 3254
     iput p2, p0, Lcom/transsion/camera/utils/SettingInfo$CameraFace$FaceAttarInfo;->mGender:I
 
-    .line 3235
+    .line 3255
     iput p3, p0, Lcom/transsion/camera/utils/SettingInfo$CameraFace$FaceAttarInfo;->mAge:I
 
     int-to-float p1, p4
 
-    .line 3236
+    .line 3256
     iput p1, p0, Lcom/transsion/camera/utils/SettingInfo$CameraFace$FaceAttarInfo;->mDx:F
 
     int-to-float p1, p5
 
-    .line 3237
+    .line 3257
     iput p1, p0, Lcom/transsion/camera/utils/SettingInfo$CameraFace$FaceAttarInfo;->mDy:F
 
     return-void

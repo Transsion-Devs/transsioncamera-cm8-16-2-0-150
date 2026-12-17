@@ -627,21 +627,21 @@
     .line 1076
     iput p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->TYPE_SKIN:I
 
-    .line 2281
+    .line 2283
     new-instance p2, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$10;
 
     invoke-direct {p2, p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$10;-><init>(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)V
 
     iput-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mSkinColorValueStore:Lcom/transsion/camera/app/ui/widget/skincolor/SkinColorMenu$IValueStore;
 
-    .line 2298
+    .line 2300
     new-instance p2, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;
 
     invoke-direct {p2, p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;-><init>(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)V
 
     iput-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mSkinColorMenuListener:Lcom/transsion/camera/app/ui/widget/skincolor/SkinColorMenu$ISkinColorMenuListener;
 
-    .line 2451
+    .line 2453
     new-instance p2, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$12;
 
     invoke-direct {p2, p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$12;-><init>(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)V
@@ -2405,7 +2405,7 @@
 .method private isExpandedOrLRHoverState()Z
     .registers 3
 
-    .line 2276
+    .line 2278
     iget p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mScreenFormType:I
 
     const/4 v0, 0x1
@@ -2435,7 +2435,7 @@
 .method private isExpandedState()Z
     .registers 2
 
-    .line 2435
+    .line 2437
     iget p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mScreenFormType:I
 
     const/4 v0, 0x1
@@ -2882,7 +2882,7 @@
 
     return-void
 
-    .line 2421
+    .line 2423
     :cond_3
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mShowAnimatorSet:Landroid/animation/AnimatorSet;
 
@@ -2890,15 +2890,15 @@
 
     const/4 v0, 0x0
 
-    .line 2423
+    .line 2425
     invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
 
     const/4 v0, 0x0
 
-    .line 2424
+    .line 2426
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 2426
+    .line 2428
     new-instance v0, Landroid/animation/AnimatorSet;
 
     invoke-direct {v0}, Landroid/animation/AnimatorSet;-><init>()V
@@ -2907,7 +2907,7 @@
 
     const/4 v0, 0x2
 
-    .line 2427
+    .line 2429
     new-array v0, v0, [F
 
     fill-array-data v0, :array_40
@@ -2918,19 +2918,19 @@
 
     move-result-object p1
 
-    .line 2428
+    .line 2430
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mInterpolator:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {p1, v0}, Landroid/animation/Animator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 2429
+    .line 2431
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mShowAnimatorSet:Landroid/animation/AnimatorSet;
 
     const-wide/16 v1, 0x96
 
     invoke-virtual {v0, v1, v2}, Landroid/animation/AnimatorSet;->setStartDelay(J)V
 
-    .line 2430
+    .line 2432
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mShowAnimatorSet:Landroid/animation/AnimatorSet;
 
     const-wide/16 v1, 0xfa
@@ -2941,7 +2941,7 @@
 
     invoke-virtual {v0, p1}, Landroid/animation/AnimatorSet;->play(Landroid/animation/Animator;)Landroid/animation/AnimatorSet$Builder;
 
-    .line 2431
+    .line 2433
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mShowAnimatorSet:Landroid/animation/AnimatorSet;
 
     invoke-virtual {p0}, Landroid/animation/AnimatorSet;->start()V
@@ -3154,7 +3154,7 @@
 .method private updateIconBackgroundView(Landroid/widget/FrameLayout;)V
     .registers 5
 
-    if-eqz p1, :cond_2f
+    if-eqz p1, :cond_39
 
     .line 2183
     new-instance p0, Lcom/transsion/camera/app/common/storage/DataStore;
@@ -3165,71 +3165,83 @@
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/app/common/storage/DataStore;-><init>(Landroid/content/Context;)V
 
-    .line 2184
-    const-string v0, "key_picture_ratio"
+    .line 2186
+    invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
+
+    move-result-object v0
+
+    iget-boolean v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsPictureRatioCustomizedIndia:Z
+
+    .line 2185
+    invoke-static {v0}, Lcom/transsion/camera/utils/PictureSizeHelper;->getPictureRatioDefaultForStore(Z)Ljava/lang/String;
+
+    move-result-object v0
 
     const-string v1, "_global_scope"
 
-    const-string v2, "4:3"
+    .line 2184
+    const-string v2, "key_picture_ratio"
 
-    invoke-virtual {p0, v0, v2, v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p0, v2, v0, v1}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 2186
-    invoke-static {p0, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+    .line 2188
+    const-string v0, "4:3"
+
+    invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-nez v0, :cond_2a
+    if-nez v0, :cond_34
 
     const-string v0, "1:1"
 
-    .line 2187
+    .line 2189
     invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_24
+    if-eqz p0, :cond_2e
 
-    goto :goto_2a
+    goto :goto_34
 
-    .line 2191
-    :cond_24
+    .line 2193
+    :cond_2e
     sget p0, Lcom/transsion/camera/featurelibs/commonwidget/R$drawable;->ic_mu_item_background_black_light_ui5:I
 
     invoke-virtual {p1, p0}, Landroid/view/View;->setBackgroundResource(I)V
 
     return-void
 
-    .line 2188
-    :cond_2a
-    :goto_2a
+    .line 2190
+    :cond_34
+    :goto_34
     sget p0, Lcom/transsion/camera/featurelibs/commonwidget/R$drawable;->ic_mu_item_background_black_dark_ui5:I
 
     invoke-virtual {p1, p0}, Landroid/view/View;->setBackgroundResource(I)V
 
-    :cond_2f
+    :cond_39
     return-void
 .end method
 
 .method private updateItemDecoration(I)V
     .registers 4
 
-    .line 2439
+    .line 2441
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 2442
+    .line 2444
     :cond_5
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mItemDecoration:Lcom/transsion/camera/feature/mode/pmaster/ui/PMaterItemDecoration;
 
     invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->removeItemDecoration(Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;)V
 
-    .line 2443
+    .line 2445
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mItemDecorationFlip:Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;
@@ -3240,7 +3252,7 @@
 
     if-ne p1, v0, :cond_1c
 
-    .line 2445
+    .line 2447
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mItemDecorationFlip:Landroidx/recyclerview/widget/RecyclerView$ItemDecoration;
@@ -3249,7 +3261,7 @@
 
     return-void
 
-    .line 2447
+    .line 2449
     :cond_1c
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
@@ -3395,7 +3407,7 @@
 .method private updateRotation(IIZ)V
     .registers 7
 
-    .line 2243
+    .line 2245
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result v0
@@ -3407,7 +3419,7 @@
     :cond_7
     const/4 v0, 0x0
 
-    .line 2247
+    .line 2249
     :goto_8
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
@@ -3417,14 +3429,14 @@
 
     if-ge v0, v1, :cond_2e
 
-    .line 2248
+    .line 2250
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 2249
+    .line 2251
     iget-object v2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mRecyclerView:Landroidx/recyclerview/widget/RecyclerView;
 
     invoke-virtual {v2, v1}, Landroidx/recyclerview/widget/RecyclerView;->findContainingViewHolder(Landroid/view/View;)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
@@ -3437,7 +3449,7 @@
 
     goto :goto_2b
 
-    .line 2253
+    .line 2255
     :cond_21
     invoke-virtual {v1}, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->getBindingAdapterPosition()I
 
@@ -3447,7 +3459,7 @@
 
     goto :goto_2b
 
-    .line 2257
+    .line 2259
     :cond_28
     invoke-virtual {v1, p1, p2, p3}, Lcom/transsion/camera/feature/mode/pmaster/adapter/ItemVH;->updateRotation(IIZ)V
 
@@ -3521,7 +3533,7 @@
 
     const/4 v3, 0x0
 
-    if-eqz v0, :cond_a5
+    if-eqz v0, :cond_ad
 
     .line 894
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
@@ -3545,7 +3557,7 @@
     .line 895
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
 
-    if-eqz v0, :cond_bd
+    if-eqz v0, :cond_c5
 
     .line 896
     invoke-direct {p0, v2, v3}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->notifyState(IZ)V
@@ -3599,7 +3611,7 @@
     .line 904
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
 
-    if-eqz v0, :cond_bd
+    if-eqz v0, :cond_c5
 
     const/4 v0, 0x2
 
@@ -3613,8 +3625,17 @@
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mMediumFaceBeautySupport:Z
 
-    if-eqz v0, :cond_99
+    if-nez v0, :cond_8a
 
+    invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
+
+    move-result-object v0
+
+    iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mFaceBeautyV3:Z
+
+    if-eqz v0, :cond_a1
+
+    :cond_8a
     const-string v0, "face"
 
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mCurrentFeatureKey:Ljava/lang/String;
@@ -3623,7 +3644,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_99
+    if-eqz v0, :cond_a1
 
     .line 908
     iget-object v4, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
@@ -3641,7 +3662,7 @@
     return-void
 
     .line 910
-    :cond_99
+    :cond_a1
     iget-object v4, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
 
     iget-object v5, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mCurrentFeatureKey:Ljava/lang/String;
@@ -3657,19 +3678,19 @@
     return-void
 
     .line 914
-    :cond_a5
+    :cond_ad
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mCurrentFeatureKey:Ljava/lang/String;
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_b5
+    if-eqz v0, :cond_bd
 
     .line 915
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
 
-    if-eqz v0, :cond_bd
+    if-eqz v0, :cond_c5
 
     .line 916
     invoke-direct {p0, v2, v3}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->notifyState(IZ)V
@@ -3677,17 +3698,17 @@
     return-void
 
     .line 920
-    :cond_b5
+    :cond_bd
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
 
-    if-eqz v0, :cond_bd
+    if-eqz v0, :cond_c5
 
     const/4 v0, 0x1
 
     .line 921
     invoke-direct {p0, v0, v3}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->notifyState(IZ)V
 
-    :cond_bd
+    :cond_c5
     return-void
 .end method
 
@@ -3931,40 +3952,40 @@
 .method private updateSkinColorCardValue(I)V
     .registers 4
 
-    .line 2344
+    .line 2346
     const-string v0, "key_facebeauty_remember"
 
     const/4 v1, 0x0
 
     invoke-virtual {p0, v0, v1}, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->rememberValue(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 2345
+    .line 2347
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mIsFaceBeautyConflictWithMakeUp:Z
 
     if-eqz v0, :cond_f
 
-    .line 2346
+    .line 2348
     const-string v0, "key_makeup_remember"
 
     invoke-virtual {p0, v0, v1}, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->rememberValue(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 2348
+    .line 2350
     :cond_f
     invoke-direct {p0, p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->updateSkinColorSetting(I)V
 
-    .line 2349
+    .line 2351
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->updateSeekBarUI()V
 
     const/4 p1, 0x4
 
     const/4 v0, 0x1
 
-    .line 2351
+    .line 2353
     const-string/jumbo v1, "whiten"
 
     invoke-direct {p0, v1, p1, v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->updateItemProgress(Ljava/lang/String;IZ)V
 
-    .line 2353
+    .line 2355
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     invoke-interface {p1}, Lcom/transsion/camera/app/common/setting/ISetting;->getKey()Ljava/lang/String;
@@ -4094,7 +4115,7 @@
 .method private updateSkinColorSetting(I)V
     .registers 6
 
-    .line 2357
+    .line 2359
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -4113,7 +4134,7 @@
 
     invoke-virtual {v0, v2, p1, v1, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 2358
+    .line 2360
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     const/4 v0, 0x4
@@ -4132,7 +4153,7 @@
 
     invoke-virtual {p1, v2, v0, v1, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 2359
+    .line 2361
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     const-string p1, "custom"
@@ -4277,7 +4298,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_b7
+    if-eqz v0, :cond_c1
 
     .line 359
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
@@ -4303,13 +4324,13 @@
 
     invoke-direct {p0, p1, p2, v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->updateItemProgress(Ljava/lang/String;IZ)V
 
-    goto :goto_af
+    goto :goto_b9
 
     .line 362
     :cond_66
     iget-object p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
 
-    if-eqz p2, :cond_af
+    if-eqz p2, :cond_b9
 
     .line 363
     invoke-direct {p0, p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->getDefaultValue(Ljava/lang/String;)Ljava/lang/String;
@@ -4355,15 +4376,32 @@
 
     iget-boolean p2, p2, Lcom/transsion/camera/app/common/CommonConfigUtil;->mMediumFaceBeautySupport:Z
 
-    if-eqz p2, :cond_a5
+    if-nez p2, :cond_9c
 
+    invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
+
+    move-result-object p2
+
+    iget-boolean p2, p2, Lcom/transsion/camera/app/common/CommonConfigUtil;->mFaceBeautyV3:Z
+
+    if-eqz p2, :cond_9a
+
+    goto :goto_9c
+
+    :cond_9a
+    move-object v1, p1
+
+    goto :goto_b0
+
+    :cond_9c
+    :goto_9c
     const-string p2, "face"
 
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p2
 
-    if-eqz p2, :cond_a5
+    if-eqz p2, :cond_9a
 
     .line 370
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
@@ -4378,12 +4416,10 @@
 
     invoke-interface/range {v0 .. v6}, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;->notifyProgress(Ljava/lang/String;IIIILjava/lang/String;)V
 
-    goto :goto_af
-
-    :cond_a5
-    move-object v1, p1
+    goto :goto_b9
 
     .line 372
+    :goto_b0
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
 
     const/4 v3, 0x0
@@ -4395,8 +4431,8 @@
     invoke-interface/range {v0 .. v6}, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;->notifyProgress(Ljava/lang/String;IIIILjava/lang/String;)V
 
     .line 376
-    :cond_af
-    :goto_af
+    :cond_b9
+    :goto_b9
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     const-string p1, "custom"
@@ -4405,7 +4441,7 @@
 
     return-void
 
-    :cond_b7
+    :cond_c1
     move-object v1, p1
 
     .line 377
@@ -4415,7 +4451,7 @@
 
     move-result p2
 
-    if-eqz p2, :cond_c6
+    if-eqz p2, :cond_d0
 
     .line 381
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mSetting:Lcom/transsion/camera/app/common/setting/ISetting;
@@ -4425,7 +4461,7 @@
     return-void
 
     .line 386
-    :cond_c6
+    :cond_d0
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     const-string p1, "off"
@@ -5672,12 +5708,12 @@
 .method public previewRatioChange()V
     .registers 1
 
-    .line 2198
+    .line 2200
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mRecyclerViewAdapter:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$RecyclerViewAdapter;
 
     if-eqz p0, :cond_7
 
-    .line 2199
+    .line 2201
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$RecyclerViewAdapter;->previewRatioChange()V
 
     :cond_7
@@ -6659,12 +6695,12 @@
 .method public updateLayout(II)V
     .registers 5
 
-    .line 2204
+    .line 2206
     iget v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mScreenFormType:I
 
     if-eq v0, p1, :cond_15
 
-    .line 2208
+    .line 2210
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mIsVipMode:Z
 
     iget-object v1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mContext:Landroid/content/Context;
@@ -6679,14 +6715,14 @@
 
     if-eqz v0, :cond_15
 
-    .line 2209
+    .line 2211
     invoke-virtual {v0, p1}, Lcom/transsion/camera/app/common/ui/helper/ScrollHelper;->onScreenFormChanged(I)V
 
-    .line 2212
+    .line 2214
     :cond_15
     iput p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mScreenFormType:I
 
-    .line 2213
+    .line 2215
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result v0
@@ -6710,7 +6746,7 @@
 
     goto :goto_2d
 
-    .line 2218
+    .line 2220
     :cond_2a
     iput p2, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mOrientation:I
 
@@ -6720,19 +6756,19 @@
     :goto_2d
     const/4 v0, 0x0
 
-    .line 2216
+    .line 2218
     iput v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mOrientation:I
 
-    .line 2221
+    .line 2223
     :goto_30
     invoke-direct {p0, p1}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->updateItemDecoration(I)V
 
-    .line 2223
+    .line 2225
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mDialog:Lcom/transsion/camera/app/ui/widget/ConfirmDialog;
 
     if-eqz p1, :cond_4b
 
-    .line 2224
+    .line 2226
     invoke-virtual {p1}, Landroid/app/Fragment;->isAdded()Z
 
     move-result p1
@@ -6745,7 +6781,7 @@
 
     if-ne p1, v0, :cond_4b
 
-    .line 2225
+    .line 2227
     :cond_42
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mDialog:Lcom/transsion/camera/app/ui/widget/ConfirmDialog;
 
@@ -6755,7 +6791,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/ui/widget/ConfirmDialog;->updateDialogLayout(II)V
 
-    .line 2229
+    .line 2231
     :cond_4b
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
@@ -6765,17 +6801,17 @@
 
     if-nez p1, :cond_5a
 
-    .line 2230
+    .line 2232
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mRecyclerViewAdapter:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$RecyclerViewAdapter;
 
     if-eqz p1, :cond_61
 
-    .line 2231
+    .line 2233
     invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyDataSetChanged()V
 
     goto :goto_61
 
-    .line 2234
+    .line 2236
     :cond_5a
     iget p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mScreenFormType:I
 
@@ -6783,14 +6819,14 @@
 
     invoke-direct {p0, p1, v1, v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->updateRotation(IIZ)V
 
-    .line 2237
+    .line 2239
     :cond_61
     :goto_61
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mSkinSecondMenu:Lcom/transsion/camera/feature/mode/pmaster/ui/PMasterSkinSecondMenu;
 
     if-eqz p0, :cond_68
 
-    .line 2238
+    .line 2240
     invoke-virtual {p0, p2, v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/PMasterSkinSecondMenu;->setOrientation(IZ)V
 
     :cond_68
@@ -6888,7 +6924,7 @@
 
     const/4 v6, -0x1
 
-    sparse-switch v0, :sswitch_data_118
+    sparse-switch v0, :sswitch_data_120
 
     goto :goto_46
 
@@ -6937,9 +6973,9 @@
     :goto_46
     const/4 p1, 0x3
 
-    packed-switch v6, :pswitch_data_126
+    packed-switch v6, :pswitch_data_12e
 
-    goto/16 :goto_113
+    goto/16 :goto_11b
 
     .line 1656
     :pswitch_4c
@@ -6993,12 +7029,12 @@
     .line 1671
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
 
-    if-eqz p1, :cond_113
+    if-eqz p1, :cond_11b
 
     .line 1672
     invoke-direct {p0, v5, v5}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->notifyState(IZ)V
 
-    goto/16 :goto_113
+    goto/16 :goto_11b
 
     .line 1677
     :pswitch_7d
@@ -7064,12 +7100,12 @@
     .line 1683
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
 
-    if-eqz v0, :cond_113
+    if-eqz v0, :cond_11b
 
     .line 1684
     invoke-direct {p0, p1, v5}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->notifyState(IZ)V
 
-    goto :goto_113
+    goto :goto_11b
 
     .line 1687
     :cond_bd
@@ -7118,7 +7154,7 @@
     .line 1692
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
 
-    if-eqz p1, :cond_113
+    if-eqz p1, :cond_11b
 
     .line 1693
     invoke-direct {p0, v4, v5}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->notifyState(IZ)V
@@ -7130,8 +7166,17 @@
 
     iget-boolean p1, p1, Lcom/transsion/camera/app/common/CommonConfigUtil;->mMediumFaceBeautySupport:Z
 
-    if-eqz p1, :cond_108
+    if-nez p1, :cond_f9
 
+    invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
+
+    move-result-object p1
+
+    iget-boolean p1, p1, Lcom/transsion/camera/app/common/CommonConfigUtil;->mFaceBeautyV3:Z
+
+    if-eqz p1, :cond_110
+
+    :cond_f9
     const-string p1, "face"
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mCurrentFeatureKey:Ljava/lang/String;
@@ -7140,7 +7185,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_108
+    if-eqz p1, :cond_110
 
     .line 1696
     iget-object v6, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
@@ -7155,10 +7200,10 @@
 
     invoke-interface/range {v6 .. v12}, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;->notifyProgress(Ljava/lang/String;IIIILjava/lang/String;)V
 
-    goto :goto_113
+    goto :goto_11b
 
     .line 1698
-    :cond_108
+    :cond_110
     iget-object v6, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mITopUI:Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;
 
     iget-object v7, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->mCurrentFeatureKey:Ljava/lang/String;
@@ -7172,22 +7217,22 @@
     invoke-interface/range {v6 .. v12}, Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/ITopUI;->notifyProgress(Ljava/lang/String;IIIILjava/lang/String;)V
 
     .line 1707
-    :cond_113
-    :goto_113
+    :cond_11b
+    :goto_11b
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->hideAutoHint()V
 
     return-void
 
     nop
 
-    :sswitch_data_118
+    :sswitch_data_120
     .sparse-switch
         -0x5069748f -> :sswitch_3c
         0x1ad6f -> :sswitch_33
         0x2db0a4 -> :sswitch_2a
     .end sparse-switch
 
-    :pswitch_data_126
+    :pswitch_data_12e
     .packed-switch 0x0
         :pswitch_7d
         :pswitch_6d

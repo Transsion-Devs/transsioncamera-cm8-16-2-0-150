@@ -94,7 +94,7 @@
 
     const/4 v2, -0x1
 
-    sparse-switch v0, :sswitch_data_78
+    sparse-switch v0, :sswitch_data_7a
 
     goto :goto_4d
 
@@ -145,31 +145,31 @@
     const/4 v2, 0x0
 
     :goto_4d
-    packed-switch v2, :pswitch_data_86
+    packed-switch v2, :pswitch_data_88
 
-    goto :goto_5e
+    goto :goto_5f
 
     .line 201
     :pswitch_51
-    const-string p1, "status_self_timer_cancel"
+    const-string/jumbo p1, "status_self_timer_cancel"
 
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_5e
+    if-eqz p1, :cond_5f
 
     .line 202
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/PMasterSettingUI$5;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/PMasterSettingUI;
 
     invoke-static {p0, v1}, Lcom/transsion/camera/feature/mode/pmaster/ui/PMasterSettingUI;->-$$Nest$fputmIsSelfTimerCancel(Lcom/transsion/camera/feature/mode/pmaster/ui/PMasterSettingUI;Z)V
 
-    :cond_5e
-    :goto_5e
+    :cond_5f
+    :goto_5f
     return-void
 
     .line 195
-    :pswitch_5f
+    :pswitch_60
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/PMasterSettingUI$5;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/PMasterSettingUI;
 
     const-string p1, "on"
@@ -183,7 +183,7 @@
     return-void
 
     .line 198
-    :pswitch_6b
+    :pswitch_6c
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/PMasterSettingUI$5;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/PMasterSettingUI;
 
     const-string/jumbo p1, "value_super_night_lite_switch_on"
@@ -196,17 +196,19 @@
 
     return-void
 
-    :sswitch_data_78
+    nop
+
+    :sswitch_data_7a
     .sparse-switch
         -0x746c5766 -> :sswitch_43
         -0x5882c267 -> :sswitch_38
         0x31f2225f -> :sswitch_2d
     .end sparse-switch
 
-    :pswitch_data_86
+    :pswitch_data_88
     .packed-switch 0x0
-        :pswitch_6b
-        :pswitch_5f
+        :pswitch_6c
+        :pswitch_60
         :pswitch_51
     .end packed-switch
 .end method

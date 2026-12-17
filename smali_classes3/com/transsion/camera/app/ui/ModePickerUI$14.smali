@@ -40,7 +40,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/ModePickerUI;)V
     .registers 2
 
-    .line 2300
+    .line 2319
     iput-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
@@ -51,7 +51,7 @@
 .method private synthetic lambda$onAnimationCancel$1()V
     .registers 3
 
-    .line 2332
+    .line 2351
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->isSupportUI5MoreModeStyle()Z
@@ -62,7 +62,7 @@
 
     if-eqz v0, :cond_26
 
-    .line 2333
+    .line 2352
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMoreModeGuideRightRoot(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/view/View;
@@ -71,7 +71,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 2334
+    .line 2353
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmModePickerLayout(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/widget/FrameLayout;
@@ -80,7 +80,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 2335
+    .line 2354
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMoreModeCancelRoot(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/view/View;
@@ -91,7 +91,7 @@
 
     return-void
 
-    .line 2337
+    .line 2356
     :cond_26
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
@@ -107,7 +107,7 @@
 .method private synthetic lambda$onAnimationEnd$0()V
     .registers 3
 
-    .line 2314
+    .line 2333
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->isSupportUI5MoreModeStyle()Z
@@ -118,7 +118,7 @@
 
     if-eqz v0, :cond_26
 
-    .line 2315
+    .line 2334
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMoreModeGuideRightRoot(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/view/View;
@@ -127,7 +127,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 2316
+    .line 2335
     iget-object v0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmModePickerLayout(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/widget/FrameLayout;
@@ -136,7 +136,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 2317
+    .line 2336
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMoreModeCancelRoot(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/view/View;
@@ -147,7 +147,7 @@
 
     return-void
 
-    .line 2319
+    .line 2338
     :cond_26
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
@@ -165,22 +165,22 @@
 .method public onAnimationCancel(Landroid/animation/Animator;)V
     .registers 3
 
-    .line 2328
+    .line 2347
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationCancel(Landroid/animation/Animator;)V
 
-    .line 2329
+    .line 2348
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     const/4 v0, 0x1
 
     invoke-static {p1, v0}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fputmIsAnimationCanceled(Lcom/transsion/camera/app/ui/ModePickerUI;Z)V
 
-    .line 2330
+    .line 2349
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$menableModePickerUI(Lcom/transsion/camera/app/ui/ModePickerUI;)V
 
-    .line 2331
+    .line 2350
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMainHandler(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/os/Handler;
@@ -193,7 +193,7 @@
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 2340
+    .line 2359
     invoke-static {}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -208,7 +208,7 @@
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 4
 
-    .line 2309
+    .line 2328
     invoke-static {}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -235,12 +235,12 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2310
+    .line 2329
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$menableModePickerUI(Lcom/transsion/camera/app/ui/ModePickerUI;)V
 
-    .line 2311
+    .line 2330
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmIsAnimationCanceled(Lcom/transsion/camera/app/ui/ModePickerUI;)Z
@@ -249,7 +249,7 @@
 
     if-nez p1, :cond_42
 
-    .line 2312
+    .line 2331
     invoke-static {}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -258,7 +258,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2313
+    .line 2332
     iget-object p1, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/ModePickerUI;->-$$Nest$fgetmMainHandler(Lcom/transsion/camera/app/ui/ModePickerUI;)Landroid/os/Handler;
@@ -271,7 +271,7 @@
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 2323
+    .line 2342
     :cond_42
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
@@ -285,10 +285,10 @@
 .method public onAnimationStart(Landroid/animation/Animator;)V
     .registers 2
 
-    .line 2303
+    .line 2322
     invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationStart(Landroid/animation/Animator;)V
 
-    .line 2304
+    .line 2323
     iget-object p0, p0, Lcom/transsion/camera/app/ui/ModePickerUI$14;->this$0:Lcom/transsion/camera/app/ui/ModePickerUI;
 
     const/4 p1, 0x0

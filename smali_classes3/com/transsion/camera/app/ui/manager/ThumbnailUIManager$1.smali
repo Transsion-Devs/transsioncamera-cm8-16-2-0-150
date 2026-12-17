@@ -34,7 +34,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;)V
     .registers 2
 
-    .line 67
+    .line 68
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$1;->this$0:Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,14 +47,14 @@
 
     if-eqz p1, :cond_8
 
-    .line 74
+    .line 75
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$1;->this$0:Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->-$$Nest$monThumbnailUIEnable(Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;)V
 
     return-void
 
-    .line 76
+    .line 77
     :cond_8
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$1;->this$0:Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;
 
@@ -70,7 +70,7 @@
 .method public isPendingClick()Z
     .registers 1
 
-    .line 84
+    .line 85
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$1;->this$0:Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;
 
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;->mThumbnailUI:Lcom/transsion/camera/app/ui/IThumbnailUI;
@@ -85,7 +85,7 @@
 .method public updateThumbnailUIEnable(Z)V
     .registers 4
 
-    .line 70
+    .line 71
     iget-object v0, p0, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$1;->this$0:Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/manager/AbstractViewManager;->getRootView()Landroid/view/View;
@@ -94,7 +94,7 @@
 
     if-eqz v0, :cond_10
 
-    .line 72
+    .line 73
     new-instance v1, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$1$$ExternalSyntheticLambda0;
 
     invoke-direct {v1, p0, p1}, Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$1$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/app/ui/manager/ThumbnailUIManager$1;Z)V

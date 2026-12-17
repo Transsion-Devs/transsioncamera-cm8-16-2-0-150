@@ -85,8 +85,6 @@
     .line 64
     invoke-direct {p3, v0, v1, p2, v2}, Landroidx/lifecycle/ViewModelLazy;-><init>(Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V
 
-    check-cast p3, Lkotlin/Lazy;
-
     .line 26
     invoke-interface {p3}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
 

@@ -408,7 +408,7 @@
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 1
-    const-string v0, "success"
+    const-string/jumbo v0, "success"
 
     const/4 v1, 0x0
 
@@ -416,7 +416,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_29
+    if-eqz v0, :cond_2a
 
     .line 3
     sget-object p1, Lcom/transsion/aicore/nexusflow/utils/NFLog;->INSTANCE:Lcom/transsion/aicore/nexusflow/utils/NFLog;
@@ -441,10 +441,10 @@
 
     invoke-virtual {p1, v0, p0}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->d(Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_54
+    goto :goto_55
 
     .line 5
-    :cond_29
+    :cond_2a
     sget-object v1, Lcom/transsion/aicore/nexusflow/utils/NFLog;->INSTANCE:Lcom/transsion/aicore/nexusflow/utils/NFLog;
 
     iget-object p0, p0, Lcom/transsion/aicore/nexusflow/NexusFlow;->instanceId:Ljava/lang/String;
@@ -486,7 +486,7 @@
     invoke-static/range {v1 .. v6}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->w$default(Lcom/transsion/aicore/nexusflow/utils/NFLog;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;ILjava/lang/Object;)V
 
     .line 7
-    :goto_54
+    :goto_55
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p0
@@ -1002,12 +1002,12 @@
     :catchall_8b
     move-exception v0
 
-    goto/16 :goto_1ad
+    goto/16 :goto_1ae
 
     :catch_8e
     move-exception v0
 
-    goto/16 :goto_167
+    goto/16 :goto_168
 
     :cond_91
     move-object v0, v9
@@ -1105,7 +1105,7 @@
     .line 93
     invoke-virtual {v0, v15, v10}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->d(Ljava/lang/String;Ljava/lang/String;)V
 
-    if-eqz v7, :cond_118
+    if-eqz v7, :cond_119
 
     .line 100
     new-instance v10, Ljava/lang/StringBuilder;
@@ -1131,7 +1131,7 @@
     iget-object v10, v1, Lcom/transsion/aicore/nexusflow/NexusFlow;->instanceId:Ljava/lang/String;
 
     .line 106
-    const-string v11, "success"
+    const-string/jumbo v11, "success"
 
     .line 107
     invoke-virtual {v7, v11, v9}, Landroid/os/BaseBundle;->getBoolean(Ljava/lang/String;Z)Z
@@ -1155,10 +1155,10 @@
 
     move-object v9, v0
 
-    goto :goto_151
+    goto :goto_152
 
     .line 121
-    :cond_118
+    :cond_119
     const-string v10, "NexusFlow"
 
     .line 122
@@ -1214,12 +1214,12 @@
     invoke-direct {v1, v8, v0}, Lcom/transsion/aicore/nexusflow/NexusFlow;->createErrorResult(Ljava/lang/String;Ljava/lang/String;)Lcom/transsion/aicore/nexusflow/FlowInvokeResult$ErrorResult;
 
     move-result-object v6
-    :try_end_151
-    .catch Ljava/lang/Exception; {:try_start_92 .. :try_end_151} :catch_8e
-    .catchall {:try_start_92 .. :try_end_151} :catchall_8b
+    :try_end_152
+    .catch Ljava/lang/Exception; {:try_start_92 .. :try_end_152} :catch_8e
+    .catchall {:try_start_92 .. :try_end_152} :catchall_8b
 
     .line 136
-    :goto_151
+    :goto_152
     invoke-virtual {v2, v8}, Lcom/transsion/aicore/nexusflow/a;->c(Ljava/lang/String;)V
 
     .line 139
@@ -1241,8 +1241,8 @@
     return-object v6
 
     .line 141
-    :goto_167
-    :try_start_167
+    :goto_168
+    :try_start_168
     sget-object v6, Lcom/transsion/aicore/nexusflow/utils/NFLog;->INSTANCE:Lcom/transsion/aicore/nexusflow/utils/NFLog;
 
     new-instance v7, Ljava/lang/StringBuilder;
@@ -1283,8 +1283,8 @@
     invoke-direct {v1, v8, v0}, Lcom/transsion/aicore/nexusflow/NexusFlow;->createErrorResult(Ljava/lang/String;Ljava/lang/String;)Lcom/transsion/aicore/nexusflow/FlowInvokeResult$ErrorResult;
 
     move-result-object v0
-    :try_end_197
-    .catchall {:try_start_167 .. :try_end_197} :catchall_8b
+    :try_end_198
+    .catchall {:try_start_168 .. :try_end_198} :catchall_8b
 
     .line 145
     invoke-virtual {v2, v8}, Lcom/transsion/aicore/nexusflow/a;->c(Ljava/lang/String;)V
@@ -1308,7 +1308,7 @@
     return-object v0
 
     .line 150
-    :goto_1ad
+    :goto_1ae
     invoke-virtual {v2, v8}, Lcom/transsion/aicore/nexusflow/a;->c(Ljava/lang/String;)V
 
     .line 151
@@ -2262,7 +2262,7 @@
 
     if-eqz p0, :cond_49
 
-    goto/16 :goto_116
+    goto/16 :goto_117
 
     .line 19
     :cond_49
@@ -2272,7 +2272,7 @@
     :try_start_4b
     iget-object p0, v1, Lcom/transsion/aicore/nexusflow/NexusFlow;->context:Landroid/content/Context;
 
-    if-nez p0, :cond_91
+    if-nez p0, :cond_92
 
     .line 21
     const-string v5, "NexusFlow"
@@ -2297,7 +2297,7 @@
     invoke-direct {p2}, Landroid/os/Bundle;-><init>()V
 
     .line 23
-    const-string p3, "success"
+    const-string/jumbo p3, "success"
 
     const/4 v0, 0x0
 
@@ -2316,69 +2316,69 @@
     const-string p3, "flowId"
 
     invoke-virtual {p2, p3, v3}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_72
-    .catch Landroid/os/DeadObjectException; {:try_start_4b .. :try_end_72} :catch_8e
-    .catch Ljava/lang/Exception; {:try_start_4b .. :try_end_72} :catch_8b
-    .catch Ljava/lang/Error; {:try_start_4b .. :try_end_72} :catch_88
-    .catchall {:try_start_4b .. :try_end_72} :catchall_85
+    :try_end_73
+    .catch Landroid/os/DeadObjectException; {:try_start_4b .. :try_end_73} :catch_8f
+    .catch Ljava/lang/Exception; {:try_start_4b .. :try_end_73} :catch_8c
+    .catch Ljava/lang/Error; {:try_start_4b .. :try_end_73} :catch_89
+    .catchall {:try_start_4b .. :try_end_73} :catchall_86
 
     .line 34
-    :try_start_72
+    :try_start_73
     const-string p3, "Calling user callback with error"
 
     invoke-virtual {p0, v10, p3}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->d(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 35
     invoke-interface {p1, p2}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_7a
-    .catchall {:try_start_72 .. :try_end_7a} :catchall_7b
+    :try_end_7b
+    .catchall {:try_start_73 .. :try_end_7b} :catchall_7c
 
-    goto :goto_a8
+    goto :goto_a9
 
-    :catchall_7b
+    :catchall_7c
     move-exception v0
 
     move-object p0, v0
 
     .line 37
-    :try_start_7d
+    :try_start_7e
     sget-object p1, Lcom/transsion/aicore/nexusflow/utils/NFLog;->INSTANCE:Lcom/transsion/aicore/nexusflow/utils/NFLog;
 
     const-string p2, "Error in user\'s init callback"
 
     invoke-virtual {p1, v10, p2, p0}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto :goto_a8
+    goto :goto_a9
 
-    :catchall_85
+    :catchall_86
     move-exception v0
 
     move-object p0, v0
 
-    goto :goto_ab
+    goto :goto_ac
 
-    :catch_88
+    :catch_89
     move-exception v0
 
     move-object p0, v0
 
-    goto :goto_c6
+    goto :goto_c7
 
-    :catch_8b
+    :catch_8c
     move-exception v0
 
     move-object p0, v0
 
-    goto :goto_e1
+    goto :goto_e2
 
-    :catch_8e
+    :catch_8f
     move-exception v0
 
     move-object p0, v0
 
-    goto :goto_fc
+    goto :goto_fd
 
-    :cond_91
+    :cond_92
     move-object p0, v0
 
     .line 43
@@ -2404,18 +2404,18 @@
     invoke-static {p2, v1}, Lcom/transsion/aicore/nexusflow/d;->a(Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V
 
     .line 59
-    :goto_a8
+    :goto_a9
     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
-    :try_end_aa
-    .catch Landroid/os/DeadObjectException; {:try_start_7d .. :try_end_aa} :catch_8e
-    .catch Ljava/lang/Exception; {:try_start_7d .. :try_end_aa} :catch_8b
-    .catch Ljava/lang/Error; {:try_start_7d .. :try_end_aa} :catch_88
-    .catchall {:try_start_7d .. :try_end_aa} :catchall_85
+    :try_end_ab
+    .catch Landroid/os/DeadObjectException; {:try_start_7e .. :try_end_ab} :catch_8f
+    .catch Ljava/lang/Exception; {:try_start_7e .. :try_end_ab} :catch_8c
+    .catch Ljava/lang/Error; {:try_start_7e .. :try_end_ab} :catch_89
+    .catchall {:try_start_7e .. :try_end_ab} :catchall_86
 
-    goto :goto_116
+    goto :goto_117
 
     .line 60
-    :goto_ab
+    :goto_ac
     sget-object p1, Lcom/transsion/aicore/nexusflow/utils/NFLog;->INSTANCE:Lcom/transsion/aicore/nexusflow/utils/NFLog;
 
     invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
@@ -2438,10 +2438,10 @@
 
     invoke-virtual {p1, v10, p2, p0}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto :goto_116
+    goto :goto_117
 
     .line 61
-    :goto_c6
+    :goto_c7
     sget-object p1, Lcom/transsion/aicore/nexusflow/utils/NFLog;->INSTANCE:Lcom/transsion/aicore/nexusflow/utils/NFLog;
 
     invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
@@ -2464,10 +2464,10 @@
 
     invoke-virtual {p1, v10, p2, p0}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto :goto_116
+    goto :goto_117
 
     .line 62
-    :goto_e1
+    :goto_e2
     sget-object p1, Lcom/transsion/aicore/nexusflow/utils/NFLog;->INSTANCE:Lcom/transsion/aicore/nexusflow/utils/NFLog;
 
     invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
@@ -2490,10 +2490,10 @@
 
     invoke-virtual {p1, v10, p2, p0}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto :goto_116
+    goto :goto_117
 
     .line 63
-    :goto_fc
+    :goto_fd
     sget-object p1, Lcom/transsion/aicore/nexusflow/utils/NFLog;->INSTANCE:Lcom/transsion/aicore/nexusflow/utils/NFLog;
 
     invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
@@ -2516,7 +2516,7 @@
 
     invoke-virtual {p1, v10, p2, p0}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    :goto_116
+    :goto_117
     return-void
 .end method
 
@@ -2624,22 +2624,22 @@
     :catchall_5b
     move-exception v0
 
-    goto/16 :goto_1fa
+    goto/16 :goto_1fb
 
     :catch_5e
     move-exception v0
 
-    goto/16 :goto_215
+    goto/16 :goto_216
 
     :catch_61
     move-exception v0
 
-    goto/16 :goto_230
+    goto/16 :goto_231
 
     :catch_64
     move-exception v0
 
-    goto/16 :goto_24b
+    goto/16 :goto_24c
 
     .line 29
     :cond_67
@@ -2878,7 +2878,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_1a2
+    if-eqz v6, :cond_1a3
 
     .line 116
     new-instance v5, Ljava/lang/StringBuilder;
@@ -2930,7 +2930,7 @@
     iget-object v13, v1, Lcom/transsion/aicore/nexusflow/NexusFlow;->instanceId:Ljava/lang/String;
 
     .line 128
-    const-string v0, "success"
+    const-string/jumbo v0, "success"
 
     invoke-virtual {v11, v0, v7}, Landroid/os/BaseBundle;->getBoolean(Ljava/lang/String;Z)Z
 
@@ -2944,18 +2944,18 @@
 
     .line 129
     invoke-direct/range {v10 .. v17}, Lcom/transsion/aicore/nexusflow/FlowInvokeResult$SyncResult;-><init>(Landroid/os/Bundle;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-    :try_end_186
-    .catch Ljava/lang/Exception; {:try_start_161 .. :try_end_186} :catch_187
-    .catch Ljava/lang/Error; {:try_start_161 .. :try_end_186} :catch_5e
-    .catchall {:try_start_161 .. :try_end_186} :catchall_5b
+    :try_end_187
+    .catch Ljava/lang/Exception; {:try_start_161 .. :try_end_187} :catch_188
+    .catch Ljava/lang/Error; {:try_start_161 .. :try_end_187} :catch_5e
+    .catchall {:try_start_161 .. :try_end_187} :catchall_5b
 
     return-object v10
 
-    :catch_187
+    :catch_188
     move-exception v0
 
     .line 136
-    :try_start_188
+    :try_start_189
     invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
     move-result-object v0
@@ -2981,7 +2981,7 @@
     return-object v0
 
     .line 139
-    :cond_1a2
+    :cond_1a3
     invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
 
     move-result-object v4
@@ -3040,9 +3040,9 @@
     .line 146
     invoke-virtual {v3, v9, v7}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->d(Ljava/lang/String;Ljava/lang/String;)V
 
-    if-eqz v4, :cond_1f0
+    if-eqz v4, :cond_1f1
 
-    if-nez v6, :cond_1f0
+    if-nez v6, :cond_1f1
 
     .line 155
     const-string v4, "[SYNC_DEBUG] Executing sync flow on main thread with unbound service"
@@ -3058,7 +3058,7 @@
     return-object v0
 
     .line 167
-    :cond_1f0
+    :cond_1f1
     const-string v4, "[SYNC_DEBUG] Executing sync flow on background thread or with bound service"
 
     .line 168
@@ -3068,16 +3068,16 @@
     invoke-direct {v1, v0, v5}, Lcom/transsion/aicore/nexusflow/NexusFlow;->executeSyncFlowInternal(Lcom/transsion/aicore/nexusflow/FlowConfig;Lcom/transsion/aicore/nexusflow/a;)Lcom/transsion/aicore/nexusflow/FlowInvokeResult;
 
     move-result-object v0
-    :try_end_1f9
-    .catch Landroid/os/DeadObjectException; {:try_start_188 .. :try_end_1f9} :catch_64
-    .catch Ljava/lang/Exception; {:try_start_188 .. :try_end_1f9} :catch_61
-    .catch Ljava/lang/Error; {:try_start_188 .. :try_end_1f9} :catch_5e
-    .catchall {:try_start_188 .. :try_end_1f9} :catchall_5b
+    :try_end_1fa
+    .catch Landroid/os/DeadObjectException; {:try_start_189 .. :try_end_1fa} :catch_64
+    .catch Ljava/lang/Exception; {:try_start_189 .. :try_end_1fa} :catch_61
+    .catch Ljava/lang/Error; {:try_start_189 .. :try_end_1fa} :catch_5e
+    .catchall {:try_start_189 .. :try_end_1fa} :catchall_5b
 
     return-object v0
 
     .line 173
-    :goto_1fa
+    :goto_1fb
     sget-object v1, Lcom/transsion/aicore/nexusflow/utils/NFLog;->INSTANCE:Lcom/transsion/aicore/nexusflow/utils/NFLog;
 
     invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
@@ -3100,10 +3100,10 @@
 
     invoke-virtual {v1, v9, v3, v0}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto :goto_265
+    goto :goto_266
 
     .line 174
-    :goto_215
+    :goto_216
     sget-object v1, Lcom/transsion/aicore/nexusflow/utils/NFLog;->INSTANCE:Lcom/transsion/aicore/nexusflow/utils/NFLog;
 
     invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
@@ -3126,10 +3126,10 @@
 
     invoke-virtual {v1, v9, v3, v0}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto :goto_265
+    goto :goto_266
 
     .line 175
-    :goto_230
+    :goto_231
     sget-object v1, Lcom/transsion/aicore/nexusflow/utils/NFLog;->INSTANCE:Lcom/transsion/aicore/nexusflow/utils/NFLog;
 
     invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
@@ -3152,10 +3152,10 @@
 
     invoke-virtual {v1, v9, v3, v0}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    goto :goto_265
+    goto :goto_266
 
     .line 176
-    :goto_24b
+    :goto_24c
     sget-object v1, Lcom/transsion/aicore/nexusflow/utils/NFLog;->INSTANCE:Lcom/transsion/aicore/nexusflow/utils/NFLog;
 
     invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
@@ -3178,7 +3178,7 @@
 
     invoke-virtual {v1, v9, v3, v0}, Lcom/transsion/aicore/nexusflow/utils/NFLog;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    :goto_265
+    :goto_266
     return-object v2
 .end method
 
@@ -3420,7 +3420,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "startStreaming called with config flowId: "
+    const-string/jumbo v3, "startStreaming called with config flowId: "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3439,7 +3439,7 @@
 
     const/4 v7, 0x0
 
-    if-nez v0, :cond_31
+    if-nez v0, :cond_32
 
     const/4 v5, 0x4
 
@@ -3457,39 +3457,39 @@
     return-object v7
 
     .line 8
-    :cond_31
+    :cond_32
     invoke-virtual {p1}, Lcom/transsion/aicore/nexusflow/FlowConfig;->getExecutionMode()Lcom/transsion/aicore/nexusflow/ExecutionMode;
 
     move-result-object v0
 
     sget-object v3, Lcom/transsion/aicore/nexusflow/ExecutionMode;->ASYNC:Lcom/transsion/aicore/nexusflow/ExecutionMode;
 
-    if-ne v0, v3, :cond_c0
+    if-ne v0, v3, :cond_c2
 
     invoke-virtual {p1}, Lcom/transsion/aicore/nexusflow/FlowConfig;->getStreaming()Z
 
     move-result v0
 
-    if-nez v0, :cond_41
+    if-nez v0, :cond_42
 
-    goto/16 :goto_c0
+    goto/16 :goto_c2
 
     .line 13
-    :cond_41
+    :cond_42
     invoke-virtual {p1}, Lcom/transsion/aicore/nexusflow/FlowConfig;->getParams()Landroid/os/Bundle;
 
     move-result-object v0
 
-    if-eqz v0, :cond_4d
+    if-eqz v0, :cond_4f
 
-    const-string v3, "streaming"
+    const-string/jumbo v3, "streaming"
 
     const/4 v4, 0x1
 
     invoke-virtual {v0, v3, v4}, Landroid/os/BaseBundle;->putBoolean(Ljava/lang/String;Z)V
 
     .line 15
-    :cond_4d
+    :cond_4f
     invoke-virtual {p1}, Lcom/transsion/aicore/nexusflow/FlowConfig;->getFlowId()Ljava/lang/String;
 
     move-result-object v0
@@ -3547,14 +3547,14 @@
 
     move-result-object v4
 
-    if-nez v4, :cond_91
+    if-nez v4, :cond_93
 
     new-instance v4, Lcom/transsion/aicore/nexusflow/NexusFlow$c;
 
     invoke-direct {v4}, Lcom/transsion/aicore/nexusflow/NexusFlow$c;-><init>()V
 
     .line 27
-    :cond_91
+    :cond_93
     invoke-virtual {p0, p1, v4}, Lcom/transsion/aicore/nexusflow/a;->a(Lcom/transsion/aicore/nexusflow/FlowConfig;Lcom/transsion/aicore/nexusflow/FlowCallback;)Ljava/lang/String;
 
     .line 66
@@ -3596,8 +3596,8 @@
 
     return-object v3
 
-    :cond_c0
-    :goto_c0
+    :cond_c2
+    :goto_c2
     const/4 v5, 0x4
 
     const/4 v6, 0x0
@@ -3605,7 +3605,7 @@
     .line 71
     const-string v2, "NexusFlow"
 
-    const-string v3, "startStreaming can only be used with async, streaming configs."
+    const-string/jumbo v3, "startStreaming can only be used with async, streaming configs."
 
     const/4 v4, 0x0
 

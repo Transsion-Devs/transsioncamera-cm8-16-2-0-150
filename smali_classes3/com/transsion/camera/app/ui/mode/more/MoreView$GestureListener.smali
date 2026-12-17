@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/mode/more/MoreView;)V
     .registers 2
 
-    .line 1475
+    .line 1478
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onDown(Landroid/view/MotionEvent;)Z
     .registers 3
 
-    .line 1448
+    .line 1451
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmMoreGridListView(Lcom/transsion/camera/app/ui/mode/more/MoreView;)Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;
@@ -55,7 +55,7 @@
 
     if-nez p1, :cond_28
 
-    .line 1450
+    .line 1453
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmMoreGridListAdapter(Lcom/transsion/camera/app/ui/mode/more/MoreView;)Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListAdapter;
@@ -70,7 +70,7 @@
 
     if-gt p1, v0, :cond_28
 
-    .line 1451
+    .line 1454
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmMoreGridListView(Lcom/transsion/camera/app/ui/mode/more/MoreView;)Lcom/transsion/camera/app/ui/mode/more/gridlist/MoreGridListView;
@@ -104,7 +104,7 @@
 .method public onScroll(Landroid/view/MotionEvent;Landroid/view/MotionEvent;FF)Z
     .registers 9
 
-    .line 1480
+    .line 1483
     iget-object p3, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p3}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmScreenFormType(Lcom/transsion/camera/app/ui/mode/more/MoreView;)I
@@ -117,7 +117,7 @@
 
     if-ne p3, v0, :cond_14
 
-    .line 1481
+    .line 1484
     invoke-static {}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -128,7 +128,7 @@
 
     return p4
 
-    .line 1484
+    .line 1487
     :cond_14
     iget-object p3, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
@@ -148,7 +148,7 @@
 
     goto/16 :goto_e8
 
-    .line 1488
+    .line 1491
     :cond_26
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getPointerCount()I
 
@@ -164,13 +164,13 @@
 
     goto/16 :goto_e7
 
-    .line 1491
+    .line 1494
     :cond_34
     new-instance p3, Landroid/graphics/Rect;
 
     invoke-direct {p3}, Landroid/graphics/Rect;-><init>()V
 
-    .line 1492
+    .line 1495
     iget-object v1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {v1}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmMoreGridListLayout(Lcom/transsion/camera/app/ui/mode/more/MoreView;)Landroid/widget/RelativeLayout;
@@ -179,10 +179,10 @@
 
     invoke-virtual {v1, p3}, Landroid/view/View;->getHitRect(Landroid/graphics/Rect;)V
 
-    .line 1493
+    .line 1496
     iget v1, p3, Landroid/graphics/Rect;->bottom:I
 
-    .line 1494
+    .line 1497
     iget-object v2, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {v2}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmScreenFormType(Lcom/transsion/camera/app/ui/mode/more/MoreView;)I
@@ -193,7 +193,7 @@
 
     if-ne v2, v3, :cond_54
 
-    .line 1495
+    .line 1498
     iget-object v2, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {v2}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmHoverBottomHeightReduce(Lcom/transsion/camera/app/ui/mode/more/MoreView;)I
@@ -202,7 +202,7 @@
 
     add-int/2addr v1, v2
 
-    .line 1497
+    .line 1500
     :cond_54
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getRawY()F
 
@@ -228,7 +228,7 @@
 
     goto/16 :goto_e7
 
-    .line 1500
+    .line 1503
     :cond_6a
     iget-object p3, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
@@ -242,7 +242,7 @@
 
     move-result p3
 
-    .line 1501
+    .line 1504
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
     move-result v1
@@ -253,7 +253,7 @@
 
     sub-float/2addr v1, v2
 
-    .line 1502
+    .line 1505
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
     move-result p2
@@ -264,7 +264,7 @@
 
     sub-float/2addr p2, p1
 
-    .line 1504
+    .line 1507
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmScreenFormType(Lcom/transsion/camera/app/ui/mode/more/MoreView;)I
@@ -273,7 +273,7 @@
 
     if-ne p1, v0, :cond_a5
 
-    .line 1505
+    .line 1508
     invoke-static {p2}, Ljava/lang/Math;->abs(F)F
 
     move-result p1
@@ -302,7 +302,7 @@
 
     goto :goto_b6
 
-    .line 1507
+    .line 1510
     :cond_a5
     invoke-static {v1}, Ljava/lang/Math;->abs(F)F
 
@@ -322,7 +322,7 @@
 
     goto :goto_a1
 
-    .line 1509
+    .line 1512
     :goto_b6
     invoke-static {}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -346,7 +346,7 @@
 
     if-eqz p1, :cond_e7
 
-    .line 1510
+    .line 1513
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmMorePanelScrollListener(Lcom/transsion/camera/app/ui/mode/more/MoreView;)Lcom/transsion/camera/app/ui/mode/more/MoreView$IMorePanelScrollListener;
@@ -355,7 +355,7 @@
 
     if-eqz p1, :cond_e7
 
-    .line 1511
+    .line 1514
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmMorePanelScrollListener(Lcom/transsion/camera/app/ui/mode/more/MoreView;)Lcom/transsion/camera/app/ui/mode/more/MoreView$IMorePanelScrollListener;
@@ -364,7 +364,7 @@
 
     invoke-interface {p1}, Lcom/transsion/camera/app/ui/mode/more/MoreView$IMorePanelScrollListener;->onMorePanelScroll()V
 
-    .line 1512
+    .line 1515
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$GestureListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$mstartVibrator(Lcom/transsion/camera/app/ui/mode/more/MoreView;)V
@@ -375,7 +375,7 @@
     :goto_e7
     return p4
 
-    .line 1485
+    .line 1488
     :cond_e8
     :goto_e8
     invoke-static {}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;

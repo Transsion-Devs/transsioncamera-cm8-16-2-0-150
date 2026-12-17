@@ -52,7 +52,7 @@
 
     const/4 v13, 0x0
 
-    if-eqz v2, :cond_28d
+    if-eqz v2, :cond_28e
 
     .line 83
     iget-object v2, v1, Lcom/transsion/camera/feature/setting/videohdr/preview/VideoHDRPreview$1;->this$0:Lcom/transsion/camera/feature/setting/videohdr/preview/VideoHDRPreview;
@@ -733,13 +733,13 @@
 
     move-result-object v0
 
-    const-string v1, "surfaceTexture isReleased! "
+    const-string/jumbo v1, "surfaceTexture isReleased! "
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     return v14
 
-    :cond_28d
+    :cond_28e
     return v13
 .end method
 

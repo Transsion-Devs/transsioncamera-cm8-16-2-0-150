@@ -127,13 +127,13 @@
 
     move-result-object v0
 
-    const-string v2, "super"
+    const-string/jumbo v2, "super"
 
     invoke-static {v0, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2b
+    if-eqz v0, :cond_2c
 
     .line 407
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
@@ -146,7 +146,7 @@
 
     move-result p0
 
-    if-eqz p0, :cond_2b
+    if-eqz p0, :cond_2c
 
     .line 409
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
@@ -155,17 +155,17 @@
 
     iget-boolean p0, p0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSupportAiAntiVideo:Z
 
-    if-eqz p0, :cond_26
+    if-eqz p0, :cond_27
 
     const-string v0, "ai"
 
-    :cond_26
+    :cond_27
     const-string p0, "on,ai,super,off"
 
     .line 408
     invoke-virtual {p1, v1, v0, p0}, Lcom/transsion/camera/app/common/relation/Relation;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    :cond_2b
+    :cond_2c
     return-void
 .end method
 

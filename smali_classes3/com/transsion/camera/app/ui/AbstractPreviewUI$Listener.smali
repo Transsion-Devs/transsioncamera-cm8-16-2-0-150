@@ -25,10 +25,10 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;Landroid/graphics/Bitmap;Ljava/lang/Runnable;)V
     .registers 4
 
-    .line 1862
+    .line 1897
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1863
+    .line 1898
     iput-object p3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$Listener;->runner:Ljava/lang/Runnable;
 
     return-void
@@ -41,7 +41,7 @@
 
     if-nez p1, :cond_11
 
-    .line 1869
+    .line 1904
     invoke-static {}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -50,14 +50,14 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 1870
+    .line 1905
     iget-object p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$Listener;->runner:Ljava/lang/Runnable;
 
     invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 
     return-void
 
-    .line 1872
+    .line 1907
     :cond_11
     invoke-static {}, Lcom/transsion/camera/app/ui/AbstractPreviewUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 

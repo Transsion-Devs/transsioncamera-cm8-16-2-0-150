@@ -6,8 +6,8 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/lifecycle/ClassesInfoCache$MethodReference;,
-        Landroidx/lifecycle/ClassesInfoCache$CallbackInfo;
+        Landroidx/lifecycle/ClassesInfoCache$CallbackInfo;,
+        Landroidx/lifecycle/ClassesInfoCache$MethodReference;
     }
 .end annotation
 
@@ -207,9 +207,9 @@
     if-lez v7, :cond_83
 
     .line 138
-    aget-object v7, v4, v3
+    const-class v7, Landroidx/lifecycle/LifecycleOwner;
 
-    const-class v9, Landroidx/lifecycle/LifecycleOwner;
+    aget-object v9, v4, v3
 
     invoke-virtual {v7, v9}, Ljava/lang/Class;->isAssignableFrom(Ljava/lang/Class;)Z
 
@@ -248,9 +248,9 @@
     if-le v9, v8, :cond_ac
 
     .line 147
-    aget-object v7, v4, v8
+    const-class v7, Landroidx/lifecycle/Lifecycle$Event;
 
-    const-class v9, Landroidx/lifecycle/Lifecycle$Event;
+    aget-object v9, v4, v8
 
     invoke-virtual {v7, v9}, Ljava/lang/Class;->isAssignableFrom(Ljava/lang/Class;)Z
 

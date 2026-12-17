@@ -27,7 +27,7 @@
 .method constructor <init>(Lcom/transsion/camera/app/ui/AbstractPreviewUI;Landroid/view/View;I)V
     .registers 4
 
-    .line 2166
+    .line 2205
     iput-object p2, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$12;->val$previewCover:Landroid/view/View;
 
     iput p3, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$12;->val$visibility:I
@@ -42,7 +42,7 @@
 .method public run()V
     .registers 2
 
-    .line 2169
+    .line 2208
     iget-object v0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$12;->val$previewCover:Landroid/view/View;
 
     iget p0, p0, Lcom/transsion/camera/app/ui/AbstractPreviewUI$12;->val$visibility:I

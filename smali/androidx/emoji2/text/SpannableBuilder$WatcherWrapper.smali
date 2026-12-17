@@ -49,7 +49,8 @@
 .method private isEmojiSpan(Ljava/lang/Object;)Z
     .registers 2
 
-    const/4 p0, 0x0
+    .line 443
+    instance-of p0, p1, Landroidx/emoji2/text/EmojiSpan;
 
     return p0
 .end method

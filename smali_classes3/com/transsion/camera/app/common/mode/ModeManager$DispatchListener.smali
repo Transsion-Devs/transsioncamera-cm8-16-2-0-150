@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/common/mode/ModeManager;)V
     .registers 2
 
-    .line 2900
+    .line 2962
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/ModeManager$DispatchListener;->this$0:Lcom/transsion/camera/app/common/mode/ModeManager;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
 .method public dispatchDone(Ljava/lang/String;)V
     .registers 3
 
-    .line 2910
+    .line 2972
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/ModeManager$DispatchListener;->this$0:Lcom/transsion/camera/app/common/mode/ModeManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/ModeManager;->-$$Nest$fgetmCurrentMode(Lcom/transsion/camera/app/common/mode/ModeManager;)Lcom/transsion/camera/app/common/mode/ICameraMode;
@@ -56,7 +56,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 2911
+    .line 2973
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/ModeManager$DispatchListener;->this$0:Lcom/transsion/camera/app/common/mode/ModeManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/ModeManager;->-$$Nest$fgetmCurrentMode(Lcom/transsion/camera/app/common/mode/ModeManager;)Lcom/transsion/camera/app/common/mode/ICameraMode;
@@ -72,7 +72,7 @@
 .method public dispatchStart(Ljava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    .line 2903
+    .line 2965
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/ModeManager$DispatchListener;->this$0:Lcom/transsion/camera/app/common/mode/ModeManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/ModeManager;->-$$Nest$fgetmCurrentMode(Lcom/transsion/camera/app/common/mode/ModeManager;)Lcom/transsion/camera/app/common/mode/ICameraMode;
@@ -81,7 +81,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 2904
+    .line 2966
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/ModeManager$DispatchListener;->this$0:Lcom/transsion/camera/app/common/mode/ModeManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/ModeManager;->-$$Nest$fgetmCurrentMode(Lcom/transsion/camera/app/common/mode/ModeManager;)Lcom/transsion/camera/app/common/mode/ICameraMode;

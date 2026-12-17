@@ -108,7 +108,7 @@
 
     const-string v6, "abao"
 
-    const-string v0, "supernight_filter_off"
+    const-string/jumbo v0, "supernight_filter_off"
 
     const-string v1, "black_gold"
 
@@ -129,7 +129,7 @@
 
     const-string v7, "black_gold"
 
-    const-string v1, "supernight_filter_off"
+    const-string/jumbo v1, "supernight_filter_off"
 
     const-string v2, "deep"
 
@@ -137,7 +137,7 @@
 
     const-string v4, "electronic"
 
-    const-string v5, "sunset"
+    const-string/jumbo v5, "sunset"
 
     filled-new-array/range {v1 .. v7}, [Ljava/lang/String;
 

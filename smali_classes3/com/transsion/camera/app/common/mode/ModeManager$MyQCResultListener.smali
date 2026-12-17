@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/common/mode/ModeManager;)V
     .registers 2
 
-    .line 2947
+    .line 3009
     iput-object p1, p0, Lcom/transsion/camera/app/common/mode/ModeManager$MyQCResultListener;->this$0:Lcom/transsion/camera/app/common/mode/ModeManager;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
 .method public needQCNotifyActionToAppUI(I)I
     .registers 3
 
-    .line 2971
+    .line 3033
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/ModeManager$MyQCResultListener;->this$0:Lcom/transsion/camera/app/common/mode/ModeManager;
 
     invoke-static {v0}, Lcom/transsion/camera/app/common/mode/ModeManager;->-$$Nest$fgetmAppUI(Lcom/transsion/camera/app/common/mode/ModeManager;)Lcom/transsion/camera/app/common/IAppUI;
@@ -56,7 +56,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 2972
+    .line 3034
     iget-object p0, p0, Lcom/transsion/camera/app/common/mode/ModeManager$MyQCResultListener;->this$0:Lcom/transsion/camera/app/common/mode/ModeManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/common/mode/ModeManager;->-$$Nest$fgetmAppUI(Lcom/transsion/camera/app/common/mode/ModeManager;)Lcom/transsion/camera/app/common/IAppUI;
@@ -76,12 +76,12 @@
 
     if-eqz p3, :cond_6
 
-    .line 2962
+    .line 3024
     invoke-interface {p3, p1, p2, p4, p5}, Lcom/transsion/camera/app/common/mode/ICameraMode;->needQCSaveJpegToFile([BZJ)I
 
     goto :goto_f
 
-    .line 2964
+    .line 3026
     :cond_6
     invoke-static {}, Lcom/transsion/camera/app/common/mode/ModeManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -102,12 +102,12 @@
 
     if-eqz p3, :cond_6
 
-    .line 2952
+    .line 3014
     invoke-interface {p3, p1, p2, p4}, Lcom/transsion/camera/app/common/mode/ICameraMode;->needQCUpdateThumbnailView(ILandroid/graphics/Bitmap;Lcom/transsion/camera/app/common/mode/TimestampInfo;)I
 
     goto :goto_f
 
-    .line 2954
+    .line 3016
     :cond_6
     invoke-static {}, Lcom/transsion/camera/app/common/mode/ModeManager;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 

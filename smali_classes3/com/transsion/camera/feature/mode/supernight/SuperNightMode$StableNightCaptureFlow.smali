@@ -284,37 +284,37 @@
 
     const/4 p1, 0x0
 
-    if-eqz p0, :cond_1d
+    if-eqz p0, :cond_1f
 
     .line 1306
-    const-string p0, "status_self_timer_begin"
+    const-string/jumbo p0, "status_self_timer_begin"
 
     invoke-static {p2, p0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
 
-    if-nez p0, :cond_1b
+    if-nez p0, :cond_1d
 
-    const-string p0, "status_self_timer_end"
+    const-string/jumbo p0, "status_self_timer_end"
 
     .line 1307
     invoke-static {p2, p0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_1a
+    if-eqz p0, :cond_1c
 
-    goto :goto_1b
+    goto :goto_1d
 
-    :cond_1a
+    :cond_1c
     return p1
 
-    :cond_1b
-    :goto_1b
+    :cond_1d
+    :goto_1d
     const/4 p0, 0x1
 
     return p0
 
-    :cond_1d
+    :cond_1f
     return p1
 .end method

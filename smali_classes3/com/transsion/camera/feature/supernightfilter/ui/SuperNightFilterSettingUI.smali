@@ -1095,7 +1095,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_41
+    if-eqz v2, :cond_42
 
     invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1106,7 +1106,7 @@
     if-eqz v2, :cond_14
 
     .line 309
-    const-string v3, "supernight_filter_off"
+    const-string/jumbo v3, "supernight_filter_off"
 
     invoke-virtual {v2}, Lcom/transsion/camera/app/ui/widget/FilterRecyclerViewAdapter$ItemInfo;->getFilterId()Ljava/lang/String;
 
@@ -1116,12 +1116,12 @@
 
     move-result v3
 
-    if-eqz v3, :cond_2f
+    if-eqz v3, :cond_30
 
     goto :goto_14
 
     .line 312
-    :cond_2f
+    :cond_30
     invoke-virtual {v2}, Lcom/transsion/camera/app/ui/widget/FilterRecyclerViewAdapter$ItemInfo;->getFilterId()Ljava/lang/String;
 
     move-result-object v3
@@ -1141,7 +1141,7 @@
     goto :goto_14
 
     .line 314
-    :cond_41
+    :cond_42
     invoke-interface {v0, v1}, Lcom/transsion/camera/utils/tuning/ITuningFeatureApi$ICamInfoTracker;->initFilterInfo(Ljava/util/Map;)V
 
     return-void
@@ -2467,7 +2467,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_31
+    if-eqz p1, :cond_32
 
     .line 603
     iget-object p1, p0, Lcom/transsion/camera/feature/supernightfilter/ui/SuperNightFilterSettingUI;->mEntryView:Landroid/view/View;
@@ -2493,13 +2493,13 @@
     move-result-object p1
 
     .line 609
-    const-string v0, "supernight_filter_off"
+    const-string/jumbo v0, "supernight_filter_off"
 
     invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_2e
+    if-eqz p1, :cond_2f
 
     const/4 p1, 0x0
 
@@ -2515,10 +2515,19 @@
     invoke-virtual {p0, p1}, Lcom/transsion/camera/feature/supernightfilter/ui/SuperNightFilterSettingUI;->setEnable(Z)V
 
     .line 614
-    :cond_2e
+    :cond_2f
     invoke-direct {p0}, Lcom/transsion/camera/feature/supernightfilter/ui/SuperNightFilterSettingUI;->showOrHideFilterSettingUI()Z
 
-    :cond_31
+    :cond_32
+    return-void
+.end method
+
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
+
     return-void
 .end method
 

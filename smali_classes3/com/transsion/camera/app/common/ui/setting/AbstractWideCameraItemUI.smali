@@ -421,7 +421,7 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_45
+    if-eqz v0, :cond_46
 
     .line 684
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -430,7 +430,7 @@
 
     if-nez v2, :cond_e
 
-    goto :goto_45
+    goto :goto_46
 
     .line 689
     :cond_e
@@ -462,7 +462,7 @@
     .line 695
     array-length v0, v0
 
-    if-nez v0, :cond_43
+    if-nez v0, :cond_44
 
     .line 696
     sget-object v0, Lcom/transsion/camera/app/common/ui/setting/AbstractWideCameraItemUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -471,7 +471,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "support value is null! "
+    const-string/jumbo v3, "support value is null! "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -489,14 +489,14 @@
 
     return v1
 
-    :cond_43
+    :cond_44
     const/4 p0, 0x1
 
     return p0
 
     .line 685
-    :cond_45
-    :goto_45
+    :cond_46
+    :goto_46
     sget-object p0, Lcom/transsion/camera/app/common/ui/setting/AbstractWideCameraItemUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v0, "mDeviceSetting\'s support is null!"

@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;)V
     .registers 2
 
-    .line 1108
+    .line 1134
     iput-object p1, p0, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager$MyStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
 .method public bridge synthetic onStatusChanged(Ljava/lang/String;Ljava/lang/Object;)V
     .registers 3
 
-    .line 1108
+    .line 1134
     check-cast p2, Ljava/lang/String;
 
     invoke-virtual {p0, p1, p2}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager$MyStatusChangeListener;->onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
@@ -58,7 +58,7 @@
 .method public onStatusChanged(Ljava/lang/String;Ljava/lang/String;)V
     .registers 6
 
-    .line 1111
+    .line 1137
     const-string v0, "key_wide_camera_item_seleccted"
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -71,7 +71,7 @@
 
     if-eqz v0, :cond_46
 
-    .line 1112
+    .line 1138
     invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     invoke-virtual {p2}, Ljava/lang/String;->hashCode()I
@@ -134,7 +134,7 @@
 
     goto :goto_a7
 
-    .line 1116
+    .line 1142
     :pswitch_3c
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager$MyStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;
 
@@ -146,7 +146,7 @@
 
     return-void
 
-    .line 1121
+    .line 1147
     :cond_46
     const-string v0, "key_restore_settings_notify_ui"
 
@@ -156,7 +156,7 @@
 
     if-eqz v0, :cond_68
 
-    .line 1122
+    .line 1148
     const-string p1, "end"
 
     invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -165,7 +165,7 @@
 
     if-eqz p1, :cond_a7
 
-    .line 1123
+    .line 1149
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager$MyStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->-$$Nest$fgetmModePanelUI(Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;)Lcom/transsion/camera/app/ui/IModePanelUI;
@@ -174,7 +174,7 @@
 
     if-eqz p1, :cond_a7
 
-    .line 1124
+    .line 1150
     iget-object p0, p0, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager$MyStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->-$$Nest$fgetmModePanelUI(Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;)Lcom/transsion/camera/app/ui/IModePanelUI;
@@ -185,7 +185,7 @@
 
     return-void
 
-    .line 1127
+    .line 1153
     :cond_68
     const-string v0, "key_instant_zoom_ui_state"
 
@@ -195,7 +195,7 @@
 
     if-eqz p1, :cond_a7
 
-    .line 1128
+    .line 1154
     const-string/jumbo p1, "value_instant_zoom_show"
 
     invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -204,20 +204,20 @@
 
     if-eqz p1, :cond_7f
 
-    .line 1129
+    .line 1155
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager$MyStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;
 
     invoke-static {p1, v1}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->-$$Nest$fputmInstantZoomShow(Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;Z)V
 
     goto :goto_84
 
-    .line 1131
+    .line 1157
     :cond_7f
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager$MyStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;
 
     invoke-static {p1, v2}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->-$$Nest$fputmInstantZoomShow(Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;Z)V
 
-    .line 1133
+    .line 1159
     :goto_84
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager$MyStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;
 
@@ -233,7 +233,7 @@
 
     if-nez p1, :cond_a7
 
-    .line 1134
+    .line 1160
     iget-object p1, p0, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager$MyStatusChangeListener;->this$0:Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;->-$$Nest$fgetmModePickerUI(Lcom/transsion/camera/app/ui/manager/ModePickerUIManager;)Lcom/transsion/camera/app/ui/ModePickerUI;

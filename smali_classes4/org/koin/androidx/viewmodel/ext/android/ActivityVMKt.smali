@@ -45,11 +45,11 @@
     :goto_14
     move-object v4, p2
 
-    goto :goto_23
+    goto :goto_20
 
     :cond_16
     :goto_16
-    invoke-virtual {p0}, Landroidx/activity/ComponentActivity;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
+    invoke-interface {p0}, Landroidx/lifecycle/HasDefaultViewModelProviderFactory;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
 
     move-result-object p2
 
@@ -57,14 +57,10 @@
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    move-object v0, p2
-
-    check-cast v0, Landroidx/lifecycle/viewmodel/CreationExtras;
-
     goto :goto_14
 
     .line 70
-    :goto_23
+    :goto_20
     invoke-static {p0}, Lorg/koin/android/ext/android/AndroidKoinScopeExtKt;->getKoinScope(Landroid/content/ComponentCallbacks;)Lorg/koin/core/scope/Scope;
 
     move-result-object v6
@@ -167,11 +163,11 @@
     :goto_28
     move-object v4, p2
 
-    goto :goto_37
+    goto :goto_34
 
     :cond_2a
     :goto_2a
-    invoke-virtual {p0}, Landroidx/activity/ComponentActivity;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
+    invoke-interface {p0}, Landroidx/lifecycle/HasDefaultViewModelProviderFactory;->getDefaultViewModelCreationExtras()Landroidx/lifecycle/viewmodel/CreationExtras;
 
     move-result-object p2
 
@@ -179,14 +175,10 @@
 
     invoke-static {p2, p3}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
-    move-object p3, p2
-
-    check-cast p3, Landroidx/lifecycle/viewmodel/CreationExtras;
-
     goto :goto_28
 
     .line 70
-    :goto_37
+    :goto_34
     invoke-static {p0}, Lorg/koin/android/ext/android/AndroidKoinScopeExtKt;->getKoinScope(Landroid/content/ComponentCallbacks;)Lorg/koin/core/scope/Scope;
 
     move-result-object v6

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/mode/doc/DocumentMode;)V
     .registers 2
 
-    .line 208
+    .line 210
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$1;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -56,7 +56,7 @@
 
     return-void
 
-    .line 220
+    .line 222
     :cond_11
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$1;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 
@@ -64,7 +64,7 @@
 
     return-void
 
-    .line 215
+    .line 217
     :cond_17
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/doc/DocumentMode$1;->this$0:Lcom/transsion/camera/feature/mode/doc/DocumentMode;
 

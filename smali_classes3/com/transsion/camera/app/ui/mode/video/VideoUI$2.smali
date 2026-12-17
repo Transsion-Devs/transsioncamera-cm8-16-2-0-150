@@ -36,13 +36,24 @@
     .registers 2
 
     .line 533
+    iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI$2;->this$0:Lcom/transsion/camera/app/ui/mode/video/VideoUI;
+
+    invoke-static {p1}, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->-$$Nest$fgetmPauseResumeButton(Lcom/transsion/camera/app/ui/mode/video/VideoUI;)Lcom/transsion/camera/app/ui/widget/RotateImageView;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/view/View;->clearAnimation()V
+
+    .line 534
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/video/VideoUI$2;->this$0:Lcom/transsion/camera/app/ui/mode/video/VideoUI;
 
     invoke-static {p0}, Lcom/transsion/camera/app/ui/mode/video/VideoUI;->-$$Nest$fgetmPauseResumeButton(Lcom/transsion/camera/app/ui/mode/video/VideoUI;)Lcom/transsion/camera/app/ui/widget/RotateImageView;
 
     move-result-object p0
 
-    invoke-virtual {p0}, Landroid/view/View;->clearAnimation()V
+    const/4 p1, 0x4
+
+    invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
     return-void
 .end method

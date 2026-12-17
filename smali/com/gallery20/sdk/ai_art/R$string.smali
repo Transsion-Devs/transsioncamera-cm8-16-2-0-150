@@ -62,7 +62,7 @@
 
 .field public static ai_art_title_travel:I = 0x7f130090
 
-.field public static i_know:I = 0x7f13032b
+.field public static i_know:I = 0x7f13033c
 
 
 # direct methods

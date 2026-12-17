@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;)V
     .registers 2
 
-    .line 64
+    .line 65
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$VoiceDetSettingCallBack;->this$0:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
 .method public onDataCallback(Ljava/lang/Object;I)V
     .registers 3
 
-    .line 68
+    .line 69
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$VoiceDetSettingCallBack;->this$0:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;
 
     const-string p1, "1"

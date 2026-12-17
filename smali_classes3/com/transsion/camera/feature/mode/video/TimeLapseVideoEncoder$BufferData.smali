@@ -26,16 +26,16 @@
 .method public constructor <init>(Ljava/nio/ByteBuffer;Landroid/media/MediaCodec$BufferInfo;Z)V
     .registers 4
 
-    .line 439
+    .line 436
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 440
+    .line 437
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder$BufferData;->mBuffer:Ljava/nio/ByteBuffer;
 
-    .line 441
+    .line 438
     iput-object p2, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder$BufferData;->mInfo:Landroid/media/MediaCodec$BufferInfo;
 
-    .line 442
+    .line 439
     iput-boolean p3, p0, Lcom/transsion/camera/feature/mode/video/TimeLapseVideoEncoder$BufferData;->mIsEOS:Z
 
     return-void

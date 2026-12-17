@@ -10,6 +10,8 @@
 # instance fields
 .field public mAppDebugLogEnable:Z
 
+.field public mBadgePreviewSupport:Z
+
 .field public mBaseFocalLength:Ljava/lang/Float;
 
 .field public mEnableAR30FaceDetection:Z
@@ -131,7 +133,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 74
+    .line 75
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -140,7 +142,7 @@
 .method public static AsdSupportFiveItems()Z
     .registers 1
 
-    .line 202
+    .line 203
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mIsFiveZoomItems:Z
@@ -151,18 +153,18 @@
 .method public static createInstance()V
     .registers 2
 
-    .line 79
+    .line 80
     const-class v0, Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     monitor-enter v0
 
-    .line 80
+    .line 81
     :try_start_3
     sget-object v1, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     if-nez v1, :cond_11
 
-    .line 81
+    .line 82
     new-instance v1, Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     invoke-direct {v1}, Lcom/transsion/camera/app/common/CommonConfigUtil;-><init>()V
@@ -176,7 +178,7 @@
 
     goto :goto_13
 
-    .line 83
+    .line 84
     :cond_11
     :goto_11
     monitor-exit v0
@@ -194,7 +196,7 @@
 .method public static getBaseFocalLength()Ljava/lang/Float;
     .registers 1
 
-    .line 187
+    .line 188
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mBaseFocalLength:Ljava/lang/Float;
@@ -205,7 +207,7 @@
 .method public static getBitmapConfig()Landroid/graphics/Bitmap$Config;
     .registers 1
 
-    .line 226
+    .line 227
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mHighQualityBitmap:Z
@@ -225,7 +227,7 @@
 .method public static getFoldProductModel()Ljava/lang/String;
     .registers 1
 
-    .line 149
+    .line 150
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mFoldProductModel:Ljava/lang/String;
@@ -236,7 +238,7 @@
 .method public static getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
     .registers 1
 
-    .line 97
+    .line 98
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     return-object v0
@@ -245,7 +247,7 @@
 .method public static getMainCropFocalLength()[Ljava/lang/String;
     .registers 1
 
-    .line 164
+    .line 165
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mMainCropFocalLens:[Ljava/lang/String;
@@ -256,7 +258,7 @@
 .method public static getMainFocalLength()[Ljava/lang/String;
     .registers 1
 
-    .line 160
+    .line 161
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mMainFocalLens:[Ljava/lang/String;
@@ -267,7 +269,7 @@
 .method public static getMainPmasterFocalLength()[Ljava/lang/String;
     .registers 1
 
-    .line 176
+    .line 177
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mMainPmasterFocalLens:[Ljava/lang/String;
@@ -278,7 +280,7 @@
 .method public static getPmasterFocalLength()[Ljava/lang/String;
     .registers 1
 
-    .line 183
+    .line 184
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mPMasterFocalLens:[Ljava/lang/String;
@@ -289,7 +291,7 @@
 .method public static getTeleFocalLength()[Ljava/lang/String;
     .registers 1
 
-    .line 168
+    .line 169
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mTeleFocalLens:[Ljava/lang/String;
@@ -300,7 +302,7 @@
 .method public static getTeleFocalLength2X()[Ljava/lang/String;
     .registers 1
 
-    .line 172
+    .line 173
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mTeleFocalLens2X:[Ljava/lang/String;
@@ -311,7 +313,7 @@
 .method public static getTelePmasterFocalLength()[Ljava/lang/String;
     .registers 1
 
-    .line 180
+    .line 181
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mTelePmasterFocalLens:[Ljava/lang/String;
@@ -322,7 +324,7 @@
 .method public static getWideFocalLength()[Ljava/lang/String;
     .registers 1
 
-    .line 156
+    .line 157
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-object v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mWideFocalLens:[Ljava/lang/String;
@@ -333,7 +335,7 @@
 .method public static isBgServiceCheckConfigEnable()Z
     .registers 1
 
-    .line 92
+    .line 93
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     move-result-object v0
@@ -342,7 +344,7 @@
 
     if-eqz v0, :cond_12
 
-    .line 93
+    .line 94
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     move-result-object v0
@@ -364,14 +366,14 @@
 .method public static isBgServiceCheckEnable()Z
     .registers 1
 
-    .line 87
+    .line 88
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isBgServiceCheckConfigEnable()Z
 
     move-result v0
 
     if-eqz v0, :cond_12
 
-    .line 88
+    .line 89
     invoke-static {}, Lcom/transsion/camera/app/common/bgservice/BGServiceController;->getInstance()Lcom/transsion/camera/app/common/bgservice/BGServiceController;
 
     move-result-object v0
@@ -395,7 +397,7 @@
 .method public static isFrontCameraSupport()Z
     .registers 1
 
-    .line 141
+    .line 142
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mFrontCameraSupport:Z
@@ -406,7 +408,7 @@
 .method public static isImageStyleSupport()Z
     .registers 1
 
-    .line 109
+    .line 110
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mImageStyleSupport:Z
@@ -417,7 +419,7 @@
 .method public static isMultiTouchSupport()Z
     .registers 1
 
-    .line 113
+    .line 114
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mMultiTouchSupport:Z
@@ -428,7 +430,7 @@
 .method public static isNewCamera4()Z
     .registers 1
 
-    .line 190
+    .line 191
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mNewCameraUI4:Z
@@ -439,7 +441,7 @@
 .method public static isPhotoNightUseTranYuv()Z
     .registers 1
 
-    .line 117
+    .line 118
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mPhotoNightUseTranYuv:Z
@@ -450,7 +452,7 @@
 .method public static isProExposureTimeImprove()Z
     .registers 1
 
-    .line 206
+    .line 207
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mProExposureTimeImprove:Z
@@ -461,7 +463,7 @@
 .method public static isProjectSupportSat()Z
     .registers 1
 
-    .line 213
+    .line 214
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mProjectSupportSat:Z
@@ -472,7 +474,7 @@
 .method public static isSupportNewVideoSize()Z
     .registers 1
 
-    .line 198
+    .line 199
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mSupportNewVideoSize:Z
@@ -483,7 +485,7 @@
 .method public static isSupportTopBarLottieAnimation()Z
     .registers 1
 
-    .line 194
+    .line 195
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mSupportTopBarLottieAnimation:Z
@@ -494,7 +496,7 @@
 .method public static isSupportTouchCaptureDefaultOn()Z
     .registers 1
 
-    .line 145
+    .line 146
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mTouchCaptureDefaultOnSupport:Z
@@ -505,7 +507,7 @@
 .method public static isVideoAsdSupportWideCamera()Z
     .registers 1
 
-    .line 125
+    .line 126
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mVideoAsdSupportWideCamera:Z
@@ -516,7 +518,7 @@
 .method public static isVideoEnhanceYuvSupportWideCamera()Z
     .registers 1
 
-    .line 121
+    .line 122
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mVideoEnhanceYuvSupportWideCamera:Z
@@ -527,7 +529,7 @@
 .method public static isVideoFlashlightSupportWhenRecording()Z
     .registers 1
 
-    .line 133
+    .line 134
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mVideoFlashlightSupportWhenRecording:Z
@@ -538,7 +540,7 @@
 .method public static isVideoNightUseTranYuv()Z
     .registers 1
 
-    .line 137
+    .line 138
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mVideoNightUseTranYuv:Z
@@ -549,7 +551,7 @@
 .method public static isVideoSatSupport4k()Z
     .registers 1
 
-    .line 217
+    .line 218
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mVideoSatSupport4k:Z
@@ -560,7 +562,7 @@
 .method public static needNewVideoMemory()Z
     .registers 1
 
-    .line 221
+    .line 222
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mNeedNewVideoMemory:Z
@@ -571,7 +573,7 @@
 .method public static supportColorStyle()Z
     .registers 1
 
-    .line 209
+    .line 210
     sget-object v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mSupportColorStyle:Z
@@ -584,7 +586,7 @@
 .method public getThermalDuration()Ljava/lang/String;
     .registers 1
 
-    .line 153
+    .line 154
     sget-object p0, Lcom/transsion/camera/app/common/CommonConfigUtil;->sConfigUtil:Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     iget-object p0, p0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mThermalDuration:Ljava/lang/String;

@@ -653,7 +653,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startOrStop value: "
+    const-string/jumbo v2, "startOrStop value: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -672,7 +672,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_27
+    if-eqz v0, :cond_28
 
     .line 170
     invoke-direct {p0}, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoManager;->notifyRecorderStart()V
@@ -685,14 +685,14 @@
     return-void
 
     .line 172
-    :cond_27
+    :cond_28
     const-string v0, "key_quick_video_stop"
 
     invoke-static {v0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_35
+    if-eqz p1, :cond_36
 
     .line 173
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/autoscenedetection/QuickVideoManager;->mRecorderManager:Lcom/transsion/camera/app/common/recorder/RecorderManager;
@@ -701,7 +701,7 @@
 
     invoke-virtual {p0, p1, p1, p1}, Lcom/transsion/camera/app/common/recorder/RecorderManager;->leave(ZZZ)Z
 
-    :cond_35
+    :cond_36
     return-void
 .end method
 

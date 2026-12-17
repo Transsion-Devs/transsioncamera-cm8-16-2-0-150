@@ -159,7 +159,7 @@
     .line 46
     sget-object p0, Lcom/transsion/camera/feature/mode/longexposure/capture/rhythm/BaseCaptureRhythm;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "startCapture"
+    const-string/jumbo v0, "startCapture"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -179,7 +179,7 @@
     .line 53
     sget-object p0, Lcom/transsion/camera/feature/mode/longexposure/capture/rhythm/BaseCaptureRhythm;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "stopCapture"
+    const-string/jumbo v0, "stopCapture"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

@@ -8,12 +8,12 @@
     .registers 1
 
     .line 12
-    const-string v0, "stm_facejni"
+    const-string/jumbo v0, "stm_facejni"
 
     invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
 
     .line 13
-    const-string v0, "stmobile_facebase"
+    const-string/jumbo v0, "stmobile_facebase"
 
     invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
 

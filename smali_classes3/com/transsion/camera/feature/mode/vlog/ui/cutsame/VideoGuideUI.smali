@@ -1349,31 +1349,31 @@
     .line 636
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/ui/cutsame/VideoGuideUI;->mVideoView:Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;
 
-    if-eqz v0, :cond_e9
+    if-eqz v0, :cond_eb
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/ui/cutsame/VideoGuideUI;->mPlayerManager:Lcom/transsion/camera/feature/mode/vlog/player/IPlayerManager;
 
-    if-eqz v0, :cond_e9
+    if-eqz v0, :cond_eb
 
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/ui/cutsame/VideoGuideUI;->mTemplateWrapItem:Lcom/transsion/camera/feature/mode/vlog/bean/TemplateWrapItemData;
 
-    if-eqz v0, :cond_e9
+    if-eqz v0, :cond_eb
 
     iget v0, p0, Lcom/transsion/camera/feature/mode/vlog/ui/cutsame/VideoGuideUI;->mCurrentPage:I
 
     const/4 v1, 0x2
 
-    if-ne v0, v1, :cond_e9
+    if-ne v0, v1, :cond_eb
 
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/vlog/ui/cutsame/VideoGuideUI;->mbSegmentPlay:Z
 
-    if-nez v0, :cond_e9
+    if-nez v0, :cond_eb
 
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/vlog/ui/cutsame/VideoGuideUI;->mbActive:Z
 
     if-nez v0, :cond_1b
 
-    goto/16 :goto_e9
+    goto/16 :goto_eb
 
     .line 646
     :cond_1b
@@ -1384,7 +1384,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startPlay, video path: "
+    const-string/jumbo v2, "startPlay, video path: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1424,7 +1424,7 @@
 
     iget-boolean v2, v2, Lcom/transsion/camera/app/common/CommonConfigUtil;->mTonesAssetSupport:Z
 
-    if-eqz v2, :cond_a3
+    if-eqz v2, :cond_a4
 
     .line 651
     invoke-static {}, Lcom/transsion/camera/utils/manager/CamAssetManager;->getInstance()Lcom/transsion/camera/utils/manager/CamAssetManager;
@@ -1511,10 +1511,10 @@
     .line 653
     invoke-interface/range {v4 .. v11}, Lcom/transsion/camera/feature/mode/vlog/player/IPlayerManager;->playVideo(Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;Ljava/lang/String;ZIIZZ)V
 
-    goto :goto_c7
+    goto :goto_c8
 
     .line 656
-    :cond_a3
+    :cond_a4
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/vlog/ui/cutsame/VideoGuideUI;->mContext:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
@@ -1559,16 +1559,16 @@
     invoke-interface/range {v3 .. v10}, Lcom/transsion/camera/feature/mode/vlog/player/IPlayerManager;->playVideo(Lcom/transsion/camera/feature/mode/vlog/widget/VideoView;Landroid/content/res/AssetFileDescriptor;ZIIZZ)V
 
     .line 660
-    :goto_c7
+    :goto_c8
     iget v0, p0, Lcom/transsion/camera/feature/mode/vlog/ui/cutsame/VideoGuideUI;->mCurrentSegmentIndex:I
 
     invoke-direct {p0, v0}, Lcom/transsion/camera/feature/mode/vlog/ui/cutsame/VideoGuideUI;->updatePlayerContent(I)V
-    :try_end_cc
-    .catch Ljava/lang/Exception; {:try_start_1b .. :try_end_cc} :catch_cd
+    :try_end_cd
+    .catch Ljava/lang/Exception; {:try_start_1b .. :try_end_cd} :catch_ce
 
     return-void
 
-    :catch_cd
+    :catch_ce
     move-exception v0
 
     move-object p0, v0
@@ -1580,7 +1580,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startPlay, openFd failed: "
+    const-string/jumbo v2, "startPlay, openFd failed: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1596,8 +1596,8 @@
 
     invoke-static {v0, p0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    :cond_e9
-    :goto_e9
+    :cond_eb
+    :goto_eb
     return-void
 .end method
 

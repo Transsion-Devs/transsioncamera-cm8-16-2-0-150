@@ -109,7 +109,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 51
+    .line 52
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "VoiceDetectionUI"
@@ -124,24 +124,24 @@
 .method public constructor <init>(Landroid/content/res/Resources;)V
     .registers 3
 
-    .line 72
+    .line 73
     invoke-direct {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;-><init>()V
 
-    .line 185
+    .line 193
     new-instance p1, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$$ExternalSyntheticLambda0;
 
     invoke-direct {p1, p0}, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$$ExternalSyntheticLambda0;-><init>(Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;)V
 
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
-    .line 73
+    .line 74
     new-instance p1, Landroid/os/Handler;
 
     invoke-direct {p1}, Landroid/os/Handler;-><init>()V
 
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mUIHandler:Landroid/os/Handler;
 
-    .line 74
+    .line 75
     new-instance p1, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$VoiceDetSettingCallBack;
 
     const/4 v0, 0x0
@@ -150,7 +150,7 @@
 
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mVoiceDetSettingCallBack:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$VoiceDetSettingCallBack;
 
-    .line 75
+    .line 76
     new-instance p1, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$AIVoiceCaptureObserver;
 
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mUIHandler:Landroid/os/Handler;
@@ -165,7 +165,7 @@
 .method private synthetic lambda$new$0(Ljava/lang/String;Ljava/lang/Object;)V
     .registers 7
 
-    .line 186
+    .line 194
     const-string v0, "key_update_low_light_state_to_qc"
 
     invoke-static {v0, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -174,7 +174,7 @@
 
     if-nez v1, :cond_26
 
-    .line 187
+    .line 195
     sget-object v1, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -199,7 +199,7 @@
 
     invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 189
+    .line 197
     :cond_26
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -262,7 +262,7 @@
 
     goto :goto_9b
 
-    .line 200
+    .line 208
     :pswitch_54
     const-string p1, "voice_capture_state"
 
@@ -274,7 +274,7 @@
 
     if-eqz p1, :cond_9b
 
-    .line 201
+    .line 209
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mUIHandler:Landroid/os/Handler;
 
     new-instance p2, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$1;
@@ -285,7 +285,7 @@
 
     return-void
 
-    .line 217
+    .line 225
     :pswitch_69
     check-cast p2, Ljava/lang/Boolean;
 
@@ -297,7 +297,7 @@
 
     return-void
 
-    .line 191
+    .line 199
     :pswitch_72
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
@@ -317,7 +317,7 @@
 
     if-eqz p1, :cond_9b
 
-    .line 192
+    .line 200
     check-cast p2, Ljava/lang/String;
 
     const-string p1, "ACTIVE_SCAN"
@@ -328,12 +328,12 @@
 
     if-eqz p1, :cond_9b
 
-    .line 193
+    .line 201
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz p0, :cond_9b
 
-    .line 194
+    .line 202
     invoke-virtual {p0, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     move-result-object p0
@@ -364,12 +364,12 @@
 .method private registerAIVoiceCaptureObserver()V
     .registers 4
 
-    .line 155
+    .line 160
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mAIVoiceCaptureObserver:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$AIVoiceCaptureObserver;
 
     if-eqz v0, :cond_20
 
-    .line 156
+    .line 161
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mContext:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
@@ -378,7 +378,7 @@
 
     sget-object v1, Landroid/provider/Settings$Global;->CONTENT_URI:Landroid/net/Uri;
 
-    .line 157
+    .line 162
     invoke-virtual {v1}, Landroid/net/Uri;->buildUpon()Landroid/net/Uri$Builder;
 
     move-result-object v1
@@ -397,7 +397,7 @@
 
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mAIVoiceCaptureObserver:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$AIVoiceCaptureObserver;
 
-    .line 156
+    .line 161
     invoke-virtual {v0, v1, v2, p0}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
 
     :cond_20
@@ -407,12 +407,12 @@
 .method private unRegisterAIVoiceCaptureObserver()V
     .registers 2
 
-    .line 162
+    .line 167
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mAIVoiceCaptureObserver:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$AIVoiceCaptureObserver;
 
     if-eqz v0, :cond_f
 
-    .line 163
+    .line 168
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mContext:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
@@ -430,7 +430,23 @@
 .method private updateAIVoiceCaptueStatus(Z)V
     .registers 6
 
-    .line 168
+    .line 173
+    iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/transsion/camera/utils/CameraUtil;->isEllaVoiceCaptureIntentDeprecated(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_47
+
+    iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
+
+    if-nez v0, :cond_d
+
+    goto :goto_47
+
+    .line 176
+    :cond_d
     iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mContext:Landroid/content/Context;
 
     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
@@ -445,7 +461,7 @@
 
     move-result v0
 
-    .line 169
+    .line 177
     sget-object v1, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -470,7 +486,7 @@
 
     invoke-static {v1, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 170
+    .line 178
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string p1, "voice_ai_capture_state"
@@ -485,6 +501,8 @@
 
     invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
+    :cond_47
+    :goto_47
     return-void
 .end method
 
@@ -512,7 +530,7 @@
 .method public getKey()Ljava/lang/String;
     .registers 1
 
-    .line 104
+    .line 105
     const-string p0, "key_voice_detection"
 
     return-object p0
@@ -521,7 +539,7 @@
 .method public getValue()Ljava/lang/String;
     .registers 1
 
-    .line 109
+    .line 110
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-nez p0, :cond_6
@@ -530,7 +548,7 @@
 
     return-object p0
 
-    .line 112
+    .line 113
     :cond_6
     invoke-interface {p0}, Lcom/transsion/camera/app/common/setting/ISetting;->getSettingValue()Ljava/lang/String;
 
@@ -542,14 +560,14 @@
 .method public hideEntryView()V
     .registers 3
 
-    .line 90
+    .line 91
     sget-object v0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "MSG_HIDE_VOICE hideEntryView"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 91
+    .line 92
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mUIHandler:Landroid/os/Handler;
 
     const/4 v0, 0x0
@@ -573,7 +591,7 @@
 .method public notifyCameraOperateAction(I)V
     .registers 9
 
-    .line 262
+    .line 270
     const-string v0, "on"
 
     const-string v1, "key_voice_detection"
@@ -592,37 +610,37 @@
 
     goto/16 :goto_b3
 
-    .line 337
+    .line 345
     :sswitch_10
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz p0, :cond_b3
 
-    .line 338
+    .line 346
     invoke-virtual {p0, v6}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     move-result-object p0
 
-    .line 339
+    .line 347
     invoke-virtual {p0, v6, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
     return-void
 
-    .line 326
+    .line 334
     :sswitch_1c
     invoke-static {}, Lcom/transsion/camera/utils/MultiTouchManager;->resetState()V
 
-    .line 327
+    .line 335
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mSettingStatusListener:Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;
 
     if-eqz p1, :cond_28
 
-    .line 328
+    .line 336
     sget-object v0, Lcom/transsion/camera/app/common/IApp$State;->STATE_IDLE:Lcom/transsion/camera/app/common/IApp$State;
 
     invoke-interface {p1, v0}, Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;->onStatusChanged(Lcom/transsion/camera/app/common/IApp$State;)V
 
-    .line 330
+    .line 338
     :cond_28
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mUIStateControl:Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;
 
@@ -630,7 +648,7 @@
 
     move-result p1
 
-    .line 331
+    .line 339
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
     move-result-object v0
@@ -641,7 +659,7 @@
 
     if-eq p1, v1, :cond_b3
 
-    .line 332
+    .line 340
     iget-boolean p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mIsLowLight:Z
 
     if-nez p1, :cond_b3
@@ -664,7 +682,7 @@
 
     if-nez v0, :cond_b3
 
-    .line 333
+    .line 341
     :cond_4d
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mUIStateControl:Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;
 
@@ -674,7 +692,7 @@
 
     return-void
 
-    .line 264
+    .line 272
     :sswitch_55
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
@@ -690,23 +708,23 @@
 
     if-eqz p1, :cond_b3
 
-    .line 265
+    .line 273
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mUIStateControl:Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;
 
     invoke-interface {p0, v5, v4, v3}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->updateUIState(IILjava/lang/String;)V
 
     return-void
 
-    .line 269
+    .line 277
     :sswitch_69
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-eqz p1, :cond_b3
 
-    .line 270
+    .line 278
     invoke-interface {p1, v5}, Lcom/transsion/camera/app/common/setting/ISetting;->turnOnSwitch(Z)V
 
-    .line 271
+    .line 279
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     invoke-interface {p1, v1}, Lcom/transsion/camera/app/common/setting/ISetting;->queryValue(Ljava/lang/String;)Ljava/lang/String;
@@ -719,25 +737,25 @@
 
     if-eqz p1, :cond_b3
 
-    .line 272
+    .line 280
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mUIStateControl:Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;
 
     invoke-interface {p0, v5, v4, v3}, Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;->updateUIState(IILjava/lang/String;)V
 
     return-void
 
-    .line 303
+    .line 311
     :sswitch_82
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-eqz p0, :cond_b3
 
-    .line 304
+    .line 312
     invoke-interface {p0, v5}, Lcom/transsion/camera/app/common/setting/ISetting;->turnOnSwitch(Z)V
 
     return-void
 
-    .line 294
+    .line 302
     :sswitch_8a
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
@@ -745,27 +763,27 @@
 
     const/4 p1, 0x0
 
-    .line 295
+    .line 303
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/setting/ISetting;->turnOnSwitch(Z)V
 
     return-void
 
-    .line 318
+    .line 326
     :sswitch_93
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-eqz p1, :cond_9a
 
-    .line 319
+    .line 327
     invoke-interface {p1, v5}, Lcom/transsion/camera/app/common/setting/ISetting;->turnOnSwitch(Z)V
 
-    .line 321
+    .line 329
     :cond_9a
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz p0, :cond_b3
 
-    .line 322
+    .line 330
     invoke-virtual {p0, v6}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     move-result-object p0
@@ -774,13 +792,13 @@
 
     return-void
 
-    .line 277
+    .line 285
     :sswitch_a6
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz p0, :cond_b3
 
-    .line 278
+    .line 286
     invoke-virtual {p0, v6}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->getStatusResponder(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     move-result-object p0
@@ -844,7 +862,7 @@
 .method public onOrientationChanged(I)V
     .registers 2
 
-    .line 231
+    .line 239
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->onOrientationChanged(I)V
 
     return-void
@@ -853,17 +871,17 @@
 .method public onShutterLongClick(II)Z
     .registers 5
 
-    .line 246
+    .line 254
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-eqz v0, :cond_8
 
     const/4 v1, 0x0
 
-    .line 247
+    .line 255
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/setting/ISetting;->turnOnSwitch(Z)V
 
-    .line 249
+    .line 257
     :cond_8
     invoke-super {p0, p1, p2}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->onShutterLongClick(II)Z
 
@@ -875,19 +893,28 @@
 .method public onShutterUp(I)V
     .registers 4
 
-    .line 254
+    .line 262
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-eqz v0, :cond_8
 
     const/4 v1, 0x1
 
-    .line 255
+    .line 263
     invoke-interface {v0, v1}, Lcom/transsion/camera/app/common/setting/ISetting;->turnOnSwitch(Z)V
 
-    .line 257
+    .line 265
     :cond_8
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->onShutterUp(I)V
+
+    return-void
+.end method
+
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
 
     return-void
 .end method
@@ -906,12 +933,12 @@
 .method public setDeviceSetting(Lcom/transsion/camera/app/common/setting/ISetting;)V
     .registers 2
 
-    .line 131
+    .line 134
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mDeviceSetting:Lcom/transsion/camera/app/common/setting/ISetting;
 
     if-eqz p1, :cond_9
 
-    .line 133
+    .line 136
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mVoiceDetSettingCallBack:Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI$VoiceDetSettingCallBack;
 
     invoke-interface {p1, p0}, Lcom/transsion/camera/app/common/setting/ISetting;->setSettingDataCallback(Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;)V
@@ -938,19 +965,19 @@
 .method public setSettingMonitor(Lcom/transsion/camera/app/common/setting/StatusMonitor;)V
     .registers 4
 
-    .line 139
+    .line 142
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz p1, :cond_1d
 
-    .line 141
+    .line 144
     const-string v0, "key_focus_state"
 
     iget-object v1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 142
+    .line 145
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_voice_state"
@@ -959,7 +986,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 143
+    .line 146
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     const-string v0, "key_update_low_light_state_to_qc"
@@ -968,22 +995,32 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->registerValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 145
+    .line 148
     :cond_1d
+    iget-object p1, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mContext:Landroid/content/Context;
+
+    invoke-static {p1}, Lcom/transsion/camera/utils/CameraUtil;->isEllaVoiceCaptureIntentDeprecated(Landroid/content/Context;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_2c
+
+    .line 149
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->registerAIVoiceCaptureObserver()V
 
     const/4 p1, 0x0
 
-    .line 146
+    .line 150
     invoke-direct {p0, p1}, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->updateAIVoiceCaptueStatus(Z)V
 
+    :cond_2c
     return-void
 .end method
 
 .method public setSettingStatusListener(Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;)V
     .registers 2
 
-    .line 151
+    .line 156
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mSettingStatusListener:Lcom/transsion/camera/app/common/IApp$ModeAndSettingStatusListener;
 
     return-void
@@ -992,17 +1029,17 @@
 .method public setShutterControl(Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;)V
     .registers 3
 
-    .line 237
+    .line 245
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->setShutterControl(Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;)V
 
-    .line 238
+    .line 246
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mShutterControl:Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;
 
     if-eqz p1, :cond_b
 
     const/4 v0, 0x4
 
-    .line 240
+    .line 248
     invoke-interface {p1, p0, v0}, Lcom/transsion/camera/app/common/IAppUIControl$IShutterControl;->registerShutterListener(Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;I)V
 
     :cond_b
@@ -1012,7 +1049,7 @@
 .method public setUIStateControl(Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;)V
     .registers 2
 
-    .line 226
+    .line 234
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mUIStateControl:Lcom/transsion/camera/app/common/IAppUIControl$IUIStateControl;
 
     return-void
@@ -1027,32 +1064,23 @@
 .method public unInit()V
     .registers 4
 
-    .line 118
+    .line 119
     invoke-super {p0}, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->unInit()V
 
-    .line 119
+    .line 120
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mUIHandler:Landroid/os/Handler;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
-    .line 121
+    .line 122
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
     if-eqz v0, :cond_26
 
-    .line 122
-    const-string v1, "key_focus_state"
-
-    iget-object v2, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
-
-    invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
-
     .line 123
-    iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
-
-    const-string v1, "key_voice_state"
+    const-string v1, "key_focus_state"
 
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
@@ -1061,16 +1089,35 @@
     .line 124
     iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
 
+    const-string v1, "key_voice_state"
+
+    iget-object v2, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
+
+    invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
+
+    .line 125
+    iget-object v0, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusMonitor:Lcom/transsion/camera/app/common/setting/StatusMonitor;
+
     const-string v1, "key_update_low_light_state_to_qc"
 
     iget-object v2, p0, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->mStatusChangeListener:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;
 
     invoke-virtual {v0, v1, v2}, Lcom/transsion/camera/app/common/setting/StatusMonitor;->unregisterValueChangedListener(Ljava/lang/String;Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusChangeListener;)V
 
-    .line 126
+    .line 127
     :cond_26
+    iget-object v0, p0, Lcom/transsion/camera/app/common/ui/setting/AbstractCommonSettingUI;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/transsion/camera/utils/CameraUtil;->isEllaVoiceCaptureIntentDeprecated(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_31
+
+    .line 128
     invoke-direct {p0}, Lcom/transsion/camera/ui/setting/voicedetection/VoiceDetectionUI;->unRegisterAIVoiceCaptureObserver()V
 
+    :cond_31
     return-void
 .end method
 

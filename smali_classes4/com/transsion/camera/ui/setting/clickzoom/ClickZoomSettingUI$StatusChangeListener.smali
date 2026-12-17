@@ -34,7 +34,7 @@
 .method private constructor <init>(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;)V
     .registers 2
 
-    .line 768
+    .line 773
     iput-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -56,7 +56,7 @@
 .method public onStatusChanged(Ljava/lang/String;Ljava/lang/Object;)V
     .registers 8
 
-    .line 771
+    .line 776
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
@@ -124,7 +124,7 @@
 
     goto/16 :goto_138
 
-    .line 773
+    .line 778
     :pswitch_33
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
@@ -134,12 +134,12 @@
 
     if-eqz p1, :cond_138
 
-    .line 774
+    .line 779
     instance-of p1, p2, [Lcom/transsion/camera/utils/SettingInfo$CameraFace;
 
     if-eqz p1, :cond_48
 
-    .line 775
+    .line 780
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     check-cast p2, [Lcom/transsion/camera/utils/SettingInfo$CameraFace;
@@ -150,7 +150,7 @@
 
     return-void
 
-    .line 777
+    .line 782
     :cond_48
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
@@ -158,11 +158,11 @@
 
     return-void
 
-    .line 785
+    .line 790
     :pswitch_4e
     check-cast p2, Ljava/lang/String;
 
-    .line 786
+    .line 791
     invoke-static {}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p1
@@ -183,7 +183,7 @@
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 787
+    .line 792
     const-string p1, "value_aigc_effect_ui_on"
 
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -192,19 +192,19 @@
 
     if-eqz p1, :cond_7b
 
-    .line 788
+    .line 793
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-static {p1, v1}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$fputmAIGCUIOn(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;Z)V
 
-    .line 789
+    .line 794
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->hideEntryView()V
 
     return-void
 
-    .line 790
+    .line 795
     :cond_7b
     const-string p1, "value_aigc_effect_ui_off"
 
@@ -216,12 +216,12 @@
 
     if-eqz p1, :cond_a3
 
-    .line 791
+    .line 796
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-static {p1, v2}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$fputmAIGCUIOn(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;Z)V
 
-    .line 792
+    .line 797
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-static {p1}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$fgetmSupported(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;)Z
@@ -230,7 +230,7 @@
 
     if-eqz p1, :cond_138
 
-    .line 793
+    .line 798
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-static {p1}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$fgetmMainHandler(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;)Landroid/os/Handler;
@@ -247,7 +247,7 @@
 
     return-void
 
-    .line 796
+    .line 801
     :cond_a3
     const-string p1, "value_ai_art_museum_ui_on"
 
@@ -257,19 +257,19 @@
 
     if-eqz p1, :cond_b6
 
-    .line 797
+    .line 802
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-static {p1, v1}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$fputmAIArtMuseumUIOn(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;Z)V
 
-    .line 798
+    .line 803
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->hideEntryView()V
 
     return-void
 
-    .line 799
+    .line 804
     :cond_b6
     const-string p1, "value_ai_art_museum_ui_off"
 
@@ -279,12 +279,12 @@
 
     if-eqz p1, :cond_dc
 
-    .line 800
+    .line 805
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-static {p1, v2}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$fputmAIArtMuseumUIOn(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;Z)V
 
-    .line 801
+    .line 806
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-static {p1}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$fgetmSupported(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;)Z
@@ -293,7 +293,7 @@
 
     if-eqz p1, :cond_138
 
-    .line 802
+    .line 807
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-static {p1}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$fgetmMainHandler(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;)Landroid/os/Handler;
@@ -310,7 +310,7 @@
 
     return-void
 
-    .line 805
+    .line 810
     :cond_dc
     const-string p1, "value_facebeauty_ui_on"
 
@@ -322,7 +322,7 @@
 
     const-string p1, "value_dv_video_mode_bottom_ui_on"
 
-    .line 806
+    .line 811
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
@@ -331,7 +331,7 @@
 
     const-string p1, "value_filter_ui_on"
 
-    .line 807
+    .line 812
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
@@ -340,7 +340,7 @@
 
     const-string p1, "value_video_filter_ui_on"
 
-    .line 808
+    .line 813
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
@@ -349,7 +349,7 @@
 
     const-string p1, "value_timelapse_setting_ui_on"
 
-    .line 809
+    .line 814
     invoke-static {p2, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
@@ -358,7 +358,7 @@
 
     goto :goto_139
 
-    .line 812
+    .line 817
     :cond_105
     const-string p1, "value_zoomwheel_view_hide"
 
@@ -368,12 +368,12 @@
 
     if-nez p1, :cond_138
 
-    .line 813
+    .line 818
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-static {p1, v2}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$fputmIsConflictUIOn(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;Z)V
 
-    .line 814
+    .line 819
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-static {p1}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$fgetmSupported(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;)Z
@@ -382,14 +382,14 @@
 
     if-eqz p1, :cond_120
 
-    .line 815
+    .line 820
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-static {p0}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$mshowEntryViewIfNeed(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;)V
 
     return-void
 
-    .line 817
+    .line 822
     :cond_120
     invoke-static {}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -415,21 +415,21 @@
     :goto_138
     return-void
 
-    .line 810
+    .line 815
     :cond_139
     :goto_139
     iget-object p1, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-static {p1, v1}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->-$$Nest$fputmIsConflictUIOn(Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;Z)V
 
-    .line 811
+    .line 816
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 
     invoke-virtual {p0}, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;->hideEntryView()V
 
     return-void
 
-    .line 782
+    .line 787
     :pswitch_144
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI$StatusChangeListener;->this$0:Lcom/transsion/camera/ui/setting/clickzoom/ClickZoomSettingUI;
 

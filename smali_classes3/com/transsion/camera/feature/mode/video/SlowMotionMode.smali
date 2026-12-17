@@ -1376,19 +1376,19 @@
     .line 734
     iget-object v0, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "storingInterpolateVideoFile"
+    const-string/jumbo v1, "storingInterpolateVideoFile"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 735
     iget-object v9, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mStorageOperator:Lcom/transsion/camera/app/common/storage/IStorage$IStorageOperator;
 
-    if-nez v9, :cond_16
+    if-nez v9, :cond_18
 
     .line 737
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "storageOperator is null"
+    const-string/jumbo v0, "storageOperator is null"
 
     invoke-static {p1, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1398,7 +1398,7 @@
     return-void
 
     .line 742
-    :cond_16
+    :cond_18
     iput p1, p0, Lcom/transsion/camera/feature/mode/video/SlowMotionMode;->mRecordReason:I
 
     .line 743
@@ -1451,7 +1451,7 @@
 
     move-result v4
 
-    if-nez v4, :cond_67
+    if-nez v4, :cond_69
 
     .line 753
     iget-object p1, p0, Lcom/transsion/camera/app/common/mode/CameraMode;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
@@ -1481,7 +1481,7 @@
     return-void
 
     .line 759
-    :cond_67
+    :cond_69
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V

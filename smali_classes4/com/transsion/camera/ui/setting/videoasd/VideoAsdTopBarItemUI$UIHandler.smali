@@ -22,10 +22,10 @@
 .method public constructor <init>(Landroid/os/Looper;Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;)V
     .registers 3
 
-    .line 61
+    .line 60
     invoke-direct {p0, p1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 62
+    .line 61
     new-instance p1, Ljava/lang/ref/WeakReference;
 
     invoke-direct {p1, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -40,7 +40,7 @@
 .method public handleMessage(Landroid/os/Message;)V
     .registers 4
 
-    .line 67
+    .line 66
     iget-object p0, p0, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI$UIHandler;->mUIReference:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
@@ -51,7 +51,7 @@
 
     if-nez p0, :cond_25
 
-    .line 69
+    .line 68
     invoke-static {}, Lcom/transsion/camera/ui/setting/videoasd/VideoAsdTopBarItemUI;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -76,7 +76,7 @@
 
     return-void
 
-    .line 72
+    .line 71
     :cond_25
     iget v0, p1, Landroid/os/Message;->what:I
 
@@ -84,7 +84,7 @@
 
     if-ne v0, v1, :cond_32
 
-    .line 73
+    .line 72
     iget-object p1, p1, Landroid/os/Message;->obj:Ljava/lang/Object;
 
     check-cast p1, [I

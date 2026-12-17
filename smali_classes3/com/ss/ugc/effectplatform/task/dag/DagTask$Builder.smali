@@ -58,7 +58,7 @@
 .method public final add(Lcom/ss/ugc/effectplatform/task/dag/DagTask;)Lcom/ss/ugc/effectplatform/task/dag/DagTask$Builder;
     .registers 3
 
-    const-string v0, "task"
+    const-string/jumbo v0, "task"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -95,7 +95,7 @@
 .method public final dependOn(Lcom/ss/ugc/effectplatform/task/dag/DagTask;)Lcom/ss/ugc/effectplatform/task/dag/DagTask$Builder;
     .registers 3
 
-    const-string v0, "task"
+    const-string/jumbo v0, "task"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 

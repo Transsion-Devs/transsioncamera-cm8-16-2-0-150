@@ -1,4 +1,4 @@
-.class abstract Landroidx/emoji2/text/EmojiProcessor;
+.class final Landroidx/emoji2/text/EmojiProcessor;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -6,12 +6,68 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/emoji2/text/EmojiProcessor$CodepointIndexFinder;
+        Landroidx/emoji2/text/EmojiProcessor$DefaultGlyphChecker;,
+        Landroidx/emoji2/text/EmojiProcessor$CodepointIndexFinder;,
+        Landroidx/emoji2/text/EmojiProcessor$ProcessorSm;
     }
 .end annotation
 
 
+# instance fields
+.field private final mEmojiAsDefaultStyleExceptions:[I
+
+.field private mGlyphChecker:Landroidx/emoji2/text/EmojiCompat$GlyphChecker;
+
+.field private final mMetadataRepo:Landroidx/emoji2/text/MetadataRepo;
+
+.field private final mSpanFactory:Landroidx/emoji2/text/EmojiCompat$SpanFactory;
+
+.field private final mUseEmojiAsDefaultStyle:Z
+
+
 # direct methods
+.method constructor <init>(Landroidx/emoji2/text/MetadataRepo;Landroidx/emoji2/text/EmojiCompat$SpanFactory;Landroidx/emoji2/text/EmojiCompat$GlyphChecker;Z[I)V
+    .registers 6
+
+    .line 115
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 116
+    iput-object p2, p0, Landroidx/emoji2/text/EmojiProcessor;->mSpanFactory:Landroidx/emoji2/text/EmojiCompat$SpanFactory;
+
+    .line 117
+    iput-object p1, p0, Landroidx/emoji2/text/EmojiProcessor;->mMetadataRepo:Landroidx/emoji2/text/MetadataRepo;
+
+    .line 118
+    iput-object p3, p0, Landroidx/emoji2/text/EmojiProcessor;->mGlyphChecker:Landroidx/emoji2/text/EmojiCompat$GlyphChecker;
+
+    .line 119
+    iput-boolean p4, p0, Landroidx/emoji2/text/EmojiProcessor;->mUseEmojiAsDefaultStyle:Z
+
+    .line 120
+    iput-object p5, p0, Landroidx/emoji2/text/EmojiProcessor;->mEmojiAsDefaultStyleExceptions:[I
+
+    return-void
+.end method
+
+.method private addEmoji(Landroid/text/Spannable;Landroidx/emoji2/text/EmojiMetadata;II)V
+    .registers 5
+
+    .line 443
+    iget-object p0, p0, Landroidx/emoji2/text/EmojiProcessor;->mSpanFactory:Landroidx/emoji2/text/EmojiCompat$SpanFactory;
+
+    invoke-virtual {p0, p2}, Landroidx/emoji2/text/EmojiCompat$SpanFactory;->createSpan(Landroidx/emoji2/text/EmojiMetadata;)Landroidx/emoji2/text/EmojiSpan;
+
+    move-result-object p0
+
+    const/16 p2, 0x21
+
+    .line 444
+    invoke-interface {p1, p0, p3, p4, p2}, Landroid/text/Spannable;->setSpan(Ljava/lang/Object;III)V
+
+    return-void
+.end method
+
 .method private static delete(Landroid/text/Editable;Landroid/view/KeyEvent;Z)Z
     .registers 9
 
@@ -56,12 +112,12 @@
 
     check-cast v1, [Landroidx/emoji2/text/EmojiSpan;
 
-    if-eqz v1, :cond_47
+    if-eqz v1, :cond_46
 
     .line 339
     array-length v2, v1
 
-    if-lez v2, :cond_47
+    if-lez v2, :cond_46
 
     .line 340
     array-length v2, v1
@@ -69,12 +125,10 @@
     move v3, v0
 
     :goto_26
-    if-ge v3, v2, :cond_47
+    if-ge v3, v2, :cond_46
 
     .line 342
     aget-object v4, v1, v3
-
-    const/4 v4, 0x0
 
     .line 343
     invoke-interface {p0, v4}, Landroid/text/Spanned;->getSpanStart(Ljava/lang/Object;)I
@@ -86,34 +140,34 @@
 
     move-result v4
 
-    if-eqz p2, :cond_37
+    if-eqz p2, :cond_36
 
-    if-eq v5, p1, :cond_3f
+    if-eq v5, p1, :cond_3e
 
-    :cond_37
-    if-nez p2, :cond_3b
+    :cond_36
+    if-nez p2, :cond_3a
 
-    if-eq v4, p1, :cond_3f
+    if-eq v4, p1, :cond_3e
 
-    :cond_3b
-    if-le p1, v5, :cond_44
+    :cond_3a
+    if-le p1, v5, :cond_43
 
-    if-ge p1, v4, :cond_44
+    if-ge p1, v4, :cond_43
 
     .line 348
-    :cond_3f
+    :cond_3e
     invoke-interface {p0, v5, v4}, Landroid/text/Editable;->delete(II)Landroid/text/Editable;
 
     const/4 p0, 0x1
 
     return p0
 
-    :cond_44
+    :cond_43
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_26
 
-    :cond_47
+    :cond_46
     return v0
 .end method
 
@@ -122,18 +176,18 @@
 
     const/4 v0, 0x0
 
-    if-eqz p1, :cond_80
+    if-eqz p1, :cond_7f
 
     if-nez p0, :cond_7
 
-    goto/16 :goto_80
+    goto/16 :goto_7f
 
     :cond_7
-    if-ltz p2, :cond_80
+    if-ltz p2, :cond_7f
 
     if-gez p3, :cond_d
 
-    goto/16 :goto_80
+    goto/16 :goto_7f
 
     .line 385
     :cond_d
@@ -216,12 +270,12 @@
 
     check-cast p4, [Landroidx/emoji2/text/EmojiSpan;
 
-    if-eqz p4, :cond_80
+    if-eqz p4, :cond_7f
 
     .line 411
     array-length v1, p4
 
-    if-lez v1, :cond_80
+    if-lez v1, :cond_7f
 
     .line 412
     array-length v1, p4
@@ -229,12 +283,10 @@
     move v2, v0
 
     :goto_51
-    if-ge v2, v1, :cond_69
+    if-ge v2, v1, :cond_68
 
     .line 414
     aget-object v3, p4, v2
-
-    const/4 v3, 0x0
 
     .line 415
     invoke-interface {p1, v3}, Landroid/text/Spanned;->getSpanStart(Ljava/lang/Object;)I
@@ -261,7 +313,7 @@
     goto :goto_51
 
     .line 421
-    :cond_69
+    :cond_68
     invoke-static {p2, v0}, Ljava/lang/Math;->max(II)I
 
     move-result p2
@@ -288,8 +340,8 @@
 
     return p0
 
-    :cond_80
-    :goto_80
+    :cond_7f
+    :goto_7f
     return v0
 .end method
 
@@ -338,6 +390,52 @@
     return v2
 .end method
 
+.method private hasGlyph(Ljava/lang/CharSequence;IILandroidx/emoji2/text/EmojiMetadata;)Z
+    .registers 6
+
+    .line 462
+    invoke-virtual {p4}, Landroidx/emoji2/text/EmojiMetadata;->getHasGlyph()I
+
+    move-result v0
+
+    if-nez v0, :cond_13
+
+    .line 463
+    iget-object p0, p0, Landroidx/emoji2/text/EmojiProcessor;->mGlyphChecker:Landroidx/emoji2/text/EmojiCompat$GlyphChecker;
+
+    .line 464
+    invoke-virtual {p4}, Landroidx/emoji2/text/EmojiMetadata;->getSdkAdded()S
+
+    move-result v0
+
+    .line 463
+    invoke-interface {p0, p1, p2, p3, v0}, Landroidx/emoji2/text/EmojiCompat$GlyphChecker;->hasGlyph(Ljava/lang/CharSequence;III)Z
+
+    move-result p0
+
+    .line 465
+    invoke-virtual {p4, p0}, Landroidx/emoji2/text/EmojiMetadata;->setHasGlyph(Z)V
+
+    .line 468
+    :cond_13
+    invoke-virtual {p4}, Landroidx/emoji2/text/EmojiMetadata;->getHasGlyph()I
+
+    move-result p0
+
+    const/4 p1, 0x2
+
+    if-ne p0, p1, :cond_1c
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_1c
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
 .method private static hasInvalidSelection(II)Z
     .registers 3
 
@@ -378,4 +476,390 @@
     xor-int/lit8 p0, p0, 0x1
 
     return p0
+.end method
+
+
+# virtual methods
+.method process(Ljava/lang/CharSequence;IIIZ)Ljava/lang/CharSequence;
+    .registers 16
+
+    .line 169
+    instance-of v0, p1, Landroidx/emoji2/text/SpannableBuilder;
+
+    if-eqz v0, :cond_a
+
+    .line 171
+    move-object v1, p1
+
+    check-cast v1, Landroidx/emoji2/text/SpannableBuilder;
+
+    invoke-virtual {v1}, Landroidx/emoji2/text/SpannableBuilder;->beginBatchEdit()V
+
+    .line 179
+    :cond_a
+    const-class v1, Landroidx/emoji2/text/EmojiSpan;
+
+    if-nez v0, :cond_2f
+
+    :try_start_e
+    instance-of v2, p1, Landroid/text/Spannable;
+
+    if-eqz v2, :cond_13
+
+    goto :goto_2f
+
+    .line 181
+    :cond_13
+    instance-of v2, p1, Landroid/text/Spanned;
+
+    if-eqz v2, :cond_2d
+
+    .line 184
+    move-object v2, p1
+
+    check-cast v2, Landroid/text/Spanned;
+
+    add-int/lit8 v3, p2, -0x1
+
+    add-int/lit8 v4, p3, 0x1
+
+    invoke-interface {v2, v3, v4, v1}, Landroid/text/Spanned;->nextSpanTransition(IILjava/lang/Class;)I
+
+    move-result v2
+
+    if-gt v2, p3, :cond_2d
+
+    .line 188
+    new-instance v2, Landroid/text/SpannableString;
+
+    invoke-direct {v2, p1}, Landroid/text/SpannableString;-><init>(Ljava/lang/CharSequence;)V
+
+    goto :goto_32
+
+    :catchall_2a
+    move-exception p0
+
+    goto/16 :goto_115
+
+    :cond_2d
+    const/4 v2, 0x0
+
+    goto :goto_32
+
+    .line 180
+    :cond_2f
+    :goto_2f
+    move-object v2, p1
+
+    check-cast v2, Landroid/text/Spannable;
+
+    :goto_32
+    const/4 v3, 0x0
+
+    if-eqz v2, :cond_5e
+
+    .line 193
+    invoke-interface {v2, p2, p3, v1}, Landroid/text/Spanned;->getSpans(IILjava/lang/Class;)[Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, [Landroidx/emoji2/text/EmojiSpan;
+
+    if-eqz v4, :cond_5e
+
+    .line 194
+    array-length v5, v4
+
+    if-lez v5, :cond_5e
+
+    .line 197
+    array-length v5, v4
+
+    move v6, v3
+
+    :goto_42
+    if-ge v6, v5, :cond_5e
+
+    .line 199
+    aget-object v7, v4, v6
+
+    .line 200
+    invoke-interface {v2, v7}, Landroid/text/Spanned;->getSpanStart(Ljava/lang/Object;)I
+
+    move-result v8
+
+    .line 201
+    invoke-interface {v2, v7}, Landroid/text/Spanned;->getSpanEnd(Ljava/lang/Object;)I
+
+    move-result v9
+
+    if-eq v8, p3, :cond_53
+
+    .line 207
+    invoke-interface {v2, v7}, Landroid/text/Spannable;->removeSpan(Ljava/lang/Object;)V
+
+    .line 209
+    :cond_53
+    invoke-static {v8, p2}, Ljava/lang/Math;->min(II)I
+
+    move-result p2
+
+    .line 210
+    invoke-static {v9, p3}, Ljava/lang/Math;->max(II)I
+
+    move-result p3
+
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_42
+
+    :cond_5e
+    if-eq p2, p3, :cond_10c
+
+    .line 215
+    invoke-interface {p1}, Ljava/lang/CharSequence;->length()I
+
+    move-result v4
+
+    if-lt p2, v4, :cond_68
+
+    goto/16 :goto_10c
+
+    :cond_68
+    const v4, 0x7fffffff
+
+    if-eq p4, v4, :cond_7b
+
+    if-eqz v2, :cond_7b
+
+    .line 222
+    invoke-interface {v2}, Ljava/lang/CharSequence;->length()I
+
+    move-result v4
+
+    invoke-interface {v2, v3, v4, v1}, Landroid/text/Spanned;->getSpans(IILjava/lang/Class;)[Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, [Landroidx/emoji2/text/EmojiSpan;
+
+    array-length v1, v1
+
+    sub-int/2addr p4, v1
+
+    .line 226
+    :cond_7b
+    new-instance v1, Landroidx/emoji2/text/EmojiProcessor$ProcessorSm;
+
+    iget-object v4, p0, Landroidx/emoji2/text/EmojiProcessor;->mMetadataRepo:Landroidx/emoji2/text/MetadataRepo;
+
+    invoke-virtual {v4}, Landroidx/emoji2/text/MetadataRepo;->getRootNode()Landroidx/emoji2/text/MetadataRepo$Node;
+
+    move-result-object v4
+
+    iget-boolean v5, p0, Landroidx/emoji2/text/EmojiProcessor;->mUseEmojiAsDefaultStyle:Z
+
+    iget-object v6, p0, Landroidx/emoji2/text/EmojiProcessor;->mEmojiAsDefaultStyleExceptions:[I
+
+    invoke-direct {v1, v4, v5, v6}, Landroidx/emoji2/text/EmojiProcessor$ProcessorSm;-><init>(Landroidx/emoji2/text/MetadataRepo$Node;Z[I)V
+
+    .line 230
+    invoke-static {p1, p2}, Ljava/lang/Character;->codePointAt(Ljava/lang/CharSequence;I)I
+
+    move-result v4
+
+    move v5, v4
+
+    move v4, v3
+
+    move-object v3, v2
+
+    :cond_91
+    :goto_91
+    move v2, p2
+
+    :cond_92
+    :goto_92
+    if-ge p2, p3, :cond_df
+
+    if-ge v4, p4, :cond_df
+
+    .line 233
+    invoke-virtual {v1, v5}, Landroidx/emoji2/text/EmojiProcessor$ProcessorSm;->check(I)I
+
+    move-result v6
+
+    const/4 v7, 0x1
+
+    if-eq v6, v7, :cond_cd
+
+    const/4 v7, 0x2
+
+    if-eq v6, v7, :cond_c1
+
+    const/4 v7, 0x3
+
+    if-eq v6, v7, :cond_a4
+
+    goto :goto_92
+
+    :cond_a4
+    if-nez p5, :cond_b0
+
+    .line 251
+    invoke-virtual {v1}, Landroidx/emoji2/text/EmojiProcessor$ProcessorSm;->getFlushMetadata()Landroidx/emoji2/text/EmojiMetadata;
+
+    move-result-object v6
+
+    .line 250
+    invoke-direct {p0, p1, v2, p2, v6}, Landroidx/emoji2/text/EmojiProcessor;->hasGlyph(Ljava/lang/CharSequence;IILandroidx/emoji2/text/EmojiMetadata;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_91
+
+    :cond_b0
+    if-nez v3, :cond_b7
+
+    .line 253
+    new-instance v3, Landroid/text/SpannableString;
+
+    invoke-direct {v3, p1}, Landroid/text/SpannableString;-><init>(Ljava/lang/CharSequence;)V
+
+    .line 255
+    :cond_b7
+    invoke-virtual {v1}, Landroidx/emoji2/text/EmojiProcessor$ProcessorSm;->getFlushMetadata()Landroidx/emoji2/text/EmojiMetadata;
+
+    move-result-object v6
+
+    invoke-direct {p0, v3, v6, v2, p2}, Landroidx/emoji2/text/EmojiProcessor;->addEmoji(Landroid/text/Spannable;Landroidx/emoji2/text/EmojiMetadata;II)V
+
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_91
+
+    .line 244
+    :cond_c1
+    invoke-static {v5}, Ljava/lang/Character;->charCount(I)I
+
+    move-result v6
+
+    add-int/2addr p2, v6
+
+    if-ge p2, p3, :cond_92
+
+    .line 246
+    invoke-static {p1, p2}, Ljava/lang/Character;->codePointAt(Ljava/lang/CharSequence;I)I
+
+    move-result v5
+
+    goto :goto_92
+
+    .line 237
+    :cond_cd
+    invoke-static {p1, v2}, Ljava/lang/Character;->codePointAt(Ljava/lang/CharSequence;I)I
+
+    move-result p2
+
+    invoke-static {p2}, Ljava/lang/Character;->charCount(I)I
+
+    move-result p2
+
+    add-int/2addr v2, p2
+
+    if-ge v2, p3, :cond_dd
+
+    .line 240
+    invoke-static {p1, v2}, Ljava/lang/Character;->codePointAt(Ljava/lang/CharSequence;I)I
+
+    move-result p2
+
+    move v5, p2
+
+    :cond_dd
+    move p2, v2
+
+    goto :goto_92
+
+    .line 267
+    :cond_df
+    invoke-virtual {v1}, Landroidx/emoji2/text/EmojiProcessor$ProcessorSm;->isInFlushableState()Z
+
+    move-result p3
+
+    if-eqz p3, :cond_101
+
+    if-ge v4, p4, :cond_101
+
+    if-nez p5, :cond_f3
+
+    .line 269
+    invoke-virtual {v1}, Landroidx/emoji2/text/EmojiProcessor$ProcessorSm;->getCurrentMetadata()Landroidx/emoji2/text/EmojiMetadata;
+
+    move-result-object p3
+
+    .line 268
+    invoke-direct {p0, p1, v2, p2, p3}, Landroidx/emoji2/text/EmojiProcessor;->hasGlyph(Ljava/lang/CharSequence;IILandroidx/emoji2/text/EmojiMetadata;)Z
+
+    move-result p3
+
+    if-nez p3, :cond_101
+
+    :cond_f3
+    if-nez v3, :cond_fa
+
+    .line 271
+    new-instance v3, Landroid/text/SpannableString;
+
+    invoke-direct {v3, p1}, Landroid/text/SpannableString;-><init>(Ljava/lang/CharSequence;)V
+
+    .line 273
+    :cond_fa
+    invoke-virtual {v1}, Landroidx/emoji2/text/EmojiProcessor$ProcessorSm;->getCurrentMetadata()Landroidx/emoji2/text/EmojiMetadata;
+
+    move-result-object p3
+
+    invoke-direct {p0, v3, p3, v2, p2}, Landroidx/emoji2/text/EmojiProcessor;->addEmoji(Landroid/text/Spannable;Landroidx/emoji2/text/EmojiMetadata;II)V
+    :try_end_101
+    .catchall {:try_start_e .. :try_end_101} :catchall_2a
+
+    :cond_101
+    if-nez v3, :cond_104
+
+    move-object v3, p1
+
+    :cond_104
+    if-eqz v0, :cond_10b
+
+    .line 280
+    check-cast p1, Landroidx/emoji2/text/SpannableBuilder;
+
+    invoke-virtual {p1}, Landroidx/emoji2/text/SpannableBuilder;->endBatchEdit()V
+
+    :cond_10b
+    return-object v3
+
+    :cond_10c
+    :goto_10c
+    if-eqz v0, :cond_114
+
+    move-object p0, p1
+
+    check-cast p0, Landroidx/emoji2/text/SpannableBuilder;
+
+    invoke-virtual {p0}, Landroidx/emoji2/text/SpannableBuilder;->endBatchEdit()V
+
+    :cond_114
+    return-object p1
+
+    :goto_115
+    if-eqz v0, :cond_11c
+
+    check-cast p1, Landroidx/emoji2/text/SpannableBuilder;
+
+    invoke-virtual {p1}, Landroidx/emoji2/text/SpannableBuilder;->endBatchEdit()V
+
+    .line 282
+    :cond_11c
+    throw p0
 .end method

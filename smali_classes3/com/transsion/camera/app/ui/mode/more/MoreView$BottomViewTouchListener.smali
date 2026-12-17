@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/ui/mode/more/MoreView;)V
     .registers 2
 
-    .line 1212
+    .line 1215
     iput-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,22 +47,22 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 6
 
-    .line 1215
+    .line 1218
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result p1
 
-    .line 1216
+    .line 1219
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
 
-    .line 1217
+    .line 1220
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getY()F
 
     move-result v1
 
-    .line 1218
+    .line 1221
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getAction()I
 
     move-result p2
@@ -75,7 +75,7 @@
 
     goto/16 :goto_fd
 
-    .line 1225
+    .line 1228
     :cond_17
     iget-object p2, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
@@ -85,7 +85,7 @@
 
     if-ne p2, v2, :cond_6e
 
-    .line 1226
+    .line 1229
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p1}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmBottomViewDownX(Lcom/transsion/camera/app/ui/mode/more/MoreView;)F
@@ -114,7 +114,7 @@
 
     move-result-object p1
 
-    .line 1227
+    .line 1230
     invoke-virtual {p1}, Landroid/view/View;->getRight()I
 
     move-result p1
@@ -143,7 +143,7 @@
 
     sub-float/2addr v1, p1
 
-    .line 1229
+    .line 1232
     invoke-static {v1}, Ljava/lang/Math;->abs(F)F
 
     move-result p1
@@ -164,14 +164,14 @@
 
     if-ltz p1, :cond_fd
 
-    .line 1230
+    .line 1233
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p0, v2}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$mbackToPreviousMode(Lcom/transsion/camera/app/ui/mode/more/MoreView;I)Z
 
     goto/16 :goto_fd
 
-    .line 1232
+    .line 1235
     :cond_6e
     iget-object p2, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
@@ -203,7 +203,7 @@
 
     goto :goto_c8
 
-    .line 1240
+    .line 1243
     :cond_89
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
@@ -225,7 +225,7 @@
 
     if-ne p1, p2, :cond_fd
 
-    .line 1242
+    .line 1245
     :cond_9b
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
@@ -241,7 +241,7 @@
 
     float-to-int p1, p1
 
-    .line 1243
+    .line 1246
     iget-object p2, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p2}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmMoreBottomView(Lcom/transsion/camera/app/ui/mode/more/MoreView;)Landroid/view/View;
@@ -252,7 +252,7 @@
 
     move-result p2
 
-    .line 1244
+    .line 1247
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmBottomViewDownY(Lcom/transsion/camera/app/ui/mode/more/MoreView;)F
@@ -271,21 +271,21 @@
 
     if-gez p1, :cond_fd
 
-    .line 1245
+    .line 1248
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p0, v2}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$mbackToPreviousMode(Lcom/transsion/camera/app/ui/mode/more/MoreView;I)Z
 
     goto :goto_fd
 
-    .line 1235
+    .line 1238
     :cond_c8
     :goto_c8
     new-instance p2, Landroid/graphics/Rect;
 
     invoke-direct {p2}, Landroid/graphics/Rect;-><init>()V
 
-    .line 1236
+    .line 1239
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmMoreLinearListView(Lcom/transsion/camera/app/ui/mode/more/MoreView;)Lcom/transsion/camera/app/ui/mode/more/linearlist/MoreLinearListView;
@@ -294,7 +294,7 @@
 
     invoke-virtual {v0, p2}, Landroid/view/View;->getHitRect(Landroid/graphics/Rect;)V
 
-    .line 1237
+    .line 1240
     iget-object v0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fgetmBottomViewDownRawY(Lcom/transsion/camera/app/ui/mode/more/MoreView;)F
@@ -315,25 +315,25 @@
 
     if-lez p1, :cond_fd
 
-    .line 1238
+    .line 1241
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p0, v2}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$mbackToPreviousMode(Lcom/transsion/camera/app/ui/mode/more/MoreView;I)Z
 
     goto :goto_fd
 
-    .line 1220
+    .line 1223
     :cond_ee
     iget-object p2, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p2, p1}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fputmBottomViewDownRawY(Lcom/transsion/camera/app/ui/mode/more/MoreView;F)V
 
-    .line 1221
+    .line 1224
     iget-object p1, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p1, v0}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fputmBottomViewDownX(Lcom/transsion/camera/app/ui/mode/more/MoreView;F)V
 
-    .line 1222
+    .line 1225
     iget-object p0, p0, Lcom/transsion/camera/app/ui/mode/more/MoreView$BottomViewTouchListener;->this$0:Lcom/transsion/camera/app/ui/mode/more/MoreView;
 
     invoke-static {p0, v1}, Lcom/transsion/camera/app/ui/mode/more/MoreView;->-$$Nest$fputmBottomViewDownY(Lcom/transsion/camera/app/ui/mode/more/MoreView;F)V

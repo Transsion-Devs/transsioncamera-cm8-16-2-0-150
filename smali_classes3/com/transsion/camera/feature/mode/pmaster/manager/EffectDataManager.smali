@@ -287,17 +287,17 @@
     .line 110
     const-string v5, "neptune"
 
-    const-string v7, "style_05"
+    const-string/jumbo v7, "style_05"
 
     const-string v8, "nativemuscle"
 
-    const-string v10, "style_04"
+    const-string/jumbo v10, "style_04"
 
-    const-string v12, "style_03"
+    const-string/jumbo v12, "style_03"
 
-    const-string v13, "style_02"
+    const-string/jumbo v13, "style_02"
 
-    const-string v15, "style_01"
+    const-string/jumbo v15, "style_01"
 
     const/16 v16, 0x7
 
@@ -323,17 +323,17 @@
 
     const/4 v7, 0x1
 
-    if-eq v2, v7, :cond_4b8
+    if-eq v2, v7, :cond_4da
 
     move/from16 v25, v7
 
     const/4 v7, 0x2
 
-    if-eq v2, v7, :cond_370
+    if-eq v2, v7, :cond_38b
 
     const/4 v7, 0x4
 
-    if-eq v2, v7, :cond_184
+    if-eq v2, v7, :cond_190
 
     const/16 v2, 0x9
 
@@ -441,7 +441,7 @@
 
     const-string v28, "firstlove"
 
-    const-string v30, "style_01"
+    const-string/jumbo v30, "style_01"
 
     invoke-direct/range {v27 .. v32}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -480,7 +480,7 @@
 
     const-string/jumbo v28, "venus"
 
-    const-string v30, "style_02"
+    const-string/jumbo v30, "style_02"
 
     invoke-direct/range {v27 .. v32}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -519,7 +519,7 @@
 
     const-string v9, "charmpurple"
 
-    const-string v11, "style_03"
+    const-string/jumbo v11, "style_03"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -558,7 +558,7 @@
 
     const-string v9, "nude"
 
-    const-string v11, "style_04"
+    const-string/jumbo v11, "style_04"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -595,7 +595,7 @@
 
     const-string v9, "nativemuscle"
 
-    const-string v11, "style_05"
+    const-string/jumbo v11, "style_05"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -624,7 +624,7 @@
 
     move-result-object v12
 
-    const-string v4, "style_06"
+    const-string/jumbo v4, "style_06"
 
     invoke-static {v4, v3, v1}, Lcom/transsion/camera/feature/mode/pmaster/manager/EffectDataManager;->getDefaultIntensity(Ljava/lang/String;IZ)[F
 
@@ -632,7 +632,7 @@
 
     const-string v9, "neptune"
 
-    const-string v11, "style_06"
+    const-string/jumbo v11, "style_06"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -656,12 +656,12 @@
 
     aput-object v1, v20, v2
 
-    :goto_180
+    :goto_18c
     move-object/from16 v2, v20
 
-    goto/16 :goto_602
+    goto/16 :goto_62b
 
-    :cond_184
+    :cond_190
     move-object v7, v10
 
     move-object/from16 v2, v24
@@ -780,7 +780,7 @@
 
     const-string v28, "nude"
 
-    const-string v30, "style_01"
+    const-string/jumbo v30, "style_01"
 
     invoke-direct/range {v27 .. v32}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -819,7 +819,7 @@
 
     const-string v28, "charmpurple"
 
-    const-string v30, "style_02"
+    const-string/jumbo v30, "style_02"
 
     invoke-direct/range {v27 .. v32}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -858,7 +858,7 @@
 
     const-string v9, "peacockblue"
 
-    const-string v11, "style_03"
+    const-string/jumbo v11, "style_03"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -897,7 +897,7 @@
 
     const-string v9, "nativemuscle"
 
-    const-string v11, "style_04"
+    const-string/jumbo v11, "style_04"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -934,7 +934,7 @@
 
     const-string v9, "qianjin"
 
-    const-string v11, "style_05"
+    const-string/jumbo v11, "style_05"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -963,7 +963,7 @@
 
     move-result-object v12
 
-    const-string v9, "style_06"
+    const-string/jumbo v9, "style_06"
 
     invoke-static {v9, v3, v1}, Lcom/transsion/camera/feature/mode/pmaster/manager/EffectDataManager;->getDefaultIntensity(Ljava/lang/String;IZ)[F
 
@@ -971,7 +971,7 @@
 
     const-string v9, "neptune"
 
-    const-string v11, "style_06"
+    const-string/jumbo v11, "style_06"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1000,7 +1000,7 @@
 
     move-result-object v12
 
-    const-string v9, "style_07"
+    const-string/jumbo v9, "style_07"
 
     invoke-static {v9, v3, v1}, Lcom/transsion/camera/feature/mode/pmaster/manager/EffectDataManager;->getDefaultIntensity(Ljava/lang/String;IZ)[F
 
@@ -1008,7 +1008,7 @@
 
     const-string v9, "metrosexual"
 
-    const-string v11, "style_07"
+    const-string/jumbo v11, "style_07"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1039,7 +1039,7 @@
 
     move-result-object v12
 
-    const-string v9, "style_08"
+    const-string/jumbo v9, "style_08"
 
     invoke-static {v9, v3, v1}, Lcom/transsion/camera/feature/mode/pmaster/manager/EffectDataManager;->getDefaultIntensity(Ljava/lang/String;IZ)[F
 
@@ -1047,7 +1047,7 @@
 
     const-string v9, "ruby"
 
-    const-string v11, "style_08"
+    const-string/jumbo v11, "style_08"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1078,7 +1078,7 @@
 
     move-result-object v12
 
-    const-string v9, "style_09"
+    const-string/jumbo v9, "style_09"
 
     invoke-static {v9, v3, v1}, Lcom/transsion/camera/feature/mode/pmaster/manager/EffectDataManager;->getDefaultIntensity(Ljava/lang/String;IZ)[F
 
@@ -1086,7 +1086,7 @@
 
     const-string v9, "firstlove"
 
-    const-string v11, "style_09"
+    const-string/jumbo v11, "style_09"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1117,7 +1117,7 @@
 
     move-result-object v12
 
-    const-string v4, "style_10"
+    const-string/jumbo v4, "style_10"
 
     invoke-static {v4, v3, v1}, Lcom/transsion/camera/feature/mode/pmaster/manager/EffectDataManager;->getDefaultIntensity(Ljava/lang/String;IZ)[F
 
@@ -1125,7 +1125,7 @@
 
     const-string/jumbo v9, "venus"
 
-    const-string v11, "style_10"
+    const-string/jumbo v11, "style_10"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1153,9 +1153,9 @@
 
     move-object/from16 v2, v24
 
-    goto/16 :goto_602
+    goto/16 :goto_62b
 
-    :cond_370
+    :cond_38b
     move-object v7, v10
 
     const/16 v2, 0x9
@@ -1270,7 +1270,7 @@
 
     const-string v26, "nativemuscle"
 
-    const-string v28, "style_01"
+    const-string/jumbo v28, "style_01"
 
     invoke-direct/range {v25 .. v30}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1309,7 +1309,7 @@
 
     const-string v9, "metrosexual"
 
-    const-string v11, "style_02"
+    const-string/jumbo v11, "style_02"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1346,7 +1346,7 @@
 
     const-string v9, "neptune"
 
-    const-string v11, "style_03"
+    const-string/jumbo v11, "style_03"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1385,7 +1385,7 @@
 
     const-string v9, "firstlove"
 
-    const-string v11, "style_04"
+    const-string/jumbo v11, "style_04"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1422,7 +1422,7 @@
 
     const-string v9, "qianjin"
 
-    const-string v11, "style_05"
+    const-string/jumbo v11, "style_05"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1451,7 +1451,7 @@
 
     move-result-object v12
 
-    const-string v4, "style_06"
+    const-string/jumbo v4, "style_06"
 
     invoke-static {v4, v3, v1}, Lcom/transsion/camera/feature/mode/pmaster/manager/EffectDataManager;->getDefaultIntensity(Ljava/lang/String;IZ)[F
 
@@ -1459,7 +1459,7 @@
 
     const-string/jumbo v9, "venus"
 
-    const-string v11, "style_06"
+    const-string/jumbo v11, "style_06"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1483,9 +1483,9 @@
 
     aput-object v1, v20, v2
 
-    goto/16 :goto_180
+    goto/16 :goto_18c
 
-    :cond_4b8
+    :cond_4da
     move-object v7, v10
 
     move-object/from16 v2, v24
@@ -1602,7 +1602,7 @@
 
     const-string v27, "nude"
 
-    const-string v29, "style_01"
+    const-string/jumbo v29, "style_01"
 
     invoke-direct/range {v26 .. v31}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1641,7 +1641,7 @@
 
     const-string v27, "charmpurple"
 
-    const-string v29, "style_02"
+    const-string/jumbo v29, "style_02"
 
     invoke-direct/range {v26 .. v31}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1680,7 +1680,7 @@
 
     const-string v9, "peacockblue"
 
-    const-string v11, "style_03"
+    const-string/jumbo v11, "style_03"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1719,7 +1719,7 @@
 
     const-string v9, "nativemuscle"
 
-    const-string v11, "style_04"
+    const-string/jumbo v11, "style_04"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1756,7 +1756,7 @@
 
     const-string v9, "qianjin"
 
-    const-string v11, "style_05"
+    const-string/jumbo v11, "style_05"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1785,7 +1785,7 @@
 
     move-result-object v12
 
-    const-string v4, "style_06"
+    const-string/jumbo v4, "style_06"
 
     invoke-static {v4, v3, v1}, Lcom/transsion/camera/feature/mode/pmaster/manager/EffectDataManager;->getDefaultIntensity(Ljava/lang/String;IZ)[F
 
@@ -1793,7 +1793,7 @@
 
     const-string v9, "neptune"
 
-    const-string v11, "style_06"
+    const-string/jumbo v11, "style_06"
 
     invoke-direct/range {v8 .. v13}, Lcom/transsion/camera/feature/mode/pmaster/data/ComposerNode;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[F)V
 
@@ -1817,13 +1817,13 @@
 
     aput-object v1, v20, v2
 
-    goto/16 :goto_180
+    goto/16 :goto_18c
 
     .line 288
-    :goto_602
+    :goto_62b
     iget-boolean v0, v0, Lcom/transsion/camera/feature/mode/pmaster/manager/EffectDataManager;->mAIMakeUpSupport:Z
 
-    if-nez v0, :cond_62a
+    if-nez v0, :cond_653
 
     .line 289
     invoke-static {v2}, Ljava/util/Arrays;->stream([Ljava/lang/Object;)Ljava/util/stream/Stream;
@@ -1867,13 +1867,13 @@
 
     check-cast v2, [Lcom/transsion/camera/feature/mode/pmaster/data/EffectButtonItem;
 
-    goto :goto_62b
+    goto :goto_654
 
-    :cond_62a
+    :cond_653
     const/4 v9, 0x1
 
     .line 295
-    :goto_62b
+    :goto_654
     new-instance v0, Lcom/transsion/camera/feature/mode/pmaster/data/EffectButtonItem;
 
     const/4 v10, 0x0

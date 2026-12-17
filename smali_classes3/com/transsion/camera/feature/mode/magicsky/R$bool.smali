@@ -14,11 +14,11 @@
 
 
 # static fields
-.field public static magicsky_guide_support:I = 0x7f050122
+.field public static magicsky_guide_support:I = 0x7f050124
 
-.field public static magicsky_mode_support_macro_camera:I = 0x7f050123
+.field public static magicsky_mode_support_macro_camera:I = 0x7f050125
 
-.field public static magicsky_mode_support_wide_camera:I = 0x7f050124
+.field public static magicsky_mode_support_wide_camera:I = 0x7f050126
 
 
 # direct methods

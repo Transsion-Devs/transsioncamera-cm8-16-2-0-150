@@ -473,9 +473,9 @@
 
     move-result v0
 
-    const-string v2, "template"
+    const-string/jumbo v2, "template"
 
-    if-eqz v0, :cond_59
+    if-eqz v0, :cond_5a
 
     .line 295
     new-instance v0, Ljava/lang/StringBuilder;
@@ -516,17 +516,17 @@
 
     invoke-static {v0, p0, p1}, Lcom/transsion/camera/feature/mode/vlog/utils/FileUtils;->copyAssetFile(Landroid/content/res/AssetManager;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_9e
+    goto :goto_9f
 
     .line 298
-    :cond_59
+    :cond_5a
     const-string p0, ".mp4"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_8c
+    if-eqz p0, :cond_8d
 
     .line 300
     const-string p0, "/"
@@ -569,10 +569,10 @@
 
     invoke-static {v0, p0, p1}, Lcom/transsion/camera/feature/mode/vlog/utils/FileUtils;->copyAssetFile(Landroid/content/res/AssetManager;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_9e
+    goto :goto_9f
 
     .line 305
-    :cond_8c
+    :cond_8d
     invoke-static {}, Lcom/transsion/camera/app_info/AppInfo;->getContext()Landroid/content/Context;
 
     move-result-object p0
@@ -594,7 +594,7 @@
     const/4 p0, 0x0
 
     .line 309
-    :goto_9e
+    :goto_9f
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1377,7 +1377,7 @@
 .method private parseComposeState(I)Ljava/lang/String;
     .registers 4
 
-    packed-switch p1, :pswitch_data_32
+    packed-switch p1, :pswitch_data_3a
 
     .line 554
     new-instance p0, Ljava/lang/IllegalStateException;
@@ -1402,61 +1402,61 @@
 
     .line 551
     :pswitch_1a
-    const-string p0, "state_compiled"
+    const-string/jumbo p0, "state_compiled"
 
     return-object p0
 
     .line 548
-    :pswitch_1d
-    const-string p0, "state_compiling"
+    :pswitch_1e
+    const-string/jumbo p0, "state_compiling"
 
     return-object p0
 
     .line 545
-    :pswitch_20
-    const-string p0, "state_composed"
+    :pswitch_22
+    const-string/jumbo p0, "state_composed"
 
     return-object p0
 
     .line 542
-    :pswitch_23
-    const-string p0, "state_composing"
+    :pswitch_26
+    const-string/jumbo p0, "state_composing"
 
     return-object p0
 
     .line 539
-    :pswitch_26
-    const-string p0, "state_before_compose"
+    :pswitch_2a
+    const-string/jumbo p0, "state_before_compose"
 
     return-object p0
 
     .line 536
-    :pswitch_29
-    const-string p0, "state_prepared"
+    :pswitch_2e
+    const-string/jumbo p0, "state_prepared"
 
     return-object p0
 
     .line 533
-    :pswitch_2c
-    const-string p0, "state_preparing"
+    :pswitch_32
+    const-string/jumbo p0, "state_preparing"
 
     return-object p0
 
     .line 530
-    :pswitch_2f
-    const-string p0, "state_init"
+    :pswitch_36
+    const-string/jumbo p0, "state_init"
 
     return-object p0
 
-    :pswitch_data_32
+    :pswitch_data_3a
     .packed-switch 0x0
-        :pswitch_2f
-        :pswitch_2c
-        :pswitch_29
+        :pswitch_36
+        :pswitch_32
+        :pswitch_2e
+        :pswitch_2a
         :pswitch_26
-        :pswitch_23
-        :pswitch_20
-        :pswitch_1d
+        :pswitch_22
+        :pswitch_1e
         :pswitch_1a
     .end packed-switch
 .end method
@@ -3165,7 +3165,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startPlay, isPlaying: "
+    const-string/jumbo v2, "startPlay, isPlaying: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3184,23 +3184,23 @@
 
     move-result v0
 
-    if-nez v0, :cond_1f
+    if-nez v0, :cond_20
 
-    goto :goto_28
+    goto :goto_29
 
     .line 692
-    :cond_1f
+    :cond_20
     iget-boolean v0, p0, Lcom/transsion/camera/feature/mode/vlog/engine/TemplateEditor;->isPlaying:Z
 
-    if-nez v0, :cond_28
+    if-nez v0, :cond_29
 
     .line 693
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/vlog/engine/TemplateEditor;->mCutSamePlayer:Lcom/cutsame/solution/player/CutSamePlayer;
 
     invoke-virtual {p0}, Lcom/cutsame/solution/player/CutSamePlayer;->start()V
 
-    :cond_28
-    :goto_28
+    :cond_29
+    :goto_29
     return-void
 .end method
 

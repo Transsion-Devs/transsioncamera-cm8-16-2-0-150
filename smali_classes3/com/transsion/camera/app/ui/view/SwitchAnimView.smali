@@ -2018,7 +2018,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startFadeSwitchAnim: show = "
+    const-string/jumbo v2, "startFadeSwitchAnim: show = "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2045,13 +2045,13 @@
 
     const/4 v2, 0x1
 
-    if-eqz v0, :cond_34
+    if-eqz v0, :cond_35
 
     invoke-virtual {v0}, Landroid/animation/Animator;->isRunning()Z
 
     move-result v0
 
-    if-eqz v0, :cond_34
+    if-eqz v0, :cond_35
 
     .line 486
     iput-boolean v2, p0, Lcom/transsion/camera/app/ui/view/SwitchAnimView;->mIsFadeBlurAnimReStart:Z
@@ -2061,14 +2061,14 @@
 
     invoke-virtual {v0}, Landroid/animation/Animator;->cancel()V
 
-    goto :goto_36
+    goto :goto_37
 
     .line 489
-    :cond_34
+    :cond_35
     iput-boolean v1, p0, Lcom/transsion/camera/app/ui/view/SwitchAnimView;->mIsFadeBlurAnimReStart:Z
 
-    :goto_36
-    if-eqz p1, :cond_3f
+    :goto_37
+    if-eqz p1, :cond_40
 
     .line 492
     invoke-direct {p0, v2, p2}, Lcom/transsion/camera/app/ui/view/SwitchAnimView;->createFadeBlurAnimator(Z[Landroid/animation/Animator$AnimatorListener;)Landroid/animation/ValueAnimator;
@@ -2077,10 +2077,10 @@
 
     iput-object p2, p0, Lcom/transsion/camera/app/ui/view/SwitchAnimView;->mFadeSwitchAnimator:Landroid/animation/Animator;
 
-    goto :goto_71
+    goto :goto_72
 
     .line 494
-    :cond_3f
+    :cond_40
     iget-object v0, p0, Lcom/transsion/camera/app/ui/view/SwitchAnimView;->mViewSwitcherRoot:Lcom/transsion/camera/app/ui/view/ViewSwitcher;
 
     invoke-virtual {v0}, Landroid/widget/ViewAnimator;->getCurrentView()Landroid/view/View;
@@ -2097,7 +2097,7 @@
     .line 496
     new-array v4, v3, [F
 
-    fill-array-data v4, :array_98
+    fill-array-data v4, :array_9a
 
     .line 497
     const-string v5, "alpha"
@@ -2136,7 +2136,7 @@
     iput-object v0, p0, Lcom/transsion/camera/app/ui/view/SwitchAnimView;->mFadeSwitchAnimator:Landroid/animation/Animator;
 
     .line 510
-    :goto_71
+    :goto_72
     iget-object p2, p0, Lcom/transsion/camera/app/ui/view/SwitchAnimView;->mFadeSwitchAnimator:Landroid/animation/Animator;
 
     .line 511
@@ -2146,24 +2146,24 @@
 
     iget-boolean v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSupportUI4Animator:Z
 
-    if-nez v0, :cond_7e
+    if-nez v0, :cond_7f
 
     const-wide/16 v0, 0x12c
 
-    goto :goto_85
+    goto :goto_86
 
-    :cond_7e
-    if-eqz p1, :cond_83
+    :cond_7f
+    if-eqz p1, :cond_84
 
     const-wide/16 v0, 0xc8
 
-    goto :goto_85
+    goto :goto_86
 
-    :cond_83
+    :cond_84
     const-wide/16 v0, 0x96
 
     .line 510
-    :goto_85
+    :goto_86
     invoke-virtual {p2, v0, v1}, Landroid/animation/Animator;->setDuration(J)Landroid/animation/Animator;
 
     .line 513
@@ -2182,7 +2182,9 @@
 
     return-void
 
-    :array_98
+    nop
+
+    :array_9a
     .array-data 4
         0x0
         0x3f800000    # 1.0f

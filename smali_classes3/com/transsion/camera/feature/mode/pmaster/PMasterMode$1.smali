@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/mode/pmaster/PMasterMode;)V
     .registers 2
 
-    .line 539
+    .line 541
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/PMasterMode$1;->this$0:Lcom/transsion/camera/feature/mode/pmaster/PMasterMode;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -44,16 +44,16 @@
 
     return p0
 
-    .line 558
+    .line 560
     :cond_4
     instance-of v0, p1, Lcom/transsion/camera/app/common/IModeFeatureConfig;
 
     if-eqz v0, :cond_17
 
-    .line 559
+    .line 561
     check-cast p1, Lcom/transsion/camera/app/common/IModeFeatureConfig;
 
-    .line 560
+    .line 562
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/pmaster/PMasterMode$1;->getName()Ljava/lang/String;
 
     move-result-object p0
@@ -77,7 +77,7 @@
 .method public getName()Ljava/lang/String;
     .registers 3
 
-    .line 548
+    .line 550
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/PMasterMode$1;->this$0:Lcom/transsion/camera/feature/mode/pmaster/PMasterMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mCurrentCameraId:Ljava/lang/String;
@@ -91,7 +91,7 @@
 
     if-eqz v0, :cond_f
 
-    .line 549
+    .line 551
     const-string v0, "front"
 
     goto :goto_11
@@ -99,7 +99,7 @@
     :cond_f
     const-string v0, "back"
 
-    .line 550
+    .line 552
     :goto_11
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -129,7 +129,7 @@
 .method public getZoomConfig()Lcom/transsion/camera/app/common/ZoomConfig;
     .registers 2
 
-    .line 542
+    .line 544
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/PMasterMode$1;->this$0:Lcom/transsion/camera/feature/mode/pmaster/PMasterMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mCurrentCameraId:Ljava/lang/String;
@@ -143,7 +143,7 @@
 
     if-eqz v0, :cond_13
 
-    .line 543
+    .line 545
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/PMasterMode$1;->this$0:Lcom/transsion/camera/feature/mode/pmaster/PMasterMode;
 
     # invokes: Lcom/transsion/camera/app/common/mode/CameraMode;->getFrontZoomConfig()Lcom/transsion/camera/app/common/ZoomConfig;
@@ -166,7 +166,7 @@
 .method public hashCode()I
     .registers 1
 
-    .line 567
+    .line 569
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/pmaster/PMasterMode$1;->getName()Ljava/lang/String;
 
     move-result-object p0

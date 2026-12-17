@@ -750,12 +750,12 @@
     .line 195
     iget-object v0, p0, Lcom/transsion/camera/featurelibs/voicerecorder/VoiceRecognitionPipeline;->mSessionId:Ljava/lang/String;
 
-    if-nez v0, :cond_23
+    if-nez v0, :cond_24
 
     .line 196
     sget-object p0, Lcom/transsion/camera/featurelibs/voicerecorder/VoiceRecognitionPipeline;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "startRecognitionSession: Failed to start recognition session"
+    const-string/jumbo v0, "startRecognitionSession: Failed to start recognition session"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->e(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -764,14 +764,14 @@
     return p0
 
     .line 199
-    :cond_23
+    :cond_24
     sget-object v0, Lcom/transsion/camera/featurelibs/voicerecorder/VoiceRecognitionPipeline;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startRecognitionSession: Recognition session started, sessionId: "
+    const-string/jumbo v2, "startRecognitionSession: Recognition session started, sessionId: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -862,32 +862,32 @@
     .line 254
     sget-object v0, Lcom/transsion/camera/featurelibs/voicerecorder/VoiceRecognitionPipeline;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v3, "start: Starting voice recognition pipeline"
+    const-string/jumbo v3, "start: Starting voice recognition pipeline"
 
     invoke-static {v0, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 256
     iget-boolean v3, p0, Lcom/transsion/camera/featurelibs/voicerecorder/VoiceRecognitionPipeline;->mRecognizerInitialized:Z
 
-    if-eqz v3, :cond_2c
+    if-eqz v3, :cond_2d
 
     .line 257
     iget-object v3, p0, Lcom/transsion/camera/featurelibs/voicerecorder/VoiceRecognitionPipeline;->mWorkHandler:Landroid/os/Handler;
 
     invoke-virtual {v3, v2}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
-    goto :goto_35
+    goto :goto_36
 
-    :catchall_2a
+    :catchall_2b
     move-exception v0
 
-    goto :goto_3c
+    goto :goto_3e
 
     .line 258
-    :cond_2c
+    :cond_2d
     iget-boolean v2, p0, Lcom/transsion/camera/featurelibs/voicerecorder/VoiceRecognitionPipeline;->mInitializing:Z
 
-    if-nez v2, :cond_35
+    if-nez v2, :cond_36
 
     .line 260
     iget-object v2, p0, Lcom/transsion/camera/featurelibs/voicerecorder/VoiceRecognitionPipeline;->mWorkHandler:Landroid/os/Handler;
@@ -895,24 +895,24 @@
     invoke-virtual {v2, v1}, Landroid/os/Handler;->sendEmptyMessage(I)Z
 
     .line 262
-    :cond_35
-    :goto_35
-    const-string v2, "start: Pipeline start posted to work thread"
+    :cond_36
+    :goto_36
+    const-string/jumbo v2, "start: Pipeline start posted to work thread"
 
     invoke-static {v0, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-    :try_end_3a
-    .catchall {:try_start_1 .. :try_end_3a} :catchall_2a
+    :try_end_3c
+    .catchall {:try_start_1 .. :try_end_3c} :catchall_2b
 
     .line 263
     monitor-exit p0
 
     return v1
 
-    :goto_3c
-    :try_start_3c
+    :goto_3e
+    :try_start_3e
     monitor-exit p0
-    :try_end_3d
-    .catchall {:try_start_3c .. :try_end_3d} :catchall_2a
+    :try_end_3f
+    .catchall {:try_start_3e .. :try_end_3f} :catchall_2b
 
     throw v0
 .end method
@@ -950,7 +950,7 @@
     .line 272
     sget-object v0, Lcom/transsion/camera/featurelibs/voicerecorder/VoiceRecognitionPipeline;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stop: Stopping voice recognition pipeline"
+    const-string/jumbo v1, "stop: Stopping voice recognition pipeline"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -960,21 +960,21 @@
     const/4 v1, 0x3
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->sendEmptyMessage(I)Z
-    :try_end_22
-    .catchall {:try_start_2 .. :try_end_22} :catchall_24
+    :try_end_23
+    .catchall {:try_start_2 .. :try_end_23} :catchall_25
 
     .line 274
     monitor-exit p0
 
     return-void
 
-    :catchall_24
+    :catchall_25
     move-exception v0
 
-    :try_start_25
+    :try_start_26
     monitor-exit p0
-    :try_end_26
-    .catchall {:try_start_25 .. :try_end_26} :catchall_24
+    :try_end_27
+    .catchall {:try_start_26 .. :try_end_27} :catchall_25
 
     throw v0
 .end method

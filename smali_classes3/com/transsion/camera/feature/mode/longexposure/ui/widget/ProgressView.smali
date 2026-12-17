@@ -293,7 +293,7 @@
     .line 96
     sget-object v0, Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "startProgress"
+    const-string/jumbo v1, "startProgress"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -324,7 +324,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "startProgress duration: "
+    const-string/jumbo v2, "startProgress duration: "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -345,7 +345,7 @@
 
     const/4 v2, 0x0
 
-    if-ne v0, v1, :cond_27
+    if-ne v0, v1, :cond_28
 
     .line 87
     new-instance v0, Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView$CountUpProgress;
@@ -354,10 +354,10 @@
 
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView;->mProgress:Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView$BaseProgress;
 
-    goto :goto_2e
+    goto :goto_2f
 
     .line 89
-    :cond_27
+    :cond_28
     new-instance v0, Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView$CountDownProgress;
 
     invoke-direct {v0, p0, v2}, Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView$CountDownProgress;-><init>(Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView;Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView-IA;)V
@@ -365,7 +365,7 @@
     iput-object v0, p0, Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView;->mProgress:Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView$BaseProgress;
 
     .line 91
-    :goto_2e
+    :goto_2f
     invoke-virtual {p1}, Lcom/transsion/camera/feature/mode/longexposure/capture/data/Duration;->getDuration()J
 
     move-result-wide v0
@@ -394,19 +394,19 @@
     .line 102
     sget-object v0, Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stopProgress"
+    const-string/jumbo v1, "stopProgress"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
     .line 103
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView;->mProgress:Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView$BaseProgress;
 
-    if-eqz p0, :cond_e
+    if-eqz p0, :cond_f
 
     .line 104
     invoke-virtual {p0}, Lcom/transsion/camera/feature/mode/longexposure/ui/widget/ProgressView$BaseProgress;->stopProgress()V
 
-    :cond_e
+    :cond_f
     return-void
 .end method
 

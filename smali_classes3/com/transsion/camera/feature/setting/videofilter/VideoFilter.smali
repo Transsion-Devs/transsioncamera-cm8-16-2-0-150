@@ -183,7 +183,7 @@
 
     const-string v5, "null"
 
-    if-eqz v0, :cond_7f
+    if-eqz v0, :cond_80
 
     .line 202
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
@@ -232,13 +232,13 @@
 
     move-result-object v0
 
-    const-string v3, "super"
+    const-string/jumbo v3, "super"
 
     invoke-static {v0, v3}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_8b
+    if-eqz v0, :cond_8c
 
     .line 212
     invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
@@ -247,21 +247,21 @@
 
     iget-boolean v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mSupportAiAntiVideo:Z
 
-    if-eqz v0, :cond_79
+    if-eqz v0, :cond_7a
 
     .line 213
     const-string v2, "ai"
 
-    :cond_79
+    :cond_7a
     const-string v0, "on,ai,super,off"
 
     .line 211
     invoke-virtual {p1, v1, v2, v0}, Lcom/transsion/camera/app/common/relation/Relation;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_8b
+    goto :goto_8c
 
     .line 218
-    :cond_7f
+    :cond_80
     const-string/jumbo v0, "value_change_off"
 
     invoke-virtual {p1, v3, v0, v5}, Lcom/transsion/camera/app/common/relation/Relation;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
@@ -273,8 +273,8 @@
     invoke-virtual {p1, v1, v0, v5}, Lcom/transsion/camera/app/common/relation/Relation;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 223
-    :cond_8b
-    :goto_8b
+    :cond_8c
+    :goto_8c
     iget-object p0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
     invoke-interface {p0, p1}, Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;->postRestriction(Lcom/transsion/camera/app/common/relation/Relation;)V

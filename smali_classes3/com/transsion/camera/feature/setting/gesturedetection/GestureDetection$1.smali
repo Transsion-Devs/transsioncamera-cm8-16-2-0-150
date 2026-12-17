@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;)V
     .registers 2
 
-    .line 459
+    .line 474
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection$1;->this$0:Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onPreviewStarted()V
     .registers 4
 
-    .line 468
+    .line 483
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection$1;->this$0:Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;
 
     invoke-virtual {v0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
@@ -61,7 +61,7 @@
 
     if-eqz v0, :cond_3f
 
-    .line 469
+    .line 484
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection$1;->this$0:Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;)Landroid/os/Handler;
@@ -72,7 +72,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeMessages(I)V
 
-    .line 470
+    .line 485
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection$1;->this$0:Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;)Landroid/os/Handler;
@@ -87,7 +87,7 @@
 
     invoke-virtual {v0}, Landroid/os/Message;->sendToTarget()V
 
-    .line 471
+    .line 486
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection$1;->this$0:Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;
 
     # getter for: Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
@@ -110,7 +110,7 @@
 .method public onPreviewStopped()V
     .registers 2
 
-    .line 463
+    .line 478
     iget-object p0, p0, Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection$1;->this$0:Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;->-$$Nest$fgetmHandler(Lcom/transsion/camera/feature/setting/gesturedetection/GestureDetection;)Landroid/os/Handler;

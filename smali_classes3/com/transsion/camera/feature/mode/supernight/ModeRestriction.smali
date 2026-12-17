@@ -194,7 +194,7 @@
     .line 62
     const-string v3, "key_face_beauty"
 
-    const-string v7, "supernight"
+    const-string/jumbo v7, "supernight"
 
     invoke-virtual {v2, v3, v7, v7}, Lcom/transsion/camera/app/common/relation/Relation$Builder;->addBody(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/transsion/camera/app/common/relation/Relation$Builder;
 

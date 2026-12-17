@@ -13,7 +13,7 @@
 .method public static synthetic $r8$lambda$P4ybC-3qNwASgL322Cu2OGUjTgs(I)V
     .registers 4
 
-    .line 59
+    .line 60
     sget-object v0, Lcom/transsion/camera/utils/aal/AalUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -32,25 +32,42 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 60
+    .line 61
     invoke-static {p0}, Lcom/transsion/camera/utils/aal/PictureQuality;->setAALFunction(I)V
 
     return-void
 .end method
 
 .method public static synthetic $r8$lambda$PrXXrGzf60UkAE1NMGc4duaFpxU()V
-    .registers 2
+    .registers 4
 
     .line 45
-    sget-object v0, Lcom/transsion/camera/utils/aal/AalUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+    invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
 
-    const-string v1, "turnOnAal"
+    move-result-object v0
 
-    invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
-
-    const/16 v0, 0x3c
+    iget v0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mAalDefaultStrength:I
 
     .line 46
+    sget-object v1, Lcom/transsion/camera/utils/aal/AalUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "turnOnAal defaultStrength:"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v1, v2}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
+
+    .line 47
     invoke-static {v0}, Lcom/transsion/camera/utils/aal/PictureQuality;->setSmartBackLightStrength(I)V
 
     return-void
@@ -59,7 +76,7 @@
 .method public static synthetic $r8$lambda$j64llvQRN9tWwBBjk_Mv_oVKcCY()V
     .registers 2
 
-    .line 52
+    .line 53
     sget-object v0, Lcom/transsion/camera/utils/aal/AalUtil;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "turnOnAalForPause"
@@ -68,7 +85,7 @@
 
     const/16 v0, 0x80
 
-    .line 53
+    .line 54
     invoke-static {v0}, Lcom/transsion/camera/utils/aal/PictureQuality;->setSmartBackLightStrength(I)V
 
     return-void
@@ -95,7 +112,7 @@
 .method static constructor <clinit>()V
     .registers 2
 
-    .line 20
+    .line 21
     new-instance v0, Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string v1, "AalUtil"
@@ -117,7 +134,7 @@
 .method public static setCurrentAALFunction(I)V
     .registers 3
 
-    .line 58
+    .line 59
     sget-object v0, Lcom/transsion/camera/utils/aal/AalUtil;->mExecutorService:Ljava/util/concurrent/ExecutorService;
 
     new-instance v1, Lcom/transsion/camera/utils/aal/AalUtil$$ExternalSyntheticLambda3;
@@ -162,7 +179,7 @@
 .method public static turnOnAalForPause()V
     .registers 2
 
-    .line 51
+    .line 52
     sget-object v0, Lcom/transsion/camera/utils/aal/AalUtil;->mExecutorService:Ljava/util/concurrent/ExecutorService;
 
     new-instance v1, Lcom/transsion/camera/utils/aal/AalUtil$$ExternalSyntheticLambda0;

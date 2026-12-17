@@ -255,11 +255,11 @@
     .line 132
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter;->mDefaultFunctionList:Ljava/util/List;
 
-    const-string v1, "string"
+    const-string/jumbo v1, "string"
 
     const-string v2, ""
 
-    if-eqz v0, :cond_63
+    if-eqz v0, :cond_64
 
     .line 133
     invoke-interface {v0, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -289,7 +289,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_40
+    if-eqz v3, :cond_41
 
     .line 136
     iget-object v2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter;->mContext:Landroid/content/Context;
@@ -319,7 +319,7 @@
     move-result-object v2
 
     .line 139
-    :cond_40
+    :cond_41
     iget-object v1, p1, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter$recyclerViewHolder;->mTextView:Landroid/widget/TextView;
 
     iget-object v3, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter;->mDefaultFunctionList:Ljava/util/List;
@@ -353,25 +353,25 @@
 
     invoke-virtual {v1, p2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
-    goto :goto_ce
+    goto :goto_cf
 
     .line 141
-    :cond_63
+    :cond_64
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter;->mFunctionList:Ljava/util/List;
 
-    if-eqz v0, :cond_cd
+    if-eqz v0, :cond_ce
 
     .line 142
     invoke-interface {v0, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
-    if-nez v0, :cond_6e
+    if-nez v0, :cond_6f
 
     return-void
 
     .line 145
-    :cond_6e
+    :cond_6f
     iget-object v0, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter;->mFunctionList:Ljava/util/List;
 
     invoke-interface {v0, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -384,7 +384,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_98
+    if-eqz v0, :cond_99
 
     .line 147
     iget-object v3, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter;->mContext:Landroid/content/Context;
@@ -403,7 +403,7 @@
 
     move-result v3
 
-    if-eqz v3, :cond_98
+    if-eqz v3, :cond_99
 
     .line 149
     iget-object v2, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter;->mContext:Landroid/content/Context;
@@ -417,7 +417,7 @@
     move-result-object v2
 
     .line 153
-    :cond_98
+    :cond_99
     iget-object v3, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter;->mContext:Landroid/content/Context;
 
     invoke-virtual {v3}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -446,7 +446,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_bb
+    if-eqz v1, :cond_bc
 
     .line 156
     iget-object v3, p1, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter$recyclerViewHolder;->mTextView:Landroid/widget/TextView;
@@ -454,7 +454,7 @@
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setText(I)V
 
     .line 158
-    :cond_bb
+    :cond_bc
     iget-object v1, p1, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
     iget-object v3, p0, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter;->mFunctionList:Ljava/util/List;
@@ -471,13 +471,13 @@
 
     invoke-virtual {v1, p2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
-    goto :goto_ce
+    goto :goto_cf
 
-    :cond_cd
+    :cond_ce
     move-object v0, v2
 
     .line 160
-    :goto_ce
+    :goto_cf
     iget-object p2, p1, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter$recyclerViewHolder;->mTextView:Landroid/widget/TextView;
 
     new-instance v1, Lcom/transsion/camera/feature/imageryguide/viewHolder/imageryguide/FunctionHolder$RecyclerViewAdapter$$ExternalSyntheticLambda0;

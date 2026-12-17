@@ -18,3 +18,9 @@
 
 .method public abstract onShutterUp(I)V
 .end method
+
+.method public pauseResumeRecording()V
+    .registers 1
+
+    return-void
+.end method

@@ -1029,7 +1029,7 @@
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v8, "tartTranslationValue = "
+    const-string/jumbo v8, "tartTranslationValue = "
 
     invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1049,27 +1049,27 @@
 
     const/high16 v6, 0x3f800000    # 1.0f
 
-    if-eqz p2, :cond_263
+    if-eqz p2, :cond_264
 
     move v7, v6
 
-    goto :goto_264
+    goto :goto_265
 
-    :cond_263
+    :cond_264
     const/4 v7, 0x0
 
-    :goto_264
-    if-eqz p2, :cond_268
+    :goto_265
+    if-eqz p2, :cond_269
 
     const/4 v8, 0x0
 
-    goto :goto_269
+    goto :goto_26a
 
-    :cond_268
+    :cond_269
     move v8, v6
 
-    :goto_269
-    if-nez p2, :cond_277
+    :goto_26a
+    if-nez p2, :cond_278
 
     .line 1772
     iget-object v9, v0, Lcom/transsion/camera/app/ui/AbstractTopBarUI$MyAnimationStrategy;->this$0:Lcom/transsion/camera/app/ui/AbstractTopBarUI;
@@ -1078,22 +1078,22 @@
 
     move-result v9
 
-    if-eqz v9, :cond_277
+    if-eqz v9, :cond_278
 
     const/high16 v9, 0x3f000000    # 0.5f
 
-    :goto_275
+    :goto_276
     const/4 v13, 0x2
 
-    goto :goto_279
+    goto :goto_27a
 
-    :cond_277
+    :cond_278
     move v9, v6
 
-    goto :goto_275
+    goto :goto_276
 
     .line 1774
-    :goto_279
+    :goto_27a
     new-array v10, v13, [F
 
     aput v3, v10, v16
@@ -1147,22 +1147,22 @@
 
     const-wide/16 v9, 0x32
 
-    if-eqz p2, :cond_2b0
+    if-eqz p2, :cond_2b1
 
     const-wide/16 v11, 0x1
 
-    goto :goto_2b1
+    goto :goto_2b2
 
-    :cond_2b0
+    :cond_2b1
     move-wide v11, v9
 
     .line 1778
-    :goto_2b1
+    :goto_2b2
     invoke-virtual {v4, v11, v12}, Landroid/animation/Animator;->setStartDelay(J)V
 
     const-wide/16 v11, 0x96
 
-    if-nez p2, :cond_2e7
+    if-nez p2, :cond_2e8
 
     .line 1780
     iget-object v13, v0, Lcom/transsion/camera/app/ui/AbstractTopBarUI$MyAnimationStrategy;->this$0:Lcom/transsion/camera/app/ui/AbstractTopBarUI;
@@ -1173,7 +1173,7 @@
 
     const-wide/16 v14, 0x12c
 
-    if-eqz v13, :cond_2cf
+    if-eqz v13, :cond_2d0
 
     move-object/from16 p5, v7
 
@@ -1187,12 +1187,12 @@
     .line 1782
     invoke-virtual {v4, v14, v15}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
 
-    :goto_2cc
+    :goto_2cd
     move-object/from16 v6, p5
 
-    goto :goto_2d8
+    goto :goto_2d9
 
-    :cond_2cf
+    :cond_2d0
     move-object/from16 p5, v7
 
     .line 1784
@@ -1201,10 +1201,10 @@
     .line 1785
     invoke-virtual {v4, v11, v12}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
 
-    goto :goto_2cc
+    goto :goto_2cd
 
     .line 1787
-    :goto_2d8
+    :goto_2d9
     invoke-virtual {v6, v14, v15}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
 
     .line 1788
@@ -1220,9 +1220,9 @@
     .line 1790
     invoke-virtual {v8, v13, v14}, Landroid/animation/Animator;->setStartDelay(J)V
 
-    goto :goto_30d
+    goto :goto_30e
 
-    :cond_2e7
+    :cond_2e8
     move-object v6, v7
 
     .line 1792
@@ -1230,14 +1230,14 @@
 
     move-result v5
 
-    if-eqz v5, :cond_2f2
+    if-eqz v5, :cond_2f3
 
     const/4 v5, 0x0
 
     .line 1793
     invoke-virtual {v1, v5}, Landroid/view/View;->setAlpha(F)V
 
-    :cond_2f2
+    :cond_2f3
     const-wide/16 v9, 0x0
 
     .line 1795
@@ -1253,46 +1253,46 @@
 
     move-result v5
 
-    if-eqz v5, :cond_308
+    if-eqz v5, :cond_309
 
     const-wide/16 v9, 0xc8
 
     .line 1798
     invoke-virtual {v4, v9, v10}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
 
-    goto :goto_30d
+    goto :goto_30e
 
-    :cond_308
+    :cond_309
     const-wide/16 v9, 0x64
 
     .line 1800
     invoke-virtual {v4, v9, v10}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
 
     .line 1804
-    :goto_30d
+    :goto_30e
     iget-object v5, v0, Lcom/transsion/camera/app/ui/AbstractTopBarUI$MyAnimationStrategy;->this$0:Lcom/transsion/camera/app/ui/AbstractTopBarUI;
 
     invoke-static {v5}, Lcom/transsion/camera/app/ui/AbstractTopBarUI;->-$$Nest$fgetmTreasureBoxSupport(Lcom/transsion/camera/app/ui/AbstractTopBarUI;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_31b
+    if-eqz v5, :cond_31c
 
     .line 1805
     iget-object v5, v0, Lcom/transsion/camera/app/ui/AbstractTopBarUI$MyAnimationStrategy;->mPopInterpolator3:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {v4, v5}, Landroid/animation/Animator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    goto :goto_320
+    goto :goto_321
 
     .line 1807
-    :cond_31b
+    :cond_31c
     iget-object v5, v0, Lcom/transsion/camera/app/ui/AbstractTopBarUI$MyAnimationStrategy;->mPopInterpolator2:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {v4, v5}, Landroid/animation/Animator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
     .line 1809
-    :goto_320
+    :goto_321
     iget-object v5, v0, Lcom/transsion/camera/app/ui/AbstractTopBarUI$MyAnimationStrategy;->mPopInterpolator3:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {v6, v5}, Landroid/animation/Animator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
@@ -1320,30 +1320,30 @@
     .line 1814
     invoke-virtual {v3, v9, v10}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
 
-    if-nez p2, :cond_343
+    if-nez p2, :cond_344
 
     const/4 v5, 0x0
 
     .line 1817
     invoke-virtual {v1, v5}, Landroid/view/View;->setAlpha(F)V
 
-    goto :goto_348
+    goto :goto_349
 
-    :cond_343
+    :cond_344
     const/high16 v5, 0x3f800000    # 1.0f
 
     .line 1819
     invoke-virtual {v1, v5}, Landroid/view/View;->setAlpha(F)V
 
     .line 1821
-    :goto_348
+    :goto_349
     iget-object v0, v0, Lcom/transsion/camera/app/ui/AbstractTopBarUI$MyAnimationStrategy;->this$0:Lcom/transsion/camera/app/ui/AbstractTopBarUI;
 
     invoke-static {v0}, Lcom/transsion/camera/app/ui/AbstractTopBarUI;->-$$Nest$fgetmTreasureBoxSupport(Lcom/transsion/camera/app/ui/AbstractTopBarUI;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_35c
+    if-eqz v0, :cond_35d
 
     .line 1822
     invoke-virtual {v2, v6}, Landroid/animation/AnimatorSet;->play(Landroid/animation/Animator;)Landroid/animation/AnimatorSet$Builder;
@@ -1359,7 +1359,7 @@
     return-void
 
     .line 1824
-    :cond_35c
+    :cond_35d
     invoke-virtual {v2, v3}, Landroid/animation/AnimatorSet;->play(Landroid/animation/Animator;)Landroid/animation/AnimatorSet$Builder;
 
     move-result-object v0
@@ -1560,7 +1560,7 @@
 
     move-result-object v0
 
-    const-string v1, "startPopupAnimation start"
+    const-string/jumbo v1, "startPopupAnimation start"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -1601,7 +1601,7 @@
 
     move-result-object p0
 
-    const-string p1, "startPopupAnimation end"
+    const-string/jumbo p1, "startPopupAnimation end"
 
     invoke-static {p0, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

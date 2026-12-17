@@ -111,6 +111,50 @@
     return-object v0
 .end method
 
+.method private fireWatchers()V
+    .registers 6
+
+    const/4 v0, 0x0
+
+    move v1, v0
+
+    .line 295
+    :goto_2
+    iget-object v2, p0, Landroidx/emoji2/text/SpannableBuilder;->mWatchers:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ge v1, v2, :cond_20
+
+    .line 296
+    iget-object v2, p0, Landroidx/emoji2/text/SpannableBuilder;->mWatchers:Ljava/util/List;
+
+    invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroidx/emoji2/text/SpannableBuilder$WatcherWrapper;
+
+    invoke-virtual {p0}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v3
+
+    invoke-virtual {p0}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v4
+
+    invoke-virtual {v2, p0, v0, v3, v4}, Landroidx/emoji2/text/SpannableBuilder$WatcherWrapper;->onTextChanged(Ljava/lang/CharSequence;III)V
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_2
+
+    :cond_20
+    return-void
+.end method
+
 .method private getWatcherFor(Ljava/lang/Object;)Landroidx/emoji2/text/SpannableBuilder$WatcherWrapper;
     .registers 5
 
@@ -335,6 +379,15 @@
     return-object p0
 .end method
 
+.method public beginBatchEdit()V
+    .registers 1
+
+    .line 260
+    invoke-direct {p0}, Landroidx/emoji2/text/SpannableBuilder;->blockWatchers()V
+
+    return-void
+.end method
+
 .method public bridge synthetic delete(II)Landroid/text/Editable;
     .registers 3
 
@@ -353,6 +406,18 @@
     invoke-super {p0, p1, p2}, Landroid/text/SpannableStringBuilder;->delete(II)Landroid/text/SpannableStringBuilder;
 
     return-object p0
+.end method
+
+.method public endBatchEdit()V
+    .registers 1
+
+    .line 268
+    invoke-direct {p0}, Landroidx/emoji2/text/SpannableBuilder;->unblockwatchers()V
+
+    .line 269
+    invoke-direct {p0}, Landroidx/emoji2/text/SpannableBuilder;->fireWatchers()V
+
+    return-void
 .end method
 
 .method public getSpanEnd(Ljava/lang/Object;)I

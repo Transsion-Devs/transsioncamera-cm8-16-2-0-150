@@ -19,4 +19,4 @@
 
 .field public static countdown_twice_beeps:I = 0x7f120008
 
-.field public static underwater_drainage_sound:I = 0x7f12001b
+.field public static underwater_drainage_sound:I = 0x7f12001d

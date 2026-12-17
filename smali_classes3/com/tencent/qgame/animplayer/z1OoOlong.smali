@@ -63,7 +63,7 @@
 .method public constructor <init>(Landroid/graphics/SurfaceTexture;)V
     .registers 4
 
-    const-string v0, "surfaceTexture"
+    const-string/jumbo v0, "surfaceTexture"
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 

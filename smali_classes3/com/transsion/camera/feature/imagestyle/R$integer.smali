@@ -14,7 +14,7 @@
 
 
 # static fields
-.field public static image_style_item_number:I = 0x7f0c0067
+.field public static image_style_item_number:I = 0x7f0c0069
 
 
 # direct methods

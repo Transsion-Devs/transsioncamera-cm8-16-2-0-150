@@ -34,7 +34,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/mode/video/VideoMode;)V
     .registers 2
 
-    .line 914
+    .line 915
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/video/VideoMode$3;->this$0:Lcom/transsion/camera/feature/mode/video/VideoMode;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -49,7 +49,7 @@
 
     goto :goto_b
 
-    .line 922
+    .line 923
     :cond_3
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/video/VideoMode$3;->this$0:Lcom/transsion/camera/feature/mode/video/VideoMode;
 
@@ -63,7 +63,7 @@
     :goto_b
     return-void
 
-    .line 926
+    .line 927
     :cond_c
     invoke-static {}, Lcom/transsion/camera/utils/FeatureSupport;->isVideoHDRDebugSupport()Z
 
@@ -71,7 +71,7 @@
 
     if-eqz p1, :cond_1c
 
-    .line 927
+    .line 928
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/video/VideoMode$3;->this$0:Lcom/transsion/camera/feature/mode/video/VideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CameraMode;->mCameraDeviceControl:Lcom/transsion/camera/app/common/mode/CameraDeviceControl;
@@ -81,10 +81,10 @@
 
     const/4 v0, 0x0
 
-    .line 928
+    .line 929
     invoke-virtual {p1, v0}, Lcom/transsion/camera/app/common/mode/CameraDeviceControl;->videoSnapShot(Lcom/transsion/camera/adapter/CameraProxy$CameraCaptureCallback;)V
 
-    .line 930
+    .line 931
     :cond_1c
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/video/VideoMode$3;->this$0:Lcom/transsion/camera/feature/mode/video/VideoMode;
 
@@ -92,14 +92,14 @@
 
     if-eqz v0, :cond_29
 
-    .line 931
+    .line 932
     invoke-virtual {p1}, Lcom/transsion/camera/app/common/mode/CameraMode;->getOrientation()I
 
     move-result p1
 
     invoke-interface {v0, p1}, Lcom/transsion/camera/app/common/mode/IVideoModeCallback;->snapshot(I)V
 
-    .line 933
+    .line 934
     :cond_29
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/video/VideoMode$3;->this$0:Lcom/transsion/camera/feature/mode/video/VideoMode;
 
@@ -116,7 +116,7 @@
 
     invoke-virtual {p1}, Landroid/os/Message;->sendToTarget()V
 
-    .line 934
+    .line 935
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/VideoMode$3;->this$0:Lcom/transsion/camera/feature/mode/video/VideoMode;
 
     # setter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mInTakingPicture:Z
@@ -130,14 +130,14 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 916
+    .line 917
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/video/VideoMode$3;->this$0:Lcom/transsion/camera/feature/mode/video/VideoMode;
 
     iget-boolean p1, p1, Lcom/transsion/camera/feature/mode/video/VideoMode;->mIsGLRecording:Z
 
     if-eqz p1, :cond_15
 
-    .line 917
+    .line 918
     iget-object p1, p0, Lcom/transsion/camera/feature/mode/video/VideoMode$3;->this$0:Lcom/transsion/camera/feature/mode/video/VideoMode;
 
     # getter for: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->mTextureRecorder:Lcom/transsion/camera/app/common/recorder/RecorderManager;
@@ -153,14 +153,14 @@
 
     goto :goto_1a
 
-    .line 937
+    .line 938
     :cond_15
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/video/VideoMode$3;->this$0:Lcom/transsion/camera/feature/mode/video/VideoMode;
 
     # invokes: Lcom/transsion/camera/app/common/mode/CommonVideoMode;->videoSnapShot()V
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/video/VideoMode;->access$200(Lcom/transsion/camera/feature/mode/video/VideoMode;)V
 
-    .line 939
+    .line 940
     :goto_1a
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 

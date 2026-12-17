@@ -25,7 +25,7 @@
 .method private constructor <init>(Lcom/transsion/camera/app/ui/BaseAppUI;)V
     .registers 2
 
-    .line 4271
+    .line 4358
     iput-object p1, p0, Lcom/transsion/camera/app/ui/BaseAppUI$CameraSwitchListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
 .method public onCameraSwitch(ZLjava/lang/String;)V
     .registers 5
 
-    .line 4274
+    .line 4361
     iget-object p2, p0, Lcom/transsion/camera/app/ui/BaseAppUI$CameraSwitchListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-static {p2}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$fgetmCameraSwitchListener(Lcom/transsion/camera/app/ui/BaseAppUI;)Lcom/transsion/camera/app/common/IAppUIListener$ICameraSwitchListener;
@@ -56,28 +56,28 @@
 
     if-eqz p2, :cond_2a
 
-    .line 4275
+    .line 4362
     iget-object p2, p0, Lcom/transsion/camera/app/ui/BaseAppUI$CameraSwitchListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     const/4 v0, 0x0
 
     invoke-static {p2, v0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$fputmSkipInteractiveUpdate(Lcom/transsion/camera/app/ui/BaseAppUI;Z)V
 
-    .line 4276
+    .line 4363
     iget-object p2, p0, Lcom/transsion/camera/app/ui/BaseAppUI$CameraSwitchListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     const/4 v1, 0x1
 
     invoke-static {p2, v1}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$fputmCameraSwitchFlag(Lcom/transsion/camera/app/ui/BaseAppUI;Z)V
 
-    .line 4277
+    .line 4364
     iget-object p2, p0, Lcom/transsion/camera/app/ui/BaseAppUI$CameraSwitchListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     iget-object p2, p2, Lcom/transsion/camera/app/ui/BaseAppUI;->mScrollConsumer:Lcom/transsion/camera/app/ui/ScrollConsumer;
 
     invoke-virtual {p2}, Lcom/transsion/camera/app/ui/ScrollConsumer;->shrinkTopBar()V
 
-    .line 4278
+    .line 4365
     iget-object p2, p0, Lcom/transsion/camera/app/ui/BaseAppUI$CameraSwitchListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-static {p2}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$fgetmCameraSwitchListener(Lcom/transsion/camera/app/ui/BaseAppUI;)Lcom/transsion/camera/app/common/IAppUIListener$ICameraSwitchListener;
@@ -88,7 +88,7 @@
 
     invoke-interface {p2, p1, v1}, Lcom/transsion/camera/app/common/IAppUIListener$ICameraSwitchListener;->onCameraSwitch(ZLjava/lang/String;)V
 
-    .line 4279
+    .line 4366
     iget-object p0, p0, Lcom/transsion/camera/app/ui/BaseAppUI$CameraSwitchListenerImpl;->this$0:Lcom/transsion/camera/app/ui/BaseAppUI;
 
     invoke-static {p0, v0}, Lcom/transsion/camera/app/ui/BaseAppUI;->-$$Nest$fputmCameraSwitchFlag(Lcom/transsion/camera/app/ui/BaseAppUI;Z)V

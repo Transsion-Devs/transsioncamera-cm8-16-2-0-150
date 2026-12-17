@@ -6,9 +6,8 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Landroidx/lifecycle/LiveData$AlwaysActiveObserver;,
         Landroidx/lifecycle/LiveData$ObserverWrapper;,
-        Landroidx/lifecycle/LiveData$LifecycleBoundObserver;
+        Landroidx/lifecycle/LiveData$AlwaysActiveObserver;
     }
 .end annotation
 
@@ -104,7 +103,7 @@
 .method static assertMainThread(Ljava/lang/String;)V
     .registers 4
 
-    .line 486
+    .line 501
     invoke-static {}, Landroidx/arch/core/executor/ArchTaskExecutor;->getInstance()Landroidx/arch/core/executor/ArchTaskExecutor;
 
     move-result-object v0
@@ -117,7 +116,7 @@
 
     return-void
 
-    .line 487
+    .line 502
     :cond_b
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -199,15 +198,15 @@
 .method changeActiveCounter(I)V
     .registers 6
 
-    .line 378
+    .line 393
     iget v0, p0, Landroidx/lifecycle/LiveData;->mActiveCount:I
 
     add-int/2addr p1, v0
 
-    .line 379
+    .line 394
     iput p1, p0, Landroidx/lifecycle/LiveData;->mActiveCount:I
 
-    .line 380
+    .line 395
     iget-boolean p1, p0, Landroidx/lifecycle/LiveData;->mChangingActiveState:Z
 
     if-eqz p1, :cond_a
@@ -217,13 +216,13 @@
     :cond_a
     const/4 p1, 0x1
 
-    .line 383
+    .line 398
     iput-boolean p1, p0, Landroidx/lifecycle/LiveData;->mChangingActiveState:Z
 
     :goto_d
     const/4 v1, 0x0
 
-    .line 385
+    .line 400
     :try_start_e
     iget v2, p0, Landroidx/lifecycle/LiveData;->mActiveCount:I
 
@@ -255,7 +254,7 @@
     :goto_20
     if-eqz v3, :cond_28
 
-    .line 390
+    .line 405
     invoke-virtual {p0}, Landroidx/lifecycle/LiveData;->onActive()V
 
     goto :goto_2d
@@ -268,7 +267,7 @@
     :cond_28
     if-eqz v0, :cond_2d
 
-    .line 392
+    .line 407
     invoke-virtual {p0}, Landroidx/lifecycle/LiveData;->onInactive()V
     :try_end_2d
     .catchall {:try_start_e .. :try_end_2d} :catchall_26
@@ -279,7 +278,7 @@
 
     goto :goto_d
 
-    .line 396
+    .line 411
     :cond_2f
     iput-boolean v1, p0, Landroidx/lifecycle/LiveData;->mChangingActiveState:Z
 
@@ -288,7 +287,7 @@
     :goto_32
     iput-boolean v1, p0, Landroidx/lifecycle/LiveData;->mChangingActiveState:Z
 
-    .line 397
+    .line 412
     throw p1
 .end method
 
@@ -378,10 +377,10 @@
 .method public getValue()Ljava/lang/Object;
     .registers 2
 
-    .line 322
+    .line 323
     iget-object p0, p0, Landroidx/lifecycle/LiveData;->mData:Ljava/lang/Object;
 
-    .line 323
+    .line 324
     sget-object v0, Landroidx/lifecycle/LiveData;->NOT_SET:Ljava/lang/Object;
 
     if-eq p0, v0, :cond_7
@@ -416,32 +415,17 @@
 
     check-cast p0, Landroidx/lifecycle/LiveData$ObserverWrapper;
 
-    .line 227
-    instance-of p1, p0, Landroidx/lifecycle/LiveData$LifecycleBoundObserver;
-
-    if-nez p1, :cond_1e
-
-    if-eqz p0, :cond_19
+    if-eqz p0, :cond_15
 
     return-void
 
-    :cond_19
+    :cond_15
     const/4 p0, 0x1
 
     .line 234
     invoke-virtual {v0, p0}, Landroidx/lifecycle/LiveData$ObserverWrapper;->activeStateChanged(Z)V
 
     return-void
-
-    .line 228
-    :cond_1e
-    new-instance p0, Ljava/lang/IllegalArgumentException;
-
-    const-string p1, "Cannot add the same observer with different lifecycles"
-
-    invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
-
-    throw p0
 .end method
 
 .method protected onActive()V

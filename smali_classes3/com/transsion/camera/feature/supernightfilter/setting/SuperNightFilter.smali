@@ -485,7 +485,7 @@
     move-result-object p1
 
     .line 104
-    const-string v0, "supernight_filter_off"
+    const-string/jumbo v0, "supernight_filter_off"
 
     invoke-virtual {p0, p1, v0}, Lcom/transsion/camera/feature/supernightfilter/setting/SuperNightFilter;->initValueAndSupport(Ljava/util/List;Ljava/lang/String;)V
 

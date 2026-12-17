@@ -90,7 +90,7 @@
 
     const/4 p1, 0x1
 
-    if-eq p0, p1, :cond_14
+    if-eq p0, p1, :cond_15
 
     const/4 p1, 0x2
 
@@ -103,12 +103,12 @@
 
     .line 125
     :cond_11
-    const-string p0, "stop"
+    const-string/jumbo p0, "stop"
 
     return-object p0
 
     .line 123
-    :cond_14
+    :cond_15
     const-string p0, "cancel"
 
     return-object p0
@@ -156,7 +156,7 @@
 
     move-result-object v6
 
-    if-nez v3, :cond_fa
+    if-nez v3, :cond_fc
 
     .line 64
     iget-object v9, v0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/ParamConfigurator;->mResultMonitor:Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;
@@ -205,12 +205,12 @@
 
     const-string v8, "flowingwater"
 
-    sparse-switch v15, :sswitch_data_130
+    sparse-switch v15, :sswitch_data_132
 
     :goto_42
     const/16 v16, -0x1
 
-    goto :goto_7a
+    goto :goto_7c
 
     :sswitch_45
     invoke-virtual {v1, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -224,80 +224,80 @@
     :cond_4c
     const/4 v15, 0x4
 
-    goto :goto_58
+    goto :goto_59
 
     :sswitch_4e
-    const-string v15, "star"
+    const-string/jumbo v15, "star"
 
     invoke-virtual {v1, v15}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v15
 
-    if-nez v15, :cond_57
+    if-nez v15, :cond_58
 
     goto :goto_42
 
-    :cond_57
+    :cond_58
     const/4 v15, 0x3
 
-    :goto_58
+    :goto_59
     move/from16 v16, v15
 
-    goto :goto_7a
+    goto :goto_7c
 
-    :sswitch_5b
+    :sswitch_5c
     invoke-virtual {v1, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v15
 
-    if-nez v15, :cond_62
+    if-nez v15, :cond_63
 
     goto :goto_42
 
-    :cond_62
+    :cond_63
     const/16 v16, 0x2
 
-    goto :goto_7a
+    goto :goto_7c
 
-    :sswitch_65
+    :sswitch_66
     invoke-virtual {v1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v15
 
-    if-nez v15, :cond_6c
+    if-nez v15, :cond_6d
 
     goto :goto_42
 
-    :cond_6c
+    :cond_6d
     const/16 v16, 0x1
 
-    goto :goto_7a
+    goto :goto_7c
 
-    :sswitch_6f
-    const-string v15, "stellartrack"
+    :sswitch_70
+    const-string/jumbo v15, "stellartrack"
 
     invoke-virtual {v1, v15}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v15
 
-    if-nez v15, :cond_78
+    if-nez v15, :cond_7a
 
     goto :goto_42
 
-    :cond_78
+    :cond_7a
     const/16 v16, 0x0
 
-    :goto_7a
+    :goto_7c
     const-string v17, "off"
 
     const-string v15, "on"
 
-    packed-switch v16, :pswitch_data_146
+    packed-switch v16, :pswitch_data_148
 
-    goto/16 :goto_df
+    goto/16 :goto_e1
 
     .line 84
-    :pswitch_83
+    :pswitch_85
     iget-object v4, v0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/ParamConfigurator;->mLongExposureCapture:Lcom/transsion/camera/feature/mode/longexposure/LongExposureCapture;
 
     invoke-virtual {v4}, Lcom/transsion/camera/feature/mode/longexposure/LongExposureCapture;->getCurrentStableState()I
@@ -306,38 +306,38 @@
 
     const/16 v10, 0x15
 
-    if-eq v9, v10, :cond_93
+    if-eq v9, v10, :cond_95
 
-    if-nez v9, :cond_90
-
-    goto :goto_93
-
-    :cond_90
-    move-object v13, v7
-
-    :goto_91
-    const/4 v10, 0x2
+    if-nez v9, :cond_92
 
     goto :goto_95
 
-    :cond_93
+    :cond_92
+    move-object v13, v7
+
     :goto_93
+    const/4 v10, 0x2
+
+    goto :goto_97
+
+    :cond_95
+    :goto_95
     move-object v13, v8
 
-    goto :goto_91
+    goto :goto_93
 
-    :goto_95
-    if-ne v4, v10, :cond_99
+    :goto_97
+    if-ne v4, v10, :cond_9b
 
     move-object v11, v15
 
-    goto :goto_9b
+    goto :goto_9d
 
-    :cond_99
+    :cond_9b
     move-object/from16 v11, v17
 
     .line 88
-    :goto_9b
+    :goto_9d
     iget-object v4, v0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/ParamConfigurator;->mResultMonitor:Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;
 
     invoke-virtual {v4}, Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;->getCurrentBv()I
@@ -346,19 +346,19 @@
 
     const/16 v10, 0x23
 
-    if-lt v4, v10, :cond_a7
+    if-lt v4, v10, :cond_a9
 
-    :goto_a5
+    :goto_a7
     move-object v12, v8
 
-    goto :goto_df
+    goto :goto_e1
 
-    :cond_a7
+    :cond_a9
     move-object v12, v7
 
-    goto :goto_df
+    goto :goto_e1
 
-    :pswitch_a9
+    :pswitch_ab
     const/4 v10, 0x2
 
     .line 72
@@ -368,17 +368,17 @@
 
     move-result v4
 
-    if-ne v4, v10, :cond_b3
+    if-ne v4, v10, :cond_b5
 
-    goto :goto_de
+    goto :goto_e0
 
-    :cond_b3
+    :cond_b5
     move-object/from16 v11, v17
 
-    goto :goto_df
+    goto :goto_e1
 
     .line 76
-    :pswitch_b6
+    :pswitch_b8
     iget-object v7, v0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/ParamConfigurator;->mLongExposureCapture:Lcom/transsion/camera/feature/mode/longexposure/LongExposureCapture;
 
     invoke-virtual {v7}, Lcom/transsion/camera/feature/mode/longexposure/LongExposureCapture;->getCurrentStableState()I
@@ -387,38 +387,38 @@
 
     const/16 v10, 0x15
 
-    if-eq v9, v10, :cond_c6
+    if-eq v9, v10, :cond_c8
 
-    if-nez v9, :cond_c3
-
-    goto :goto_c6
-
-    :cond_c3
-    move-object v13, v4
-
-    :goto_c4
-    const/4 v10, 0x2
+    if-nez v9, :cond_c5
 
     goto :goto_c8
 
-    :cond_c6
+    :cond_c5
+    move-object v13, v4
+
     :goto_c6
+    const/4 v10, 0x2
+
+    goto :goto_ca
+
+    :cond_c8
+    :goto_c8
     move-object v13, v8
 
-    goto :goto_c4
+    goto :goto_c6
 
-    :goto_c8
-    if-ne v7, v10, :cond_cc
+    :goto_ca
+    if-ne v7, v10, :cond_ce
 
     move-object v11, v15
 
-    goto :goto_ce
+    goto :goto_d0
 
-    :cond_cc
+    :cond_ce
     move-object/from16 v11, v17
 
     .line 80
-    :goto_ce
+    :goto_d0
     iget-object v7, v0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/ParamConfigurator;->mResultMonitor:Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;
 
     invoke-virtual {v7}, Lcom/transsion/camera/feature/mode/longexposure/monitor/ResultMonitor;->getCurrentBv()I
@@ -427,24 +427,24 @@
 
     const/16 v10, 0x23
 
-    if-lt v7, v10, :cond_d9
+    if-lt v7, v10, :cond_db
 
-    goto :goto_a5
+    goto :goto_a7
 
-    :cond_d9
+    :cond_db
     move-object v12, v4
 
-    goto :goto_df
+    goto :goto_e1
 
     .line 94
-    :pswitch_db
+    :pswitch_dd
     invoke-virtual {v10, v15}, Lcom/transsion/camera/feature/mode/longexposure/capture/data/SceneAttribute;->setOriginalTripod(Ljava/lang/String;)V
 
-    :goto_de
+    :goto_e0
     move-object v11, v15
 
     .line 98
-    :goto_df
+    :goto_e1
     sget-object v4, Lcom/transsion/camera/feature/mode/longexposure/capture/param/ParamConfigurator;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v7, Ljava/lang/StringBuilder;
@@ -469,10 +469,10 @@
     invoke-virtual {v4, v13, v12, v11, v14}, Lcom/transsion/camera/feature/mode/longexposure/helper/SettingHelper;->updateSettingForFirstCapture(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 103
-    :cond_fa
+    :cond_fc
     sget-object v4, Lcom/transsion/camera/feature/mode/longexposure/capture/data/CaptureType;->NORMAL:Lcom/transsion/camera/feature/mode/longexposure/capture/data/CaptureType;
 
-    if-ne v2, v4, :cond_11a
+    if-ne v2, v4, :cond_11c
 
     .line 104
     iget-object v4, v0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/ParamConfigurator;->mParamGenerator:Lcom/transsion/camera/feature/mode/longexposure/capture/param/IParamGenerator;
@@ -481,7 +481,7 @@
 
     move-result-object v4
 
-    if-eqz v4, :cond_11a
+    if-eqz v4, :cond_11c
 
     .line 106
     invoke-virtual {v4}, Lcom/transsion/camera/feature/mode/longexposure/capture/param/ConfigParam;->getIso()I
@@ -506,7 +506,7 @@
     move-result-object v6
 
     .line 110
-    :cond_11a
+    :cond_11c
     iget-object v4, v0, Lcom/transsion/camera/feature/mode/longexposure/capture/param/ParamConfigurator;->mSettingHelper:Lcom/transsion/camera/feature/mode/longexposure/helper/SettingHelper;
 
     .line 111
@@ -522,43 +522,43 @@
 
     move-object v2, v5
 
-    if-nez v3, :cond_129
+    if-nez v3, :cond_12b
 
     const/4 v5, 0x1
 
-    :goto_127
+    :goto_129
     move-object v3, v6
 
-    goto :goto_12b
+    goto :goto_12d
 
-    :cond_129
+    :cond_12b
     const/4 v5, 0x0
 
-    goto :goto_127
+    goto :goto_129
 
     .line 110
-    :goto_12b
+    :goto_12d
     invoke-virtual/range {v0 .. v5}, Lcom/transsion/camera/feature/mode/longexposure/helper/SettingHelper;->updateSettingForCapture(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
     return-void
 
     nop
 
-    :sswitch_data_130
+    :sswitch_data_132
     .sparse-switch
-        -0x7e5d776a -> :sswitch_6f
-        -0x3f9dde03 -> :sswitch_65
-        -0x3a4e425d -> :sswitch_5b
+        -0x7e5d776a -> :sswitch_70
+        -0x3f9dde03 -> :sswitch_66
+        -0x3a4e425d -> :sswitch_5c
         0x360652 -> :sswitch_4e
         0x533119da -> :sswitch_45
     .end sparse-switch
 
-    :pswitch_data_146
+    :pswitch_data_148
     .packed-switch 0x0
-        :pswitch_db
-        :pswitch_b6
-        :pswitch_a9
-        :pswitch_db
-        :pswitch_83
+        :pswitch_dd
+        :pswitch_b8
+        :pswitch_ab
+        :pswitch_dd
+        :pswitch_85
     .end packed-switch
 .end method

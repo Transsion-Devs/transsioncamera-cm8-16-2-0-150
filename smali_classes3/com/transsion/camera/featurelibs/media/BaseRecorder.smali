@@ -173,7 +173,7 @@
     .line 41
     sget-object p0, Lcom/transsion/camera/featurelibs/media/BaseRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "start"
+    const-string/jumbo v0, "start"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -186,7 +186,7 @@
     .line 46
     sget-object p0, Lcom/transsion/camera/featurelibs/media/BaseRecorder;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "stop"
+    const-string/jumbo v0, "stop"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 

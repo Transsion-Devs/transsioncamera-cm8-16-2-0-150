@@ -75,7 +75,7 @@
         }
     .end annotation
 
-    const-string v0, "tags"
+    const-string/jumbo v0, "tags"
 
     invoke-static {p4, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
 

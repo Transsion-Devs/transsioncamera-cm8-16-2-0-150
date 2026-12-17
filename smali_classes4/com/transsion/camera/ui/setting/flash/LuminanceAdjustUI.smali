@@ -1359,6 +1359,15 @@
     return p0
 .end method
 
+.method public bridge synthetic pauseResumeRecording()V
+    .registers 1
+
+    .line 0
+    invoke-super {p0}, Lcom/transsion/camera/app/common/IAppUIListener$IShutterResponseListener;->pauseResumeRecording()V
+
+    return-void
+.end method
+
 .method protected processAnimationComplete()V
     .registers 2
 

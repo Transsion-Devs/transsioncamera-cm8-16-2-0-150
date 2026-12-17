@@ -1,4 +1,4 @@
-.class abstract Landroidx/lifecycle/ViewModelProvider$OnRequeryFactory;
+.class public abstract Landroidx/lifecycle/ViewModelProvider$OnRequeryFactory;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -9,16 +9,16 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x8
+    accessFlags = 0x9
     name = "OnRequeryFactory"
 .end annotation
 
 
 # direct methods
-.method constructor <init>()V
+.method public constructor <init>()V
     .registers 1
 
-    .line 54
+    .line 175
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -26,5 +26,5 @@
 
 
 # virtual methods
-.method abstract onRequery(Landroidx/lifecycle/ViewModel;)V
+.method public abstract onRequery(Landroidx/lifecycle/ViewModel;)V
 .end method

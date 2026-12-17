@@ -309,7 +309,7 @@
     :cond_5
     iget-object v0, p0, Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "start"
+    const-string/jumbo v1, "start"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -356,12 +356,12 @@
     .line 111
     iget-boolean v0, p0, Lcom/transsion/camera/app/common/physicalkey/RecentKeyMonitor;->mIsReceiverRegistered:Z
 
-    if-eqz v0, :cond_1a
+    if-eqz v0, :cond_1b
 
     .line 112
     iget-object v0, p0, Lcom/transsion/camera/app/common/physicalkey/AbstractKeyMonitor;->mTag:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v1, "stop"
+    const-string/jumbo v1, "stop"
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -382,6 +382,6 @@
 
     invoke-virtual {v0, p0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
 
-    :cond_1a
+    :cond_1b
     return-void
 .end method

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)V
     .registers 2
 
-    .line 2298
+    .line 2300
     iput-object p1, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onSkinColorChanged(I)V
     .registers 3
 
-    .line 2301
+    .line 2303
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     # getter for: Lcom/transsion/camera/feature/mode/pmaster/ui/interactive/AbstractRoot;->mSetting:Lcom/transsion/camera/app/common/setting/ISetting;
@@ -48,7 +48,7 @@
 
     if-nez v0, :cond_12
 
-    .line 2302
+    .line 2304
     invoke-static {}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -59,7 +59,7 @@
 
     return-void
 
-    .line 2305
+    .line 2307
     :cond_12
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
@@ -71,7 +71,7 @@
 .method public onSkinColorMenuHide()V
     .registers 3
 
-    .line 2315
+    .line 2317
     invoke-static {}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object v0
@@ -80,14 +80,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 2316
+    .line 2318
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->isNewCamera4()Z
 
     move-result v0
 
     if-eqz v0, :cond_19
 
-    .line 2317
+    .line 2319
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->-$$Nest$fgetmRecyclerView(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)Landroidx/recyclerview/widget/RecyclerView;
@@ -98,7 +98,7 @@
 
     goto :goto_2b
 
-    .line 2319
+    .line 2321
     :cond_19
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
@@ -108,7 +108,7 @@
 
     if-eqz v0, :cond_2b
 
-    .line 2320
+    .line 2322
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->-$$Nest$fgetmRecyclerView(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)Landroidx/recyclerview/widget/RecyclerView;
@@ -119,7 +119,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 2323
+    .line 2325
     :cond_2b
     :goto_2b
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
@@ -130,7 +130,7 @@
 
     if-eqz v0, :cond_3c
 
-    .line 2324
+    .line 2326
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->-$$Nest$fgetmRecyclerViewAdapter(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$RecyclerViewAdapter;
@@ -146,7 +146,7 @@
 .method public onSkinColorMenuShow()V
     .registers 2
 
-    .line 2310
+    .line 2312
     invoke-static {}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->-$$Nest$sfgetTAG()Lcom/transsion/camera/utils/debug/Log$Tag;
 
     move-result-object p0
@@ -161,7 +161,7 @@
 .method public onSkinColorTouchEnd()V
     .registers 2
 
-    .line 2337
+    .line 2339
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->-$$Nest$fgetmIAppUI(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)Lcom/transsion/camera/app/common/IAppUI;
@@ -170,7 +170,7 @@
 
     if-eqz v0, :cond_13
 
-    .line 2338
+    .line 2340
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->-$$Nest$fgetmIAppUI(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)Lcom/transsion/camera/app/common/IAppUI;
@@ -188,7 +188,7 @@
 .method public onSkinColorTouching()V
     .registers 2
 
-    .line 2330
+    .line 2332
     iget-object v0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-static {v0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->-$$Nest$fgetmIAppUI(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)Lcom/transsion/camera/app/common/IAppUI;
@@ -197,7 +197,7 @@
 
     if-eqz v0, :cond_13
 
-    .line 2331
+    .line 2333
     iget-object p0, p0, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot$11;->this$0:Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;
 
     invoke-static {p0}, Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;->-$$Nest$fgetmIAppUI(Lcom/transsion/camera/feature/mode/pmaster/ui/FaceBeautyRoot;)Lcom/transsion/camera/app/common/IAppUI;

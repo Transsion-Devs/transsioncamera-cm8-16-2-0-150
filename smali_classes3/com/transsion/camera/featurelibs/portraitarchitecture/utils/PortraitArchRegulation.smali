@@ -47,7 +47,7 @@
     move-result-object p0
 
     :goto_1f
-    if-eqz p0, :cond_3b
+    if-eqz p0, :cond_3c
 
     .line 87
     const-string p1, "monomer_pmaster"
@@ -67,13 +67,13 @@
 
     .line 89
     :cond_2e
-    const-string p1, "stereo_pmaster"
+    const-string/jumbo p1, "stereo_pmaster"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_3b
+    if-eqz p1, :cond_3c
 
     .line 90
     invoke-virtual {p0}, Lcom/transsion/camera/featurelibs/portraitarchitecture/bean/parameter/ParameterBlueBean$ParameterBlueValueBean;->getStereo_pmaster()Ljava/lang/String;
@@ -82,7 +82,7 @@
 
     return-object p0
 
-    :cond_3b
+    :cond_3c
     return-object v1
 .end method
 
@@ -1284,129 +1284,129 @@
 
     const/4 v8, -0x1
 
-    sparse-switch v0, :sswitch_data_b2
+    sparse-switch v0, :sswitch_data_b8
 
-    goto :goto_5f
+    goto :goto_65
 
     :sswitch_13
-    const-string v0, "style_06"
+    const-string/jumbo v0, "style_06"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_1c
+    if-nez p0, :cond_1d
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_1c
+    :cond_1d
     move v8, v1
 
-    goto :goto_5f
+    goto :goto_65
 
-    :sswitch_1e
-    const-string v0, "style_05"
+    :sswitch_1f
+    const-string/jumbo v0, "style_05"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_27
+    if-nez p0, :cond_29
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_27
+    :cond_29
     move v8, v2
 
-    goto :goto_5f
+    goto :goto_65
 
-    :sswitch_29
-    const-string v0, "style_04"
+    :sswitch_2b
+    const-string/jumbo v0, "style_04"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_32
+    if-nez p0, :cond_35
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_32
+    :cond_35
     move v8, v3
 
-    goto :goto_5f
+    goto :goto_65
 
-    :sswitch_34
-    const-string v0, "style_03"
+    :sswitch_37
+    const-string/jumbo v0, "style_03"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_3d
+    if-nez p0, :cond_41
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_3d
+    :cond_41
     move v8, v4
 
-    goto :goto_5f
+    goto :goto_65
 
-    :sswitch_3f
-    const-string v0, "style_02"
+    :sswitch_43
+    const-string/jumbo v0, "style_02"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_48
+    if-nez p0, :cond_4d
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_48
+    :cond_4d
     move v8, v5
 
-    goto :goto_5f
+    goto :goto_65
 
-    :sswitch_4a
-    const-string v0, "style_01"
+    :sswitch_4f
+    const-string/jumbo v0, "style_01"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_53
+    if-nez p0, :cond_59
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_53
+    :cond_59
     move v8, v6
 
-    goto :goto_5f
+    goto :goto_65
 
-    :sswitch_55
+    :sswitch_5b
     const-string v0, "ai"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_5e
+    if-nez p0, :cond_64
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_5e
+    :cond_64
     move v8, v7
 
-    :goto_5f
-    packed-switch v8, :pswitch_data_d0
+    :goto_65
+    packed-switch v8, :pswitch_data_d6
 
     const/16 p0, -0x3e8
 
     return p0
 
     .line 291
-    :pswitch_65
+    :pswitch_6b
     invoke-interface {p1, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -1420,7 +1420,7 @@
     return p0
 
     .line 288
-    :pswitch_70
+    :pswitch_76
     invoke-interface {p1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -1434,7 +1434,7 @@
     return p0
 
     .line 285
-    :pswitch_7b
+    :pswitch_81
     invoke-interface {p1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -1448,7 +1448,7 @@
     return p0
 
     .line 282
-    :pswitch_86
+    :pswitch_8c
     invoke-interface {p1, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -1462,7 +1462,7 @@
     return p0
 
     .line 279
-    :pswitch_91
+    :pswitch_97
     invoke-interface {p1, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -1476,7 +1476,7 @@
     return p0
 
     .line 276
-    :pswitch_9c
+    :pswitch_a2
     invoke-interface {p1, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -1490,7 +1490,7 @@
     return p0
 
     .line 273
-    :pswitch_a7
+    :pswitch_ad
     invoke-interface {p1, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -1503,26 +1503,26 @@
 
     return p0
 
-    :sswitch_data_b2
+    :sswitch_data_b8
     .sparse-switch
-        0xc28 -> :sswitch_55
-        0x7715a34f -> :sswitch_4a
-        0x7715a350 -> :sswitch_3f
-        0x7715a351 -> :sswitch_34
-        0x7715a352 -> :sswitch_29
-        0x7715a353 -> :sswitch_1e
+        0xc28 -> :sswitch_5b
+        0x7715a34f -> :sswitch_4f
+        0x7715a350 -> :sswitch_43
+        0x7715a351 -> :sswitch_37
+        0x7715a352 -> :sswitch_2b
+        0x7715a353 -> :sswitch_1f
         0x7715a354 -> :sswitch_13
     .end sparse-switch
 
-    :pswitch_data_d0
+    :pswitch_data_d6
     .packed-switch 0x0
-        :pswitch_a7
-        :pswitch_9c
-        :pswitch_91
-        :pswitch_86
-        :pswitch_7b
-        :pswitch_70
-        :pswitch_65
+        :pswitch_ad
+        :pswitch_a2
+        :pswitch_97
+        :pswitch_8c
+        :pswitch_81
+        :pswitch_76
+        :pswitch_6b
     .end packed-switch
 .end method
 
@@ -1822,129 +1822,129 @@
 
     const/4 v8, -0x1
 
-    sparse-switch v0, :sswitch_data_b2
+    sparse-switch v0, :sswitch_data_b8
 
-    goto :goto_5f
+    goto :goto_65
 
     :sswitch_13
-    const-string v0, "style_06"
+    const-string/jumbo v0, "style_06"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_1c
+    if-nez p0, :cond_1d
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_1c
+    :cond_1d
     move v8, v1
 
-    goto :goto_5f
+    goto :goto_65
 
-    :sswitch_1e
-    const-string v0, "style_05"
+    :sswitch_1f
+    const-string/jumbo v0, "style_05"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_27
+    if-nez p0, :cond_29
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_27
+    :cond_29
     move v8, v2
 
-    goto :goto_5f
+    goto :goto_65
 
-    :sswitch_29
-    const-string v0, "style_04"
+    :sswitch_2b
+    const-string/jumbo v0, "style_04"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_32
+    if-nez p0, :cond_35
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_32
+    :cond_35
     move v8, v3
 
-    goto :goto_5f
+    goto :goto_65
 
-    :sswitch_34
-    const-string v0, "style_03"
+    :sswitch_37
+    const-string/jumbo v0, "style_03"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_3d
+    if-nez p0, :cond_41
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_3d
+    :cond_41
     move v8, v4
 
-    goto :goto_5f
+    goto :goto_65
 
-    :sswitch_3f
-    const-string v0, "style_02"
+    :sswitch_43
+    const-string/jumbo v0, "style_02"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_48
+    if-nez p0, :cond_4d
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_48
+    :cond_4d
     move v8, v5
 
-    goto :goto_5f
+    goto :goto_65
 
-    :sswitch_4a
-    const-string v0, "style_01"
+    :sswitch_4f
+    const-string/jumbo v0, "style_01"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_53
+    if-nez p0, :cond_59
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_53
+    :cond_59
     move v8, v6
 
-    goto :goto_5f
+    goto :goto_65
 
-    :sswitch_55
+    :sswitch_5b
     const-string v0, "ai"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_5e
+    if-nez p0, :cond_64
 
-    goto :goto_5f
+    goto :goto_65
 
-    :cond_5e
+    :cond_64
     move v8, v7
 
-    :goto_5f
-    packed-switch v8, :pswitch_data_d0
+    :goto_65
+    packed-switch v8, :pswitch_data_d6
 
     const/16 p0, -0x3e8
 
     return p0
 
     .line 231
-    :pswitch_65
+    :pswitch_6b
     invoke-interface {p1, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -1958,7 +1958,7 @@
     return p0
 
     .line 228
-    :pswitch_70
+    :pswitch_76
     invoke-interface {p1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -1972,7 +1972,7 @@
     return p0
 
     .line 225
-    :pswitch_7b
+    :pswitch_81
     invoke-interface {p1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -1986,7 +1986,7 @@
     return p0
 
     .line 222
-    :pswitch_86
+    :pswitch_8c
     invoke-interface {p1, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -2000,7 +2000,7 @@
     return p0
 
     .line 219
-    :pswitch_91
+    :pswitch_97
     invoke-interface {p1, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -2014,7 +2014,7 @@
     return p0
 
     .line 216
-    :pswitch_9c
+    :pswitch_a2
     invoke-interface {p1, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -2028,7 +2028,7 @@
     return p0
 
     .line 213
-    :pswitch_a7
+    :pswitch_ad
     invoke-interface {p1, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -2041,25 +2041,25 @@
 
     return p0
 
-    :sswitch_data_b2
+    :sswitch_data_b8
     .sparse-switch
-        0xc28 -> :sswitch_55
-        0x7715a34f -> :sswitch_4a
-        0x7715a350 -> :sswitch_3f
-        0x7715a351 -> :sswitch_34
-        0x7715a352 -> :sswitch_29
-        0x7715a353 -> :sswitch_1e
+        0xc28 -> :sswitch_5b
+        0x7715a34f -> :sswitch_4f
+        0x7715a350 -> :sswitch_43
+        0x7715a351 -> :sswitch_37
+        0x7715a352 -> :sswitch_2b
+        0x7715a353 -> :sswitch_1f
         0x7715a354 -> :sswitch_13
     .end sparse-switch
 
-    :pswitch_data_d0
+    :pswitch_data_d6
     .packed-switch 0x0
-        :pswitch_a7
-        :pswitch_9c
-        :pswitch_91
-        :pswitch_86
-        :pswitch_7b
-        :pswitch_70
-        :pswitch_65
+        :pswitch_ad
+        :pswitch_a2
+        :pswitch_97
+        :pswitch_8c
+        :pswitch_81
+        :pswitch_76
+        :pswitch_6b
     .end packed-switch
 .end method

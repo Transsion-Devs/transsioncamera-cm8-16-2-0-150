@@ -14,25 +14,25 @@
 
 
 # static fields
-.field public static super_night_default_thumbnail_source_screenshot:I = 0x7f0501c4
+.field public static super_night_default_thumbnail_source_screenshot:I = 0x7f0501c9
 
-.field public static super_night_mode_is_support_fill_view:I = 0x7f0501c9
+.field public static super_night_mode_is_support_fill_view:I = 0x7f0501ce
 
-.field public static super_night_support_countdown_time:I = 0x7f0501ca
+.field public static super_night_support_countdown_time:I = 0x7f0501cf
 
-.field public static supernight_front_support_torch:I = 0x7f0501cf
+.field public static supernight_front_support_torch:I = 0x7f0501d4
 
-.field public static supernight_guide_support:I = 0x7f0501d0
+.field public static supernight_guide_support:I = 0x7f0501d5
 
-.field public static supernight_mode_support_aux_preview:I = 0x7f0501d4
+.field public static supernight_mode_support_aux_preview:I = 0x7f0501d9
 
-.field public static supernight_mode_support_face_beauty:I = 0x7f0501d5
+.field public static supernight_mode_support_face_beauty:I = 0x7f0501da
 
-.field public static supernight_mode_support_front_wide_camera:I = 0x7f0501d6
+.field public static supernight_mode_support_front_wide_camera:I = 0x7f0501db
 
-.field public static supernight_mode_support_tele_camera:I = 0x7f0501d7
+.field public static supernight_mode_support_tele_camera:I = 0x7f0501dc
 
-.field public static supernight_mode_support_wide_camera:I = 0x7f0501d8
+.field public static supernight_mode_support_wide_camera:I = 0x7f0501dd
 
 
 # direct methods

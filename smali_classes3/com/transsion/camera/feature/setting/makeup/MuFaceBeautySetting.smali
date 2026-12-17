@@ -179,7 +179,7 @@
 .method private getCustomValues()[I
     .registers 5
 
-    .line 480
+    .line 493
     sget-object v0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->sFeatureKeys:[Ljava/lang/String;
 
     array-length v0, v0
@@ -188,7 +188,7 @@
 
     const/4 v1, 0x0
 
-    .line 481
+    .line 494
     :goto_6
     sget-object v2, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->sFeatureKeys:[Ljava/lang/String;
 
@@ -196,7 +196,7 @@
 
     if-ge v1, v3, :cond_16
 
-    .line 482
+    .line 495
     aget-object v2, v2, v1
 
     invoke-direct {p0, v2}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->getValueByKey(Ljava/lang/String;)I
@@ -216,47 +216,47 @@
 .method private getFaceBeautyValueByDefault(Ljava/lang/String;I)I
     .registers 6
 
-    .line 360
+    .line 373
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getCurrentCameraId()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 361
+    .line 374
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getInitGender()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 363
+    .line 376
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->isVideoMode()Z
 
     move-result v2
 
     if-eqz v2, :cond_17
 
-    .line 365
+    .line 378
     invoke-static {p2}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 364
+    .line 377
     invoke-static {p1, p0, v0}, Lcom/transsion/camera/app/common/portraitdefault/DefaultParam;->getVideoFaceBeautyDefaultValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
     goto :goto_1f
 
-    .line 368
+    .line 381
     :cond_17
     invoke-static {p2}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 367
+    .line 380
     invoke-static {p0, p1, v2, v0, v1}, Lcom/transsion/camera/app/common/portraitdefault/DefaultParam;->getFaceBeautyDefaultValue(Lcom/transsion/camera/app/common/setting/SettingBase;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 372
+    .line 385
     :goto_1f
     :try_start_1f
     invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
@@ -270,7 +270,7 @@
     :catch_24
     move-exception p0
 
-    .line 374
+    .line 387
     sget-object p1, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -295,17 +295,17 @@
 .method private getSkinDefaultValue(I)I
     .registers 5
 
-    .line 353
+    .line 366
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getCurrentCameraId()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 354
+    .line 367
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getInitGender()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 355
+    .line 368
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->isVideoMode()Z
 
     move-result v2
@@ -319,7 +319,7 @@
     :cond_12
     const-string v2, "portrait"
 
-    .line 356
+    .line 369
     :goto_14
     invoke-static {p0, v2, p1, v1, v0}, Lcom/transsion/camera/app/common/portraitdefault/DefaultParam;->getFaceBeautySkinDefaultValue(Lcom/transsion/camera/app/common/setting/SettingBase;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)I
 
@@ -331,12 +331,12 @@
 .method private getValueByKey(Ljava/lang/String;)I
     .registers 9
 
-    .line 488
+    .line 501
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getDataStore()Lcom/transsion/camera/app/common/storage/DataStore;
 
     move-result-object v0
 
-    .line 489
+    .line 502
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mDefaultCacheMap:Ljava/util/Map;
 
     invoke-interface {v1, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -351,7 +351,7 @@
 
     goto :goto_14
 
-    .line 490
+    .line 503
     :cond_10
     invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
 
@@ -362,7 +362,7 @@
 
     move-result-object v2
 
-    .line 491
+    .line 504
     sget-object v3, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -387,12 +387,12 @@
 
     invoke-static {v3, v4}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 492
+    .line 505
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getModeKey()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 493
+    .line 506
     invoke-virtual {v2}, Ljava/lang/Integer;->toString()Ljava/lang/String;
 
     move-result-object v5
@@ -401,7 +401,7 @@
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 494
+    .line 507
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getCameraFacing()Ljava/lang/String;
 
     move-result-object p0
@@ -422,12 +422,12 @@
 
     move-result-object p0
 
-    .line 493
+    .line 506
     invoke-virtual {v0, p1, v5, p0}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 496
+    .line 509
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -456,7 +456,7 @@
 
     invoke-static {v3, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 499
+    .line 512
     :try_start_82
     invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
@@ -466,7 +466,7 @@
 
     return p0
 
-    .line 501
+    .line 514
     :catch_87
     sget-object p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
@@ -477,10 +477,43 @@
     return v1
 .end method
 
+.method private isV3BeautyDefaultOff()Z
+    .registers 3
+
+    .line 189
+    invoke-static {}, Lcom/transsion/camera/utils/CustomConfigUtil;->getInstance()Lcom/transsion/camera/utils/CustomConfigUtil;
+
+    move-result-object v0
+
+    .line 190
+    iget p0, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mPlatformConfigType:I
+
+    const/16 v1, 0x14
+
+    if-ne p0, v1, :cond_14
+
+    iget-boolean p0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mPortraitBlurConflictWithMakeUpAccrodingMemory:Z
+
+    if-eqz p0, :cond_14
+
+    iget-boolean p0, v0, Lcom/transsion/camera/utils/CustomConfigUtil;->mIsPortraitBlurConflictWithMakeUp:Z
+
+    if-eqz p0, :cond_14
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_14
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
 .method private synthetic lambda$initDefaultMap$0(Ljava/lang/String;)V
     .registers 5
 
-    .line 343
+    .line 356
     sget-object v0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->sDefaultDefaultMap:Ljava/util/Map;
 
     invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -489,7 +522,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 344
+    .line 357
     const-string/jumbo v1, "whiten"
 
     invoke-static {v1, p1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -500,7 +533,7 @@
 
     if-eqz v1, :cond_27
 
-    .line 345
+    .line 358
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mDefaultCacheMap:Ljava/util/Map;
 
     if-nez v0, :cond_17
@@ -525,7 +558,7 @@
 
     return-void
 
-    .line 347
+    .line 360
     :cond_27
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mDefaultCacheMap:Ljava/util/Map;
 
@@ -555,7 +588,7 @@
 .method private makeUpOptionOn()Z
     .registers 2
 
-    .line 380
+    .line 393
     const-string v0, "key_video_makeup"
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/setting/SettingBase;->queryValue(Ljava/lang/String;)Ljava/lang/String;
@@ -574,21 +607,21 @@
 .method private videoMakeUpContrast()Z
     .registers 2
 
-    .line 384
+    .line 397
     const-string v0, "key_video_makeup_style"
 
     invoke-virtual {p0, v0}, Lcom/transsion/camera/app/common/setting/SettingBase;->queryValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 385
+    .line 398
     invoke-static {p0}, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->toObject(Ljava/lang/String;)Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;
 
     move-result-object p0
 
     if-nez p0, :cond_16
 
-    .line 387
+    .line 400
     sget-object p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     const-string/jumbo v0, "videoMakeUpContrast videoMakeupStyleInfo is null"
@@ -599,7 +632,7 @@
 
     return p0
 
-    .line 390
+    .line 403
     :cond_16
     iget-boolean p0, p0, Lcom/transsion/camera/app/common/setting/makeup/MakeUpItemInfo;->isContrast:Z
 
@@ -617,17 +650,17 @@
 .method public configParameters(Lcom/transsion/camera/adapter/CameraParameters;)I
     .registers 11
 
-    .line 395
+    .line 408
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->videoMakeupSupport()Z
 
     move-result v0
 
-    .line 396
+    .line 409
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->videoMakeUpCombineVideoFaceBeauty()Z
 
     move-result v1
 
-    .line 397
+    .line 410
     sget-object v2, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -652,7 +685,7 @@
 
     invoke-static {v2, v3}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 399
+    .line 412
     const-string v3, "off"
 
     const-string v4, "aiv2"
@@ -663,17 +696,17 @@
 
     if-eqz v1, :cond_5f
 
-    .line 400
+    .line 413
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->makeUpOptionOn()Z
 
     move-result v0
 
-    .line 401
+    .line 414
     invoke-direct {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->videoMakeUpContrast()Z
 
     move-result p0
 
-    .line 402
+    .line 415
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -700,37 +733,37 @@
 
     if-nez p0, :cond_5b
 
-    .line 405
+    .line 418
     invoke-virtual {p1, v4}, Lcom/transsion/camera/adapter/CameraParameters;->setMultiFaceBeautyMode(Ljava/lang/String;)V
 
     goto :goto_5e
 
-    .line 407
+    .line 420
     :cond_5b
     invoke-virtual {p1, v3}, Lcom/transsion/camera/adapter/CameraParameters;->setMultiFaceBeautyMode(Ljava/lang/String;)V
 
     :goto_5e
     return v5
 
-    .line 412
+    .line 425
     :cond_5f
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 413
+    .line 426
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->isModeSupport()Z
 
     move-result v1
 
-    .line 414
+    .line 427
     const-string v6, "key_video_facebeauty"
 
     invoke-virtual {p0, v6}, Lcom/transsion/camera/app/common/setting/SettingBase;->queryValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
 
-    .line 415
+    .line 428
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -761,7 +794,7 @@
 
     if-eqz v1, :cond_182
 
-    .line 419
+    .line 432
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
@@ -770,7 +803,7 @@
 
     move-object v0, v4
 
-    .line 423
+    .line 436
     :cond_9a
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->isVideoMode()Z
 
@@ -778,7 +811,7 @@
 
     if-eqz v1, :cond_aa
 
-    .line 424
+    .line 437
     const-string/jumbo v1, "video_facebeauty_off"
 
     invoke-static {v6, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -789,7 +822,7 @@
 
     move-object v0, v3
 
-    .line 428
+    .line 441
     :cond_aa
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
@@ -799,7 +832,7 @@
 
     move-result-object v1
 
-    .line 429
+    .line 442
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->isVideoMode()Z
 
     move-result v2
@@ -816,7 +849,7 @@
 
     return v5
 
-    .line 432
+    .line 445
     :cond_c1
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingController:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingController;
 
@@ -826,7 +859,7 @@
 
     move-result-object v1
 
-    .line 433
+    .line 446
     invoke-static {v6, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result v1
@@ -841,7 +874,7 @@
 
     return v5
 
-    .line 436
+    .line 449
     :cond_d6
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -920,7 +953,7 @@
 
     goto :goto_163
 
-    .line 444
+    .line 457
     :pswitch_10e
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mSupportModes:Ljava/util/List;
 
@@ -930,10 +963,10 @@
 
     if-eqz v1, :cond_163
 
-    .line 445
+    .line 458
     invoke-virtual {p1, v4}, Lcom/transsion/camera/adapter/CameraParameters;->setMultiFaceBeautyMode(Ljava/lang/String;)V
 
-    .line 446
+    .line 459
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object v1
@@ -946,7 +979,7 @@
 
     goto :goto_163
 
-    .line 438
+    .line 451
     :pswitch_125
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mSupportModes:Ljava/util/List;
 
@@ -956,10 +989,10 @@
 
     if-eqz v1, :cond_163
 
-    .line 439
+    .line 452
     invoke-virtual {p1, v3}, Lcom/transsion/camera/adapter/CameraParameters;->setMultiFaceBeautyMode(Ljava/lang/String;)V
 
-    .line 440
+    .line 453
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object v1
@@ -974,13 +1007,13 @@
 
     goto :goto_163
 
-    .line 451
+    .line 464
     :pswitch_13e
     invoke-static {p0}, Lcom/transsion/camera/app/common/facebeauty/util/FaceBeautyCustomConfigUtils;->getCustomValues(Lcom/transsion/camera/app/common/setting/SettingBase;)[I
 
     move-result-object v1
 
-    .line 452
+    .line 465
     iget-object v2, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mSupportModes:Ljava/util/List;
 
     invoke-interface {v2, v6}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
@@ -989,14 +1022,14 @@
 
     if-eqz v2, :cond_14d
 
-    .line 453
+    .line 466
     invoke-virtual {p1, v6}, Lcom/transsion/camera/adapter/CameraParameters;->setMultiFaceBeautyMode(Ljava/lang/String;)V
 
-    .line 455
+    .line 468
     :cond_14d
     invoke-virtual {p1, v1}, Lcom/transsion/camera/adapter/CameraParameters;->setFaceBeautyFeaturesLevel([I)V
 
-    .line 456
+    .line 469
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object v2
@@ -1005,7 +1038,7 @@
 
     goto :goto_163
 
-    .line 459
+    .line 472
     :pswitch_158
     iget-object v1, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mSupportModes:Ljava/util/List;
 
@@ -1015,10 +1048,10 @@
 
     if-eqz v1, :cond_163
 
-    .line 460
+    .line 473
     invoke-virtual {p1, v2}, Lcom/transsion/camera/adapter/CameraParameters;->setMultiFaceBeautyMode(Ljava/lang/String;)V
 
-    .line 466
+    .line 479
     :cond_163
     :goto_163
     const-string v1, "com.transsion.camera.feature.mode.pmaster.PMasterModeEntry"
@@ -1033,7 +1066,7 @@
 
     if-eqz p0, :cond_178
 
-    .line 467
+    .line 480
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     move-result-object p0
@@ -1050,7 +1083,7 @@
     :goto_179
     iput-boolean v7, p1, Lcom/transsion/camera/adapter/CameraParameters;->mFaceBeautyPreviewInApp:Z
 
-    .line 468
+    .line 481
     invoke-static {}, Lcom/transsion/camera/utils/analytics/AnalyticsUtils;->getInstance()Lcom/transsion/camera/utils/analytics/AnalyticsUtils;
 
     move-result-object p0
@@ -1100,7 +1133,7 @@
 .method public getKey()Ljava/lang/String;
     .registers 1
 
-    .line 191
+    .line 202
     const-string p0, "key_mu_face_beauty"
 
     return-object p0
@@ -1126,7 +1159,7 @@
 .method public getSettingType()Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;
     .registers 1
 
-    .line 186
+    .line 197
     sget-object p0, Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;->PHOTO_AND_VIDEO:Lcom/transsion/camera/app/common/setting/ICameraSetting$SettingType;
 
     return-object p0
@@ -1156,58 +1189,72 @@
     .line 170
     iget-boolean v1, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mIsPMasterMode:Z
 
-    if-eqz v1, :cond_2d
+    if-eqz v1, :cond_38
 
-    if-nez v0, :cond_2a
+    if-eqz v0, :cond_18
 
-    .line 171
+    .line 172
+    const-string v0, "aiv2"
+
+    goto :goto_3a
+
+    :catchall_16
+    move-exception v0
+
+    goto :goto_4a
+
+    .line 173
+    :cond_18
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     move-result-object v0
 
     iget-boolean v0, v0, Lcom/transsion/camera/app/common/CommonConfigUtil;->mFaceBeautyV3:Z
 
-    if-eqz v0, :cond_1c
+    if-eqz v0, :cond_2c
 
-    goto :goto_2a
+    .line 175
+    invoke-direct {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->isV3BeautyDefaultOff()Z
 
-    .line 174
-    :cond_1c
+    move-result v0
+
+    if-eqz v0, :cond_29
+
+    .line 176
+    const-string v0, "off"
+
+    goto :goto_3a
+
+    :cond_29
+    const-string v0, "aiv2"
+
+    goto :goto_3a
+
+    .line 178
+    :cond_2c
     iget v0, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mPlatformConfigType:I
 
     const/16 v1, 0x1e
 
-    if-ne v0, v1, :cond_27
-
-    .line 175
-    const-string v0, "aiv2"
-
-    goto :goto_2f
-
-    :catchall_25
-    move-exception v0
-
-    goto :goto_3f
-
-    .line 176
-    :cond_27
-    const-string v0, "off"
-
-    goto :goto_2f
-
-    .line 172
-    :cond_2a
-    :goto_2a
-    const-string v0, "aiv2"
-
-    goto :goto_2f
+    if-ne v0, v1, :cond_35
 
     .line 179
-    :cond_2d
     const-string v0, "aiv2"
 
-    .line 181
-    :goto_2f
+    goto :goto_3a
+
+    .line 180
+    :cond_35
+    const-string v0, "off"
+
+    goto :goto_3a
+
+    .line 183
+    :cond_38
+    const-string v0, "aiv2"
+
+    .line 185
+    :goto_3a
     iget-object v1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->getKey()Ljava/lang/String;
@@ -1221,18 +1268,18 @@
     invoke-virtual {v1, v2, v0, v3}, Lcom/transsion/camera/app/common/storage/DataStore;->getValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
-    :try_end_3d
-    .catchall {:try_start_1 .. :try_end_3d} :catchall_25
+    :try_end_48
+    .catchall {:try_start_1 .. :try_end_48} :catchall_16
 
     monitor-exit p0
 
     return-object v0
 
-    :goto_3f
-    :try_start_3f
+    :goto_4a
+    :try_start_4a
     monitor-exit p0
-    :try_end_40
-    .catchall {:try_start_3f .. :try_end_40} :catchall_25
+    :try_end_4b
+    .catchall {:try_start_4a .. :try_end_4b} :catchall_16
 
     throw v0
 .end method
@@ -1240,7 +1287,7 @@
 .method public getStoreScope()Ljava/lang/String;
     .registers 4
 
-    .line 232
+    .line 243
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1283,7 +1330,7 @@
         }
     .end annotation
 
-    .line 237
+    .line 248
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getEntryValues()Ljava/util/List;
 
     move-result-object p0
@@ -1336,7 +1383,7 @@
 .method public initDefaultMap()V
     .registers 3
 
-    .line 342
+    .line 355
     sget-object v0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->sFeatureKeys:[Ljava/lang/String;
 
     invoke-static {v0}, Ljava/util/Arrays;->stream([Ljava/lang/Object;)Ljava/util/stream/Stream;
@@ -1531,7 +1578,7 @@
 .method public isModeSupport()Z
     .registers 1
 
-    .line 257
+    .line 268
     iget-boolean p0, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mIsModeSupport:Z
 
     return p0
@@ -1542,21 +1589,21 @@
 
     monitor-enter p0
 
-    .line 250
+    .line 261
     :try_start_1
     invoke-super {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->onModeClosed(Ljava/lang/String;)V
 
     const/4 p1, 0x0
 
-    .line 251
+    .line 262
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mIsModeSupport:Z
 
-    .line 252
+    .line 263
     iput-boolean p1, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mVideoMakeupSupport:Z
     :try_end_9
     .catchall {:try_start_1 .. :try_end_9} :catchall_b
 
-    .line 253
+    .line 264
     monitor-exit p0
 
     return-void
@@ -1575,10 +1622,10 @@
 .method public onModeOpened(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;[Ljava/lang/String;)V
     .registers 4
 
-    .line 242
+    .line 253
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->onModeOpened(Ljava/lang/String;Lcom/transsion/camera/app/common/mode/ICameraMode$ModeType;[Ljava/lang/String;)V
 
-    .line 243
+    .line 254
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->getKey()Ljava/lang/String;
 
     move-result-object p2
@@ -1589,7 +1636,7 @@
 
     iput-boolean p2, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mIsModeSupport:Z
 
-    .line 244
+    .line 255
     const-string p2, "key_video_makeup"
 
     invoke-static {p3, p2}, Lcom/transsion/camera/utils/ArrayUtils;->contains([Ljava/lang/Object;Ljava/lang/Object;)Z
@@ -1598,7 +1645,7 @@
 
     iput-boolean p2, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mVideoMakeupSupport:Z
 
-    .line 245
+    .line 256
     const-string p2, "com.transsion.camera.feature.mode.pmaster.PMasterModeEntry"
 
     invoke-static {p1, p2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -1613,7 +1660,7 @@
 .method public onValueChanged(Ljava/lang/String;)V
     .registers 7
 
-    .line 215
+    .line 226
     sget-object v0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1642,7 +1689,7 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 216
+    .line 227
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
     move-result-object v0
@@ -1661,11 +1708,11 @@
 
     if-eqz v0, :cond_61
 
-    .line 217
+    .line 228
     :cond_34
     invoke-virtual {p0, p1}, Lcom/transsion/camera/app/common/setting/SettingBase;->setValue(Ljava/lang/String;)V
 
-    .line 218
+    .line 229
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mStatusResponder:Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->getKey()Ljava/lang/String;
@@ -1674,7 +1721,7 @@
 
     invoke-virtual {v0, v2, p1}, Lcom/transsion/camera/app/common/setting/StatusMonitor$StatusResponder;->statusChanged(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 219
+    .line 230
     const-string v0, "contrast_on"
 
     invoke-static {p1, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
@@ -1691,7 +1738,7 @@
 
     if-nez v0, :cond_5e
 
-    .line 220
+    .line 231
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->getKey()Ljava/lang/String;
@@ -1706,11 +1753,11 @@
 
     invoke-virtual {v0, v2, p1, v3, v4}, Lcom/transsion/camera/app/common/storage/DataStore;->setValue(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 222
+    .line 233
     :cond_5e
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->sendSettingChangeRequest()V
 
-    .line 224
+    .line 235
     :cond_61
     invoke-static {p1, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
@@ -1718,7 +1765,7 @@
 
     if-eqz p1, :cond_74
 
-    .line 225
+    .line 236
     invoke-static {}, Lcom/transsion/camera/app_info/AppInfo;->getContext()Landroid/content/Context;
 
     move-result-object p1
@@ -1729,7 +1776,7 @@
 
     if-eqz p1, :cond_74
 
-    .line 226
+    .line 237
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->initDefaultMap()V
 
     :cond_74
@@ -1758,7 +1805,7 @@
         }
     .end annotation
 
-    .line 278
+    .line 289
     sget-object v0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1783,12 +1830,12 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 281
+    .line 292
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getValue()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 282
+    .line 293
     const-string v1, "key_video_portrait"
 
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1799,7 +1846,7 @@
 
     const-string v1, "key_anti_video"
 
-    .line 283
+    .line 294
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
@@ -1808,7 +1855,7 @@
 
     const-string v1, "key_video_quality"
 
-    .line 284
+    .line 295
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
@@ -1817,7 +1864,7 @@
 
     const-string v1, "key_360_video_hdr"
 
-    .line 285
+    .line 296
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
@@ -1826,7 +1873,7 @@
 
     const-string v1, "key_dol_video_hdr"
 
-    .line 286
+    .line 297
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
@@ -1835,7 +1882,7 @@
 
     const-string v1, "key_transsion_filter"
 
-    .line 287
+    .line 298
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
@@ -1844,7 +1891,7 @@
 
     const-string v1, "key_video_facebeauty"
 
-    .line 288
+    .line 299
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
@@ -1853,7 +1900,7 @@
 
     const-string v1, "key_video_super_night"
 
-    .line 289
+    .line 300
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
@@ -1862,7 +1909,7 @@
 
     const-string v1, "key_video_enhance"
 
-    .line 290
+    .line 301
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
@@ -1871,14 +1918,14 @@
 
     const-string v1, "key_video_preisp"
 
-    .line 291
+    .line 302
     invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
     if-eqz v1, :cond_96
 
-    .line 292
+    .line 303
     :cond_72
     invoke-static {p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
@@ -1886,7 +1933,7 @@
 
     if-nez v1, :cond_96
 
-    .line 293
+    .line 304
     invoke-static {p2, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
 
     move-result p1
@@ -1899,10 +1946,10 @@
 
     if-eqz p1, :cond_95
 
-    .line 294
+    .line 305
     invoke-virtual {p0, p2}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->onValueChanged(Ljava/lang/String;)V
 
-    .line 295
+    .line 306
     iget-object p1, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDataStore:Lcom/transsion/camera/app/common/storage/DataStore;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->getKey()Ljava/lang/String;
@@ -1920,7 +1967,7 @@
     :cond_95
     return-void
 
-    .line 298
+    .line 309
     :cond_96
     invoke-super {p0, p1, p2, p3}, Lcom/transsion/camera/app/common/setting/SettingBase;->overrideValues(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
 
@@ -1930,10 +1977,10 @@
 .method public restoreToSupportedPlatformValue()V
     .registers 5
 
-    .line 270
+    .line 281
     invoke-super {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->restoreToSupportedPlatformValue()V
 
-    .line 271
+    .line 282
     sget-object v0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1974,14 +2021,14 @@
 
     invoke-static {v0, v1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 272
+    .line 283
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getSettingDataCallback()Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;
 
     move-result-object v0
 
     if-eqz v0, :cond_4d
 
-    .line 273
+    .line 284
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getSettingDataCallback()Lcom/transsion/camera/app/common/setting/ISetting$ISettingDataCallback;
 
     move-result-object v0
@@ -2009,7 +2056,7 @@
 .method public sendSettingChangeRequest()V
     .registers 2
 
-    .line 304
+    .line 315
     iget-object v0, p0, Lcom/transsion/camera/app/common/setting/SettingBase;->mSettingDeviceRequester:Lcom/transsion/camera/app/common/setting/ISettingManager$SettingDeviceRequester;
 
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->getKey()Ljava/lang/String;
@@ -2024,12 +2071,12 @@
 .method public setCameraCapabilities(Lcom/transsion/camera/adapter/ICameraCapabilities;)V
     .registers 7
 
-    .line 309
+    .line 320
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->isModeSupport()Z
 
     move-result v0
 
-    .line 310
+    .line 321
     sget-object v1, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -2052,40 +2099,40 @@
 
     return-void
 
-    .line 315
+    .line 326
     :cond_1d
     invoke-virtual {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->initDefaultMap()V
 
-    .line 316
+    .line 327
     invoke-interface {p1}, Lcom/transsion/camera/adapter/ICameraCapabilities;->getSupportedFaceBeautyModes()Ljava/util/List;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mSupportModes:Ljava/util/List;
 
-    .line 317
+    .line 328
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->getCurrentCameraId()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 318
+    .line 329
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->getFacing(Ljava/lang/String;)I
 
     move-result p1
 
-    .line 319
+    .line 330
     invoke-static {p1}, Lcom/transsion/camera/adapter/CameraInfoUtil;->isCameraFacingFront(I)Z
 
     move-result p1
 
-    .line 321
+    .line 332
     iget-object v0, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mSupportModes:Ljava/util/List;
 
     const-string v2, "aiv2"
 
     if-eqz v0, :cond_40
 
-    .line 322
+    .line 333
     invoke-interface {v0, v2}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
     move-result v0
@@ -2099,52 +2146,63 @@
     :cond_40
     const/4 v0, 0x0
 
-    .line 323
+    .line 334
     :goto_41
     iget-boolean v3, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mIsPMasterMode:Z
 
     const-string v4, "off"
 
-    if-eqz v3, :cond_5d
+    if-eqz v3, :cond_66
 
-    if-nez p1, :cond_51
+    if-eqz p1, :cond_4c
 
-    .line 324
+    if-eqz v0, :cond_69
+
+    goto :goto_6a
+
+    .line 337
+    :cond_4c
     invoke-static {}, Lcom/transsion/camera/app/common/CommonConfigUtil;->getInstance()Lcom/transsion/camera/app/common/CommonConfigUtil;
 
     move-result-object p1
 
     iget-boolean p1, p1, Lcom/transsion/camera/app/common/CommonConfigUtil;->mFaceBeautyV3:Z
 
-    if-eqz p1, :cond_54
+    if-eqz p1, :cond_5d
 
-    :cond_51
-    if-eqz v0, :cond_54
+    .line 338
+    invoke-direct {p0}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->isV3BeautyDefaultOff()Z
 
-    goto :goto_61
+    move-result p1
 
-    .line 329
-    :cond_54
+    if-nez p1, :cond_69
+
+    if-eqz v0, :cond_69
+
+    goto :goto_6a
+
+    .line 342
+    :cond_5d
     iget p1, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mPlatformConfigType:I
 
     const/16 v3, 0x1e
 
-    if-ne p1, v3, :cond_60
+    if-ne p1, v3, :cond_69
 
-    if-eqz v0, :cond_60
+    if-eqz v0, :cond_69
 
-    goto :goto_61
+    goto :goto_6a
 
-    :cond_5d
-    if-eqz v0, :cond_60
+    :cond_66
+    if-eqz v0, :cond_69
 
-    goto :goto_61
+    goto :goto_6a
 
-    :cond_60
+    :cond_69
     move-object v2, v4
 
-    .line 337
-    :goto_61
+    .line 350
+    :goto_6a
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2161,7 +2219,7 @@
 
     invoke-static {v1, p1}, Lcom/transsion/camera/utils/debug/Log;->d(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
-    .line 338
+    .line 351
     iget-object p1, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mSupportModes:Ljava/util/List;
 
     invoke-virtual {p0, p1, v2}, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->initValueAndSupport(Ljava/util/List;Ljava/lang/String;)V
@@ -2221,7 +2279,7 @@
 .method videoMakeUpCombineVideoFaceBeauty()Z
     .registers 1
 
-    .line 265
+    .line 276
     invoke-virtual {p0}, Lcom/transsion/camera/app/common/setting/SettingBase;->screenFlip()Z
 
     move-result p0
@@ -2232,7 +2290,7 @@
 .method videoMakeupSupport()Z
     .registers 1
 
-    .line 261
+    .line 272
     iget-boolean p0, p0, Lcom/transsion/camera/feature/setting/makeup/MuFaceBeautySetting;->mVideoMakeupSupport:Z
 
     return p0

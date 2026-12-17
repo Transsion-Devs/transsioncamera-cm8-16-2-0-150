@@ -14,15 +14,15 @@
 
 
 # static fields
-.field public static asd_enhance_mode_tips:I = 0x7f13015f
+.field public static asd_enhance_mode_tips:I = 0x7f13016b
 
-.field public static image_style_item_no_effect:I = 0x7f13032d
+.field public static image_style_item_no_effect:I = 0x7f13033e
 
-.field public static image_style_item_professional:I = 0x7f13032e
+.field public static image_style_item_professional:I = 0x7f13033f
 
-.field public static image_style_item_vibrant:I = 0x7f13032f
+.field public static image_style_item_vibrant:I = 0x7f130340
 
-.field public static image_style_mode_title:I = 0x7f130330
+.field public static image_style_mode_title:I = 0x7f130341
 
 
 # direct methods

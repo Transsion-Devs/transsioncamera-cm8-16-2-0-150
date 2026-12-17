@@ -136,7 +136,7 @@
     .line 70
     sget-object p0, Lcom/transsion/camera/feature/mode/longexposure/monitor/TwilightMonitor;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "startMonitor"
+    const-string/jumbo v0, "startMonitor"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
@@ -149,7 +149,7 @@
     .line 75
     sget-object p0, Lcom/transsion/camera/feature/mode/longexposure/monitor/TwilightMonitor;->TAG:Lcom/transsion/camera/utils/debug/Log$Tag;
 
-    const-string v0, "stopMonitor"
+    const-string/jumbo v0, "stopMonitor"
 
     invoke-static {p0, v0}, Lcom/transsion/camera/utils/debug/Log;->i(Lcom/transsion/camera/utils/debug/Log$Tag;Ljava/lang/String;)V
 
